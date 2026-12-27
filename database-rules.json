@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "games": {
+      "$code": {
+        ".read": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/)",
+        "s": {
+          ".write": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/)",
+          ".validate": "newData.isString() && newData.val().length < 100000"
+        },
+        "on": {
+          "$seat": {
+            ".write": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/) && ($seat === '0' || $seat === '1')",
+            ".validate": "newData.isBoolean()"
+          }
+        }
+      }
+    }
+  }
+}
