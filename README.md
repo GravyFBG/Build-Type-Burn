@@ -2,7 +2,7 @@
 
 **Play:** https://gravyfbg.github.io/Build-Type-Burn/
 
-A space war game you play by typing orders, like the browser games of 1999. Build, wait, attack, read the report. Play alone or in co-op with up to four players.
+A space war game you play by typing orders, like the browser games of 1999. Explore, build, wait, attack, read the report. Play alone or in co-op with up to six players.
 
 - Runs in the browser (installable as a home-screen app). Hosted on GitHub Pages.
 - Solo needs no setup and works offline once it has been opened.
@@ -26,16 +26,30 @@ Repo → **Settings** → **Pages** → Source: **Deploy from a branch** → Bra
 
 The address isn't a password. The rules only let someone open a game if they know its 8-character code, and they don't allow listing games. Someone could still use the address to create games of their own in your database. Stay on the free plan and the worst case is that it hits its free limit.
 
-## Ore and gas
-Small deposits between the worlds hold ore and gas. Workers shuttle between them and your homeworld.
+## The universe
+Every new game makes a new map, and everything on it starts as **Unknown**.
 
-- `build 2 workers`, then `harvest cinder with 2 workers`. `recall cinder` brings them home.
+- `probe 7` finds out what place 7 is: a world, a deposit or a shipwreck. A probe costs 15 ore and can be shot down over hostile worlds. What one player finds, everyone on the team sees.
+- Garrison reports are exact for 6 hours, then get less and less reliable. Probe again before a big attack.
+- Some worlds are rich, a fortress, a shipyard, or have ancient ruins with a treasure. The Swarm and the Elder take more worlds as time passes.
+- **Goal**, picked when a game starts: destroy both enemy home bases, hold 75% of the worlds, or take every world.
+
+**Dying stars.** A giant star swells for 12 game hours, with a ring showing exactly what it will take, then becomes a black hole. Use `recall` for workers, `evacuate dusk` to save part of a captured world, and `relocate to korr` to move your homeworld (250 ore, 100 gas). If your homeworld is still inside when it goes, the survivors escape with about half of everything.
+
+**Other events.** Meteor showers do damage and leave new ore behind. Ion storms slow fleets and blind probes. Wormholes are shortcuts. Dangerous events only begin while someone is playing.
+
+**Shipwrecks.** `salvage drift with 2 workers and 5 tanks` sends a crew. Searching takes 3 hours. Inside: ships, ore and gas, a star chart, or lost technology, which one player holds and can `send` to another. Some wrecks are trapped (10% unless you change it when the game starts). The clue a probe gives is always true, so read it first.
+
+## Ore and gas
+Deposits hold ore and gas. You start with workers on one, and probes find the rest. Workers shuttle between them and your homeworld.
+
+- `build 2 workers`, then `harvest flint with 2 workers`. `recall flint` brings them home.
 - `deposits` lists what's left. Deposits run dry, and the richer ones are further out.
 - Each player can have up to 8 workers on one deposit.
 - If your homeworld is sacked, a third of your workers die.
 
 ## Skirmish
-A separate three-minute battle against the computer. Press **New game**, choose **Skirmish** and pick easy, normal or hard. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
+A separate three-minute battle against the computer. Press **Settings → New game**, choose **Skirmish** and pick easy, normal or hard. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
 
 - Two lanes, with a turret in each and a base at both ends. Break the enemy base, or have more turrets standing when time runs out. A tie gets one extra minute.
 - Units cost energy, which refills by itself and twice as fast in the last minute.
@@ -43,20 +57,21 @@ A separate three-minute battle against the computer. Press **New game**, choose 
 - Fighters beat air, tanks beat crowds, bombers beat tanks and turrets. Tanks and bombers can't hit air.
 
 ## Playing co-op
-1. Press **Co-op**, type your name and start a game.
-2. Send the invite link to up to three people.
-3. Press **Start the clock** whenever you like, alone or with everyone in. People can still join later. Worlds get tougher and deposits get bigger each time someone does.
-4. Left a game? Press **Co-op** and pick it under **Previous games**. To get your place back on a new phone, join with the same code and the same name.
+1. Press **Settings → Co-op**, type your name, pick the goal and start a game.
+2. Send the invite link to up to five people.
+3. Press **Start the clock** whenever you like, alone or with everyone in. People can still join later. Each one brings a new region with six more worlds, and the enemy home bases get tougher.
+4. Left a game? Press **Settings → Co-op** and pick it under **Previous games**. To get your place back on a new phone, join with the same code and the same name.
 
 **Testing alone:** open the invite link in another tab and join with a different name. Each tab plays as its own player.
 
 - **Own empires:** each player has a homeworld. `send 100 ore to sam` or `send 5 troopers to sam` helps a partner. With only one partner you can leave off the name.
 - **I build / I fight:** merges every empire into one, with builders and fighters. Switch whenever you like. **Own empires** splits everything evenly again.
-- Attack the same world within 3 game hours of each other and the fleets strike together.
+- Attack the same world within 6 game hours of each other and the fleets strike together.
 - `say` sends everyone a message. Orders that change the game show in everyone's log, with the player's name.
 - Speed is shared, and any player can change it.
 
 ## Good to know
+- Updated from an older version? Paste `database-rules.json` into the **Rules** tab again, so players five and six show as online. Games from before version 2.0 can't be played any more. You can delete them under `games` on the **Data** tab.
 - Pinch, scroll or drag to move around the map. **Full screen** fills the screen with it.
 - **Settings → About** has the update log. Add an entry to `CHANGELOG` in `index.html` with every release.
 - The game is worked out by whichever players are online. If nobody is, `real` speed catches up in full when someone returns, and `fast` and `normal` stop after 24 game hours.
