@@ -3,5 +3,5 @@
 // It looks like https://your-project-default-rtdb.firebaseio.com
 // It is not a password. Leave it empty and the game still works for one player.
 window.BTB_CONFIG = {
-  databaseURL: '',
+  databaseURL: 'https://build-type-burn-default-rtdb.firebaseio.com',
 };
