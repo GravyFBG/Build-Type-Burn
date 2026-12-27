@@ -9,7 +9,7 @@
         },
         "on": {
           "$seat": {
-            ".write": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/) && ($seat === '0' || $seat === '1')",
+            ".write": "$code.matches(/^[A-HJ-NP-Z2-9]{8}$/) && $seat.matches(/^[0-3]$/)",
             ".validate": "newData.isBoolean()"
           }
         }

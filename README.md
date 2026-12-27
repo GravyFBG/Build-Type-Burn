@@ -2,7 +2,7 @@
 
 **Play:** https://gravyfbg.github.io/Build-Type-Burn/
 
-A space war game you play by typing orders, like the browser games of 1999. Build, wait, attack, read the report. Play alone or in two-player co-op.
+A space war game you play by typing orders, like the browser games of 1999. Build, wait, attack, read the report. Play alone or in co-op with up to four players.
 
 - Runs in the browser (installable as a home-screen app). Hosted on GitHub Pages.
 - Solo needs no setup and works offline once it has been opened.
@@ -26,16 +26,25 @@ Repo → **Settings** → **Pages** → Source: **Deploy from a branch** → Bra
 
 The address isn't a password. The rules only let someone open a game if they know its 8-character code, and they don't allow listing games. Someone could still use the address to create games of their own in your database. Stay on the free plan and the worst case is that it hits its free limit.
 
+## Ore and gas
+Small deposits between the worlds hold ore and gas. Workers shuttle between them and your homeworld.
+
+- `build 2 workers`, then `harvest cinder with 2 workers`. `recall cinder` brings them home.
+- `deposits` lists what's left. Deposits run dry, and the richer ones are further out.
+- Each player can have up to 8 workers on one deposit.
+- If your homeworld is sacked, a third of your workers die.
+
 ## Playing co-op
 1. Press **Co-op**, type your name and start a game.
-2. Send your partner the invite link. The clock starts when they join.
-3. To get your place back on a new phone, join with the same code and the same name.
+2. Send the invite link to up to three people.
+3. Press **Start the clock** whenever you like, alone or with everyone in. People can still join later. Worlds get tougher and deposits get bigger each time someone does.
+4. To get your place back on a new phone, join with the same code and the same name.
 
-- **Own empires:** each player has a homeworld. `send 100 ore` or `send 5 troopers` helps your partner.
-- **I build / I fight:** merges both empires into one. One player builds, the other attacks and scans. Switch whenever you like. **Own empires** splits everything evenly again.
-- Attack the same world within 3 game hours of each other and both fleets strike together.
-- `say` sends your partner a message.
-- Speed is shared, and either player can change it.
+- **Own empires:** each player has a homeworld. `send 100 ore to sam` or `send 5 troopers to sam` helps a partner. With only one partner you can leave off the name.
+- **I build / I fight:** merges every empire into one, with builders and fighters. Switch whenever you like. **Own empires** splits everything evenly again.
+- Attack the same world within 3 game hours of each other and the fleets strike together.
+- `say` sends everyone a message.
+- Speed is shared, and any player can change it.
 
 ## Good to know
-- The game is worked out by whichever player is online. If nobody is, `real` speed catches up in full when someone returns, and `fast` and `normal` stop after 24 game hours.
+- The game is worked out by whichever players are online. If nobody is, `real` speed catches up in full when someone returns, and `fast` and `normal` stop after 24 game hours.
