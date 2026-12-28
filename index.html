@@ -31,7 +31,7 @@ button{cursor:var(--point)}input{cursor:var(--beam)}
 <div id="crt">
 <style>
 #bar{row-gap:4px!important;font-size:calc(20px*min(var(--f,1),1.2));display:flex;flex-wrap:wrap;gap:0 18px;margin:0 calc(-1*var(--e));padding:var(--pt,8px) 26px 3px;background:var(--acc);color:var(--onacc);text-shadow:none}
-#bar h1{font:inherit;margin:0;margin-right:auto}
+#bar h1{font:inherit;margin:0;margin-right:auto}#bar .inv{background:var(--onacc);color:var(--acc);padding:0 8px;margin-left:-8px}#bar span.inv{margin:0 -8px}
 #left .hb{border:1px solid var(--line);padding:0 10px;margin:0;min-height:30px;position:relative;white-space:nowrap}#left .hb:hover{border-color:var(--hi)}#left #upb{background:var(--acc);color:var(--onacc);text-shadow:none}#left .hb::after{content:"";position:absolute;inset:-6px -3px}
 .pnl{position:absolute;z-index:6;right:calc(16px/var(--z,1));width:min(380px,calc(100%*var(--z,1) - 32px));font-size:20px;transform:scale(calc(1/var(--z,1)));transform-origin:100% 0;overflow-y:auto;display:grid;grid-template-columns:auto minmax(0,1fr) 2.6em;gap:6px 12px;align-items:center;padding:10px 14px;background:var(--bg);border:2px solid var(--acc)}
 .pnl select{grid-column:2/-1;width:100%;height:44px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:0 8px;cursor:var(--point)}.pnl option{background:var(--bg);color:var(--ink)}
@@ -67,7 +67,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 #mapb{position:absolute;right:14px;top:8px;display:flex;gap:6px;z-index:2}#mapb button{min-height:34px;padding:0 10px;font-size:17px;border:1px solid var(--line);background:#000a;position:relative}#mapb button::after{content:"";position:absolute;inset:-5px 0}#mapb button:hover{border-color:var(--hi)}
 #labels button{position:absolute;transform:translate(-50%,0) scale(var(--lab,1));transform-origin:50% 12px;padding:34px 4px 2px;margin-top:-12px;font-size:calc(17px*var(--f,1));line-height:1;white-space:nowrap;text-shadow:0 0 6px #000,0 0 7px currentColor}
 </style>
-<header id="bar"><h1>Build Type Burn</h1><span id="ore"></span><span id="gas"></span><span id="clk"></span></header>
+<header id="bar"><h1 id="ttl">Build Type Burn</h1><span id="ore"></span><span id="gas"></span><span id="clk"></span></header>
 <div id="co" class="pnl" role="group" aria-label="Co-op" hidden></div>
 <div id="gm" class="pnl" role="group" aria-label="Games" hidden></div>
 <div id="ngw" hidden><div id="ng" class="pnl" role="dialog" aria-modal="true" aria-label="New game"></div></div>
@@ -98,7 +98,7 @@ main{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/calc((100% - 1
 .grip::before{content:"";position:absolute;inset:0;margin:auto;background:repeating-linear-gradient(var(--dir),var(--acc) 0 3px,transparent 3px 7px)}
 .grip::after{content:"";position:absolute}
 .grip:hover,.grip.on{background:var(--line)}.grip:hover::before,.grip.on::before{filter:brightness(1.6)}
-/* Warning lights: the bars flash four times in the color of the danger, then keep a faint tint of it until it has passed */
+/* Warning lights: the bars flash four times in the color of the danger, and keep a faint tint of it while it is close */
 body[data-threat=raid]{--thr:#ff3b3b}body[data-threat=star]{--thr:#ff9a2e}body[data-threat=meteor]{--thr:#ffd23e}
 body[data-threat] .grip:not(:hover,.on){background:color-mix(in srgb,var(--thr) 20%,var(--deep));border-color:color-mix(in srgb,var(--thr) 38%,var(--acc))}
 @keyframes warn{0%,100%{}45%,60%{background:var(--thr);border-color:var(--thr)}}body.warn .grip{animation:warn .65s ease-in-out 4}
@@ -652,6 +652,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/27/26','2.9',['The stars zoom and drift a little with the map, so space has depth','The top bar counts down to the next raid, dying star or meteor shower','The resize bars flash when a warning comes in and again in the last ten minutes, instead of staying lit for hours at real speed']],
   ['12/27/26','2.8',['The resize bars flash when something threatens you, then stay faintly lit until it passes: red for raids, orange for dying stars, yellow for meteors',"Chrome's password and card shortcuts no longer sit above the keyboard"]],
   ['12/27/26','2.7',['Zoom in for a closer look: planets, ships and deposits are redrawn with twice the detail','Comets are rarer, and tapping one can bring ore, gas or a discovery','The breakdown above the typing bar no longer repeats how much you have']],
   ['12/27/26','2.6',['Several games at once: the Games button lists them all, and a tap jumps between them','A new solo game no longer replaces the old one','Fast and normal solo games pause while you are in another game; real ones keep running','A warning when a raid or a dying star threatens you in a game you are not looking at','Leave a co-op game for good, or just jump out and come back later']],
@@ -1198,11 +1199,16 @@ const FRIENDS=['#5f8','#7aa8ff','#ff9b7a','#ff7ac8','#d4ff5a'], pcol=i=>i==me?CO
 let W=0,H=0,PX=1.5,sky=null,drawn=0;
 // Everything behind the planets. Positions are 0 to 1 so they survive a resize; speeds are canvas pixels per second
 const LAYERS=[[.8,['#3a3a44','#4a4a55','#5a5a66']],[2,['#5c5c68','#7c7c88','#9a9aa6']],[4.4,['#a0a0ac','#e8e8f0','#ffffff']]];
-const stars=LAYERS.flatMap(([v,c],l)=>Array.from({length:[150,70,22][l]},()=>({x:Math.random(),y:Math.random(),v,c,tw:Math.random()<.3?rnd(.4,1.1):0,ph:rnd(0,6)})));
+const stars=LAYERS.flatMap(([v,c],l)=>Array.from({length:[150,70,22][l]},()=>({x:Math.random(),y:Math.random(),v,c,l,tw:Math.random()<.3?rnd(.4,1.1):0,ph:rnd(0,6)})));
 const rocks=Array.from({length:6},()=>({x:Math.random(),y:Math.random(),v:rnd(2,5),r:rint(2,5),ph:rnd(0,6)}));
 let flyers=[], nextComet=rnd(25,60), nextStreak=20, nextFlash=14;
-function nebula(){sky=document.createElement('canvas');sky.width=W;sky.height=H;const c=sky.getContext('2d'); // two faint dithered clouds
-  for(const[px,py,r,col]of[[.33,.75,.3,'#2a1238'],[.72,.3,.34,'#0c2440']])for(let j=0;j<H;j++)for(let i=0;i<W;i++){const d=Math.hypot((i-px*W)/(r*W),(j-py*H)/(r*H*1.9));if(d<1&&Math.random()<(1-d)*.5&&(i+j)&1){c.fillStyle=col;c.fillRect(i,j,1,1)}}}
+const SKYPAD=.12; // the clouds are drawn a little larger than the screen, so they have room to drift as you pan
+function nebula(){sky=document.createElement('canvas');const w=sky.width=Math.ceil(W*(1+SKYPAD*2)),h=sky.height=Math.ceil(H*(1+SKYPAD*2)),c=sky.getContext('2d'); // two faint dithered clouds
+  for(const[px,py,r,col]of[[.33,.75,.3,'#2a1238'],[.72,.3,.34,'#0c2440']]){const ox=W*(px+SKYPAD),oy=H*(py+SKYPAD);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const d=Math.hypot((i-ox)/(r*W),(j-oy)/(r*H*1.9));if(d<1&&Math.random()<(1-d)*.5&&(i+j)&1){c.fillStyle=col;c.fillRect(i,j,1,1)}}}}
+// Where the middle of the view is, from -.5 to .5 across the whole map
+const view=()=>{const m=$('map'),w=m.clientWidth||1,h=m.clientHeight||1;return SK||V.k<=1?{k:1,x:0,y:0}:{k:V.k,x:(w/2-V.x)/V.k/w-.5,y:(h/2-V.y)/V.k/h-.5}};
+// Moves a point of a background layer. power = how strongly the layer follows the zoom: 0 not at all, 1 like the map itself
+function depth(c,power){const z=c.k**power,p=.25+power;return(x,y)=>{const f=(v,L,o)=>{const T=L*z;return((v-L/2-o*L*p)*z+T/2+T*4)%T+(L-T)/2};return[f(x,W,c.x),f(y,H,c.y)]}}
 // A comet at 10 frames a second: dust streams away from the head and spreads, while the head throbs and throws sparks in an 8-frame loop
 function comet(f,hx,hy,ux,uy,n,dot){const fr=n%8;
   for(let i=f.n;i>0;i--){const q=i/f.n,w=Math.round(.6+q*4),sway=Math.sin(i/9-n*.785)*q*1.3;
@@ -1211,10 +1217,11 @@ function comet(f,hx,hy,ux,uy,n,dot){const fr=n%8;
   const r=[2,2,3,3,3,2,2,1][fr];for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(a*a+b*b<=r*r+1&&(a*a+b*b<4||(a+b+fr)&1))dot(hx+a,hy+b,a*a+b*b<3?'#fff':'#9fe8ff');
   dot(hx-ux*(4+fr),hy-uy*(4+fr)+(fr<4?-fr-1:0),'#fff');dot(hx-ux*(3+(fr+4)%8),hy+2+(fr+4)%8*.6,'#9fe8ff')}
 function backdrop(t,dt){
-  if(sky)cx.drawImage(sky,0,0);
+  const cam=view();if(sky)cx.drawImage(sky,Math.round(-W*SKYPAD*(1+cam.x*1.8)),Math.round(-H*SKYPAD*(1+cam.y*1.8)));
+  const at=LAYERS.map((_,l)=>depth(cam,[.1,.2,.34][l])),near=depth(cam,.5);
   const dot=(x,y,c)=>{cx.fillStyle=c;cx.fillRect(Math.round(x),Math.round(y),1,1)};
-  for(const s of stars){const x=W-((s.x*W+t*s.v)%W),k=s.tw?Math.round(1+Math.sin(t*s.tw+s.ph)*1.2):1;dot(x,s.y*H,s.c[Math.max(0,Math.min(2,k))]);if(s.v>4){cx.globalAlpha=.35;dot(x+1,s.y*H,s.c[1]);cx.globalAlpha=1}}
-  for(const r of rocks){const x=Math.round((r.x*(W+16)+t*r.v)%(W+16)-8),y=Math.round(r.y*H+Math.sin(t*.15+r.ph)*3);cx.fillStyle='#57504a';cx.fillRect(x,y,r.r+1,r.r);cx.fillStyle='#7d746a';cx.fillRect(x,y,r.r,r.r-1);dot(x,y,'#a89a8a')}
+  for(const s of stars){const[x,y]=at[s.l](W-((s.x*W+t*s.v)%W),s.y*H),k=s.tw?Math.round(1+Math.sin(t*s.tw+s.ph)*1.2):1;dot(x,y,s.c[Math.max(0,Math.min(2,k))]);if(s.v>4){cx.globalAlpha=.35;dot(x+1,y,s.c[1]);cx.globalAlpha=1}}
+  for(const r of rocks){const q=near((r.x*(W+16)+t*r.v)%(W+16)-8,r.y*H+Math.sin(t*.15+r.ph)*3),x=Math.round(q[0]),y=Math.round(q[1]);cx.fillStyle='#57504a';cx.fillRect(x,y,r.r+1,r.r);cx.fillStyle='#7d746a';cx.fillRect(x,y,r.r,r.r-1);dot(x,y,'#a89a8a')}
   if(calm)return;
   if(t>nextComet){nextComet=t+rnd(80,170);const left=Math.random()<.5,v=rnd(20,36);flyers.push({x:left?-3:W+3,y:rnd(0,H*.7),vx:left?v:-v,vy:rnd(2,9),n:rint(34,60),c:['#fff','#9fe8ff','#4a90c8','#234a78']})}
   if(t>nextStreak){nextStreak=t+rnd(30,70);flyers.push({x:rnd(W*.1,W),y:rnd(0,H*.4),vx:-rnd(130,190),vy:rnd(40,80),n:16,life:rnd(.5,.9),c:['#fff','#ccc','#888','#444']})}
@@ -1705,14 +1712,22 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
     if(l&&(!c||c==l.code)){skOpen(true);say('Getting back into your team battle...');history.replaceState(null,'',location.pathname);this.rejoin()}
     else if(c&&CODE.test(c)){skOpen();skForm(c)}}};
 
-// What is about to hit you: a raid, then a dying star, then a meteor shower. The resize bars show the most urgent kind
+// What is about to hit you. The resize bars flash when a warning comes in and again when it is close, and only stay lit for
+// the last CLOSE real minutes: a raid at real speed is hours away, and a light that is always on says nothing.
+// Until then the top bar counts down to whatever comes first, like the status line of an old terminal
+const CLOSE=10, KINDS=['raid','star','meteor'];
 let known=new Set();
-function threats(){const l=[],b=document.body;
+const timer=h=>{const s=Math.max(0,h*SPEEDS[S.speed]);return s>=3600?Math.floor(s/3600)+'h '+String(Math.floor(s/60%60)).padStart(2,'0')+'m':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+function threats(){const l=[],b=document.body,add=(kind,key,end)=>{const h=end-S.t;l.push({kind,key,h,close:h*SPEEDS[S.speed]<=CLOSE*60})};
   if(!SK&&!S.won&&!S.wait){const me_=to=>to<0?S.pool||-1-to==me:S.pool||(S.sites[to].p||0)==me,hits=s=>{const p=stakes(s);return S.pool?p.length:p.includes(me)};
-    for(const r of S.raids)if(me_(r.to))l.push(['raid','r'+r.by+r.start.toFixed(2)+r.to]);for(const s of S.stars)if(s.end&&hits(s))l.push(['star','s'+s.name+s.end.toFixed(2)]);for(const m of S.meteors)if(hits(m))l.push(['meteor','m'+m.end.toFixed(2)])}
-  const now=l[0]?.[0]||'',fresh=l.find(x=>!known.has(x[1]));if(!flashing&&(b.dataset.threat||'')!=now)now?b.dataset.threat=now:delete b.dataset.threat;known=new Set(l.map(x=>x[1]));
-  if(fresh&&!calm){b.dataset.threat=fresh[0];b.classList.remove('warn');b.offsetWidth;b.classList.add('warn');flashing=performance.now()+2700}
-  else if(flashing&&performance.now()>flashing){flashing=0;b.classList.remove('warn')}}
+    for(const r of S.raids)if(me_(r.to))add('raid','r'+r.by+r.start.toFixed(2)+r.to,r.end);for(const s of S.stars)if(s.end&&hits(s))add('star','s'+s.name+s.end.toFixed(2),s.end);for(const m of S.meteors)if(hits(m))add('meteor','m'+m.end.toFixed(2),m.end)}
+  const now=KINDS.find(k=>l.some(x=>x.kind==k&&x.close))||'',fresh=l.find(x=>!known.has(x.key)||x.close&&!known.has(x.key+'!'));
+  if(!flashing&&(b.dataset.threat||'')!=now)now?b.dataset.threat=now:delete b.dataset.threat;known=new Set(l.flatMap(x=>x.close?[x.key,x.key+'!']:[x.key]));
+  if(fresh&&!calm){b.dataset.threat=fresh.kind;b.classList.remove('warn');b.offsetWidth;b.classList.add('warn');flashing=performance.now()+2700}
+  else if(flashing&&performance.now()>flashing){flashing=0;b.classList.remove('warn')}
+  // the countdown takes the place of the title. Narrow screens have no title, so there it takes turns with the clock
+  const first=l.sort((a,b)=>a.h-b.h)[0],text=first?first.kind.toUpperCase()+' '+timer(first.h):'',t=$('ttl'),c=$('clk'),slim=b.classList.contains('slim'),turn=slim&&text&&Math.floor(performance.now()/3000)%2==0;
+  t.textContent=!slim&&text||'Build Type Burn';t.classList.toggle('inv',!slim&&!!text);if(turn)c.textContent=text;c.classList.toggle('inv',!!turn)}
 let flashing=0;
 // ---- Several games at once. Solo games are numbered and saved in this browser; co-op games are the ones this browser has played in ----
 const soloIds=()=>{try{const l=JSON.parse(localStorage.getItem('btb-solo-ids'));if(l)return l;return localStorage.getItem(KEY)?['1']:[]}catch{return[]}};
