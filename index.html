@@ -98,10 +98,10 @@ main{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/calc((100% - 1
 .grip::before{content:"";position:absolute;inset:0;margin:auto;background:repeating-linear-gradient(var(--dir),var(--acc) 0 3px,transparent 3px 7px)}
 .grip::after{content:"";position:absolute}
 .grip:hover,.grip.on{background:var(--line)}.grip:hover::before,.grip.on::before{filter:brightness(1.6)}
-/* Warning lights: the bars flash four times in the color of the danger, and keep a faint tint of it while it is close */
+/* Warning lights: the bars breathe in the color of the danger, once a second, and keep a faint tint of it while it is close */
 body[data-threat=raid]{--thr:#ff3b3b}body[data-threat=star]{--thr:#ff9a2e}body[data-threat=meteor]{--thr:#ffd23e}
 body[data-threat] .grip:not(:hover,.on){background:color-mix(in srgb,var(--thr) 20%,var(--deep));border-color:color-mix(in srgb,var(--thr) 38%,var(--acc))}
-@keyframes warn{0%,100%{}45%,60%{background:var(--thr);border-color:var(--thr)}}body.warn .grip{animation:warn .65s ease-in-out 4}
+@keyframes warn{50%{background:var(--thr);border-color:var(--thr)}}body.warn .grip{animation:warn 1s ease-in-out infinite}
 #hbar{flex:none;height:12px;margin:0 calc(-1*var(--e));border-width:2px 0;cursor:var(--ns);--dir:90deg}#hbar::before{width:52px;height:4px}#hbar::after{inset:-9px 0}
 body.tall main{grid-template:calc((100% - 12px)*var(--st,34)/100) 12px minmax(0,1fr)/minmax(0,1fr)}
 body.slim #bar h1{display:none}body.slim #bar{gap:0 10px;justify-content:space-between;padding-left:22px;padding-right:22px}body.slim.flat #bar{padding-left:12px;padding-right:12px}
@@ -652,6 +652,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/27/26','2.10',['Full screen fills the app with the map without putting the browser in full screen','The resize bars breathe for ten seconds when a warning comes in, and again for the last ten seconds']],
   ['12/27/26','2.9',['The stars zoom and drift a little with the map, so space has depth','The top bar counts down to the next raid, dying star or meteor shower','The resize bars flash when a warning comes in and again in the last ten minutes, instead of staying lit for hours at real speed']],
   ['12/27/26','2.8',['The resize bars flash when something threatens you, then stay faintly lit until it passes: red for raids, orange for dying stars, yellow for meteors',"Chrome's password and card shortcuts no longer sit above the keyboard"]],
   ['12/27/26','2.7',['Zoom in for a closer look: planets, ships and deposits are redrawn with twice the detail','Comets are rarer, and tapping one can bring ore, gas or a discovery','The breakdown above the typing bar no longer repeats how much you have']],
@@ -1348,10 +1349,9 @@ function mapTouch(){const m=$('map'),pts=new Map();let moved=false,last=null;
   m.addEventListener('click',e=>{if(!e.defaultPrevented&&!e.target.closest('#mapb')&&comets(e)){e.stopPropagation();e.preventDefault()}},true);
   m.addEventListener('wheel',e=>{if(SK)return;e.preventDefault();const p=at(e);zoomAt(p.x,p.y,V.k*Math.exp(-e.deltaY*.0015))},{passive:false});
   $('vz').onclick=homeView;$('uni').onclick=()=>universe(!document.body.classList.contains('uni'));
-  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&document.body.classList.contains('uni'))universe(false)});
   addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('uni'))universe(false)})}
 function universe(on){document.body.classList.toggle('uni',on);$('uni').textContent=on?'Exit full screen':'Full screen';$('uni').setAttribute('aria-pressed',on);mixer(false);coPanel(false);
-  try{on?document.documentElement.requestFullscreen?.()?.catch(()=>{}):document.fullscreenElement&&document.exitFullscreen()?.catch(()=>{})}catch{} // where the browser refuses, the map still fills the app
+  // the map fills the app only: asking the browser for real full screen brings up its own notice every time
   homeView()}
 function size(){const b=$('map'),dpr=(window.devicePixelRatio||1)*(LOOK.z/100);
   PX=Math.max(1,Math.round(1.5*dpr))/dpr; // one map pixel is a whole number of screen pixels, so nothing shimmers as it moves
@@ -1712,19 +1712,19 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
     if(l&&(!c||c==l.code)){skOpen(true);say('Getting back into your team battle...');history.replaceState(null,'',location.pathname);this.rejoin()}
     else if(c&&CODE.test(c)){skOpen();skForm(c)}}};
 
-// What is about to hit you. The resize bars flash when a warning comes in and again when it is close, and only stay lit for
-// the last CLOSE real minutes: a raid at real speed is hours away, and a light that is always on says nothing.
+// What is about to hit you. The resize bars breathe for BREATHE seconds when a warning comes in, and again for the last
+// BREATHE seconds before it hits. In between they are faintly lit, but only within CLOSE real minutes: a raid at real speed is hours away, and a light that is always on says nothing.
 // Until then the top bar counts down to whatever comes first, like the status line of an old terminal
-const CLOSE=10, KINDS=['raid','star','meteor'];
+const CLOSE=10, BREATHE=10, KINDS=['raid','star','meteor'];
 let known=new Set();
 const timer=h=>{const s=Math.max(0,h*SPEEDS[S.speed]);return s>=3600?Math.floor(s/3600)+'h '+String(Math.floor(s/60%60)).padStart(2,'0')+'m':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
-function threats(){const l=[],b=document.body,add=(kind,key,end)=>{const h=end-S.t;l.push({kind,key,h,close:h*SPEEDS[S.speed]<=CLOSE*60})};
+function threats(){const l=[],b=document.body,add=(kind,key,end)=>{const h=end-S.t;l.push({kind,key,h,close:h*SPEEDS[S.speed]<=CLOSE*60,last:h*SPEEDS[S.speed]<=BREATHE})};
   if(!SK&&!S.won&&!S.wait){const me_=to=>to<0?S.pool||-1-to==me:S.pool||(S.sites[to].p||0)==me,hits=s=>{const p=stakes(s);return S.pool?p.length:p.includes(me)};
     for(const r of S.raids)if(me_(r.to))add('raid','r'+r.by+r.start.toFixed(2)+r.to,r.end);for(const s of S.stars)if(s.end&&hits(s))add('star','s'+s.name+s.end.toFixed(2),s.end);for(const m of S.meteors)if(hits(m))add('meteor','m'+m.end.toFixed(2),m.end)}
-  const now=KINDS.find(k=>l.some(x=>x.kind==k&&x.close))||'',fresh=l.find(x=>!known.has(x.key)||x.close&&!known.has(x.key+'!'));
-  if(!flashing&&(b.dataset.threat||'')!=now)now?b.dataset.threat=now:delete b.dataset.threat;known=new Set(l.flatMap(x=>x.close?[x.key,x.key+'!']:[x.key]));
-  if(fresh&&!calm){b.dataset.threat=fresh.kind;b.classList.remove('warn');b.offsetWidth;b.classList.add('warn');flashing=performance.now()+2700}
-  else if(flashing&&performance.now()>flashing){flashing=0;b.classList.remove('warn')}
+  const now=KINDS.find(k=>l.some(x=>x.kind==k&&x.close))||'',fresh=l.find(x=>!known.has(x.key)||x.last&&!known.has(x.key+'!'));
+  if(!flashing&&(b.dataset.threat||'')!=now)now?b.dataset.threat=now:delete b.dataset.threat;known=new Set(l.flatMap(x=>x.last?[x.key,x.key+'!']:[x.key]));
+  if(fresh&&!calm){b.dataset.threat=fresh.kind;b.classList.add('warn');flashing=performance.now()+BREATHE*1000}
+  else if(flashing&&(performance.now()>flashing||!l.length)){flashing=0;b.classList.remove('warn')}
   // the countdown takes the place of the title. Narrow screens have no title, so there it takes turns with the clock
   const first=l.sort((a,b)=>a.h-b.h)[0],text=first?first.kind.toUpperCase()+' '+timer(first.h):'',t=$('ttl'),c=$('clk'),slim=b.classList.contains('slim'),turn=slim&&text&&Math.floor(performance.now()/3000)%2==0;
   t.textContent=!slim&&text||'Build Type Burn';t.classList.toggle('inv',!slim&&!!text);if(turn)c.textContent=text;c.classList.toggle('inv',!!turn)}
