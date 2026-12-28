@@ -55,6 +55,9 @@ The **Games** button lists every solo and co-op game on this browser. Tap one to
 - Co-op games follow their own clock, whoever is in them.
 - If a raid or a dying star threatens you in another game, the log says so and the button changes to **Games !**. This only works while the game is open.
 
+## The map
+Pinch or scroll to zoom. Up close, planets, ships and deposits are drawn in more detail. Tap a comet to catch it: it may bring ore, gas, or light up an unknown place. Comets carry something at most once every 3 game hours.
+
 ## Skirmish
 A separate three-minute battle. Press **Settings → New game**, choose **Skirmish**, then play alone or press **Team battle**. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
 
