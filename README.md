@@ -48,6 +48,13 @@ Deposits hold ore and gas. You start with workers on one, and probes find the re
 - Each player can have up to 8 workers on one deposit.
 - If your homeworld is sacked, a third of your workers die.
 
+## Several games at once
+The **Games** button lists every solo and co-op game on this browser. Tap one to jump to it. The x deletes a solo game for good, or takes a co-op game off your list.
+
+- Solo games at `fast` or `normal` pause while you're in another game. Solo games at `real` speed keep running.
+- Co-op games follow their own clock, whoever is in them.
+- If a raid or a dying star threatens you in another game, the log says so and the button changes to **Games !**. This only works while the game is open.
+
 ## Skirmish
 A separate three-minute battle. Press **Settings → New game**, choose **Skirmish**, then play alone or press **Team battle**. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
 
@@ -69,7 +76,7 @@ A separate three-minute battle. Press **Settings → New game**, choose **Skirmi
 1. Press **Settings → Co-op**, type your name, pick the goal and start a game.
 2. Send the invite link to up to five people.
 3. Press **Start the clock** whenever you like, alone or with everyone in. People can still join later. Each one brings a new region with six more worlds, and the enemy home bases get tougher.
-4. Left a game? Press **Settings → Co-op** and pick it under **Previous games**. Games stay there until you delete them with the x, which only takes them off your list. To get your place back on a new phone, join with the same code and the same name.
+4. Want to do something else for a while? Press **Games** and jump to another one. Your seat stays yours. **Leave this game for good** in the Co-op panel gives everything you have to the others, or deletes the game if you're the only one in it. On a new phone, join with the same code and the same name to get your place back.
 
 **Testing alone:** open the invite link in another tab and join with a different name. Each tab plays as its own player.
 

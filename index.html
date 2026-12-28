@@ -45,7 +45,7 @@ button{cursor:var(--point)}input{cursor:var(--beam)}
 .pnl input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;background:var(--acc);border:2px solid var(--hi)}
 .pnl input::-moz-range-thumb{width:14px;height:26px;background:var(--acc);border:2px solid var(--hi);border-radius:0}
 .pnl p{grid-column:1/-1;margin:0}.pnl p.t{color:var(--dim)}.pnl .two{grid-column:1/-1}.pnl [hidden]{display:none}.pnl input.tx{background:none;border:1px solid var(--line);height:44px;padding:0 10px;grid-column:2/-1;cursor:var(--beam);text-transform:none}.pnl .col{display:grid;gap:2px}.pnl .go{background:var(--acc);color:var(--onacc);text-shadow:none}.pnl b{font-weight:400;color:var(--hi);user-select:all}
-#crt .pnl .full{grid-column:1/-1}body.sk #cob,body.sk .play,body.sk #vz,body:not(.sk) #skb{display:none}
+#crt .pnl .full{grid-column:1/-1}body.sk #cob,body.sk #gmb,body.sk .play,body.sk #vz,body:not(.sk) #skb{display:none}
 #ske{position:relative;overflow:hidden}#ske span{position:relative;z-index:1}#ske #skf{position:absolute;left:0;bottom:0;height:7px;width:0;background:var(--acc)}
 #skq{margin:-4px 0 2px;padding:0 10px;height:1.25em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(17px*var(--f,1));color:var(--ev)}
 div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex:1;padding-left:4px;line-height:1.05}#side .skr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.skr i{font-style:normal}.skr b{font-weight:400;color:var(--hi)}
@@ -57,6 +57,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 #ngw .pnl{position:static;transform:none;width:min(400px,100%);max-height:100%}#ngw .pnl button{grid-column:1/-1;padding:8px 12px;text-align:left}#ngw .pnl small{display:block;font-size:17px;color:var(--dim)}
 .pnl details{grid-column:1/-1;border:1px solid var(--line)}.pnl summary{min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 10px;cursor:var(--point);list-style:none}.pnl summary::-webkit-details-marker{display:none}.pnl summary::before{content:"+";color:var(--hi)}.pnl details[open]>summary::before{content:"-"}.pnl summary span:first-of-type{flex:1}.pnl summary .t{color:var(--dim)}
 .pnl .in{padding:2px 12px 10px;display:block}.pnl .in p,.pnl .in ul{margin:0 0 8px}.pnl .in ul{padding-left:18px}.pnl .in a{color:var(--hi)}.pnl .day{display:flex;justify-content:space-between;color:var(--hi)}
+#left #gmb.alarm{background:var(--acc);color:var(--onacc);text-shadow:none}.pnl .past .now{border-color:var(--hi);border-style:solid;color:var(--hi)}.pnl .past .hot small{color:var(--hi)}
 .pnl .past{grid-column:1/-1;display:grid;gap:6px}.pnl .past>div{display:flex;gap:6px}.pnl .past button{text-align:left;padding:4px 10px}.pnl .past button+button{flex:0 0 36px;padding:0;text-align:center;color:var(--dim)}.pnl .past button.sure{flex-basis:74px;color:var(--ink);border-color:var(--hi)}.pnl .past small{display:block;font-size:16px;color:var(--dim)}
 #map{position:relative;flex:none;height:calc(var(--mh,36)*1%);margin:0 calc(-1*var(--e));background:#04060a;overflow:hidden}
 #map .dep{font-size:calc(15px*var(--f,1));padding-top:28px;opacity:.9}
@@ -67,6 +68,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 </style>
 <header id="bar"><h1>Build Type Burn</h1><span id="ore"></span><span id="gas"></span><span id="clk"></span></header>
 <div id="co" class="pnl" role="group" aria-label="Co-op" hidden></div>
+<div id="gm" class="pnl" role="group" aria-label="Games" hidden></div>
 <div id="ngw" hidden><div id="ng" class="pnl" role="dialog" aria-modal="true" aria-label="New game"></div></div>
 <div id="mix" class="pnl" role="group" aria-label="Settings" hidden>
 <div class="ph"><span>Settings</span><button type="button" data-x="1">Close</button></div>
@@ -151,7 +153,7 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 <div id="hbar" class="grip" role="separator" aria-orientation="horizontal" aria-label="Resize the map" tabindex="0"></div>
 <main id="main">
 <section id="left" aria-label="Log">
-<header><h2>Log</h2><button type="button" id="upb" class="hb" hidden>Update</button><button type="button" id="skb" class="hb">Back</button><button type="button" id="cob" class="hb" hidden aria-expanded="false" aria-controls="co">Co-op</button><button type="button" id="snd" class="hb" aria-expanded="false" aria-controls="mix">Settings</button></header>
+<header><h2>Log</h2><button type="button" id="upb" class="hb" hidden>Update</button><button type="button" id="skb" class="hb">Back</button><button type="button" id="cob" class="hb" hidden aria-expanded="false" aria-controls="co">Co-op</button><button type="button" id="gmb" class="hb" aria-expanded="false" aria-controls="gm">Games</button><button type="button" id="snd" class="hb" aria-expanded="false" aria-controls="mix">Settings</button></header>
 <div id="out" role="log" aria-live="polite" tabindex="0"></div>
 </section>
 <div id="vbar" class="grip" role="separator" aria-orientation="vertical" aria-label="Resize the log" tabindex="0"></div>
@@ -269,7 +271,7 @@ function enter(i,p,o=S){
       report('{n'+i+'} joined'+(o.regions>r0?', and a new region of the universe opened up.':'.'),'good')}}
   finally{S=S0}}
 // The host removes a player. What they had goes to the others: ships, ore, gas and workers are split, worlds and fleets go to whoever lives closest
-function removePlayer(i){
+function removePlayer(i,self){
   const rest=active().filter(p=>p!=i),n=rest.length,name=nm(i),near=s=>rest.slice().sort((a,b)=>far(S.homes[a],s)-far(S.homes[b],s))[0],heir=near(S.homes[i]);if(!n)return;
   for(const r of S.reports){if(r[3]==i)r[1]=r[1].replace(/\{You\}/g,name).replace(/\{yours?\}/g,name+"'s");r[1]=r[1].replaceAll('{n'+i+'}',name).replaceAll('{h'+i+'}',name+"'s homeworld")}
   if(!S.pool){const a=S.e[i],dock={...a.dock};for(const k in a.work)dock.worker=(dock.worker||0)+a.work[k];for(const j of a.jobs){a.ore+=UNITS[j.k].ore*j.n;a.gas+=UNITS[j.k].gas*j.n}
@@ -280,10 +282,12 @@ function removePlayer(i){
   for(const f of S.fleets.slice()){const at=whereIs(f);
     if(f.mode=='gift'&&f.to==-1-i){const p=f.p==i?heir:f.p;f.p=p;f.to=-1-p;go(f,at,S.homes[p])}
     else if((f.p||0)==i){f.p=heir;if(f.back)go(f,at,S.homes[heir])}}
+  S.host=i==host()?rest[0]:host();
   S.raids=S.raids.filter(r=>r.to!=-1-i);
   S.ban=[...(S.ban||[]).slice(-9),S.pl[i].id] /* only so their screen can say what happened; they can join again */;S.pl[i]=null;S.roles[i]='both';
   if(S.pool){if(['build','fight'].some(j=>!doing(j).length))for(const p of rest)S.roles[p]='both';if(n<2)setPool(false)}
-  who=act();report(name+' was removed from the game. '+(n>1?'What they had was shared out.':'What they had is yours now.'),'ev')}
+  who=act();report(name+(self?' left the game for good. ':' was removed from the game. ')+(n>1?'What they had was shared out.':'What they had is yours now.'),'ev')}
+const host=()=>S.host!==undefined&&S.pl[S.host]?S.host:active()[0]; // who can remove players; it passes to the next player if the host leaves
 const cleanName=t=>t.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,14);
 const BARE=()=>({ore:0,gas:0,dock:{},work:{},bld:{},jobs:[],tech:{},ghost:0});
 function absorb(i){const a=S.e[0],b=S.e[i];a.ore+=b.ore;a.gas+=b.gas;a.ghost+=b.ghost;Object.assign(a.tech,b.tech);for(const g of['dock','work'])for(const k in b[g])a[g][k]=(a[g][k]||0)+b[g][k];
@@ -642,6 +646,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/27/26','2.6',['Several games at once: the Games button lists them all, and a tap jumps between them','A new solo game no longer replaces the old one','Fast and normal solo games pause while you are in another game; real ones keep running','A warning when a raid or a dying star threatens you in a game you are not looking at','Leave a co-op game for good, or just jump out and come back later']],
   ['12/27/26','2.5',['An Update button appears beside the Log title when a newer version is out','The log shows which version is running']],
   ['12/27/26','2.4',['New starting sizes for the map, log and orders on unfolded, portrait and sideways screens, and each one remembers its own','The map starts zoomed all the way out']],
   ['12/27/26','2.3',['Buttons to change an amount by 1, 5 or 10 without opening the keyboard','Previous games stay on the list until you delete them with the x, and show while you are in a game too','A removed player can join again with the code']],
@@ -669,15 +674,15 @@ async function checkVer(ask){if(!HOSTED)return ask&&say('Updates come through th
 function update(){save();location.replace(location.pathname+'?v='+nextVer)} // a new address, so no old copy can answer
 $('ver').textContent='v'+VER;$('upd').textContent=CHANGELOG[0][0];
 $('ulog').innerHTML=CHANGELOG.map(([d,v,l])=>`<div class="day"><span>${d}</span><span>v${v}</span></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
-function placePanels(){for(const id of['mix','co']){$(id).style.top='10px';$(id).style.maxHeight='calc((100% - 24px)*var(--z,1))'}}
+function placePanels(){for(const id of['mix','co','gm']){$(id).style.top='10px';$(id).style.maxHeight='calc((100% - 24px)*var(--z,1))'}}
 function showVol(){
   for(const x of['f','z'])$('n'+x).textContent=LOOK[x]+'%';
   document.querySelectorAll('#mix [data-curve]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.curve=='off')==!!LOOK.flat));
-  const team=sn.on,host=team?sn.room&&sn.host()==sn.seat&&sn.room.pl.filter(Boolean).length>1:net.on&&active()[0]==me&&others().length>0;$('whos').hidden=!team&&!net.on;$('skk').hidden=!host;
+  const team=sn.on,boss=team?sn.room&&sn.host()==sn.seat&&sn.room.pl.filter(Boolean).length>1:net.on&&host()==me&&others().length>0;$('whos').hidden=!team&&!net.on;$('skk').hidden=!boss;
   document.querySelectorAll('#mix [data-k]').forEach(b=>b.disabled=LOOK[b.dataset.k]==LIMIT[b.dataset.k][b.dataset.d>0?1:0]);
   document.querySelectorAll('#mix [data-speed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.speed==S.speed));
   for(const k of['sfx','amb']){$('v'+k).value=LOOK.mute?0:vol(k);$('n'+k).textContent=LOOK.mute?'off':vol(k)}}
-function mixer(open){if(open)coPanel(false);$('mix').hidden=!open;$('snd').setAttribute('aria-expanded',!!open);if(open){placePanels();showVol()}}
+function mixer(open){if(open){coPanel(false);gmPanel(false)}$('mix').hidden=!open;$('snd').setAttribute('aria-expanded',!!open);if(open){placePanels();showVol()}}
 
 // ---- Log: lines are queued, typed out, and pushed slowly upward ----
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -753,11 +758,11 @@ const home=()=>S.homes[me];
 // Partners' fleets an attack on this world would team up with: close enough in time that one can wait for the other
 const partnerFleets=(i,eta)=>S.e&&!S.pool?S.fleets.filter(f=>f.p!=me&&f.mode=='attack'&&!f.back&&f.to==i&&Math.abs(f.end-eta)<=JOIN_WINDOW):[];
 function setPool(on){
-  if(on&&!S.pool){S.e[0]??=BARE();for(const i of active())if(i)absorb(i);S.pool=true}
+  if(on&&!S.pool){if(!active().includes(0))S.e[0]=null;S.e[0]??=BARE();for(const i of active())if(i)absorb(i);S.pool=true}
   else if(!on&&S.pool){const ps=active(),n=ps.length,a=S.e[0],cutUp=o=>ps.map((_,i)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,UNITS[k]?.max==1?v:Math.floor(v/n)+(i<v%n?1:0)])));
     const dock=cutUp(a.dock),work=ps.map(()=>({})),bld=cutUp(a.bld),tech=Object.keys(a.tech);
     for(const k in a.work){let n_=a.work[k];const near=ps.map((p,i)=>[far(S.homes[p],S.sites[k]),i]).sort((x,y)=>x[0]-y[0]);for(const[,i]of near){const x=Math.min(SLOTS,n_);if(x)work[i][k]=x;n_-=x}} // workers stay with whoever lives closest
-    ps.forEach((p,i)=>S.e[p]={ore:a.ore/n,gas:a.gas/n,dock:dock[i],work:work[i],bld:bld[i],jobs:a.jobs.filter(j=>(j.y||0)==p).map(({y,...j})=>j),tech:Object.fromEntries(tech.filter((_,j)=>j%n==i).map(k=>[k,1])),ghost:i?0:a.ghost});S.pool=false}
+    ps.forEach((p,i)=>S.e[p]={ore:a.ore/n,gas:a.gas/n,dock:dock[i],work:work[i],bld:bld[i],jobs:a.jobs.filter(j=>(j.y||0)==p).map(({y,...j})=>j),tech:Object.fromEntries(tech.filter((_,j)=>j%n==i).map(k=>[k,1])),ghost:i?0:a.ghost});if(!ps.includes(0))S.e[0]=null;S.pool=false}
   who=act()}
 // Who a gift is for: the name after "to", or the only partner there is
 function toWhom(a){const o=others(),m=a.match(/\bto\s+(.+)$/);if(m){const n=m[1].trim(),i=o.find(i=>nm(i).toLowerCase()==n)??o.find(i=>nm(i).toLowerCase().startsWith(n));if(i===undefined)say('Nobody here is called "'+n+'". Playing with: '+and(o.map(nm))+'.','bad');return i}
@@ -935,7 +940,7 @@ const CMDS={
     if(others().some(i=>nm(i).toLowerCase()==n.toLowerCase()))return say('Somebody here is already called '+n+'.','bad');
     S.pl[me].name=n;report(old+' is now called '+n+'.','ev')}},
   kick:{hint:'remove a player, host only',arg:1,run(a){
-    if(!S.e)return say('There is nobody to remove.','bad');if(active()[0]!=me)return say('Only the host, '+nm(active()[0])+', can remove players.','bad');
+    if(!S.e)return say('There is nobody to remove.','bad');if(host()!=me)return say('Only the host, '+nm(host())+', can remove players.','bad');
     const n=a.trim().toLowerCase(),i=others().find(i=>nm(i).toLowerCase()==n)??(n?others().find(i=>nm(i).toLowerCase().startsWith(n)):undefined);
     if(i===undefined)return say('Remove who? Playing with: '+(and(others().map(nm))||'nobody')+'.','bad');removePlayer(i)}},
   worlds:{hint:'the ones you know about',run(){const l=worlds().filter(s=>s.known).sort((a,b)=>far(a,home())-far(b,home()));
@@ -975,17 +980,18 @@ const CMDS={
     if(S.e){say('Co-op: SEND units, ore, gas or technology to a partner (end with TO and a name if there are several), and use SAY to talk.');say('Attacks that would land within '+wait(JOIN_WINDOW)+' of each other wait and strike together.');say('ROLE BUILD or ROLE FIGHT merges you into one empire. ROLE ALLIED splits it evenly again.')}
     say('With the page closed, fast and normal stop after '+AWAY_CAP+' game hours. Real never stops, but dangerous events only begin while someone is playing.')}},
   new:{hint:'long game, skirmish or co-op',run(a){if(!a.trim())return newGame(true);
-    if(!/\byes\b/.test(a))return say('This wipes '+(S.e?'the co-op game for everyone in it':'your game')+'. Type NEW YES to confirm.','bad');
+    if(!/\byes\b/.test(a))return say(S.e?'This wipes the co-op game for everyone in it. Type NEW YES to confirm.':'Type NEW YES to start another solo game. This one stays under GAMES.',S.e?'bad':'');
     const opt={win:Object.keys(WINS).find(k=>a.includes(k))||S.win,traps:+(a.match(/\btraps (\d+)/)?.[1]??S.traps),speed:Object.keys(SPEEDS).find(k=>a.includes(k))||S.speed};
-    if(S.e){const keep=S.pl.filter(Boolean),seat=S.pl.map((p,i)=>p?i:-1).filter(i=>i>=0),rn=S.rn,pl=S.pl,ban=S.ban;S=freshCoop(pl,opt);S.rn=rn;if(ban)S.ban=ban;S.reports=[];S.wait=false;S.real=net.now();who=act();return report('{n'+me+'} started a new game. Goal: '+WINS[S.win].toLowerCase()+'.','ev')}
-    S=fresh(opt);Q=[];cur=null;$('out').textContent='';homeView();intro()}}};
+    if(S.e){const keep=S.pl.filter(Boolean),seat=S.pl.map((p,i)=>p?i:-1).filter(i=>i>=0),rn=S.rn,pl=S.pl,ban=S.ban,h=host();S=freshCoop(pl,opt);S.host=h;S.rn=rn;if(ban)S.ban=ban;S.reports=[];S.wait=false;S.real=net.now();who=act();return report('{n'+me+'} started a new game. Goal: '+WINS[S.win].toLowerCase()+'.','ev')}
+    newSolo(opt)}},
+  games:{hint:'all your games, and jump between them',run(){gmPanel(true)}}};
 // The side list's groups, in the order they appear. Help and suggestions follow the same order
 const GROUPS=[['Status',['status','build status','attack status','support status','reports','worlds','deposits','events','info']],
   ['Orders',['build','cancel','probe','harvest','recall','salvage','attack','evacuate','relocate']],['Co-op',['start','send','say','role','name','kick']]];
-const ALL_ORDERS=[...GROUPS.flatMap(g=>g[1]),'new','skirmish','coop','settings','theme','speed','sound','help'];
-const COOP_ONLY=['start','send','say','role','name','kick'], orders=()=>ALL_ORDERS.filter(k=>k=='start'?S.e&&S.wait:k=='support status'?S.e&&!S.pool&&others().length:k=='kick'?S.e&&active()[0]==me&&others().length:S.e||!COOP_ONLY.includes(k));
+const ALL_ORDERS=[...GROUPS.flatMap(g=>g[1]),'games','new','skirmish','coop','settings','theme','speed','sound','help'];
+const COOP_ONLY=['start','send','say','role','name','kick'], orders=()=>ALL_ORDERS.filter(k=>k=='start'?S.e&&S.wait:k=='support status'?S.e&&!S.pool&&others().length:k=='kick'?S.e&&host()==me&&others().length:S.e||!COOP_ONLY.includes(k));
 const SHARED=['build','attack','probe','cancel','speed','new','send','role','say','name','kick','start','harvest','recall','salvage','evacuate','relocate']; // in co-op these change the shared game
-const ALIAS={support:'support status',rename:'name',remove:'kick',boot:'kick',make:'build',buy:'build',train:'build',invade:'attack',give:'send',gather:'harvest',mine:'harvest',collect:'harvest',deposit:'deposits',begin:'start',chat:'say',tell:'say',roles:'role','co-op':'coop',scan:'probe',scout:'probe',explore:'probe',search:'salvage',move:'relocate',look:'info',event:'events',report:'reports',fleets:'attack status',raids:'attack status',queue:'build status',units:'status',map:'worlds','?':'help',restart:'new'};
+const ALIAS={game:'games',jump:'games',switch:'games',support:'support status',rename:'name',remove:'kick',boot:'kick',make:'build',buy:'build',train:'build',invade:'attack',give:'send',gather:'harvest',mine:'harvest',collect:'harvest',deposit:'deposits',begin:'start',chat:'say',tell:'say',roles:'role','co-op':'coop',scan:'probe',scout:'probe',explore:'probe',search:'salvage',move:'relocate',look:'info',event:'events',report:'reports',fleets:'attack status',raids:'attack status',queue:'build status',units:'status',map:'worlds','?':'help',restart:'new'};
 function run(raw){
   if(SK)return skRun(raw);
   const s=raw.trim().toLowerCase();if(!s)return;
@@ -1425,19 +1431,20 @@ function skLeave(){sn.leave();SK=null;if(!net.on&&S.speed!='real')S.real=Date.no
   Q=[];cur=null;$('out').textContent='';say('Back to the long game.');tick(AWAY_CAP);CMDS.status.run();sideHtml='';size();paint()}
 const goalPicks=p=>`<label class="full" for="${p}win">Goal</label><select class="full" id="${p}win">${Object.entries(WINS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select><label for="${p}speed">Speed</label><select id="${p}speed">${Object.keys(SPEEDS).map(k=>`<option${k==S.speed?' selected':''}>${k}</option>`).join('')}</select><label for="${p}trap">Trapped wrecks</label><select id="${p}trap">${[0,10,20,30,50].map(n=>`<option value="${n}"${n==10?' selected':''}>${n?n+'%':'none'}</option>`).join('')}</select>`;
 const picked=p=>({win:$(p+'win').value,traps:+$(p+'trap').value,speed:$(p+'speed').value});
-function newGame(open){$('ngw').hidden=!open;if(!open)return;mixer(false);coPanel(false);const first=!net.on&&S.t<.01&&!S.jobs.length;
+function newGame(open){$('ngw').hidden=!open;if(!open)return;mixer(false);coPanel(false);gmPanel(false);const first=!net.on&&!net.saved&&untouched()&&soloIds().length<2;
   $('ng').innerHTML='<p>'+(first?'What do you want to play?':'New game')+'</p>'
-    +`<button type="button" data-g="long">${net.on?'Restart this co-op game':'Long game'}<small>${net.on?'Wipes it for everyone in it, on a new map':first?'Explore, build up and take worlds, over hours or days':'Wipes your current long game and starts on a new map'}</small></button>`
+    +`<button type="button" data-g="long">Long game<small>${first?'Explore, build up and take worlds, over hours or days':'On your own, on a new map. The game you are in stays under Games'}</small></button>`
     +'<button type="button" data-g="sk">Skirmish<small>A three-minute battle, alone or in teams</small></button>'
-    +`<button type="button" data-g="co">Co-op<small>${net.on?'See who is in your game, or leave it':'Up to six players on one long game'}</small></button>`
-    +(first?'':'<button type="button" data-g="no">Keep playing</button>');$('ng').dataset.first=first?1:''}
+    +'<button type="button" data-g="co">Co-op<small>Up to six players on one long game</small></button>'
+    +(net.on?'<button type="button" data-g="redo">Restart this co-op game<small>Wipes it for everyone in it, on a new map</small></button>':'')
+    +(first?'':'<button type="button" data-g="no">Keep playing</button>')}
 function ngClick(e){const b=e.target.closest('button'),g=b?.dataset.g;if(!g)return;
   if(g=='nsave'||g=='out')return whoClick(g,b);
   if(g=='skhost'||g=='skin')return skEnter(g,b);
-  if(g=='long'){$('ng').innerHTML='<p>Long game</p>'+goalPicks('ng')+`<p class="t">Trapped wrecks is how many shipwrecks hide a nasty surprise. A probe always gives a true hint.</p><button type="button" class="go" data-g="go">${$('ng').dataset.first?'Start':net.on?'Wipe it and start over':'Wipe my game and start over'}</button><button type="button" data-g="back">Back</button>`;return}
+  if(g=='long'||g=='redo'){$('ng').innerHTML='<p>'+(g=='redo'?'Restart this co-op game':'Long game')+'</p>'+goalPicks('ng')+`<p class="t">Trapped wrecks is how many shipwrecks hide a nasty surprise. A probe always gives a true hint.</p><button type="button" class="go" data-g="${g=='redo'?'wipe':'go'}">${g=='redo'?'Wipe it and start over':'Start'}</button><button type="button" data-g="back">Back</button>`;return}
   if(g=='back')return newGame(true);
-  if(g=='go'){const o=picked('ng');newGame(false);return run('new yes '+o.win+' traps '+o.traps+' '+o.speed)}
-  newGame(false);if(g=='sk')skOpen();if(g=='co')coPanel(true)}
+  if(g=='go'||g=='wipe'){const o=picked('ng');newGame(false);return g=='go'?newSolo(o):run('new yes '+o.win+' traps '+o.traps+' '+o.speed)}
+  newGame(false);if(g=='sk')skOpen();if(g=='co')coPanel(true,true)}
 function skBegin(o){SK={phase:'play',lane:0,me:0,acc:0,last:performance.now(),seen:new Set(),snaps:[],evs:new Map(),...o};SK.lane=SK.g.n>1?SK.g.pw[SK.me].home:0;
   $('cmd').placeholder=SK.g.lanes>2?'tank '+(SK.lane+1):'tank top';Q=[];cur=null;$('out').textContent=''}
 function skStart(level){skBegin({level,g:skNew([{s:0},{s:1,ai:level,gain:LEVELS[level].gain}],Date.now())});say('Fight! The computer is on '+level+'.','good');skSide();paint()}
@@ -1627,8 +1634,78 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
     if(l&&(!c||c==l.code)){skOpen(true);say('Getting back into your team battle...');history.replaceState(null,'',location.pathname);this.rejoin()}
     else if(c&&CODE.test(c)){skOpen();skForm(c)}}};
 
-function save(){if(net.on||net.saved)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
-function tick(cap=1e9){if(net.on)return net.tick();if(net.saved||(SK&&S.speed!='real'))return; // the long game waits during a skirmish
+// ---- Several games at once. Solo games are numbered and saved in this browser; co-op games are the ones this browser has played in ----
+const soloIds=()=>{try{const l=JSON.parse(localStorage.getItem('btb-solo-ids'));if(l)return l;return localStorage.getItem(KEY)?['1']:[]}catch{return[]}};
+const soloCur=()=>{try{return localStorage.getItem('btb-solo-cur')||'1'}catch{return'1'}};
+const soloKey=id=>id=='1'?KEY:KEY+':'+id; // number 1 uses the name from before there were several
+const soloRead=id=>{try{const o=JSON.parse(localStorage.getItem(soloKey(id)));return o?.v==4&&!o.e?o:null}catch{return null}};
+function soloWrite(id,o){try{localStorage.setItem(soloKey(id),JSON.stringify(o));const l=soloIds();if(!l.includes(id))l.push(id);localStorage.setItem('btb-solo-ids',JSON.stringify(l))}catch{}}
+function save(){if(net.on||net.saved||S.e)return;soloWrite(soloCur(),S)}
+// Before jumping away from a solo game: fast and normal games stop until you are back, real ones carry on
+function putAway(){if(S.e)return;if(S.speed!='real')S.paused=1;soloWrite(soloCur(),S)}
+function openLog(){Q=[];cur=null;$('out').textContent='';$('cmd').value='';closePop();labKey='';sideHtml=''}
+function loadSolo(id,why){const o=soloRead(id);S=o||fresh();me=who=0;try{localStorage.setItem('btb-solo-cur',id)}catch{}openLog();
+  if(!o){size();homeView();intro();save();paint();coPaint();return}
+  say('BUILD TYPE BURN  solo game '+id+'.');if(why)say(why);const m=S.missed,t=S.t;delete S.missed;if(m){say('While you were gone:','ev');S.reports.slice(-m).forEach(show)}
+  tick(AWAY_CAP);if(S.t-t>.1)say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run();size();homeView();save();paint();coPaint()}
+const untouched=()=>!S.e&&S.t<2&&!S.jobs.length&&!S.fleets.length&&!Object.keys(S.bld).length&&(S.dock.trooper||0)==START.units.trooper;
+// A new solo game gets its own number, and the one you were in stays on the list. A game nobody has touched yet is simply replaced
+function newSolo(opt){const again=!net.on&&!net.saved&&untouched();if(net.on)net.detach();else if(!again)putAway();
+  const id=again?soloCur():String(Math.max(0,...soloIds().map(Number))+1);try{localStorage.setItem('btb-solo-cur',id)}catch{}
+  S=fresh(opt);me=who=0;openLog();size();homeView();intro();save();paint();coPaint()}
+const coTitle=g=>g.with?.length?'Co-op with '+and(g.with):'Co-op '+g.code;
+
+// Look inside another game without leaving this one: S and me point at it while fn runs, and anything it says is kept quiet
+function inside(o,seat,fn){const S0=S,m0=me,w0=who,h0=held,l0=live;held=[];try{S=o.e&&!Object.hasOwn(o,'ore')?wire(o):o;me=seat;who=act();return fn(held)}finally{S=S0;me=m0;who=w0;held=h0;live=l0}}
+// Raids and dying stars that threaten you there. h = game hours since that state was saved
+function dangers(o,seat,now){return inside(o,seat,()=>{
+  const cap=S.speed=='real'?1e9:AWAY_CAP,t=S.wait||S.paused?S.t:S.t+Math.min(cap,Math.max(0,(now-S.real)/1000/SPEEDS[S.speed])),l=[];if(S.wait||S.paused||S.won)return l;
+  const mine=to=>to<0?S.pool||-1-to==me:S.pool||(S.sites[to].p||0)==me;
+  for(const r of S.raids)if(mine(r.to))l.push({k:'r'+r.by+r.start.toFixed(2)+r.to,h:r.end-t,x:r.by+' raid hits '+place(r.to)+' in '+wait(Math.max(.02,r.end-t))});
+  for(const s of S.stars)if(s.end&&(S.pool?stakes(s).length:stakes(s).includes(me)))l.push({k:'s'+s.name+s.end.toFixed(2),h:s.end-t,x:'the star '+s.name+' collapses in '+wait(Math.max(.02,s.end-t))});
+  return l.sort((a,b)=>a.h-b.h)})}
+// Watches the games you are not looking at, and keeps the ones at real speed moving
+const bg={subs:{},st:{},on:{},warn:{},seen:new Set(),wait:false,
+  list(){return net.past().filter(g=>!(net.saved&&g.code==net.saved.code)&&Date.now()-g.at<2592e6).slice(0,8)},
+  async sync(){const l=net.url()?this.list():[],codes=new Set(l.map(g=>g.code));
+    for(const c in this.subs)if(!codes.has(c)){this.subs[c].forEach(f=>f());delete this.subs[c];delete this.st[c];delete this.on[c]}
+    if(!l.length||this.wait)return;this.wait=true;try{const f=await net.lib();
+      for(const g of l)if(!this.subs[g.code]&&!(net.saved&&g.code==net.saved.code)){const at=p=>f.ref(f.db,'games/'+g.code+'/'+p);
+        this.subs[g.code]=[f.onValue(at('s'),s=>{let o=null;try{o=JSON.parse(s.val())}catch{}this.st[g.code]=o?.v==4?o:null;this.check()},()=>{}),f.onValue(at('on'),s=>{this.on[g.code]=s.val()||{}},()=>{})]}}catch{}finally{this.wait=false}},
+  seat(g){return this.st[g.code]?.pl?.findIndex(p=>p&&p.id==g.id)??-1},
+  // a co-op game at real speed that nobody is in: work out what fell due, exactly as opening it would
+  async run(g){const f=net.fb;await f.runTransaction(f.ref(f.db,'games/'+g.code+'/s'),raw=>{if(raw===null)return null;const o=JSON.parse(raw),i=o.pl?.findIndex(p=>p&&p.id==g.id);if(o.v!=4||i<0||o.wait||o.speed!='real')return;
+      return inside(o,i,()=>{const n=net.now();live=false;const h=Math.max(0,(n-S.real)/36e5);S.real=n;advance(S.t+h);return ran||h>=6?JSON.stringify(S):undefined})},{applyLocally:false})},
+  beat(){this.sync();const n=Date.now();
+    for(const id of soloIds()){if(!S.e&&id==soloCur())continue;const o=soloRead(id);if(!o||o.speed!='real')continue;
+      inside(o,0,h=>{live=false;const d=Math.max(0,(n-S.real)/36e5);S.real=n;advance(S.t+d);if(h.length)S.missed=Math.min(12,(S.missed||0)+h.length);soloWrite(id,S)})}
+    if(net.online)for(const g of this.list()){const o=this.st[g.code];if(o&&o.speed=='real'&&!o.wait&&!Object.keys(this.on[g.code]||{}).length&&this.seat(g)>=0)this.run(g).catch(console.warn)}
+    this.check()},
+  check(){const w={},add=(key,title,l)=>{if(!l.length)return;w[key]=l[0].x;for(const d of l){const k=key+d.k;if(this.seen.has(k))continue;this.seen.add(k);say('In '+title+': '+d.x+'. Press GAMES to jump there.','bad')}};
+    for(const id of soloIds()){if(!S.e&&id==soloCur())continue;const o=soloRead(id);if(o&&o.speed=='real')add('s:'+id,'solo game '+id,dangers(o,0,Date.now()))}
+    for(const g of this.list()){const o=this.st[g.code],i=this.seat(g);if(o&&i>=0)add('c:'+g.code,g.with?.length?'your co-op game with '+and(g.with):'co-op game '+g.code,dangers(o,i,net.now()))}
+    this.warn=w;const n=Object.keys(w).length,b=$('gmb');b.classList.toggle('alarm',n>0);b.textContent=n?'Games !':'Games';b.setAttribute('aria-label',n?'Games, '+n+' in danger':'Games');if(!$('gm').hidden)gmPaint()}};
+
+// ---- The Games panel ----
+function gmPanel(open){if(open){mixer(false);coPanel(false);bg.sync();$('gm').dataset.k=''}$('gm').hidden=!open;$('gmb').setAttribute('aria-expanded',!!open);if(open){placePanels();gmPaint()}}
+function gmRows(){const rows=[],solo=!S.e,line=o=>'day '+(Math.floor(o.t/24)+1)+', '+o.sites.filter(s=>s.type=='world'&&!s.gone&&s.owner=='You').length+' of '+o.sites.filter(s=>s.type=='world'&&!s.gone).length+' worlds, '+o.speed;
+  if(net.on)rows.push({now:1,t:coTitle({code:net.saved.code,with:others().map(nm)}),i:line(S)});
+  for(const id of soloIds()){const now=solo&&id==soloCur(),o=now?S:soloRead(id);if(o)rows.push({now,k:'s:'+id,t:'Solo '+id,i:line(o)+(now?'':o.won?', won':o.speed=='real'?', still running':', paused')})}
+  for(const g of net.past()){if(net.on&&g.code==net.saved.code)continue;const o=bg.st[g.code],i=bg.seat(g),up=o?Object.keys(bg.on[g.code]||{}).map(x=>o.pl[x]?.name).filter(Boolean):[];
+    rows.push({k:'c:'+g.code+':'+g.id,w:'c:'+g.code,t:coTitle(g),i:g.code+' as '+g.name+', '+(o?(i<0?'you were removed':line(o))+(up.length?'. '+and(up)+(up.length>1?' are':' is')+' in it now':''):'day '+g.day)})}
+  return rows.sort((a,b)=>!!b.now-!!a.now)}
+function gmPaint(){const l=gmRows(),k=JSON.stringify([l,bg.warn]);if($('gm').dataset.k==k)return;$('gm').dataset.k=k;
+  $('gm').innerHTML='<div class="ph"><span>Games</span><button type="button" data-x="1">Close</button></div><div class="past">'+l.map(r=>`<div><button type="button" ${r.now?'class="now" disabled':'data-jump="'+r.k+'"'}><span></span><small></small></button>${r.now?'':`<button type="button" data-del="${r.k}" aria-label="Delete">x</button>`}</div>`).join('')+'</div><p class="t" id="gmm"></p><button type="button" class="all go" data-new="1">New game</button>';
+  $('gm').querySelectorAll('.past>div').forEach((d,j)=>{const r=l[j],w=bg.warn[r.w||r.k],b=d.firstChild;b.firstChild.textContent=r.t+(r.now?', playing now':'');b.lastChild.textContent=(w?'! '+cap(w)+'. ':'')+cap(r.i);b.classList.toggle('hot',!!w)})}
+async function gmClick(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return gmPanel(false);if(b.dataset.new){gmPanel(false);return newGame(true)}
+  const v=b.dataset.jump||b.dataset.del;if(!v)return;const[t,c,id]=v.split(':'),g=t=='c'&&net.past().find(x=>x.code==c&&x.id==id);
+  if(b.dataset.del){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete?';b.classList.add('sure');if(t=='s')$('gmm').textContent='Deleting a solo game cannot be undone.';return}
+    if(g)net.setPast(net.past().filter(x=>x!=g&&!(x.code==c&&x.id==id)));else try{localStorage.removeItem(soloKey(c));localStorage.setItem('btb-solo-ids',JSON.stringify(soloIds().filter(x=>x!=c)))}catch{}
+    bg.check();$('gm').dataset.k='';return gmPaint()}
+  if(t=='s'){if(net.on||net.saved)net.detach();else putAway();gmPanel(false);loadSolo(c);return bg.beat()}
+  $('gmm').textContent='Connecting...';b.disabled=true;
+  try{await net.rejoin(g);gmPanel(false);bg.beat()}catch(x){$('gm').dataset.k='';gmPaint();$('gmm').textContent=x.message}}
+function tick(cap=1e9){if(net.on)return net.tick();if(net.saved||S.e||(SK&&S.speed!='real'))return;if(S.paused){S.real=Date.now();delete S.paused} // the long game waits during a skirmish
  
   const n=Date.now(),h=Math.max(0,(n-S.real)/1000/SPEEDS[S.speed]);live=n-S.real<9e4;S.real=n;advance(S.t+Math.min(h,S.speed=='real'?1e9:cap))}
 
@@ -1651,10 +1728,10 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
     if(k&&k.id==id&&k.day==e.day&&k.with.join()==e.with.join()&&Date.now()-k.at<6e5)return;this.setPast([e,...this.past().filter(g=>!(g.code==code&&g.name==name))])},
   async rejoin(g){const f=await this.lib(),raw=await new Promise((ok,no)=>f.onValue(f.ref(f.db,'games/'+g.code+'/s'),s=>ok(s.val()),no,{onlyOnce:true}));
     if(raw===null)throw Error('That game is no longer in the database. It stays on this list until you press its x.');
-    const o=JSON.parse(raw);if(o.v!=4)throw Error(OLD);if(this.on)this.leave();this.resume=null;
+    const o=JSON.parse(raw);if(o.v!=4)throw Error(OLD);if(this.on)this.detach();this.resume=null;
     if(!o.pl.some(p=>p&&p.id==g.id))return this.join(g.code,g.name); // removed, or the seat went to another device: come in as a new arrival
     this.saved={code:g.code,id:g.id,name:g.name};
-    try{await this.open();this.keep()}catch(e){if(!this.on){this.saved=null;this.keep()}throw e}},
+    try{await this.open();this.keep()}catch(e){if(!this.on){this.saved=null;this.keep();if(S.e)loadSolo(soloCur())}throw e}},
   async lib(){if(!this.fb){const[a,d]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-database.js')]);
       const db=d.getDatabase(a.initializeApp({databaseURL:this.url()}));this.fb={...d,db};
       d.onValue(d.ref(db,'.info/serverTimeOffset'),s=>{this.off=s.val()||0});
@@ -1676,7 +1753,9 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
     const h=Math.max(0,(n-S.real)/1000/SPEEDS[S.speed]);live=n-S.real<9e4||net.on&&Date.now()-net.since>5000;S.real=n;advance(S.t+(S.speed=='real'?h:Math.min(h,AWAY_CAP)));return h},
   async order(fn,text){
     if(!this.online)return say('No connection, so that order was not sent.','bad');
+    const c=this.saved.code;
     try{const r=await this.tx(()=>{net.catchUp();who=act();if(text){S.reports.push([stamp(),text.slice(0,200),'',me,2]);S.rn++}fn()});
+      if(this.saved?.code!=c)return; // jumped to another game meanwhile
       if(!r.saved)return say('That order did not go through. Try again.','bad');
       r.lines.forEach(l=>say(...l));paint();coPaint()}
     catch(e){console.error(e);say('That order did not go through: '+(e?.message||e),'bad')}},
@@ -1686,15 +1765,15 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
     if((S.t<to-1e-7||this.idle>12)&&this.online&&!this.busy){this.busy=true;
       this.tx(()=>{const h=net.catchUp();if(!ran&&h<6)return false}).catch(console.error).finally(()=>setTimeout(()=>this.busy=false,300))}},
   receive(raw){
-    if(raw===null){if(this.on){say('This co-op game no longer exists.','bad');this.leave()}return}
+    if(raw===null){if(this.on){this.leave('That co-op game no longer exists.')}return}
     const first=!this.on,o=wire(JSON.parse(raw)),was=this.on?S:null;
-    if(o.v!=4){say(OLD,'bad');return this.leave()}
+    if(o.v!=4){return this.leave(OLD)}
     if(first)this.since=Date.now();
-    const seat=o.pl.findIndex(p=>p&&p.id==this.saved.id);if(seat<0){const out=o.ban?.includes(this.saved.id);say(out?'The host removed you from that co-op game. You can join again with the code, or from Previous games.':'Your place in this co-op game was taken over by another device.','bad');return this.leave()}
+    const seat=o.pl.findIndex(p=>p&&p.id==this.saved.id);if(seat<0){const out=o.ban?.includes(this.saved.id);if(this.quitting)return this.leave('You left that co-op game for good.');const gone=(out?'The host removed you from that co-op game. You can join again with the code, or from Games.':'Your place in this co-op game was taken over by another device.');return this.leave(gone)}
     if(o.pl[seat].name!=this.saved.name){this.setPast(this.past().filter(g=>g.id!=this.saved.id));LOOK.name=this.saved.name=o.pl[seat].name;saveLook()}
-    me=seat;S=o;who=act();this.on=true;this.idle=0;
+    if(first)putAway();me=seat;S=o;who=act();this.on=true;this.idle=0;
     const seen=first?this.saved.seen??S.rn:this.seen,fresh=Math.min(S.reports.length,Math.max(0,S.rn-seen));
-    if(first){Q=[];cur=null;$('out').textContent='';say('BUILD TYPE BURN  co-op game '+this.saved.code+'.');verLine();
+    if(first){openLog();say('BUILD TYPE BURN  co-op game '+this.saved.code+'.');verLine();
       if(others().length)say('Playing with '+and(others().map(nm))+'.');
       if(S.wait)say('The clock is stopped. Invite people from Co-op in Settings, then type START when you are ready. You can start alone and they can join later.');
       if(S.reports.slice(fresh?-fresh:99).some(visible))say('While you were gone:','ev')}
@@ -1719,10 +1798,16 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
       net.catchUp();enter(seat,{id,name})});
     if(!r.saved){this.saved=null;this.keep();throw Error(why)}
     this.resume=null;this.keep();await this.open()},
-  leave(){this.stop.forEach(f=>f());this.stop=[];if(this.fb&&this.on){this.fb.onDisconnect(this.node('on/'+me)).cancel().catch(()=>{});this.fb.remove(this.node('on/'+me)).catch(()=>{})}
-    this.on=false;this.up={};this.saved=null;this.keep();this.tab=false;me=who=0;
-    try{S=JSON.parse(localStorage.getItem(KEY))}catch{S=null}S=S?.v==4?S:fresh();
-    say('Back to your solo game.');tick(AWAY_CAP);CMDS.status.run();size();homeView();paint();coPaint()},
+  detach(){this.stop.forEach(f=>f());this.stop=[];if(this.fb&&this.on){this.fb.onDisconnect(this.node('on/'+me)).cancel().catch(()=>{});this.fb.remove(this.node('on/'+me)).catch(()=>{})}
+    this.on=false;this.up={};this.saved=null;this.keep()},
+  leave(why){this.detach();this.tab=false;loadSolo(soloCur(),why||'Back to your solo game.')},
+  // Leave for good: what you had goes to the others, and your seat opens up. The last one out deletes the game
+  async quit(){const c=this.saved.code,forget=()=>this.setPast(this.past().filter(g=>g.code!=c));if(!this.online)throw Error('No connection. Try again in a moment.');
+    if(!others().length){const s=this.node('s');this.detach();forget();this.fb.remove(s).catch(()=>{});this.tab=false;return loadSolo(soloCur(),'That co-op game is deleted.')}
+    this.quitting=true;try{const r=await this.tx(()=>{net.catchUp();who=act();removePlayer(me,true)});if(!r.saved)throw Error('That did not go through. Try again.');if(this.on)this.leave('You left that co-op game for good.');forget()}finally{this.quitting=false}},
+  // Run fn, which joins or starts another co-op game. If it fails, go back to where you were
+  async away(fn){const prev=this.on?{...this.saved}:null;if(prev)this.detach();
+    try{return await fn()}catch(e){if(!this.on){this.saved=null;this.keep();if(prev)try{await this.rejoin(prev)}catch{loadSolo(soloCur())}else if(S.e)loadSolo(soloCur())}throw e}},
   async boot(){
     const c=location.hash.slice(1).toUpperCase();
     // an invite link opened where this browser already plays: ask, rather than quietly carrying on as the first player
@@ -1750,13 +1835,14 @@ async function whoClick(g,b){
   const i=+b.dataset.i;newGame(false);sn.on?sn.kick(i):net.order(()=>CMDS.kick.run(nm(i)))}
 const JOBS={build:'builds',fight:'fights',both:'does both'};
 function note(t){msg=t;const n=$('con');if(n)n.textContent=t}
-function coPanel(open){if(open){mixer(false);msg='';$('co').dataset.k=''}$('co').hidden=!open;$('cob').setAttribute('aria-expanded',!!open);if(open){placePanels();coPaint()}}
+let coNew=false; // showing the form for another co-op game while still in one
+function coPanel(open,another){if(open){coNew=!!another;mixer(false);gmPanel(false);msg='';$('co').dataset.k=''}$('co').hidden=!open;$('cob').setAttribute('aria-expanded',!!open);if(open){placePanels();coPaint()}}
 const pastList=()=>{const l=net.past().map((g,i)=>net.on&&g.code==net.saved.code?'':`<div><button type="button" data-past="${i}"><span></span><small></small></button><button type="button" data-drop="${i}" aria-label="Delete this game from the list">x</button></div>`).join('');return l?'<p>Previous games</p><div class="past">'+l+'</div>':''};
 function coPaint(){
   const here=net.on?1+others().filter(i=>net.up[i]).length:0;
   $('cob').hidden=!net.on&&!net.saved;$('cob').textContent=!net.on?'Co-op':S.wait?'Co-op: stopped':others().length?'Co-op '+here+'/'+active().length:'Co-op';$('cob').setAttribute('aria-label',net.on?'Co-op, '+here+' of '+active().length+' online':'Co-op');
   if($('co').hidden)return;
-  const mode=!net.url()?'none':net.on?'in':net.saved?'stuck':'out',k=mode+(net.on?JSON.stringify([S.wait,S.pool,S.roles,S.pl.map(p=>p&&p.name),net.up]):'');if($('co').dataset.k==k)return;$('co').dataset.k=k;
+  const mode=!net.url()?'none':coNew?'out':net.on?'in':net.saved?'stuck':'out',k=mode+(net.on?JSON.stringify([S.wait,S.pool,S.roles,S.pl.map(p=>p&&p.name),net.up]):'');if($('co').dataset.k==k)return;$('co').dataset.k=k;
   const mine=S.pool?S.roles[me]:'allied',roles=[['allied','Own empires'],['build','I build'],['fight','I fight'],...(S.pool&&others().length>1?[['both','I do both']]:[])];
   const half=$('con1')?.value,half2=$('coc')?.value;
   $('co').innerHTML='<div class="ph"><span>Co-op</span><button type="button" data-x="1">Close</button></div>'+(mode=='none'?'<p>Co-op is not set up in this copy of the game.</p><p class="t">It needs a free online database. The README in the GitHub repo has the steps, and the address goes in config.js.</p>'
@@ -1765,31 +1851,36 @@ function coPaint(){
     :(S.wait?'<button type="button" class="all go" id="cos">Start the clock</button><p class="t">Start now or wait for people. They can join after it starts too.</p>':'')
      +'<p>Game code <b id="cok"></b></p><button type="button" class="all" id="cop">Copy invite link</button><div class="all col" id="cow"></div>'
      +(others().length?'<div class="two">'+roles.map(r=>`<button type="button" data-role="${r[0]}" aria-pressed="${r[0]==mine}">${r[1]}</button>`).join('')+'</div><p class="t">I build or I fight merges every empire into one. Own empires splits everything evenly again.</p>':'')
-     +'<div class="two"><button type="button" data-who="name">Change my name</button>'+(others().length&&active()[0]==me?'<button type="button" data-who="kick">Remove a player</button>':'')+'</div><button type="button" class="all" id="col">Leave this game</button><p class="t" id="con"></p>'+pastList());
+     +'<div class="two"><button type="button" data-who="name">Change my name</button>'+(others().length&&host()==me?'<button type="button" data-who="kick">Remove a player</button>':'')+'</div><button type="button" class="all" id="cog">All my games</button><button type="button" class="all" id="col">Leave this game for good</button><p class="t" id="con"></p>');
   if(mode=='out'){$('con1').value=half||LOOK.name||'';if(half2)$('coc').value=half2;
     }
   document.querySelectorAll('#co [data-past]').forEach(b=>{const g=net.past()[b.dataset.past];b.firstChild.textContent=g.code+' as '+g.name;b.lastChild.textContent=(g.with?.length?'with '+and(g.with)+', ':'')+'day '+g.day+', played '+new Date(g.at).toLocaleDateString()})
-  if(net.on){$('cok').textContent=net.saved.code;
-    $('cow').replaceChildren(...S.pl.map((p,i)=>{const d=document.createElement('span');d.textContent=p?p.name+(i==me?' (you)':net.up[i]?', online':', offline')+(i==active()[0]?', host':'')+(S.pool?', '+JOBS[S.roles[i]]:''):'Open seat';d.style.color=p?pcol(i):'var(--dim)';return d}))}
+  if(mode=='in'){$('cok').textContent=net.saved.code;
+    $('cow').replaceChildren(...S.pl.map((p,i)=>{const d=document.createElement('span');d.textContent=p?p.name+(i==me?' (you)':net.up[i]?', online':', offline')+(i==host()?', host':'')+(S.pool?', '+JOBS[S.roles[i]]:''):'Open seat';d.style.color=p?pcol(i):'var(--dim)';return d}))}
   note(msg)}
 async function coClick(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return coPanel(false);if(b.dataset.who)return whoForm(b.dataset.who);
   if(b.dataset.role)return run('role '+b.dataset.role);
   if(b.id=='cos')return run('start');
   if(b.id=='cor')return net.resume();
   if(b.dataset.drop){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete?';b.classList.add('sure');return}net.setPast(net.past().filter((_,i)=>i!=b.dataset.drop));$('co').dataset.k='';return coPaint()}
-  if(b.dataset.past){const g=net.past()[b.dataset.past];save();note('Connecting...');b.disabled=true;
+  if(b.dataset.past){const g=net.past()[b.dataset.past];if(net.on&&g.code==net.saved.code)return coPanel(false);save();note('Connecting...');b.disabled=true;
     try{await net.rejoin(g);if(location.hash)history.replaceState(null,'',location.pathname);coPanel(false)}catch(x){$('co').dataset.k='';coPaint();note(x.message)}return}
-  if(b.id=='col')return b.dataset.sure?(coPanel(false),net.leave()):(b.dataset.sure=1,b.textContent='Tap again to leave');
+  if(b.id=='cog')return gmPanel(true);
+  if(b.id=='col'){if(!net.on){coPanel(false);return net.leave()}
+    if(!b.dataset.sure){b.dataset.sure=1;b.textContent=others().length?'Tap again to leave for good':'Tap again to delete it';return note(others().length?'What you have goes to the others. To come back later instead, just jump to another game.':'You are the only player, so this deletes the game.')}
+    try{await net.quit();coPanel(false)}catch(x){note(x.message)}return}
   if(b.id=='cop'){const l=location.origin+location.pathname+'#'+net.saved.code;try{await navigator.clipboard.writeText(l);note('Link copied.')}catch{note(l)}return}
   const name=$('con1').value.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,14),code=$('coc').value.trim().toUpperCase();
   if(!name)return note('Type your name first.');
   if(b.id=='coj'&&!CODE.test(code))return note('The code is 8 letters and numbers.');
+  if(net.on&&code==net.saved.code&&b.id=='coj')return note('You are in that game already.');
   LOOK.name=name;saveLook();save();note('Connecting...');b.disabled=true;
-  try{b.id=='coh'?await net.host(name,picked('co')):await net.join(code,name);if(location.hash)history.replaceState(null,'',location.pathname);if(S.wait){$('co').dataset.k='';msg='';coPaint()}else coPanel(false)}
-  catch(x){if(!net.on){net.saved=null;net.keep()}b.disabled=false;note(x?.message||'Could not connect.')}}
+  const opt=b.id=='coh'?picked('co'):0;
+  try{await net.away(()=>opt?net.host(name,opt):net.join(code,name));coNew=false;if(location.hash)history.replaceState(null,'',location.pathname);if(S.wait){$('co').dataset.k='';msg='';coPaint()}else coPanel(false)}
+  catch(x){if(!net.on){net.saved=null;net.keep()}$('co').dataset.k='';const m=x?.message||'Could not connect.';msg=m;coPaint();note(m);if($('coc'))$('coc').value=code}}
 
 function start(d){
-  let old=d&&d.S;if(old?.v!=4)try{old=JSON.parse(localStorage.getItem(KEY))}catch{old=null}
+  let old=d&&d.S;if(old?.v!=4)old=soloRead(soloCur())||soloRead(soloIds()[0]);if(old&&!soloIds().includes(soloCur())&&soloIds()[0])localStorage.setItem('btb-solo-cur',soloIds()[0]);
   const back=old?.v==4;S=back?old:fresh();
   try{if(localStorage.getItem('btb-ver')!=4){for(const k of['longburn2','btb-coop','btb-games'])localStorage.removeItem(k);sessionStorage.removeItem('btb-coop');localStorage.setItem('btb-ver','4')}}catch{} // games from before the unexplored universe can't be played any more
   for(const k of['mute','vol'])if(S[k]!==undefined){LOOK[k]??=S[k];delete S[k];saveLook()} // sound used to be saved with the game
@@ -1822,9 +1913,10 @@ function start(d){
   $('upb').onclick=update;$('chk').onclick=()=>{mixer(false);checkVer(true)};if(/^\?v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
   if(HOSTED){setTimeout(checkVer,4000);setInterval(()=>{if(!document.hidden)checkVer()},18e5)}
   $('ng').onclick=ngClick;$('ng').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='nn1'){e.preventDefault();$('ng').querySelector('.go').click()}};$('ngw').onpointerdown=e=>{if(e.target==$('ngw'))newGame(false)};
+  $('gmb').onclick=()=>gmPanel($('gm').hidden);$('gm').onclick=gmClick;
   $('cob').onclick=()=>coPanel($('co').hidden);$('co').onclick=coClick;$('co').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='coc'){e.preventDefault();$('coj').click()}};
   $('snd').onclick=()=>mixer($('mix').hidden);
-  document.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest?.('#mix,#snd'))mixer(false);if(!t.closest?.('#co,#cob,#sco'))coPanel(false)});
+  document.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest?.('#mix,#snd'))mixer(false);if(!t.closest?.('#co,#cob,#sco'))coPanel(false);if(!t.closest?.('#gm,#gmb,#cog'))gmPanel(false)});
   document.addEventListener('visibilitychange',()=>{levels();sn.away();if(!document.hidden)checkVer()});
   document.addEventListener('click',e=>{wake();if(e.detail&&e.target.closest?.('button,#sug [data-i]'))snd('click')},true);
   const o=$('out');o.onclick=()=>{closePop();if(!String(getSelection()))flush()};
@@ -1832,6 +1924,7 @@ function start(d){
   const curve=()=>{document.body.classList.toggle('flat',!!LOOK.flat);const e=$('crt'),w=e.clientWidth,h=e.clientHeight,b=9,r=20; // b = how far the edges bow, in pixels
     e.style.clipPath=LOOK.flat?'':`path('M${b+r} ${b-1} Q${w/2} ${-b+1} ${w-b-r} ${b-1} Q${w-b} ${b} ${w-b+1} ${b+r} Q${w+b-1} ${h/2} ${w-b+1} ${h-b-r} Q${w-b} ${h-b} ${w-b-r} ${h-b+1} Q${w/2} ${h+b-1} ${b+r} ${h-b+1} Q${b} ${h-b} ${b-1} ${h-b-r} Q${-b+1} ${h/2} ${b-1} ${b+r} Q${b} ${b} ${b+r} ${b-1}Z')`};
   const ro=new ResizeObserver(()=>{const h=$('vz').hidden;shape();size();paint();curve();h?homeView():viewFit()});ro.observe($('map'));ro.observe($('crt'));curve();
+  setTimeout(()=>bg.beat(),2500);setInterval(()=>bg.beat(),3e4);
   let n=0;setInterval(()=>{tick(AWAY_CAP);paint();if(++n%10==0)save();if(n%4==0&&!$('brief').hidden)brief()},250);
   addEventListener('pagehide',()=>{save();if(net.on)net.fb.remove(net.node('on/'+me)).catch(()=>{});if(sn.on)net.fb.remove(sn.ref(sn.code,'on/'+sn.seat)).catch(()=>{})});
   addEventListener('pageshow',e=>{if(e.persisted){if(net.on)net.hello();sn.hello()}});frame();
