@@ -49,12 +49,21 @@ Deposits hold ore and gas. You start with workers on one, and probes find the re
 - If your homeworld is sacked, a third of your workers die.
 
 ## Skirmish
-A separate three-minute battle against the computer. Press **Settings → New game**, choose **Skirmish** and pick easy, normal or hard. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
+A separate three-minute battle. Press **Settings → New game**, choose **Skirmish**, then play alone or press **Team battle**. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
 
-- Two lanes, with a turret in each and a base at both ends. Break the enemy base, or have more turrets standing when time runs out. A tie gets one extra minute.
+- A turret guards every lane and each side has a base. Break the enemy base, or have more turrets standing when time runs out. A tie gets one extra minute.
 - Units cost energy, which refills by itself and twice as fast in the last minute.
 - Tap **Top** or **Bottom** next to a unit, or type `tank top`, `3 troopers bottom`, or short forms like `ta t`. Orders you can't afford yet wait their turn, up to four.
 - Fighters beat air, tanks beat crowds, bombers beat tanks and turrets. Tanks and bombers can't hit air.
+
+### Team battles
+- **Against real players:** 1 v 1, 2 v 2 or 3 v 3. **Against computers:** 2 v 2 up to 5 v 5, on easy, normal or hard.
+- Start a room, send the invite link, and let everyone pick a side. The host picks the battle and starts it. Computers play any seats nobody took.
+- There is one lane per player (at least two). Each player looks after one, but can send units down any lane. Tap a lane number or the lane on the map, then tap units, or type `tank 3`.
+- Everyone has their own energy.
+- If someone drops out or switches away from the game, a computer covers for them until they're back.
+- You can change your name mid-battle in Settings. The host can remove a player, and a computer takes the seat.
+- Uses the same Firebase database and rules as co-op. Rooms are deleted when the last player leaves.
 
 ## Playing co-op
 1. Press **Settings → Co-op**, type your name, pick the goal and start a game.
@@ -64,11 +73,13 @@ A separate three-minute battle against the computer. Press **Settings → New ga
 
 **Testing alone:** open the invite link in another tab and join with a different name. Each tab plays as its own player.
 
-- **Own empires:** each player has a homeworld. `send 100 ore to sam` or `send 5 troopers to sam` helps a partner. With only one partner you can leave off the name.
+- **Own empires:** each player has a homeworld. `send 100 ore to sam` or `send 5 troopers to sam` helps a partner. With only one partner you can leave off the name. Everything you send travels at the game speed, so a partner in the next region is several game hours away. `support status` shows what's on its way and who is about to be raided.
 - **I build / I fight:** merges every empire into one, with builders and fighters. Switch whenever you like. **Own empires** splits everything evenly again.
 - Attack the same world within 6 game hours of each other and the fleets strike together.
 - `say` sends everyone a message. Orders that change the game show in everyone's log, with the player's name.
-- Speed is shared, and any player can change it.
+- Speed is shared, and any player can change it. You also pick one when the game starts.
+- **Change my name** is in Settings and in the Co-op panel, or type `name Gravy`.
+- The host (whoever started the game) can **remove a player**, or type `kick sam`. Their ships, ore and gas are split between everyone left. They can't come back from the same browser, but someone with the code could still join from another one, so share it with care.
 
 ## Good to know
 - Updated from an older version? Paste `database-rules.json` into the **Rules** tab again, so players five and six show as online. Games from before version 2.0 can't be played any more. You can delete them under `games` on the **Data** tab.
