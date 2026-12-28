@@ -45,7 +45,7 @@ button{cursor:var(--point)}input{cursor:var(--beam)}
 .pnl input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;background:var(--acc);border:2px solid var(--hi)}
 .pnl input::-moz-range-thumb{width:14px;height:26px;background:var(--acc);border:2px solid var(--hi);border-radius:0}
 .pnl p{grid-column:1/-1;margin:0}.pnl p.t{color:var(--dim)}.pnl .two{grid-column:1/-1}.pnl [hidden]{display:none}.pnl input.tx{background:none;border:1px solid var(--line);height:44px;padding:0 10px;grid-column:2/-1;cursor:var(--beam);text-transform:none}.pnl .col{display:grid;gap:2px}.pnl .go{background:var(--acc);color:var(--onacc);text-shadow:none}.pnl b{font-weight:400;color:var(--hi);user-select:all}
-#crt .pnl .full{grid-column:1/-1}body.sk #cob,body.sk #gmb,body.sk .play,body.sk #vz,body:not(.sk) #skb{display:none}
+#crt .pnl .full{grid-column:1/-1}body.sk #cob,body.sk #gmb,body.sk .play,body.sk #mapv,body:not(.sk) #skb{display:none}
 #ske{position:relative;overflow:hidden}#ske span{position:relative;z-index:1}#ske #skf{position:absolute;left:0;bottom:0;height:7px;width:0;background:var(--acc)}
 #skq{margin:-4px 0 2px;padding:0 10px;height:1.25em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(17px*var(--f,1));color:var(--ev)}
 div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex:1;padding-left:4px;line-height:1.05}#side .skr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.skr i{font-style:normal}.skr b{font-weight:400;color:var(--hi)}
@@ -65,6 +65,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 #labels.near button{padding-top:50px}#labels.near .big{padding-top:64px}#labels.near .dep{padding-top:40px}
 #map{touch-action:none}#view{position:absolute;inset:0;transform-origin:0 0}
 #mapb{position:absolute;right:14px;top:8px;display:flex;gap:6px;z-index:2}#mapb button{min-height:34px;padding:0 10px;font-size:17px;border:1px solid var(--line);background:#000a;color:var(--mapink,var(--ink));position:relative}#mapb button::after{content:"";position:absolute;inset:-5px 0}#mapb button:hover{border-color:var(--hi)}
+#mapv{position:absolute;left:14px;right:14px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}#mapv button{pointer-events:auto;min-height:30px;padding:0 9px;font-size:17px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);background:#000a;color:var(--mapink,var(--ink))}#mapv button:hover{border-color:var(--hi)}#mapv button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}body.uni:not(.flat) #mapv{left:26px;bottom:20px}
 #labels button{position:absolute;transform:translate(-50%,0) scale(var(--lab,1));transform-origin:50% 12px;padding:34px 4px 2px;margin-top:-12px;font-size:calc(17px*var(--f,1));line-height:1;white-space:nowrap;text-shadow:0 0 6px #000,0 0 7px currentColor}
 </style>
 <header id="bar"><h1 id="ttl">Build Type Burn</h1><span id="ore"></span><span id="gas"></span><span id="clk"></span></header>
@@ -80,7 +81,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 <label for="thm">Theme</label><select id="thm"></select>
 <span>Font size</span><div><button type="button" data-k="f" data-d="-10" aria-label="Smaller font">-</button><button type="button" data-k="f" data-d="10" aria-label="Bigger font">+</button></div><output id="nf"></output>
 <span>App size</span><div><button type="button" data-k="z" data-d="-10" aria-label="Smaller app">-</button><button type="button" data-k="z" data-d="10" aria-label="Bigger app">+</button></div><output id="nz"></output>
-<span>Speed</span><div class="wide"><button type="button" data-speed="fast">Fast</button><button type="button" data-speed="normal">Normal</button><button type="button" data-speed="real">Real</button></div>
+<span>Speed</span><div class="wide"><button type="button" data-speed="fast">Fast</button><button type="button" data-speed="normal">Normal</button><button type="button" data-speed="slow">Slow</button><button type="button" data-speed="real">Real</button></div>
 <span>Screen curve</span><div class="wide"><button type="button" data-curve="on">On</button><button type="button" data-curve="off">Off</button></div>
 <span>Typing hints</span><div class="wide"><button type="button" data-hint="on">On</button><button type="button" data-hint="off">Off</button></div>
 <button type="button" id="hlp">Help</button>
@@ -91,7 +92,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 <button type="button" id="chk" style="width:100%;margin-top:8px">Check for updates</button>
 </div></details>
 </div>
-<div id="map"><div id="view"><canvas id="cv" aria-label="Star map"></canvas><div id="labels"></div></div><div id="mapb"><button type="button" id="vz" hidden>Reset zoom</button><button type="button" id="uni" aria-pressed="false">Full screen</button></div></div>
+<div id="map"><div id="view"><canvas id="cv" aria-label="Star map"></canvas><div id="labels"></div></div><div id="mapb"><button type="button" id="uni" aria-pressed="false">Full screen</button></div><div id="mapv" role="group" aria-label="Jump to"></div></div>
 <style>
 main{flex:1;min-height:0;display:grid;grid-template:minmax(0,1fr)/calc((100% - 12px)*var(--sp,50)/100) 12px minmax(0,1fr)}
 #left,#right{display:flex;flex-direction:column;min-height:0}
@@ -110,7 +111,7 @@ body.slim #left header,body.short #left header{min-height:36px;padding-top:2px;p
 body.slim #f input,body.slim #ent,body.short #f input,body.short #ent{height:44px}
 /* phones held sideways: the orders get the full height, beside the map and the log */
 body.short:not(.uni) #crt{display:grid;grid-template:auto calc(var(--mh,36)*1%) 12px minmax(0,1fr)/calc((100% - 12px)*var(--sp,50)/100) 12px minmax(0,1fr)}
-body.short:not(.uni) #mapb{right:6px;top:5px}body.short:not(.uni) #mapb button{min-height:26px;padding:0 8px;font-size:15px}
+body.short:not(.uni) #mapv{left:6px;right:6px;bottom:4px;gap:5px}body.short:not(.uni) #mapv button{min-height:26px;padding:0 8px;font-size:15px}body.slim #mapv button,body.short #mapv button{max-width:84px}body.short:not(.uni) #mapb{right:6px;top:5px}body.short:not(.uni) #mapb button{min-height:26px;padding:0 8px;font-size:15px}
 body.short:not(.uni) #bar{grid-column:1/-1}body.short:not(.uni) #map{grid-area:2/1;height:auto;margin-right:0}body.short:not(.uni) #hbar{grid-area:3/1;margin-right:0}
 body.short:not(.uni) main{display:contents}body.short:not(.uni) #left{grid-area:4/1}body.short:not(.uni) #vbar{grid-area:2/2/5/3}body.short:not(.uni) #right{grid-area:2/3/5/4}
 #vbar{border-width:0 2px;cursor:var(--ew);--dir:0deg}#vbar::before{width:4px;height:52px}#vbar::after{inset:0 -9px}
@@ -222,15 +223,21 @@ const TECH={ // lost technology: one player holds each piece, and can SEND it to
 const TRAPS={ambush:'faint engine heat nearby',stowaways:'something organic aboard',beacon:'still transmitting',reactor:'power readings unstable',ghost:'no crew, but its systems respond'};
 const WINS={bases:'Destroy both enemy home bases',most:'Hold 75% of the worlds',all:'Take every world'};
 const SLOTS=8; // most workers one player can have on one deposit
-const START={ore:400,gas:60,units:{trooper:20}}, INCOME={ore:20,gas:5}, GIVES={mine:8,refinery:4};
+const START={ore:700,gas:120,units:{trooper:20}}, INCOME={ore:20,gas:5}, GIVES={mine:8,refinery:4};
 const PROBE=15, MOVE={ore:250,gas:100}, SALVAGE=3; // probe cost in ore, cost of moving home, hours to search a wreck
 const EVENTS={first:[26,40],every:[48,96],swell:12,hole:12,storm:12,worm:30,meteor:4}; // hours
-const SPEEDS={fast:2,normal:15,real:3600}, AWAY_CAP=24; // real seconds per game hour
+const SPEEDS={rush:2,fast:15,normal:60,slow:300,real:3600}, PACES=['fast','normal','slow','real'], AWAY_CAP=24; // real seconds per game hour. rush is the fast of before 2.14; it can't be picked any more, but games that had it keep it
 const CELL=[10,7], CELLS=[[0,0],[1,0],[0,1],[1,1],[2,0],[2,1]]; // each player's region, in hours of travel, and where it sits on the map
 const POOL=('Dusk Korr Molo Vesper Thane Ixion Ashfall Brannoch Cinder Wisp Flint Ember Marrow Haze Ostrid Pell Quarn Rusk Sable Tamsin Umber Varo Wren Xanth Yarrow Zephyr Aldis Bracken Calder Dornan Eskel Farrow Galt Harrow Isolde Juno Kestrel Lorne Mirren Nocta Orrin Pike Quill Rowan Skarn Tarn Ursa Vandal Wicker Yonder Abra Basalt Corvid Dredge Elska Fenn Garnet Hollow Indra Jasper Karst Lumen Merrow Nettle Onyx Petra Rill Slate Thorn Umbra Velm Wyrm Axiom Briar Cobalt Drift Fjord Gloam Hush Ivory Jett Krill Loam Moth Nadir Opal Pyre Reef Tusk Vane Wold Ashen Bleak Croft Dirge Eland Frost Gorse Hask Inkwell Jorum Kite Ledge Murk Nimbus Ochre Plume Rime Shale Tallow Verge Wharf Zinc Arden Bosk Cairn Delve Ennis Fallow Grist Heron Islay Kelp Larch Mica').split(' ');
 // ==== end of game data ====
 const MINE=Object.keys(UNITS).filter(k=>!UNITS[k].foe&&!UNITS[k].b), BUILD=Object.keys(UNITS).filter(k=>UNITS[k].b), ARMY=MINE.filter(k=>!UNITS[k].civ);
 let S, hist=[], hi=0;
+// How fast a game runs. Copies from before 2.14 only know S.speed, where fast was 2 seconds and normal 15, so S.pace holds the
+// speed and S.speed says 'real': an old copy in the same co-op game then runs its clock slow, which does no harm. If an old copy
+// changes the speed, or the game was made by one, S.speed says something else and means what it meant there
+const spd=(o=S)=>o.speed=='real'?(SPEEDS[o.pace]?o.pace:'real'):o.speed=='fast'?'rush':'fast';
+const spdName=o=>{const k=spd(o);return k=='rush'?'old fast':k}, nextSpeed=()=>S.pace&&spd()!='rush'?spd():'normal';
+const secs=n=>n<60?n+' sec':n<3600?n/60+' min':n/3600+' hour';
 let me=0, who=0; // me = which player this device is, who = whose empire S.ore, S.dock and so on point at
 const rnd=(a,b)=>a+Math.random()*(b-a), rint=(a,b)=>Math.floor(rnd(a,b)), oneOf=a=>a[rint(0,a.length)];
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=rint(0,i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -262,7 +269,7 @@ function addRegion(o,p){
   for(let i=0;i<(n==1?1:2);i++)add(newWreck(o,spotNear(o,cell,home,[2,8])));
   for(let i=0;i<40;i++){const at=spotNear(o,cell,home,[2.4,7]),r=+rnd(1.7,2.5).toFixed(2);if(i<39&&[...o.sites,...o.draft].some(s=>s.base&&far(s,at)<r+.3))continue;o.stars.push({name:newName(o),...at,r});break}
   shuffle(o.draft);first.known=1;const at=o.sites.length+o.draft.indexOf(first);o.sites.push(...o.draft);delete o.draft;return at} // the deposit your first workers are on
-const blank=(opt={})=>({v:4,t:0,real:Date.now(),speed:SPEEDS[opt.speed]?opt.speed:'normal',win:WINS[opt.win]?opt.win:'bases',traps:opt.traps??10,regions:0,sites:[],stars:[],homes:[],holes:[],storms:[],worms:[],meteors:[],eggs:[],
+const blank=(opt={})=>({v:4,t:0,real:Date.now(),speed:'real',pace:SPEEDS[opt.speed]?opt.speed:'normal',win:WINS[opt.win]?opt.win:'bases',traps:opt.traps??10,regions:0,sites:[],stars:[],homes:[],holes:[],storms:[],worms:[],meteors:[],eggs:[],
   fleets:[],raids:[],next:{Swarm:FACTIONS.Swarm.first,Elder:FACTIONS.Elder.first},spread:{Swarm:rnd(26,40),Elder:rnd(50,70)},nextEv:rnd(...EVENTS.first),reports:[],won:false});
 const empire=dep=>({ore:START.ore,gas:START.gas,dock:{...START.units},work:{[dep]:4},bld:{},jobs:[],tech:{},ghost:0});
 const fresh=opt=>{const o=blank(opt),d=addRegion(o,0);return Object.assign(o,empire(d))};
@@ -336,7 +343,7 @@ const price=u=>u.ore+' ore'+(u.gas?' '+u.gas+' gas':'');
 // what a shipment to a partner holds
 const cargo=f=>and([count(f.ships)?list(f.ships):'',f.bag?.ore?f.bag.ore+' ore':'',f.bag?.gas?f.bag.gas+' gas':'',f.tech?'the '+f.tech.toUpperCase()+' technology':''].filter(Boolean))||'nothing';
 const dur=h=>{const m=Math.max(1,Math.round(h*60));return ((m>=60?Math.floor(m/60)+'h ':'')+(m%60||m<60?m%60+'m':'')).trim()};
-const wait=h=>{const s=h*SPEEDS[S.speed];return dur(h)+(S.speed=='real'?'':' ('+(s<90?Math.ceil(s)+' sec':Math.round(s/60)+' min')+')')};
+const wait=h=>{const s=h*SPEEDS[spd()];return dur(h)+(spd()=='real'?'':' ('+(s<90?Math.ceil(s)+' sec':s<5400?Math.round(s/60)+' min':dur(s/3600))+')')};
 const stamp=()=>'Day '+(Math.floor(S.t/24)+1)+' '+String(Math.floor(S.t%24)).padStart(2,'0')+':'+String(Math.floor(S.t*60%60)).padStart(2,'0');
 const locked=k=>UNITS[k].need&&!S.bld[UNITS[k].need]?UNITS[k].need:'';
 const cap=s=>s[0].toUpperCase()+s.slice(1), and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
@@ -660,6 +667,8 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/28/26','2.14',['New speeds. A game hour takes 15 seconds on fast, 1 minute on normal, 5 minutes on slow and an hour on real','Games already going keep the pace they had, so one that was normal now says fast','New games start with 700 ore and 120 gas, so the opening moves along']],
+  ['12/28/26','2.13',['Jump buttons on the map: All, Home and one for each partner. All replaces Reset zoom']],
   ['12/28/26','2.12',['Skirmish uses the detailed art for units, turrets and bases','Buttons start with a capital letter, and it glows as a typing hint. Turn that off in Settings','The log sits closer to the left edge']],
   ['12/28/26','2.11',['The last warning fits the game speed: 5 seconds before at fast, 20 at normal, and at real speed both 10 minutes and 20 seconds before','Sound starts with any touch, and comes back by itself after you switch apps']],
   ['12/27/26','2.10',['Full screen fills the app with the map without putting the browser in full screen','The resize bars breathe for ten seconds when a warning comes in, and again for the last ten seconds']],
@@ -701,7 +710,7 @@ function showVol(){
   document.querySelectorAll('#mix [data-curve]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.curve=='off')==!!LOOK.flat));
   const team=sn.on,boss=team?sn.room&&sn.host()==sn.seat&&sn.room.pl.filter(Boolean).length>1:net.on&&host()==me&&others().length>0;$('whos').hidden=!team&&!net.on;$('skk').hidden=!boss;
   document.querySelectorAll('#mix [data-k]').forEach(b=>b.disabled=LOOK[b.dataset.k]==LIMIT[b.dataset.k][b.dataset.d>0?1:0]);
-  document.querySelectorAll('#mix [data-speed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.speed==S.speed));
+  document.querySelectorAll('#mix [data-speed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.speed==spd()));
   for(const k of['sfx','amb']){$('v'+k).value=LOOK.mute?0:vol(k);$('n'+k).textContent=LOOK.mute?'off':vol(k)}}
 function mixer(open){if(open){coPanel(false);gmPanel(false)}$('mix').hidden=!open;$('snd').setAttribute('aria-expanded',!!open);if(open){placePanels();showVol()}}
 
@@ -982,7 +991,7 @@ const CMDS={
     if(!u.foe)say('  Costs '+price(u)+', '+dur(u.h)+(u.need?', needs a '+u.need:''))}},
   reports:{hint:'recent reports',run(){S.reports.length?S.reports.filter(r=>!typed(r)&&visible(r)).slice(-8).forEach(show):say('No reports yet.')}},
   cancel:{hint:'drop last build, 75% back',run(){if(barred('build'))return;const j=S.jobs.pop();if(!j)return say('Nothing is being built.','bad');const u=UNITS[j.k];S.ore+=Math.round(j.n*u.ore*.75);S.gas+=Math.round(j.n*u.gas*.75);say('Cancelled '+num(j.k,j.n)+'.')}},
-  speed:{hint:'fast, normal or real',arg:1,run(a){const k=Object.keys(SPEEDS).find(k=>a.includes(k));if(!k)return say('Speed is '+S.speed+'. Options: fast, normal, real.');S.speed=k;S.e?report('{n'+me+'} set the speed to '+k+'.','ev'):say('Speed set to '+k+'.')}},
+  speed:{hint:'fast, normal, slow or real',arg:1,run(a){const k=PACES.find(k=>a.includes(k));if(!k)return say('Speed is '+spdName()+': a game hour takes '+secs(SPEEDS[spd()])+'. Options: '+PACES.map(k=>k+' ('+secs(SPEEDS[k])+')').join(', ')+'.');S.speed='real';S.pace=k;S.e?report('{n'+me+'} set the speed to '+k+'.','ev'):say('Speed set to '+k+'.')}},
   sound:{hint:'volume of SFX and ambience',arg:1,run(a){
     const m=a.match(/\b(sfx|amb\w*)\s+(\d+)/),o=a.match(/\b(on|off)\b/);
     if(m){const k=m[1]=='sfx'?'sfx':'amb';setVol(k,+m[2]);return say((k=='sfx'?'SFX':'Ambience')+' set to '+vol(k)+'.')}
@@ -1000,10 +1009,10 @@ const CMDS={
     say('Tap a comet to catch it. It may carry some ore or gas, or light up an unknown place.');
     say('When a giant star swells, everything in its ring is doomed. RECALL workers, EVACUATE your worlds, and RELOCATE if it threatens your homeworld.');
     if(S.e){say('Co-op: SEND units, ore, gas or technology to a partner (end with TO and a name if there are several), and use SAY to talk.');say('Attacks that would land within '+wait(JOIN_WINDOW)+' of each other wait and strike together.');say('ROLE BUILD or ROLE FIGHT merges you into one empire. ROLE ALLIED splits it evenly again.')}
-    say('With the page closed, fast and normal stop after '+AWAY_CAP+' game hours. Real never stops, but dangerous events only begin while someone is playing.')}},
+    say('With the page closed, fast, normal and slow stop after '+AWAY_CAP+' game hours. Real never stops, but dangerous events only begin while someone is playing.')}},
   new:{hint:'long game, skirmish or co-op',run(a){if(!a.trim())return newGame(true);
     if(!/\byes\b/.test(a))return say(S.e?'This wipes the co-op game for everyone in it. Type NEW YES to confirm.':'Type NEW YES to start another solo game. This one stays under GAMES.',S.e?'bad':'');
-    const opt={win:Object.keys(WINS).find(k=>a.includes(k))||S.win,traps:+(a.match(/\btraps (\d+)/)?.[1]??S.traps),speed:Object.keys(SPEEDS).find(k=>a.includes(k))||S.speed};
+    const opt={win:Object.keys(WINS).find(k=>a.includes(k))||S.win,traps:+(a.match(/\btraps (\d+)/)?.[1]??S.traps),speed:PACES.find(k=>a.includes(k))||nextSpeed()};
     if(S.e){const keep=S.pl.filter(Boolean),seat=S.pl.map((p,i)=>p?i:-1).filter(i=>i>=0),rn=S.rn,pl=S.pl,ban=S.ban,h=host();S=freshCoop(pl,opt);S.host=h;S.rn=rn;if(ban)S.ban=ban;S.reports=[];S.wait=false;S.real=net.now();who=act();return report('{n'+me+'} started a new game. Goal: '+WINS[S.win].toLowerCase()+'.','ev')}
     newSolo(opt)}},
   games:{hint:'all your games, and jump between them',run(){gmPanel(true)}}};
@@ -1060,7 +1069,7 @@ function suggest(v){
     const have=ARMY.filter(k=>S.dock[k]);
     if(!tail)return[[head+'all','all','every docked unit'],...have.map(k=>[head+num(k,S.dock[k]),num(k,S.dock[k]),'docked'])];
     return tail=='all'?[]:items(head,tail,have,k=>S.dock[k]+' docked')}
-  const words=c=='theme'?['green crt',...THEMES.map(t=>t[0].toLowerCase())]:c=='speed'?Object.keys(SPEEDS):c=='new'?['yes']:c=='sound'?['sfx 25','sfx 50','sfx 100','ambience 0','ambience 25','ambience 50','ambience 100','off','on']:c=='info'?[...S.sites.filter(x=>x.known&&!x.gone).map(x=>x.name.toLowerCase()),...S.stars.map(x=>x.name.toLowerCase()),...Object.keys(FACTIONS).map(k=>k.toLowerCase()),...Object.values(UNITS).map(u=>u.name),...Object.keys(TECH)]:[];
+  const words=c=='theme'?['green crt',...THEMES.map(t=>t[0].toLowerCase())]:c=='speed'?PACES:c=='new'?['yes']:c=='sound'?['sfx 25','sfx 50','sfx 100','ambience 0','ambience 25','ambience 50','ambience 100','off','on']:c=='info'?[...S.sites.filter(x=>x.known&&!x.gone).map(x=>x.name.toLowerCase()),...S.stars.map(x=>x.name.toLowerCase()),...Object.keys(FACTIONS).map(k=>k.toLowerCase()),...Object.values(UNITS).map(u=>u.name),...Object.keys(TECH)]:[];
   return words.filter(w=>w.startsWith(rest)&&w!=rest).map(w=>[c0+' '+w,w,''])}
 // ---- Breakdown of the order being typed. Uses only what the player has seen, never the true garrison ----
 const COUNTER=['tank','bomber','fighter']; // best answer to light, heavy, air
@@ -1249,8 +1258,8 @@ function backdrop(t,dt){
 const wcol=w=>w.owner!='You'?COL[w.owner]:!S.e||S.pool?COL.You:pcol(w.p||0);
 // Where a point of the universe lands on the map canvas, given how many regions are open and how far you are zoomed in
 const extent=()=>{const n=S.regions;return{w:CELL[0]*(n<2?1:n<5?2:3),h:CELL[1]*(n<3?1:2)}};
-function pos(o){const m=$('map'),e=extent();return[((.02+.96*o.x/e.w)*m.clientWidth*V.k+V.x)/PX,((.05+.84*o.y/e.h)*m.clientHeight*V.k+V.y)/PX]}
-const span=r=>{const m=$('map'),e=extent();return[.96*r/e.w*m.clientWidth*V.k/PX,.84*r/e.h*m.clientHeight*V.k/PX]}; // a distance in hours, as map pixels across and down
+function pos(o){const m=$('map'),e=extent();return[((.02+.96*o.x/e.w)*m.clientWidth*V.k+V.x)/PX,((.05+V.s*o.y/e.h)*m.clientHeight*V.k+V.y)/PX]}
+const span=r=>{const m=$('map'),e=extent();return[.96*r/e.w*m.clientWidth*V.k/PX,V.s*r/e.h*m.clientHeight*V.k/PX]}; // a distance in hours, as map pixels across and down
 const zoomR=r=>Math.round(r*Math.min(1.7,Math.max(.75,Math.sqrt(V.k/Math.max(1,Math.sqrt(S.regions))))));
 function sprite(a,x,y,c,flip){cx.fillStyle=c;a.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch=='X')cx.fillRect(Math.round(x-r.length/2)+(flip?r.length-1-i:i),Math.round(y-a.length/2)+j,1,1)}))}
 // owners differ by color and by texture: Swarm speckled, Elder striped
@@ -1348,29 +1357,47 @@ function cometGift(){const last=(S.cm??={})[me],r=Math.random();if(last!==undefi
   const big=r>.96,gas=!big&&r>.72,n=big?rint(140,200):gas?rint(8,21):rint(20,61);S[gas?'gas':'ore']+=n;report('{You} caught a comet: '+n+(gas?' gas.':' ore.')+(big?' A rich one!':''),'good',1)}
 
 // ---- Moving around the map: pinch or scroll to zoom, drag to pan. The camera moves; the pixels stay the same size ----
-const V={k:1,x:0,y:0}, ZMAX=9;
+const V={k:1,x:0,y:0,on:'all',s:.84,pad:0}, ZMAX=9; // s, pad: room kept clear for the jump buttons; on: which jump button the view sits at, or null once it is moved by hand
 function viewFit(){const m=$('map'),w=m.clientWidth,h=m.clientHeight;V.k=Math.max(1,Math.min(ZMAX,V.k));V.x=Math.min(0,Math.max(w-w*V.k,V.x));V.y=Math.min(0,Math.max(h-h*V.k,V.y));
-  const v=homeAt();$('vz').hidden=!!SK||Math.abs(V.k-v.k)<.02&&Math.abs(V.x-v.x)<3&&Math.abs(V.y-v.y)<3;labels()}
+  labels()}
 // The starting view: zoomed all the way out, with every region on screen
 const homeAt=()=>({k:1,x:0,y:0});
-function homeView(){Object.assign(V,homeAt());viewFit()}
+function homeView(){gliding++;Object.assign(V,homeAt(),{on:'all'});viewFit()}
+// Jump buttons: the whole map, your homeworld, or a partner's. Close enough for the detailed art
+let gliding=0;
+function spotAt(p){const m=$('map'),w=m.clientWidth,h=m.clientHeight,e=extent(),o=S.homes[p],k=Math.max(1,Math.min(ZMAX,1.75*e.w/CELL[0]));
+  return{k,x:Math.min(0,Math.max(w-w*k,w/2-(.02+.96*o.x/e.w)*w*k)),y:Math.min(0,Math.max(h-h*k,(h-V.pad)/2-6-(.05+V.s*o.y/e.h)*h*k))}}
+const spotOf=on=>on!='all'&&on!=null&&active().includes(on)&&S.homes[on]?spotAt(on):homeAt();
+function refit(){if(V.on==null||V.on=='all')return homeView();gliding++;if(!active().includes(V.on))return homeView();Object.assign(V,spotAt(V.on));viewFit()}
+function jumpTo(on){const a={k:V.k,x:V.x,y:V.y},b=spotOf(on),id=++gliding,t0=performance.now(),m=$('map'),w=m.clientWidth/2,h=m.clientHeight/2;V.on=on;
+  if(calm){Object.assign(V,b);return viewFit()}
+  const c=v=>[(w-v.x)/v.k,(h-v.y)/v.k],A=c(a),B=c(b);
+  const step=now=>{if(id!=gliding)return;const q=Math.max(0,Math.min(1,(now-t0)/450)),u=q*q*(3-2*q);
+    if(q>=1)Object.assign(V,b);else{V.k=a.k*(b.k/a.k)**u;const g=Math.abs(b.k-a.k)<.01?u:(1/V.k-1/a.k)/(1/b.k-1/a.k);V.x=w-(A[0]+(B[0]-A[0])*g)*V.k;V.y=h-(A[1]+(B[1]-A[1])*g)*V.k}
+    viewFit();if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
+function byHand(){gliding++;if(V.on!=null){V.on=null;jumps()}}
+let jumpKey='';
+function jumps(){const h=S.homes[V.on],at=h?V.on+':'+h.x+','+h.y:'',was=V.at;V.at=at;if(at&&was&&at!=was&&at.split(':')[0]==was.split(':')[0])jumpTo(V.on); // a homeworld that relocates keeps the view
+  const l=[['all','All'],[me,'Home',pcol(me)],...others().map(p=>[p,nm(p),pcol(p)])],key=JSON.stringify([l,V.on]);if(key==jumpKey)return;jumpKey=key;
+  const box=$('mapv');while(box.children.length>l.length)box.lastChild.remove();
+  l.forEach(([on,t,c],i)=>{let b=box.children[i];if(!b){b=document.createElement('button');b.type='button';box.append(b)}b.textContent=t;b.style.color=c||'';b.setAttribute('aria-pressed',V.on===on);b.onclick=()=>jumpTo(on)})}
 function zoomAt(px,py,k){k=Math.max(1,Math.min(ZMAX,k));V.x=px-(px-V.x)*k/V.k;V.y=py-(py-V.y)*k/V.k;V.k=k;viewFit()}
 function mapTouch(){const m=$('map'),pts=new Map();let moved=false,last=null;
   const at=e=>{const r=m.getBoundingClientRect(),z=LOOK.z/100;return{x:(e.clientX-r.left)/z,y:(e.clientY-r.top)/z}};
   const mid=()=>{const[a,b]=[...pts.values()];return b?{x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)}:{...a,d:0}};
-  m.addEventListener('pointerdown',e=>{if(SK||e.target.closest('#mapb'))return;if(!pts.size)moved=false;pts.set(e.pointerId,at(e));last=mid()});
+  m.addEventListener('pointerdown',e=>{if(SK||e.target.closest('#mapb,#mapv'))return;if(!pts.size)moved=false;pts.set(e.pointerId,at(e));last=mid()});
   addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,at(e));const n=mid();
-    if(!moved&&pts.size<2&&Math.hypot(n.x-last.x,n.y-last.y)<7)return;moved=true;
+    if(!moved&&pts.size<2&&Math.hypot(n.x-last.x,n.y-last.y)<7)return;moved=true;byHand();
     if(n.d&&last.d){V.x+=n.x-last.x;V.y+=n.y-last.y;zoomAt(n.x,n.y,V.k*n.d/last.d)}else{V.x+=n.x-last.x;V.y+=n.y-last.y;viewFit()}last=n});
   const up=e=>{if(pts.delete(e.pointerId)&&pts.size)last=mid()};addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  m.addEventListener('click',e=>{if(moved&&!e.target.closest('#mapb')){e.stopPropagation();e.preventDefault();moved=false}},true); // a drag that ends on a world isn't a tap
-  m.addEventListener('click',e=>{if(!e.defaultPrevented&&!e.target.closest('#mapb')&&comets(e)){e.stopPropagation();e.preventDefault()}},true);
-  m.addEventListener('wheel',e=>{if(SK)return;e.preventDefault();const p=at(e);zoomAt(p.x,p.y,V.k*Math.exp(-e.deltaY*.0015))},{passive:false});
-  $('vz').onclick=homeView;$('uni').onclick=()=>universe(!document.body.classList.contains('uni'));
+  m.addEventListener('click',e=>{if(moved&&!e.target.closest('#mapb,#mapv')){e.stopPropagation();e.preventDefault();moved=false}},true); // a drag that ends on a world isn't a tap
+  m.addEventListener('click',e=>{if(!e.defaultPrevented&&!e.target.closest('#mapb,#mapv')&&comets(e)){e.stopPropagation();e.preventDefault()}},true);
+  m.addEventListener('wheel',e=>{if(SK)return;e.preventDefault();byHand();const p=at(e);zoomAt(p.x,p.y,V.k*Math.exp(-e.deltaY*.0015))},{passive:false});
+  $('uni').onclick=()=>universe(!document.body.classList.contains('uni'));
   addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('uni'))universe(false)})}
 function universe(on){document.body.classList.toggle('uni',on);$('uni').textContent=on?'Exit full screen':'Full screen';$('uni').setAttribute('aria-pressed',on);mixer(false);coPanel(false);
   // the map fills the app only: asking the browser for real full screen brings up its own notice every time
-  homeView()}
+  refit()}
 function size(){const b=$('map'),dpr=(window.devicePixelRatio||1)*(LOOK.z/100);
   PX=Math.max(1,Math.round(1.5*dpr))/dpr; // one map pixel is a whole number of screen pixels, so nothing shimmers as it moves
   W=$('cv').width=Math.max(1,Math.ceil(b.clientWidth/PX));H=$('cv').height=Math.max(1,Math.ceil(b.clientHeight/PX));$('cv').style.width=W*PX+'px';$('cv').style.height=H*PX+'px';
@@ -1378,6 +1405,7 @@ function size(){const b=$('map'),dpr=(window.devicePixelRatio||1)*(LOOK.z/100);
 // Map labels are real buttons. They are rebuilt when something is found or lost, and moved when the view moves
 let labKey='';
 function labels(){const L=$('labels');if(SK){labKey='';return skLabels()}
+  jumps();const h0=$('map').clientHeight||1;V.pad=$('mapv').offsetHeight;V.s=Math.max(.56,Math.min(.84,(h0-V.pad-34)/h0-.05));
   const m=$('map'),small=m.clientWidth*m.clientHeight*V.k*V.k/S.sites.length<10500,l=[]; // short labels when it gets crowded
   S.sites.forEach((s,i)=>{if(!s.gone&&!(s.done&&s.type=='wreck'))l.push([i,s.known?s.name:small?'?'+(i+1):(s.hostile?'Hostile ':'Unknown ')+(i+1),!s.known?(s.hostile?'#e88':'#8b8b99'):s.type=='world'?wcol(s):s.type=='dep'?(s.left>0?COL[s.res]:'#888'):'#9fd8c8',s,s.known&&s.type=='world'?(s.base?'big':''):'dep'])});
   active().forEach(p=>l.push([-1-p,p==me?'Home':nm(p),pcol(p),S.homes[p],'big']));S.stars.forEach((s,i)=>l.push(['s'+i,s.name,s.end?'#ff7a60':'#ffeeb0',s,'dep']));
@@ -1393,7 +1421,7 @@ function draw(){
   if(SK){skFrame();return SK&&skDraw()}
   const t=calm?0:performance.now()/1000,dt=Math.min(.2,t-drawn);drawn=t;
   // the game clock steps 4 times a second; this fills in between so ships glide
-  const now=S.wait?S.t:S.t+Math.max(0,Math.min(1,((net.on?net.now():Date.now())-S.real)/1000))/SPEEDS[S.speed];
+  const now=S.wait?S.t:S.t+Math.max(0,Math.min(1,((net.on?net.now():Date.now())-S.real)/1000))/SPEEDS[spd()];
   cx.clearRect(0,0,W,H);backdrop(t,dt);
   const seat=active(),col=i=>!S.e||i==me?'#fff':pcol(i),seen=(p,m=40)=>p[0]>-m&&p[1]>-m&&p[0]<W+m&&p[1]<H+m,near=closeUp(),hr=near?Math.round(zoomR(9)*1.65):zoomR(seat.length>2?9:11);
   for(const s of S.storms)cloud(s,s.r,Math.sin(t*7+s.x)>.86?['#bcd0ff','#5a7be0','#fff']:['#2a3f8a','#44308c','#5a7be0'],t,.42);
@@ -1401,8 +1429,8 @@ function draw(){
   for(const h of S.holes)hole(h,t);
   for(const w of S.worms){const a=pos(w.a),b=pos(w.b);cx.fillStyle='#4a6a9a';for(let i=0;i<40;i++){const q=((i+t*2)%40)/40;cx.fillRect(Math.round(a[0]+(b[0]-a[0])*q),Math.round(a[1]+(b[1]-a[1])*q+Math.sin(q*9+t)*2),1,1)}gate(w.a,t,1);gate(w.b,t,-1)}
   for(const s of S.stars)if(seen(pos(s),200))giant(s,t,now);
-  // workers going back and forth, carrying something on the way home. At real speed they would seem to stand still, so there the pace is for show
-  for(const e of empires())as(e,()=>{for(const i in S.work){const s=S.sites[i],n=Math.min(6,S.work[i]||0);if(!n||!(s.left>0)||s.gone)continue;const from=S.pool?seat:[e],turn=S.speed=='real'?t/(40+trip(s)*20):calm?0:now/(2*trip(s)),b=pos(s); // a full round trip, on the game clock
+  // workers going back and forth, carrying something on the way home. At slow and real speed they would seem to stand still, so there the pace is for show
+  for(const e of empires())as(e,()=>{for(const i in S.work){const s=S.sites[i],n=Math.min(6,S.work[i]||0);if(!n||!(s.left>0)||s.gone)continue;const from=S.pool?seat:[e],turn=SPEEDS[spd()]>=300?t/(40+trip(s)*20):calm?0:now/(2*trip(s)),b=pos(s); // a full round trip, on the game clock
     for(let k=0;k<n;k++){const p=from[k%from.length],a=pos(S.homes[p]),q=((turn+k/n+i*.13)%1)*2,home=q>1,u=home?2-q:q,x=Math.round(a[0]+(b[0]-a[0])*u),y=Math.round(a[1]+(b[1]-a[1])*u+(k%3-1)*2+(home?2:-2));
       if(near){const back=(b[0]<a[0])!=home;ship('worker',x,y,col(p),back);if(home){cx.fillStyle=COL[s.res];cx.fillRect(x-1,y-4,3,2)}continue}
       cx.fillStyle=col(p);cx.fillRect(x,y,2,2);if(home){cx.fillStyle=COL[s.res];cx.fillRect(x-1,y-1,2,2)}}}});
@@ -1521,11 +1549,11 @@ function skOpen(quiet){if(SK)return skLeave();
   if(!quiet){say('SKIRMISH  a three-minute battle, alone or in teams.','good');
     say('Break their base, or have more turrets standing when time runs out. A tie gets one extra minute, and the next turret to fall decides it.');
     say('Units cost energy, which refills by itself and twice as fast in the last minute. Tap a lane and a unit, or type things like TANK TOP or 3 TROOPERS BOTTOM.');
-    say((net.on?'Your co-op game keeps running.':S.speed=='real'?'Your long game keeps running in real time.':'Your long game is paused.')+' Pick a level to play alone, or start a team battle.')}
+    say((net.on?'Your co-op game keeps running.':spd()=='real'?'Your long game keeps running in real time.':'Your long game is paused.')+' Pick a level to play alone, or start a team battle.')}
   document.body.classList.add('sk');$('cmd').placeholder='tank top';skSide();size();paint()}
-function skLeave(){sn.leave();SK=null;if(!net.on&&S.speed!='real')S.real=Date.now();document.body.classList.remove('sk');homeView();$('cmd').placeholder='type an order';$('cmd').value='';closePop();
+function skLeave(){sn.leave();SK=null;if(!net.on&&spd()!='real')S.real=Date.now();document.body.classList.remove('sk');homeView();$('cmd').placeholder='type an order';$('cmd').value='';closePop();
   Q=[];cur=null;$('out').textContent='';say('Back to the long game.');tick(AWAY_CAP);CMDS.status.run();sideHtml='';size();paint()}
-const goalPicks=p=>`<label class="full" for="${p}win">Goal</label><select class="full" id="${p}win">${Object.entries(WINS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select><label for="${p}speed">Speed</label><select id="${p}speed">${Object.keys(SPEEDS).map(k=>`<option value="${k}"${k==S.speed?' selected':''}>${cap(k)}</option>`).join('')}</select><label for="${p}trap">Trapped wrecks</label><select id="${p}trap">${[0,10,20,30,50].map(n=>`<option value="${n}"${n==10?' selected':''}>${n?n+'%':'None'}</option>`).join('')}</select>`;
+const goalPicks=p=>`<label class="full" for="${p}win">Goal</label><select class="full" id="${p}win">${Object.entries(WINS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select><label for="${p}speed">Speed</label><select id="${p}speed">${PACES.map(k=>`<option value="${k}"${k==nextSpeed()?' selected':''}>${cap(k)}: ${k=='real'?'real time':secs(SPEEDS[k])+' an hour'}</option>`).join('')}</select><label for="${p}trap">Trapped wrecks</label><select id="${p}trap">${[0,10,20,30,50].map(n=>`<option value="${n}"${n==10?' selected':''}>${n?n+'%':'None'}</option>`).join('')}</select>`;
 const picked=p=>({win:$(p+'win').value,traps:+$(p+'trap').value,speed:$(p+'speed').value});
 function newGame(open){$('ngw').hidden=!open;if(!open)return;mixer(false);coPanel(false);gmPanel(false);const first=!net.on&&!net.saved&&untouched()&&soloIds().length<2;
   $('ng').innerHTML='<p>'+(first?'What do you want to play?':'New game')+'</p>'
@@ -1741,15 +1769,15 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
 // seconds, depends on the speed: FIRST is the length of the first one, and LAST says how long before the hit the others start.
 // In between they are faintly lit, but only within CLOSE real minutes: a raid at real speed is hours away, and a light that is always on says nothing.
 // Until then the top bar counts down to whatever comes first, like the status line of an old terminal
-const CLOSE=10, FIRST={fast:3,normal:10,real:10}, LAST={fast:[5],normal:[20],real:[600,20]}, KINDS=['raid','star','meteor'];
+const CLOSE=10, FIRST={rush:3,fast:10,normal:10,slow:10,real:10}, LAST={rush:[5],fast:[20],normal:[60,20],slow:[300,20],real:[600,20]}, KINDS=['raid','star','meteor'];
 let known=new Set();
-const timer=h=>{const s=Math.max(0,h*SPEEDS[S.speed]);return s>=3600?Math.floor(s/3600)+'h '+String(Math.floor(s/60%60)).padStart(2,'0')+'m':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
-function threats(){const l=[],b=document.body,add=(kind,key,end)=>{const h=end-S.t;const sec=h*SPEEDS[S.speed];l.push({kind,key,h,sec,close:sec<=CLOSE*60,stage:LAST[S.speed].filter(x=>sec<=x).length})};
+const timer=h=>{const s=Math.max(0,h*SPEEDS[spd()]);return s>=3600?Math.floor(s/3600)+'h '+String(Math.floor(s/60%60)).padStart(2,'0')+'m':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
+function threats(){const l=[],b=document.body,add=(kind,key,end)=>{const h=end-S.t;const sec=h*SPEEDS[spd()];l.push({kind,key,h,sec,close:sec<=CLOSE*60,stage:LAST[spd()].filter(x=>sec<=x).length})};
   if(!SK&&!S.won&&!S.wait){const me_=to=>to<0?S.pool||-1-to==me:S.pool||(S.sites[to].p||0)==me,hits=s=>{const p=stakes(s);return S.pool?p.length:p.includes(me)};
     for(const r of S.raids)if(me_(r.to))add('raid','r'+r.by+r.start.toFixed(2)+r.to,r.end);for(const s of S.stars)if(s.end&&hits(s))add('star','s'+s.name+s.end.toFixed(2),s.end);for(const m of S.meteors)if(hits(m))add('meteor','m'+m.end.toFixed(2),m.end)}
   const now=KINDS.find(k=>l.some(x=>x.kind==k&&x.close))||'',fresh=l.find(x=>!known.has(x.key+x.stage));
   if(!flashing&&(b.dataset.threat||'')!=now)now?b.dataset.threat=now:delete b.dataset.threat;known=new Set(l.map(x=>x.key+x.stage));
-  if(fresh&&!calm){b.dataset.threat=fresh.kind;b.classList.add('warn');const steps=LAST[S.speed];flashing=performance.now()+1000*(fresh.stage==steps.length?Math.max(1,fresh.sec):FIRST[S.speed])}
+  if(fresh&&!calm){b.dataset.threat=fresh.kind;b.classList.add('warn');const steps=LAST[spd()];flashing=performance.now()+1000*(fresh.stage==steps.length?Math.max(1,fresh.sec):FIRST[spd()])}
   else if(flashing&&(performance.now()>flashing||!l.length)){flashing=0;b.classList.remove('warn')}
   // the countdown takes the place of the title. Narrow screens have no title, so there it takes turns with the clock
   const first=l.sort((a,b)=>a.h-b.h)[0],text=first?first.kind.toUpperCase()+' '+timer(first.h):'',t=$('ttl'),c=$('clk'),slim=b.classList.contains('slim'),turn=slim&&text&&Math.floor(performance.now()/3000)%2==0;
@@ -1763,7 +1791,7 @@ const soloRead=id=>{try{const o=JSON.parse(localStorage.getItem(soloKey(id)));re
 function soloWrite(id,o){try{localStorage.setItem(soloKey(id),JSON.stringify(o));const l=soloIds();if(!l.includes(id))l.push(id);localStorage.setItem('btb-solo-ids',JSON.stringify(l))}catch{}}
 function save(){if(net.on||net.saved||S.e)return;soloWrite(soloCur(),S)}
 // Before jumping away from a solo game: fast and normal games stop until you are back, real ones carry on
-function putAway(){if(S.e)return;if(S.speed!='real')S.paused=1;soloWrite(soloCur(),S)}
+function putAway(){if(S.e)return;if(spd()!='real')S.paused=1;soloWrite(soloCur(),S)}
 function openLog(){Q=[];cur=null;$('out').textContent='';$('cmd').value='';closePop();labKey='';sideHtml=''}
 function loadSolo(id,why){const o=soloRead(id);S=o||fresh();me=who=0;try{localStorage.setItem('btb-solo-cur',id)}catch{}openLog();
   if(!o){size();homeView();intro();save();paint();coPaint();return}
@@ -1780,7 +1808,7 @@ const coTitle=g=>g.with?.length?'Co-op with '+and(g.with):'Co-op '+g.code;
 function inside(o,seat,fn){const S0=S,m0=me,w0=who,h0=held,l0=live;held=[];try{S=o.e&&!Object.hasOwn(o,'ore')?wire(o):o;me=seat;who=act();return fn(held)}finally{S=S0;me=m0;who=w0;held=h0;live=l0}}
 // Raids and dying stars that threaten you there. h = game hours since that state was saved
 function dangers(o,seat,now){return inside(o,seat,()=>{
-  const cap=S.speed=='real'?1e9:AWAY_CAP,t=S.wait||S.paused?S.t:S.t+Math.min(cap,Math.max(0,(now-S.real)/1000/SPEEDS[S.speed])),l=[];if(S.wait||S.paused||S.won)return l;
+  const cap=spd()=='real'?1e9:AWAY_CAP,t=S.wait||S.paused?S.t:S.t+Math.min(cap,Math.max(0,(now-S.real)/1000/SPEEDS[spd()])),l=[];if(S.wait||S.paused||S.won)return l;
   const mine=to=>to<0?S.pool||-1-to==me:S.pool||(S.sites[to].p||0)==me;
   for(const r of S.raids)if(mine(r.to))l.push({k:'r'+r.by+r.start.toFixed(2)+r.to,h:r.end-t,x:r.by+' raid hits '+place(r.to)+' in '+wait(Math.max(.02,r.end-t))});
   for(const s of S.stars)if(s.end&&(S.pool?stakes(s).length:stakes(s).includes(me)))l.push({k:'s'+s.name+s.end.toFixed(2),h:s.end-t,x:'the star '+s.name+' collapses in '+wait(Math.max(.02,s.end-t))});
@@ -1795,23 +1823,23 @@ const bg={subs:{},st:{},on:{},warn:{},seen:new Set(),wait:false,
         this.subs[g.code]=[f.onValue(at('s'),s=>{let o=null;try{o=JSON.parse(s.val())}catch{}this.st[g.code]=o?.v==4?o:null;this.check()},()=>{}),f.onValue(at('on'),s=>{this.on[g.code]=s.val()||{}},()=>{})]}}catch{}finally{this.wait=false}},
   seat(g){return this.st[g.code]?.pl?.findIndex(p=>p&&p.id==g.id)??-1},
   // a co-op game at real speed that nobody is in: work out what fell due, exactly as opening it would
-  async run(g){const f=net.fb;await f.runTransaction(f.ref(f.db,'games/'+g.code+'/s'),raw=>{if(raw===null)return null;const o=JSON.parse(raw),i=o.pl?.findIndex(p=>p&&p.id==g.id);if(o.v!=4||i<0||o.wait||o.speed!='real')return;
+  async run(g){const f=net.fb;await f.runTransaction(f.ref(f.db,'games/'+g.code+'/s'),raw=>{if(raw===null)return null;const o=JSON.parse(raw),i=o.pl?.findIndex(p=>p&&p.id==g.id);if(o.v!=4||i<0||o.wait||spd(o)!='real')return;
       return inside(o,i,()=>{const n=net.now();live=false;const h=Math.max(0,(n-S.real)/36e5);S.real=n;advance(S.t+h);return ran||h>=6?JSON.stringify(S):undefined})},{applyLocally:false})},
   beat(){this.sync();const n=Date.now();
-    for(const id of soloIds()){if(!S.e&&id==soloCur())continue;const o=soloRead(id);if(!o||o.speed!='real')continue;
+    for(const id of soloIds()){if(!S.e&&id==soloCur())continue;const o=soloRead(id);if(!o||spd(o)!='real')continue;
       inside(o,0,h=>{live=false;const d=Math.max(0,(n-S.real)/36e5);S.real=n;advance(S.t+d);if(h.length)S.missed=Math.min(12,(S.missed||0)+h.length);soloWrite(id,S)})}
-    if(net.online)for(const g of this.list()){const o=this.st[g.code];if(o&&o.speed=='real'&&!o.wait&&!Object.keys(this.on[g.code]||{}).length&&this.seat(g)>=0)this.run(g).catch(console.warn)}
+    if(net.online)for(const g of this.list()){const o=this.st[g.code];if(o&&spd(o)=='real'&&!o.wait&&!Object.keys(this.on[g.code]||{}).length&&this.seat(g)>=0)this.run(g).catch(console.warn)}
     this.check()},
   check(){const w={},add=(key,title,l)=>{if(!l.length)return;w[key]=l[0].x;for(const d of l){const k=key+d.k;if(this.seen.has(k))continue;this.seen.add(k);say('In '+title+': '+d.x+'. Press GAMES to jump there.','bad')}};
-    for(const id of soloIds()){if(!S.e&&id==soloCur())continue;const o=soloRead(id);if(o&&o.speed=='real')add('s:'+id,'solo game '+id,dangers(o,0,Date.now()))}
+    for(const id of soloIds()){if(!S.e&&id==soloCur())continue;const o=soloRead(id);if(o&&spd(o)=='real')add('s:'+id,'solo game '+id,dangers(o,0,Date.now()))}
     for(const g of this.list()){const o=this.st[g.code],i=this.seat(g);if(o&&i>=0)add('c:'+g.code,g.with?.length?'your co-op game with '+and(g.with):'co-op game '+g.code,dangers(o,i,net.now()))}
     this.warn=w;const n=Object.keys(w).length,b=$('gmb');b.classList.toggle('alarm',n>0);b.textContent=n?'Games !':'Games';b.setAttribute('aria-label',n?'Games, '+n+' in danger':'Games');if(!$('gm').hidden)gmPaint()}};
 
 // ---- The Games panel ----
 function gmPanel(open){if(open){mixer(false);coPanel(false);bg.sync();$('gm').dataset.k=''}$('gm').hidden=!open;$('gmb').setAttribute('aria-expanded',!!open);if(open){placePanels();gmPaint()}}
-function gmRows(){const rows=[],solo=!S.e,line=o=>'day '+(Math.floor(o.t/24)+1)+', '+o.sites.filter(s=>s.type=='world'&&!s.gone&&s.owner=='You').length+' of '+o.sites.filter(s=>s.type=='world'&&!s.gone).length+' worlds, '+o.speed;
+function gmRows(){const rows=[],solo=!S.e,line=o=>'day '+(Math.floor(o.t/24)+1)+', '+o.sites.filter(s=>s.type=='world'&&!s.gone&&s.owner=='You').length+' of '+o.sites.filter(s=>s.type=='world'&&!s.gone).length+' worlds, '+spdName(o);
   if(net.on)rows.push({now:1,t:coTitle({code:net.saved.code,with:others().map(nm)}),i:line(S)});
-  for(const id of soloIds()){const now=solo&&id==soloCur(),o=now?S:soloRead(id);if(o)rows.push({now,k:'s:'+id,t:'Solo '+id,i:line(o)+(now?'':o.won?', won':o.speed=='real'?', still running':', paused')})}
+  for(const id of soloIds()){const now=solo&&id==soloCur(),o=now?S:soloRead(id);if(o)rows.push({now,k:'s:'+id,t:'Solo '+id,i:line(o)+(now?'':o.won?', won':spd(o)=='real'?', still running':', paused')})}
   for(const g of net.past()){if(net.on&&g.code==net.saved.code)continue;const o=bg.st[g.code],i=bg.seat(g),up=o?Object.keys(bg.on[g.code]||{}).map(x=>o.pl[x]?.name).filter(Boolean):[];
     rows.push({k:'c:'+g.code+':'+g.id,w:'c:'+g.code,t:coTitle(g),i:g.code+' as '+g.name+', '+(o?(i<0?'you were removed':line(o))+(up.length?'. '+and(up)+(up.length>1?' are':' is')+' in it now':''):'day '+g.day)})}
   return rows.sort((a,b)=>!!b.now-!!a.now)}
@@ -1826,9 +1854,9 @@ async function gmClick(e){const b=e.target.closest('button');if(!b)return;if(b.d
   if(t=='s'){if(net.on||net.saved)net.detach();else putAway();gmPanel(false);loadSolo(c);return bg.beat()}
   $('gmm').textContent='Connecting...';b.disabled=true;
   try{await net.rejoin(g);gmPanel(false);bg.beat()}catch(x){$('gm').dataset.k='';gmPaint();$('gmm').textContent=x.message}}
-function tick(cap=1e9){if(net.on)return net.tick();if(net.saved||S.e||(SK&&S.speed!='real'))return;if(S.paused){S.real=Date.now();delete S.paused} // the long game waits during a skirmish
+function tick(cap=1e9){if(net.on)return net.tick();if(net.saved||S.e||(SK&&spd()!='real'))return;if(S.paused){S.real=Date.now();delete S.paused} // the long game waits during a skirmish
  
-  const n=Date.now(),h=Math.max(0,(n-S.real)/1000/SPEEDS[S.speed]);live=n-S.real<9e4;S.real=n;advance(S.t+Math.min(h,S.speed=='real'?1e9:cap))}
+  const n=Date.now(),h=Math.max(0,(n-S.real)/1000/SPEEDS[spd()]);live=n-S.real<9e4;S.real=n;advance(S.t+Math.min(h,spd()=='real'?1e9:cap))}
 
 // ---- Co-op: one shared game for up to six, in a Firebase Realtime Database set up in config.js ----
 // The game is one JSON string. Every order runs inside a transaction, so two orders at once can't undo each other.
@@ -1871,7 +1899,7 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
     if(old)throw Error(OLD);
     return{saved:r.committed&&r.snapshot.val()!==null,lines}},
   catchUp(){const n=net.now();if(S.wait){S.real=n;return 0}
-    const h=Math.max(0,(n-S.real)/1000/SPEEDS[S.speed]);live=n-S.real<9e4||net.on&&Date.now()-net.since>5000;S.real=n;advance(S.t+(S.speed=='real'?h:Math.min(h,AWAY_CAP)));return h},
+    const h=Math.max(0,(n-S.real)/1000/SPEEDS[spd()]);live=n-S.real<9e4||net.on&&Date.now()-net.since>5000;S.real=n;advance(S.t+(spd()=='real'?h:Math.min(h,AWAY_CAP)));return h},
   async order(fn,text){
     if(!this.online)return say('No connection, so that order was not sent.','bad');
     const c=this.saved.code;
@@ -1882,7 +1910,7 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
     catch(e){console.error(e);say('That order did not go through: '+(e?.message||e),'bad')}},
   tick(){ // between saves, only the clock and income move on this screen
     if(S.wait)return;
-    const n=this.now(),h=Math.max(0,(n-S.real)/1000/SPEEDS[S.speed]),to=S.t+(S.speed=='real'?h:Math.min(h,AWAY_CAP));S.real=n;this.idle+=h;advance(to,true);
+    const n=this.now(),h=Math.max(0,(n-S.real)/1000/SPEEDS[spd()]),to=S.t+(spd()=='real'?h:Math.min(h,AWAY_CAP));S.real=n;this.idle+=h;advance(to,true);
     if((S.t<to-1e-7||this.idle>12)&&this.online&&!this.busy){this.busy=true;
       this.tx(()=>{const h=net.catchUp();if(!ran&&h<6)return false}).catch(console.error).finally(()=>setTimeout(()=>this.busy=false,300))}},
   receive(raw){
@@ -1900,7 +1928,7 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
       if(S.reports.slice(fresh?-fresh:99).some(visible))say('While you were gone:','ev')}
     if(fresh)S.reports.slice(-fresh).forEach(show);
     this.seen=this.saved.seen=S.rn;this.keep();this.note();
-    this.tick();if(first)size();if(first||was.regions!=S.regions||S.t<was.t-1){labKey='';homeView()}paint();coPaint();if(!$('mix').hidden)showVol();if(!$('brief').hidden)brief()},
+    this.tick();if(first)size();if(first||was.regions!=S.regions||S.t<was.t-1){labKey='';first?homeView():refit()}paint();coPaint();if(!$('mix').hidden)showVol();if(!$('brief').hidden)brief()},
   hello(){const mine=this.node('on/'+me);this.fb.onDisconnect(mine).remove().catch(()=>{});this.fb.set(mine,true).catch(()=>{})},
   async open(){const f=await this.lib();
     await new Promise((ok,no)=>{let done;this.stop.push(f.onValue(this.node('s'),s=>{this.receive(s.val());if(!done){done=1;ok()}},no))});
@@ -2045,7 +2073,7 @@ function start(d){
   const peek=()=>setTimeout(()=>{follow=o.scrollHeight-o.clientHeight-o.scrollTop<40},120);o.onwheel=peek;o.ontouchmove=()=>{follow=false};o.ontouchend=()=>setTimeout(peek,500);
   const curve=()=>{document.body.classList.toggle('flat',!!LOOK.flat);const e=$('crt'),w=e.clientWidth,h=e.clientHeight,b=9,r=20; // b = how far the edges bow, in pixels
     e.style.clipPath=LOOK.flat?'':`path('M${b+r} ${b-1} Q${w/2} ${-b+1} ${w-b-r} ${b-1} Q${w-b} ${b} ${w-b+1} ${b+r} Q${w+b-1} ${h/2} ${w-b+1} ${h-b-r} Q${w-b} ${h-b} ${w-b-r} ${h-b+1} Q${w/2} ${h+b-1} ${b+r} ${h-b+1} Q${b} ${h-b} ${b-1} ${h-b-r} Q${-b+1} ${h/2} ${b-1} ${b+r} Q${b} ${b} ${b+r} ${b-1}Z')`};
-  const ro=new ResizeObserver(()=>{const h=$('vz').hidden;shape();size();paint();curve();h?homeView():viewFit()});ro.observe($('map'));ro.observe($('crt'));curve();
+  const ro=new ResizeObserver(()=>{shape();size();paint();curve();V.on==null?viewFit():refit()});ro.observe($('map'));ro.observe($('crt'));curve();
   setTimeout(()=>bg.beat(),2500);setInterval(()=>bg.beat(),3e4);
   let n=0;setInterval(()=>{tick(AWAY_CAP);paint();threats();if(++n%10==0)save();if(n%4==0&&!$('brief').hidden)brief()},250);
   addEventListener('pagehide',()=>{save();if(net.on)net.fb.remove(net.node('on/'+me)).catch(()=>{});if(sn.on)net.fb.remove(sn.ref(sn.code,'on/'+sn.seat)).catch(()=>{})});

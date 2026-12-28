@@ -51,7 +51,8 @@ Deposits hold ore and gas. You start with workers on one, and probes find the re
 ## Several games at once
 The **Games** button lists every solo and co-op game on this browser. Tap one to jump to it. The x deletes a solo game for good, or takes a co-op game off your list.
 
-- Solo games at `fast` or `normal` pause while you're in another game. Solo games at `real` speed keep running.
+- Four speeds. A game hour takes 15 seconds on `fast`, 1 minute on `normal`, 5 minutes on `slow` and a real hour on `real`.
+- Solo games at `fast`, `normal` or `slow` pause while you're in another game. Solo games at `real` speed keep running.
 - Co-op games follow their own clock, whoever is in them.
 - If a raid or a dying star threatens you in another game, the log says so and the button changes to **Games !**. This only works while the game is open.
 
@@ -95,4 +96,4 @@ A separate three-minute battle. Press **Settings → New game**, choose **Skirmi
 - Updated from an older version? Paste `database-rules.json` into the **Rules** tab again, so players five and six show as online. Games from before version 2.0 can't be played any more. You can delete them under `games` on the **Data** tab.
 - Pinch, scroll or drag to move around the map. **Full screen** fills the screen with it.
 - **Settings → About** has the update log. Add an entry to `CHANGELOG` in `index.html` with every release.
-- The game is worked out by whichever players are online. If nobody is, `real` speed catches up in full when someone returns, and `fast` and `normal` stop after 24 game hours.
+- The game is worked out by whichever players are online. If nobody is, `real` speed catches up in full when someone returns, and `fast`, `normal` and `slow` stop after 24 game hours.
