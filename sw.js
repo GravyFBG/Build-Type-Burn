@@ -21,6 +21,6 @@ self.addEventListener('fetch', e => {
   }
   if (url.origin !== location.origin) return; // the co-op database goes straight to Google
   e.respondWith(fetch(e.request, { cache: 'no-cache' }).then(res => {
-    const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); return res;
+    const copy = res.clone(); caches.open(CACHE).then(c => c.put(url.origin + url.pathname, copy)); return res; // one copy per file, whatever follows the ?
   }).catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match('index.html'))));
 });

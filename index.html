@@ -32,7 +32,7 @@ button{cursor:var(--point)}input{cursor:var(--beam)}
 <style>
 #bar{row-gap:4px!important;font-size:calc(20px*min(var(--f,1),1.2));display:flex;flex-wrap:wrap;gap:0 18px;margin:0 calc(-1*var(--e));padding:var(--pt,8px) 26px 3px;background:var(--acc);color:var(--onacc);text-shadow:none}
 #bar h1{font:inherit;margin:0;margin-right:auto}
-#left .hb{border:1px solid var(--line);padding:0 10px;margin:0;min-height:30px;position:relative;white-space:nowrap}#left .hb:hover{border-color:var(--hi)}#left .hb::after{content:"";position:absolute;inset:-6px -3px}
+#left .hb{border:1px solid var(--line);padding:0 10px;margin:0;min-height:30px;position:relative;white-space:nowrap}#left .hb:hover{border-color:var(--hi)}#left #upb{background:var(--acc);color:var(--onacc);text-shadow:none}#left .hb::after{content:"";position:absolute;inset:-6px -3px}
 .pnl{position:absolute;z-index:6;right:calc(16px/var(--z,1));width:min(380px,calc(100%*var(--z,1) - 32px));font-size:20px;transform:scale(calc(1/var(--z,1)));transform-origin:100% 0;overflow-y:auto;display:grid;grid-template-columns:auto minmax(0,1fr) 2.6em;gap:6px 12px;align-items:center;padding:10px 14px;background:var(--bg);border:2px solid var(--acc)}
 .pnl select{grid-column:2/-1;width:100%;height:44px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:0 8px;cursor:var(--point)}.pnl option{background:var(--bg);color:var(--ink)}
 .pnl .ph{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;position:sticky;top:-10px;z-index:1;background:var(--bg);color:var(--hi)}.pnl .ph button{flex:0 0 auto;padding:0 14px;color:var(--ink)}
@@ -84,6 +84,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 <p>Build Type Burn is a space war game you play by typing orders, like the browser games of 1999. Play the long game alone or with up to five friends, or a three-minute skirmish by yourself or in teams.</p>
 <ul><li>Solo games and settings are saved only in this browser.</li><li>Co-op games are saved in an online database so everyone can reach them. Anyone with the game code can open that game.</li><li>No accounts, ads or tracking.</li></ul>
 <details><summary><span>Update log</span><span class="t" id="upd"></span></summary><div class="in" id="ulog"></div></details>
+<button type="button" id="chk" style="width:100%;margin-top:8px">Check for updates</button>
 </div></details>
 </div>
 <div id="map"><div id="view"><canvas id="cv" aria-label="Star map"></canvas><div id="labels"></div></div><div id="mapb"><button type="button" id="vz" hidden>Reset zoom</button><button type="button" id="uni" aria-pressed="false">Full screen</button></div></div>
@@ -150,7 +151,7 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 <div id="hbar" class="grip" role="separator" aria-orientation="horizontal" aria-label="Resize the map" tabindex="0"></div>
 <main id="main">
 <section id="left" aria-label="Log">
-<header><h2>Log</h2><button type="button" id="skb" class="hb">Back</button><button type="button" id="cob" class="hb" hidden aria-expanded="false" aria-controls="co">Co-op</button><button type="button" id="snd" class="hb" aria-expanded="false" aria-controls="mix">Settings</button></header>
+<header><h2>Log</h2><button type="button" id="upb" class="hb" hidden>Update</button><button type="button" id="skb" class="hb">Back</button><button type="button" id="cob" class="hb" hidden aria-expanded="false" aria-controls="co">Co-op</button><button type="button" id="snd" class="hb" aria-expanded="false" aria-controls="mix">Settings</button></header>
 <div id="out" role="log" aria-live="polite" tabindex="0"></div>
 </section>
 <div id="vbar" class="grip" role="separator" aria-orientation="vertical" aria-label="Resize the log" tabindex="0"></div>
@@ -641,6 +642,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/27/26','2.5',['An Update button appears beside the Log title when a newer version is out','The log shows which version is running']],
   ['12/27/26','2.4',['New starting sizes for the map, log and orders on unfolded, portrait and sideways screens, and each one remembers its own','The map starts zoomed all the way out']],
   ['12/27/26','2.3',['Buttons to change an amount by 1, 5 or 10 without opening the keyboard','Previous games stay on the list until you delete them with the x, and show while you are in a game too','A removed player can join again with the code']],
   ['12/27/26','2.2',['Sound and ambience are twice as loud','A shorter top bar: Co-op and Settings moved beside the Log title, and rates are in brackets','Phones held sideways show the orders at full height, beside the map and log','The screen curve can be turned off in Settings','Support status shows help on its way and which partners are about to be raided','Ore, gas and technology for a partner now travel, at the game speed, like units do','New games ask for a speed, and more messages show real time next to game time','Change your name during a game','The host can remove a player','The log is easier to read: bold orders, indented answers and dim times','Comets are animated']],
@@ -654,7 +656,18 @@ const CHANGELOG=[
   ['12/27/26','1.2',['40 themes from the Theme Kit','Settings, resize bars, moving stars and comets','Renamed to Build Type Burn; attack status and build status']],
   ['12/27/26','1.1',['Clacky keyboard, PC hum and volume controls','Color map and a green mouse pointer']],
   ['12/26/26','1.0',['First version: typed orders with suggestions, battle breakdowns, the Swarm and the Elder, and a green CRT look']]];
-$('ver').textContent='v'+CHANGELOG[0][1];$('upd').textContent=CHANGELOG[0][0];
+const VER=CHANGELOG[0][1];
+const wasVer=LOOK.ver;LOOK.ver=VER;saveLook();
+const verLine=()=>say('Version '+VER+(wasVer&&wasVer!=VER?', updated from '+wasVer+'. What changed is in Settings, under About.':'.'));
+// ---- Updates: the game reads its own page from the site now and then, and offers a reload when the version there is newer ----
+const HOSTED=/(^|\.)github\.io$|^localhost$/.test(location.hostname), newer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);return x[0]!=y[0]?x[0]>y[0]:x[1]>y[1]};
+let nextVer=null, checked=0;
+async function checkVer(ask){if(!HOSTED)return ask&&say('Updates come through the GitHub Pages version of the game.');if(!ask&&Date.now()-checked<3e5)return;checked=Date.now();
+  try{const t=await(await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'})).text(),v=t.match(/const CHANGELOG=\[\s*\['[^']*','(\d+\.\d+)'/)?.[1];
+    if(!v)throw 0;if(newer(v,VER)){if(v!=nextVer||ask)say('Version '+v+' is out. Press UPDATE, beside the Log title, to load it.','good');nextVer=v;$('upb').hidden=false}else if(ask)say('You have the newest version, '+VER+'.')}
+  catch{if(ask)say('Could not check for updates. Are you online?','bad')}}
+function update(){save();location.replace(location.pathname+'?v='+nextVer)} // a new address, so no old copy can answer
+$('ver').textContent='v'+VER;$('upd').textContent=CHANGELOG[0][0];
 $('ulog').innerHTML=CHANGELOG.map(([d,v,l])=>`<div class="day"><span>${d}</span><span>v${v}</span></div><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('');
 function placePanels(){for(const id of['mix','co']){$(id).style.top='10px';$(id).style.maxHeight='calc((100% - 24px)*var(--z,1))'}}
 function showVol(){
@@ -983,7 +996,7 @@ function run(raw){
   Object.hasOwn(CMDS,k)?CMDS[k].run(arg):say('Unknown order "'+c+'". Type HELP.','bad');
   save();paint()}
 function intro(){const d=deps().find(s=>s.known),u=unknown().sort((a,b)=>far(a,S.homes[me])-far(b,S.homes[me]))[0];
-  say('BUILD TYPE BURN  fleet command terminal');say('You hold one world, 20 troopers and 4 workers at '+d.name+'. Everything else out there is unknown.');
+  say('BUILD TYPE BURN  fleet command terminal');verLine();say('You hold one world, 20 troopers and 4 workers at '+d.name+'. Everything else out there is unknown.');
   say('Goal: '+WINS[S.win].toLowerCase()+'.');say('The first raid comes in about a day. Try: probe '+(idx(u)+1)+', then build 2 workers, then build 10 troopers.');say('')}
 
 // ---- Suggestions: [full text, label, note] ----
@@ -1681,7 +1694,7 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
     if(o.pl[seat].name!=this.saved.name){this.setPast(this.past().filter(g=>g.id!=this.saved.id));LOOK.name=this.saved.name=o.pl[seat].name;saveLook()}
     me=seat;S=o;who=act();this.on=true;this.idle=0;
     const seen=first?this.saved.seen??S.rn:this.seen,fresh=Math.min(S.reports.length,Math.max(0,S.rn-seen));
-    if(first){Q=[];cur=null;$('out').textContent='';say('BUILD TYPE BURN  co-op game '+this.saved.code+'.');
+    if(first){Q=[];cur=null;$('out').textContent='';say('BUILD TYPE BURN  co-op game '+this.saved.code+'.');verLine();
       if(others().length)say('Playing with '+and(others().map(nm))+'.');
       if(S.wait)say('The clock is stopped. Invite people from Co-op in Settings, then type START when you are ready. You can start alone and they can join later.');
       if(S.reports.slice(fresh?-fresh:99).some(visible))say('While you were gone:','ev')}
@@ -1782,7 +1795,7 @@ function start(d){
   for(const k of['mute','vol'])if(S[k]!==undefined){LOOK[k]??=S[k];delete S[k];saveLook()} // sound used to be saved with the game
   net.load();
   if(net.saved)say('BUILD TYPE BURN  reconnecting to your co-op game...');
-  else if(back){say('BUILD TYPE BURN  welcome back, commander.');const t=S.t;tick(AWAY_CAP);say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run()}else intro();
+  else if(back){say('BUILD TYPE BURN  welcome back, commander.');verLine();const t=S.t;tick(AWAY_CAP);say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run()}else intro();
   shape();grip('hbar',()=>'mh','map');grip('vbar',()=>tall?'st':'sp','left');look();size();homeView();paint();
   $('side').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.a,b.dataset.v)};
   mapTouch();
@@ -1806,11 +1819,13 @@ function start(d){
   $('clr').onclick=()=>{$('cmd').value='';showSug()};
   $('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return mixer(false);if(b.id=='snm'||b.id=='skk')return whoForm(b.id=='snm'?'name':'kick');if(b.dataset.curve){LOOK.flat=b.dataset.curve=='off';saveLook();curve();size();paint();showVol()}else if(b.dataset.k)look(b.dataset.k,+b.dataset.d);else if(b.dataset.speed){run('speed '+b.dataset.speed);showVol()}else if(b.id=='hlp'){mixer(false);run('help')}};
   $('skb').onclick=()=>SK&&skLeave();$('sng').onclick=()=>newGame(true);$('sco').onclick=()=>coPanel(true);
+  $('upb').onclick=update;$('chk').onclick=()=>{mixer(false);checkVer(true)};if(/^\?v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
+  if(HOSTED){setTimeout(checkVer,4000);setInterval(()=>{if(!document.hidden)checkVer()},18e5)}
   $('ng').onclick=ngClick;$('ng').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='nn1'){e.preventDefault();$('ng').querySelector('.go').click()}};$('ngw').onpointerdown=e=>{if(e.target==$('ngw'))newGame(false)};
   $('cob').onclick=()=>coPanel($('co').hidden);$('co').onclick=coClick;$('co').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='coc'){e.preventDefault();$('coj').click()}};
   $('snd').onclick=()=>mixer($('mix').hidden);
   document.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest?.('#mix,#snd'))mixer(false);if(!t.closest?.('#co,#cob,#sco'))coPanel(false)});
-  document.addEventListener('visibilitychange',()=>{levels();sn.away()});
+  document.addEventListener('visibilitychange',()=>{levels();sn.away();if(!document.hidden)checkVer()});
   document.addEventListener('click',e=>{wake();if(e.detail&&e.target.closest?.('button,#sug [data-i]'))snd('click')},true);
   const o=$('out');o.onclick=()=>{closePop();if(!String(getSelection()))flush()};
   const peek=()=>setTimeout(()=>{follow=o.scrollHeight-o.clientHeight-o.scrollTop<40},120);o.onwheel=peek;o.ontouchmove=()=>{follow=false};o.ontouchend=()=>setTimeout(peek,500);
