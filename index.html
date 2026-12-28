@@ -64,7 +64,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 #map canvas{display:block;image-rendering:pixelated}
 #labels.near button{padding-top:50px}#labels.near .big{padding-top:64px}#labels.near .dep{padding-top:40px}
 #map{touch-action:none}#view{position:absolute;inset:0;transform-origin:0 0}
-#mapb{position:absolute;right:14px;top:8px;display:flex;gap:6px;z-index:2}#mapb button{min-height:34px;padding:0 10px;font-size:17px;border:1px solid var(--line);background:#000a;position:relative}#mapb button::after{content:"";position:absolute;inset:-5px 0}#mapb button:hover{border-color:var(--hi)}
+#mapb{position:absolute;right:14px;top:8px;display:flex;gap:6px;z-index:2}#mapb button{min-height:34px;padding:0 10px;font-size:17px;border:1px solid var(--line);background:#000a;color:var(--mapink,var(--ink));position:relative}#mapb button::after{content:"";position:absolute;inset:-5px 0}#mapb button:hover{border-color:var(--hi)}
 #labels button{position:absolute;transform:translate(-50%,0) scale(var(--lab,1));transform-origin:50% 12px;padding:34px 4px 2px;margin-top:-12px;font-size:calc(17px*var(--f,1));line-height:1;white-space:nowrap;text-shadow:0 0 6px #000,0 0 7px currentColor}
 </style>
 <header id="bar"><h1 id="ttl">Build Type Burn</h1><span id="ore"></span><span id="gas"></span><span id="clk"></span></header>
@@ -80,8 +80,9 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 <label for="thm">Theme</label><select id="thm"></select>
 <span>Font size</span><div><button type="button" data-k="f" data-d="-10" aria-label="Smaller font">-</button><button type="button" data-k="f" data-d="10" aria-label="Bigger font">+</button></div><output id="nf"></output>
 <span>App size</span><div><button type="button" data-k="z" data-d="-10" aria-label="Smaller app">-</button><button type="button" data-k="z" data-d="10" aria-label="Bigger app">+</button></div><output id="nz"></output>
-<span>Speed</span><div class="wide"><button type="button" data-speed="fast">fast</button><button type="button" data-speed="normal">normal</button><button type="button" data-speed="real">real</button></div>
-<span>Screen curve</span><div class="wide"><button type="button" data-curve="on">on</button><button type="button" data-curve="off">off</button></div>
+<span>Speed</span><div class="wide"><button type="button" data-speed="fast">Fast</button><button type="button" data-speed="normal">Normal</button><button type="button" data-speed="real">Real</button></div>
+<span>Screen curve</span><div class="wide"><button type="button" data-curve="on">On</button><button type="button" data-curve="off">Off</button></div>
+<span>Typing hints</span><div class="wide"><button type="button" data-hint="on">On</button><button type="button" data-hint="off">Off</button></div>
 <button type="button" id="hlp">Help</button>
 <details id="abt"><summary><span>About</span><span class="t" id="ver"></span></summary><div class="in">
 <p>Build Type Burn is a space war game you play by typing orders, like the browser games of 1999. Play the long game alone or with up to five friends, or a three-minute skirmish by yourself or in teams.</p>
@@ -118,13 +119,14 @@ body.tall.sk main{grid-template-rows:calc((100% - 12px)*var(--st,44)/220) 12px m
 body.tall .skg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 body.slim div.skr{gap:4px;padding:0 4px 4px}body.slim #side .skr button{flex:0 0 46px}body.slim #side .skr small,body.slim .skr i{display:none}
 body.uni #hbar,body.uni main{display:none}body.uni #map{flex:1;height:auto;margin-bottom:calc(-1*var(--b))}
-#left header{flex:none;display:flex;justify-content:space-between;align-items:center;background:var(--deep);color:var(--head);padding:3px 6px 3px 16px;min-height:40px;gap:4px 8px;flex-wrap:wrap}#left header h2{margin-right:auto}
+#left header{flex:none;display:flex;justify-content:space-between;align-items:center;background:var(--deep);color:var(--head);padding:3px 6px 3px 9px;min-height:40px;gap:4px 8px;flex-wrap:wrap}#left header h2{margin-right:auto}
 #left h2{font:inherit;margin:0}
-#out{flex:1;min-height:0;overflow-y:auto;padding:12px 12px 12px 16px;white-space:pre-wrap;overflow-wrap:anywhere;display:flex;flex-direction:column}
+#out{flex:1;min-height:0;overflow-y:auto;padding:12px 8px 12px 9px;white-space:pre-wrap;overflow-wrap:anywhere;display:flex;flex-direction:column}
 #out p{margin:0;max-width:78ch}
 #out p:first-child{margin-top:auto}
 #out b{font-weight:700;color:var(--hi)}#out .t{color:var(--dim)}#out .me{font-weight:700;margin-top:.55em}#out .pal{font-style:italic;margin-top:.55em}
-#out .ans{padding-left:4ch;text-indent:-2ch}#out .sub{padding-left:6ch;text-indent:-2ch}#out .rep{padding-left:2ch;text-indent:-2ch}#out .hl{padding-left:18ch;text-indent:-16ch}body.slim #out .hl{padding-left:17ch}
+#out .ans{padding-left:2ch;text-indent:-1ch}#out .sub{padding-left:3ch;text-indent:-1ch}#out .rep{padding-left:1ch;text-indent:-1ch}#out .hl{padding-left:17ch;text-indent:-16ch}
+/* the curved corners eat into the last line, so the log keeps a little more room there */body:not(.flat,.tall) #out{padding-left:12px}
 .me,.good{color:var(--hi)}.pal{color:var(--ev)}.ev{color:var(--ev)}#out .bad{color:var(--bad);background:var(--deep);box-shadow:-6px 0 var(--deep),6px 0 var(--deep)}
 form{position:relative;display:flex;align-items:center;flex:none;border-top:2px solid var(--acc);padding-left:14px}
 form label{color:var(--acc)}
@@ -151,9 +153,10 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 #side button{display:block;width:calc(100% - 12px);margin:0 6px 6px;border:1px solid var(--line);min-height:44px;padding:4px 8px;text-align:left;line-height:1.05}
 #side button:hover{background:var(--deep);border-color:var(--hi)}
 #side .ord{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(84px*var(--f,1)),1fr));gap:6px;padding:0 6px 6px}#side .ord button{width:auto;margin:0;flex:1 1 auto;padding:4px 6px;min-height:40px}
+.h{text-decoration:none}body.hint .h{color:color-mix(in srgb,var(--hint,var(--hi)) 80%,#fff);text-shadow:0 0 3px var(--hint,var(--hi)),0 0 9px var(--hint,var(--hi))}body.hint .no .h,body.hint .lo .h{opacity:.75}body.hint .go .h,body.hint button[aria-pressed=true] .h{color:inherit;text-shadow:none}
 #side small{display:block;font-size:calc(16px*var(--f,1));color:var(--dim)}
 #right{container-type:inline-size}
-@container(max-width:350px){form{flex-wrap:wrap;padding-left:10px}form input{flex:1 1 calc(100% - 30px)}form>#clr,form>#ent{flex:1 0 40%;height:44px;margin:0;padding:0 4px}form>#clr{margin-left:-10px;border-width:1px 0 0}}
+@container(max-width:320px){form{flex-wrap:wrap;padding-left:10px}form input{flex:1 1 calc(100% - 30px)}form>#clr,form>#ent{flex:1 0 40%;height:44px;margin:0;padding:0 4px}form>#clr{margin-left:-10px;border-width:1px 0 0}}
 #side .no{color:var(--dim);border-style:dashed}#side .unk{grid-template-columns:repeat(auto-fill,minmax(calc(44px*var(--f,1)),1fr))}#side .unk button{text-align:center;padding:4px 2px;min-height:44px}
 </style>
 <div id="hbar" class="grip" role="separator" aria-orientation="horizontal" aria-label="Resize the map" tabindex="0"></div>
@@ -641,13 +644,13 @@ const THEMES=[
   ['Motherboard',0,'#000000','#020A03','#B8FFC4','#3DBA5A','#0F3D18','#00FF41','#000000','#FF5C5C']];
 const lum=h=>{h=h.slice(1);if(h.length==3)h=[...h].map(c=>c+c).join('');const[r,g,b]=[0,2,4].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const clear=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5};
-const THEME_VARS=['bg','mid','ink','dim','line','acc','onacc','deep','hi','ev','bad','head','glow','vig','arrow','ns','ew'], CURSORS={};
+const THEME_VARS=['bg','mid','ink','dim','line','acc','onacc','deep','hi','ev','bad','head','glow','vig','arrow','ns','ew','hint','mapink'], CURSORS={};
 for(const c of['arrow','ns','ew'])CURSORS[c]=getComputedStyle(document.documentElement).getPropertyValue('--'+c);
 function setTheme(name){
   const d=document.documentElement.style,t=THEMES.find(x=>x[0]==name);LOOK.theme=t?name:'Green CRT';
   for(const v of THEME_VARS)d.removeProperty('--'+v);d.colorScheme='';
   if(t){const[,light,bg,sf,ink,mute,line,acc,on,bad]=t,ok=c=>clear(c,bg)&&clear(c,sf),hi=ok(acc)?acc:ink,mix=(a,p,b)=>`color-mix(in srgb,${a} ${p}%,${b})`;
-    const v={bg,mid:sf,ink,dim:mix(mute,ok(mute)?100:55,ink),line:mix(mute,55,line),acc,onacc:clear(on,acc)?on:clear('#000',acc)?'#000':'#fff',head:ink,deep:mix(sf,86,acc),hi,ev:mix(ink,50,hi),bad:mix(bad,62,ink),glow:light?'transparent':mix(acc,35,'transparent'),vig:light?'#0003':'#0009'};
+    const v={bg,mid:sf,ink,dim:mix(mute,ok(mute)?100:55,ink),line:mix(mute,55,line),acc,onacc:clear(on,acc)?on:clear('#000',acc)?'#000':'#fff',head:ink,deep:mix(sf,86,acc),hi,ev:mix(ink,50,hi),bad:mix(bad,62,ink),hint:light?hi:clear(acc,sf)&&acc.toLowerCase()!=ink.toLowerCase()?acc:hi,...(light?{mapink:'#e8e8f0'}:{}),glow:light?'transparent':mix(acc,35,'transparent'),vig:light?'#0003':'#0009'};
     for(const c in CURSORS)v[c]=CURSORS[c].replaceAll('%234be36c','%23'+acc.slice(1));
     for(const x in v)d.setProperty('--'+x,v[x]);d.colorScheme=light?'light':'dark'}
   $('thm').value=LOOK.theme;
@@ -657,6 +660,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/28/26','2.12',['Skirmish uses the detailed art for units, turrets and bases','Buttons start with a capital letter, and it glows as a typing hint. Turn that off in Settings','The log sits closer to the left edge']],
   ['12/28/26','2.11',['The last warning fits the game speed: 5 seconds before at fast, 20 at normal, and at real speed both 10 minutes and 20 seconds before','Sound starts with any touch, and comes back by itself after you switch apps']],
   ['12/27/26','2.10',['Full screen fills the app with the map without putting the browser in full screen','The resize bars breathe for ten seconds when a warning comes in, and again for the last ten seconds']],
   ['12/27/26','2.9',['The stars zoom and drift a little with the map, so space has depth','The top bar counts down to the next raid, dying star or meteor shower','The resize bars flash when a warning comes in and again in the last ten minutes, instead of staying lit for hours at real speed']],
@@ -693,6 +697,7 @@ $('ulog').innerHTML=CHANGELOG.map(([d,v,l])=>`<div class="day"><span>${d}</span>
 function placePanels(){for(const id of['mix','co','gm']){$(id).style.top='10px';$(id).style.maxHeight='calc((100% - 24px)*var(--z,1))'}}
 function showVol(){
   for(const x of['f','z'])$('n'+x).textContent=LOOK[x]+'%';
+  document.body.classList.toggle('hint',!LOOK.nohint);document.querySelectorAll('#mix [data-hint]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.hint=='off')==!!LOOK.nohint));
   document.querySelectorAll('#mix [data-curve]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.curve=='off')==!!LOOK.flat));
   const team=sn.on,boss=team?sn.room&&sn.host()==sn.seat&&sn.room.pl.filter(Boolean).length>1:net.on&&host()==me&&others().length>0;$('whos').hidden=!team&&!net.on;$('skk').hidden=!boss;
   document.querySelectorAll('#mix [data-k]').forEach(b=>b.disabled=LOOK[b.dataset.k]==LIMIT[b.dataset.k][b.dataset.d>0?1:0]);
@@ -1159,12 +1164,14 @@ function mark(i){on=(i+sg.length)%sg.length;[...$('sug').children].forEach((d,j)
 function submit(){if($('cmd').value.trim())disk(4);run($('cmd').value);$('cmd').value='';showSug()}
 
 // ---- Right-hand list ----
+// Buttons start with a capital. With typing hints on, that letter glows: it is the one to type first
+const hot1=t=>'<u class="h">'+t[0].toUpperCase()+'</u>'+t.slice(1);
 let sideHtml='';
 function side(){
-  const b=(a,v,t,n,no)=>`<button type="button" data-a="${a}" data-v="${v}"${no?' class="no"':''}>${t}<small>${n}</small></button>`;
+  const b=(a,v,t,n,no)=>`<button type="button" data-a="${a}" data-v="${v}"${no?' class="no"':''}>${hot1(t)}<small>${n}</small></button>`;
   const item=k=>{const u=UNITS[k],l=locked(k),n=u.b?S.bld[k]||0:S.dock[k]||0,full=u.max&&n>=limit(u);return b('item',k,cap(u.name)+(n?' x'+n+(u.civ?' idle':''):''),l?'needs '+l:full?(u.max==1?'built':'at limit'):price(u),l||full)};
   const near=(a,b)=>far(a,home())-far(b,home()),sec=(t,l)=>l.length?'<h2>'+t+'</h2><div class="its">'+l.join('')+'</div>':'',known=S.sites.filter(s=>s.known&&!s.gone).sort(near),un=unknown().sort(near);
-  const h=GROUPS.map(([g,l])=>{const o=l.filter(k=>orders().includes(k));return o.length?'<h2>'+g+'</h2><div class="ord">'+o.map(k=>`<button type="button" data-a="cmd" data-v="${k}">${k}</button>`).join('')+'</div>':''}).join('')
+  const h=GROUPS.map(([g,l])=>{const o=l.filter(k=>orders().includes(k));return o.length?'<h2>'+g+'</h2><div class="ord">'+o.map(k=>`<button type="button" data-a="cmd" data-v="${k}">${hot1(k)}</button>`).join('')+'</div>':''}).join('')
     +sec('Units',MINE.map(item))+sec('Buildings',BUILD.map(item))
     +sec('Deposits',known.filter(s=>s.type=='dep').map(s=>b('dep',idx(s),s.name,depNote(s),!(s.left>0))))
     +sec('Wrecks',known.filter(s=>s.type=='wreck'&&!s.done).map(s=>b('wreck',idx(s),s.name,s.trap?TRAPS[s.trap]:'cold and quiet')))
@@ -1286,6 +1293,11 @@ const HI={
   bc:under(['..KXXXXXXXX...........................','..KXLLLLLXXXX.........................','..KXXXDXXXDXXX........................','....DDXXXXDDXXX.......................','.......DXXX....XXXXXX.................','KKXXXXXXXXXXXXXXLLLLXXXXXXX...........','KDXLLLLLXXXXXXXXXXXXXXLLLXXXXXX.......','KDXXXXXXXDXWXWXWXWXDXXXXXXXXXXXXXX....','.KDXXXXXXDXXXXXXXXXDXXXXWXWXWXXXXXXXX.','KKDDLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL']),
   Swarm:both(['...X..........','...XX.........','....XX....XXXX','.....XX.XXXLLL','......XXXLLLXX','....XXXLLXXXXX','...XXLLXXKKXXX','..XXLXXXKWEKXX','..XLXXXXKEEKXD','.XXXXXXXXKKXXD','.XXDXXXXXXXXXX','XXDDXXDXXXDXXL','XX.DXX.XXX.XXX','XX..XX..XX..XX','X...DX..DX..DX','X....D...D...D','.....K...K...K']),
   Elder:both(under(['...............X','..............XX','.............XXL','............XXLL','..........XXXLDD','.X.......XXXDD..','.XX....XXXLD....','XXXX.XXXXLD..EEE','XLLXXXXXLD..EEWW','XXLLLLLLLD..EWWW'])),
+  trooper:['..XXX...','..XWW...','..XXX...','.XXXX...','XXLXXKKK','XDXXXK..','.DXXX...','.XXXX...','.XX.XX..','.XD..XD.','.KK..KK.'],
+  medic:['..XXX...','..XWW...','..XXX...','.LLLLL..','LLEELLL.','LEEEEXX.','LLEEXXX.','.LLLXX..','.XX.XX..','.XD..XD.','.KK..KK.'],
+  tank:['........XXXXXX..........','.......XLLLLXXX.........','......XLLXXXXXXKKKKKKKKK','......XXXXWWXXXDDDDDDDDD','......DXXXXXXXD.........','..XXXXXXXXXXXXXXXXXX....','.XLLLLLLLLLLLLLLLXXXX...','XXXXXXXXXXXXXXXXXXXXXX..','DXXXXXDXXXXXDXXXXXDXXX..','KKKKKKKKKKKKKKKKKKKKKK..','KDKKDKKDKKDKKDKKDKKDKK..','.KKKKKKKKKKKKKKKKKKKK...'],
+  bomber:under(['XXXX....................','DXXXXX..................','.DXXXXXXX...............','.DDXXLLLXXXX............','..DXXXLLLLXXXXX.........','KKDDXXXXLLLLXXXXXX......','KDDXXXXXXXXXXXWWXXXX....','KDEEXLLLLLLLLWWWWLLLLL..']),
+  turret:['..........KKKKKKKK','.....XXXXXDDDDDDDD','....XLLLXXXXXXXX..','...XLLXXXKKKKKKKK.','...XLXWWXDDDDDDDD.','...XXXWWXXXXXX....','....DXXXXXXD......','.....DDDDDD.......','......XXXX........','......XLXD........','......XLXD........','.....XXLXXD.......','....XXLLXXXD......','...XXLLXXXXXD.....','..XLLLXXXXXXXD....','..XXXXXXXXXXXD....','.XLLLLLLLLLLXXD...','.KKKKKKKKKKKKKK...'],
   wreck:['......XX..............X...','...XXXXXD.....X......XXX..','..XLLLXXXD...XXD....XXDX..','.XXLXXXKXXX...D..X.XXX....','XXXXKKXXXXXXK...XXXXXD....','XXXKK.KXXDXXXX..DXXXXXX...','.DXX...XXXXKXXX.KDXX.XXX..','..DX..XXXDDXXXXK..DX...XX.','....KXXXX..KXXXXX......DX.','...XXXD......DXXXD.....K..','..XXD..........DX.........','...D......................'],
   probe:['......L......','......K......','....XXXXX....','XXXKXLLWXKXXX','DLDKXLWWXKDLD','XXXKXXXXXKXXX','....DXXXD....','......K......','.....KEK.....'],
   worker:['KXXX...','EXLLXX.','.XXXWXX','EMMMMX.','KMMM...']};
@@ -1513,7 +1525,7 @@ function skOpen(quiet){if(SK)return skLeave();
   document.body.classList.add('sk');$('cmd').placeholder='tank top';skSide();size();paint()}
 function skLeave(){sn.leave();SK=null;if(!net.on&&S.speed!='real')S.real=Date.now();document.body.classList.remove('sk');homeView();$('cmd').placeholder='type an order';$('cmd').value='';closePop();
   Q=[];cur=null;$('out').textContent='';say('Back to the long game.');tick(AWAY_CAP);CMDS.status.run();sideHtml='';size();paint()}
-const goalPicks=p=>`<label class="full" for="${p}win">Goal</label><select class="full" id="${p}win">${Object.entries(WINS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select><label for="${p}speed">Speed</label><select id="${p}speed">${Object.keys(SPEEDS).map(k=>`<option${k==S.speed?' selected':''}>${k}</option>`).join('')}</select><label for="${p}trap">Trapped wrecks</label><select id="${p}trap">${[0,10,20,30,50].map(n=>`<option value="${n}"${n==10?' selected':''}>${n?n+'%':'none'}</option>`).join('')}</select>`;
+const goalPicks=p=>`<label class="full" for="${p}win">Goal</label><select class="full" id="${p}win">${Object.entries(WINS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select><label for="${p}speed">Speed</label><select id="${p}speed">${Object.keys(SPEEDS).map(k=>`<option value="${k}"${k==S.speed?' selected':''}>${cap(k)}</option>`).join('')}</select><label for="${p}trap">Trapped wrecks</label><select id="${p}trap">${[0,10,20,30,50].map(n=>`<option value="${n}"${n==10?' selected':''}>${n?n+'%':'None'}</option>`).join('')}</select>`;
 const picked=p=>({win:$(p+'win').value,traps:+$(p+'trap').value,speed:$(p+'speed').value});
 function newGame(open){$('ngw').hidden=!open;if(!open)return;mixer(false);coPanel(false);gmPanel(false);const first=!net.on&&!net.saved&&untouched()&&soloIds().length<2;
   $('ng').innerHTML='<p>'+(first?'What do you want to play?':'New game')+'</p>'
@@ -1535,9 +1547,9 @@ function skStart(level){skBegin({level,g:skNew([{s:0},{s:1,ai:level,gain:LEVELS[
 const skBtn=(a,v,t,n='',o='')=>`<button type="button" data-a="${a}" data-v="${v}"${o}>${t}<small>${n}</small></button>`;
 function skSide(){sideHtml='';const s=$('side'),energy='<h2 id="ske"><span id="skn"></span><i id="skf"></i></h2><p id="skq"></p>';
   if(SK.phase=='play')s.innerHTML=energy+(skLanes()<3
-    ?'<div class="skg">'+SKN.map(k=>`<div class="skr" data-k="${k}"><span>${cap(UNITS[k].name)} <b>${SKU[k].cost}</b><small>${SKU[k].tip}</small></span>${LANES.map((l,i)=>`<button type="button" data-a="sk" data-v="${k} ${i}" aria-label="${UNITS[k].name} ${l}">${i?'Bot<i>tom</i>':'Top'}</button>`).join('')}</div>`).join('')+'</div>'
+    ?'<div class="skg">'+SKN.map(k=>`<div class="skr" data-k="${k}"><span>${hot1(UNITS[k].name)} <b>${SKU[k].cost}</b><small>${SKU[k].tip}</small></span>${LANES.map((l,i)=>`<button type="button" data-a="sk" data-v="${k} ${i}" aria-label="${UNITS[k].name} ${l}">${i?hot1('Bot')+'<i>tom</i>':hot1('Top')}</button>`).join('')}</div>`).join('')+'</div>'
     :'<div class="skl" role="group" aria-label="Lane">'+Array.from({length:skLanes()},(_,l)=>`<button type="button" data-a="skln" data-v="${l}" aria-label="Lane ${l+1}" aria-pressed="${l==SK.lane}">${l+1}</button>`).join('')+'</div><div class="its sku">'
-      +SKN.map(k=>`<button type="button" class="skr" data-k="${k}" data-a="sk" data-v="${k}">${cap(UNITS[k].name)} <b>${SKU[k].cost}</b><small>${SKU[k].tip}</small></button>`).join('')+'</div>');
+      +SKN.map(k=>`<button type="button" class="skr" data-k="${k}" data-a="sk" data-v="${k}">${hot1(UNITS[k].name)} <b>${SKU[k].cost}</b><small>${SKU[k].tip}</small></button>`).join('')+'</div>');
   else if(SK.phase=='room')skRoom(s);
   else if(sn.on)s.innerHTML='<h2>Again?</h2><div class="its">'+skBtn('skagain','','Back to the room','same people, new battle')+skBtn('skx','','Leave','to the long game')+'</div>';
   else s.innerHTML='<h2>'+(SK.phase=='done'?'Again?':'Alone')+'</h2><div class="its">'+Object.keys(LEVELS).map(l=>skBtn('skl',l,cap(l),{easy:'slow and careless',normal:'a fair fight',hard:'quick, with extra energy'}[l])).join('')+'</div><h2>With other people</h2><div class="its">'
@@ -1546,7 +1558,7 @@ function skSide(){sideHtml='';const s=$('side'),energy='<h2 id="ske"><span id="s
 function skRoom(s){const r=sn.room,host=sn.host()==sn.seat,list=r.vs=='pvp'?[0,1]:[0],o=(a,v,t,on)=>`<button type="button" data-a="${a}" data-v="${v}" aria-pressed="${on}"${host?'':' disabled'}>${t}</button>`;
   s.innerHTML=`<h2>Team battle ${sn.code}</h2><div class="its">${skBtn('sklink','','Copy invite link','send it to your friends')}${host?skBtn('skgo','','Start the battle',skCount(r),' class="go"'):''}</div>`+(host?'':'<p class="skp">The host picks the battle and starts it.</p>')
     +'<h2>Against</h2><div class="ord">'+o('skvs','cpu','Computers',r.vs=='cpu')+o('skvs','pvp','Real players',r.vs=='pvp')+'</div><h2>Team size</h2><div class="ord">'+SIZES[r.vs].map(n=>o('sksize',n,n+' v '+n,r.n==n)).join('')+'</div>'
-    +(r.vs=='cpu'?'<h2>Computers play</h2><div class="ord">'+Object.keys(LEVELS).map(l=>o('sklev',l,l,r.level==l)).join('')+'</div>':'')
+    +(r.vs=='cpu'?'<h2>Computers play</h2><div class="ord">'+Object.keys(LEVELS).map(l=>o('sklev',l,cap(l),r.level==l)).join('')+'</div>':'')
     +list.map(t=>{const l=r.pl.map((p,i)=>p&&p.s==t?i:-1).filter(i=>i>=0);return'<h2>'+(list.length<2?'Your team':t?'Team two':'Team one')+'</h2><div class="skw">'+Array.from({length:r.n},(_,i)=>`<span data-seat="${l[i]??-1}"></span>`).join('')+'</div>'+(list.length>1&&r.pl[sn.seat]?.s!=t?'<div class="its">'+skBtn('skjoin',t,'Switch to this team')+'</div>':'')}).join('')+'<div class="its">'+skBtn('skwho','name','Change my name')+(host&&r.pl.filter(Boolean).length>1?skBtn('skwho','kick','Remove a player'):'')+'</div>';
   s.querySelectorAll('[data-seat]').forEach(e=>{const i=+e.dataset.seat,p=r.pl[i];e.textContent=p?p.name+(i==sn.seat?' (you)':sn.up[i]?'':', offline')+(i==sn.host()?', host':''):'Open seat, or a computer';if(!p)e.className='no'})}
 const skCount=r=>{const n=r.pl.filter(Boolean).length,c=r.n*2-n;return n+(n==1?' person':' people')+(c?' and '+c+(c==1?' computer':' computers'):'')};
@@ -1614,14 +1626,21 @@ function skLabels(){const L=$('labels');L.replaceChildren();const g=SK.g;if(!g||
     b.textContent=(s?'':(g.lanes<3?cap(LANES[l]):l+1)+' ')+(i<0?'':i==SK.me?'you':SK.names?.[i]||'computer');b.style.color=s?'#ff9a9a':i==SK.me?COL.You:skCol(i);b.style.top=skY(l)*100+'%';b.style[s?'right':'left']=Math.abs(skY(l)-.5)<.12?'14%':'9%';L.append(b)}}
 // You are cyan, your team gets its own colors, and the other side is always red
 const skCol=i=>{const g=SK.g;if(!g)return i?'#ff7a7a':COL.You;const p=g.pw[i];return i==SK.me?COL.You:p.s!=g.pw[SK.me].s?'#ff7a7a':FRIENDS[g.pw.filter((q,j)=>q.s==p.s&&j!=SK.me&&j<i).length]};
+const FOE=8; // which face the enemy base wears
 function skDraw(){
   const t=calm?0:performance.now()/1000,dt=Math.min(.2,t-drawn);drawn=t;cx.clearRect(0,0,W,H);backdrop(t,dt);
   const g=SK.g||(SK.show??=skNew()),my=mySide(),N=g.lanes,sc=2/N,X=x=>W*(.05+.9*(my?100-x:x)/100),Y=l=>H*skY(l),B=s=>s!=my?'#ff7a7a':COL.You,C=o=>o.p===undefined?B(o.s):SK.g?skCol(o.p):B(o.s),q=SK.phase!='play'?1:sn.on?Math.max(0,Math.min(1,sn.frac())):SK.acc/SKR.step;
   for(let l=0;l<N;l++){const on=N>2&&l==SK.lane&&SK.phase=='play';cx.fillStyle=on?'#4fb8c4':'#3a3a48';for(let x=10;x<90;x+=100*7/(W*.9))cx.fillRect(Math.round(X(x)),Math.round(Y(l)),on?4:3,1);for(const e of[0,1])for(let i=0;i<8;i++)cx.fillRect(Math.round(X(e?97-i*.9:3+i*.9)),Math.round(H*.5+(Y(l)-H*.5)*i/8),1,1)}
   const bar=(x,y,w,o)=>{if(o.hp>=o.max)return;cx.fillStyle='#333';cx.fillRect(x-(w>>1),y,w,2);cx.fillStyle=C(o);cx.fillRect(x-(w>>1),y,Math.max(1,Math.round(w*o.hp/o.max)),2)};
-  const spot=o=>o.b?[X(o.x),Y(o.lane)-(o.lane<0?0:4)]:[X(o.px+(o.x-o.px)*q),Y(o.lane)+o.off*H*.045*sc-(SKU[o.k].cls==2?H*.06*sc:0)];
-  for(const b of g.blds){const[x,y]=spot(b);if(b.k=='base')planet(x,y,14,B(b.s),true,b.s!=my?'Swarm':'');else sprite(ART.turret,x,y,B(b.s),b.s!=my);bar(Math.round(x),Math.round(y)-(b.k=='base'?22:11),b.k=='base'?30:18,b)}
-  for(const u of g.units){const[x,y]=spot(u);sprite(ART[u.k],x,y,u.k=='medic'?(u.s!=my?'#ffc0c0':'#c8ffff'):C(u),u.s!=my);bar(Math.round(x),Math.round(y)-(u.k=='bc'?11:8),u.k=='bc'?18:10,u)}
+  // the detailed art needs room between the lanes; five lanes on a small map keep the small art
+  const near=H*(skY(1)-skY(0))>=34,rb=near?Math.round(Math.min(24,W*.058,H*.15)):14,air=o=>SKU[o.k].cls==2;
+  const spot=o=>o.b?[X(o.x),Y(o.lane)-(o.lane<0?0:near?8:4)]:[X(o.px+(o.x-o.px)*q)+(near&&o.k=='trooper'?(o.id%3-1)*7:0),Y(o.lane)+o.off*H*.045*sc-(air(o)?Math.max(H*.06*sc,near?13:0):near?5:0)];
+  for(const b of g.blds){const[x,y]=spot(b);const foe=b.s!=my;if(b.k=='base')near?globe(x,y,rb,B(b.s),true,foe?'Swarm':'',foe?FOE:902):planet(x,y,14,B(b.s),true,foe?'Swarm':'');else near?ship('turret',x,y,B(b.s),foe):sprite(ART.turret,x,y,B(b.s),foe);bar(Math.round(x),Math.round(y)-(b.k=='base'?rb+8:near?13:11),b.k=='base'?30:18,b)}
+  for(const u of g.units){const[x,y]=spot(u),foe=u.s!=my,c=u.k=='medic'?(foe?'#ffc0c0':'#c8ffff'):C(u);
+    if(near){const back=HI[u.k][0].length/2;ship(u.k,x,y,c,foe,u.k=='medic'?'#25b553':'#ffb347');
+      if(air(u)&&u.x!=u.px)for(const[o,k]of[[1,'#ffb347'],[0,'#fff0c0']]){const l=(3+Math.round(2+Math.sin(g.t*22+u.id)*2))>>(o?0:1);for(const b of u.k=='bc'?[-5,5]:[0]){cx.fillStyle=k;cx.fillRect(Math.round(foe?x+back-1:x-back+1-l),Math.round(y)+b-1,l,o?3:1)}}
+      bar(Math.round(x),Math.round(y)-(HI[u.k].length>>1)-4,u.k=='bc'?26:u.k=='tank'||u.k=='bomber'?18:10,u)}
+    else{sprite(ART[u.k],x,y,c,foe);bar(Math.round(x),Math.round(y)-(u.k=='bc'?11:8),u.k=='bc'?18:10,u)}}
   for(const o of[...g.units,...g.blds])if(o.shoot&&o.shoot.hp>0&&SK.phase=='play'){const a=spot(o),b=spot(o.shoot),heal=o.k=='medic',p=(g.t*(o.b?2.2:3)+(o.id||o.x)*.37)%1;
     cx.fillStyle=heal?'#7dff9a':o.k=='tank'||o.b?'#ffe08a':C(o);const x=Math.round(a[0]+(b[0]-a[0])*p),y=Math.round(a[1]+(b[1]-a[1])*p),big=o.b||o.k=='tank'||o.k=='bc'||o.k=='bomber'?2:1;cx.fillRect(x,y,big+1,big);if(heal)cx.fillRect(x,y-1,1,3)}
   for(const f of g.fx){const a=(g.t-f.t)/(f.big?1.2:.5),r=(f.big?22:7)*a,x=X(f.x),y=Y(f.lane)+f.off*H*.045*sc,n=f.big?26:9;for(let i=0;i<n;i++){const an=i*2.4,rr=r*(.5+((i*7)%5)/8);cx.globalAlpha=1-a;cx.fillStyle=i%3?'#ffb347':'#fff';cx.fillRect(Math.round(x+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr),f.big?3:2,f.big?3:2)}cx.globalAlpha=1}}
@@ -1989,7 +2008,7 @@ function start(d){
   net.load();
   if(net.saved)say('BUILD TYPE BURN  reconnecting to your co-op game...');
   else if(back){say('BUILD TYPE BURN  welcome back, commander.');verLine();const t=S.t;tick(AWAY_CAP);say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run()}else intro();
-  shape();grip('hbar',()=>'mh','map');grip('vbar',()=>tall?'st':'sp','left');look();size();homeView();paint();
+  document.body.classList.toggle('hint',!LOOK.nohint);shape();grip('hbar',()=>'mh','map');grip('vbar',()=>tall?'st':'sp','left');look();size();homeView();paint();
   $('side').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.a,b.dataset.v)};
   mapTouch();
   $('map').addEventListener('click',e=>{if(SK?.phase!='play'||e.target.closest('button'))return;const r=$('map').getBoundingClientRect(),y=(e.clientY-r.top)/r.height;let b=0;for(let l=1;l<skLanes();l++)if(Math.abs(skY(l)-y)<Math.abs(skY(b)-y))b=l;skLane(b)});
@@ -2010,7 +2029,7 @@ function start(d){
   for(const k of['sfx','amb']){$('v'+k).oninput=e=>setVol(k,+e.target.value);$('v'+k).onchange=()=>{if(k=='sfx')snd('key')}}
   $('clr').onmousedown=$('clr').onpointerdown=e=>e.preventDefault(); // leaves the keyboard as it was, up or down
   $('clr').onclick=()=>{$('cmd').value='';showSug()};
-  $('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return mixer(false);if(b.id=='snm'||b.id=='skk')return whoForm(b.id=='snm'?'name':'kick');if(b.dataset.curve){LOOK.flat=b.dataset.curve=='off';saveLook();curve();size();paint();showVol()}else if(b.dataset.k)look(b.dataset.k,+b.dataset.d);else if(b.dataset.speed){run('speed '+b.dataset.speed);showVol()}else if(b.id=='hlp'){mixer(false);run('help')}};
+  $('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return mixer(false);if(b.id=='snm'||b.id=='skk')return whoForm(b.id=='snm'?'name':'kick');if(b.dataset.hint){LOOK.nohint=b.dataset.hint=='off';saveLook();showVol()}else if(b.dataset.curve){LOOK.flat=b.dataset.curve=='off';saveLook();curve();size();paint();showVol()}else if(b.dataset.k)look(b.dataset.k,+b.dataset.d);else if(b.dataset.speed){run('speed '+b.dataset.speed);showVol()}else if(b.id=='hlp'){mixer(false);run('help')}};
   $('skb').onclick=()=>SK&&skLeave();$('sng').onclick=()=>newGame(true);$('sco').onclick=()=>coPanel(true);
   $('upb').onclick=update;$('chk').onclick=()=>{mixer(false);checkVer(true)};if(/^\?v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
   if(HOSTED){setTimeout(checkVer,4000);setInterval(()=>{if(!document.hidden)checkVer()},18e5)}
