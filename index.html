@@ -106,7 +106,7 @@ body.short:not(.uni) #bar{grid-column:1/-1}body.short:not(.uni) #map{grid-area:2
 body.short:not(.uni) main{display:contents}body.short:not(.uni) #left{grid-area:4/1}body.short:not(.uni) #vbar{grid-area:2/2/5/3}body.short:not(.uni) #right{grid-area:2/3/5/4}
 #vbar{border-width:0 2px;cursor:var(--ew);--dir:0deg}#vbar::before{width:4px;height:52px}#vbar::after{inset:0 -9px}
 body.tall #vbar{margin:0 calc(-1*var(--e));border-width:2px 0;cursor:var(--ns);--dir:90deg}body.tall #vbar::before{width:52px;height:4px}body.tall #vbar::after{inset:-9px 0}
-body.tall.sk main{grid-template-rows:calc((100% - 12px)*var(--st,34)/170) 12px minmax(0,1fr)}
+body.tall.sk main{grid-template-rows:calc((100% - 12px)*var(--st,44)/220) 12px minmax(0,1fr)}
 body.tall .skg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 body.slim div.skr{gap:4px;padding:0 4px 4px}body.slim #side .skr button{flex:0 0 46px}body.slim #side .skr small,body.slim .skr i{display:none}
 body.uni #hbar,body.uni main{display:none}body.uni #map{flex:1;height:auto;margin-bottom:calc(-1*var(--b))}
@@ -556,14 +556,17 @@ function saveLook(){try{localStorage.setItem('btb-look',JSON.stringify(LOOK))}ca
 function setVol(k,v){LOOK.vol={sfx:vol('sfx'),amb:vol('amb'),[k]:Math.max(0,Math.min(100,Math.round(v)))};if(v>0)LOOK.mute=false;wake();levels();showVol();saveLook()}
 // Text and app size belong to this device, so they are kept apart from the saved game
 const LOOK={f:100,z:100,mh:36,sp:50,st:34}, LIMIT={f:[80,160],z:[70,150],mh:[12,70],sp:[20,80],st:[12,75]}; // mh = map height %, sp = log width %, st = log height % on tall screens
-const LOOK_HOME={...LOOK};
+// Where the bars start on each screen shape. Moving a bar changes only the shape you are on, and a double tap on it goes back to these
+const LAYOUT={wide:{mh:36,sp:58,st:34},tall:{mh:30,sp:50,st:44},short:{mh:30,sp:61,st:34}}; // unfolded or desktop, portrait phone, phone held sideways
+const shapeName=()=>tall?'tall':document.body.classList.contains('short')?'short':'wide';
 let tall=false; // set by shape(): the log sits above the orders instead of beside them
 // Only a change of width can switch the layout, so opening the phone keyboard never flips it
 let shapeW=0;
 function shape(){const w=$('crt').clientWidth*LOOK.z/100,h=$('crt').clientHeight*LOOK.z/100;if(Math.abs(w-shapeW)<2)return;shapeW=w;
-  tall=w<600||h>w;document.body.classList.toggle('short',!tall&&h<520);document.body.classList.toggle('tall',tall);document.body.classList.toggle('slim',w<600);$('vbar').setAttribute('aria-orientation',tall?'horizontal':'vertical');look()}
+  tall=w<600||h>w;document.body.classList.toggle('short',!tall&&h<520);document.body.classList.toggle('tall',tall);document.body.classList.toggle('slim',w<600);$('vbar').setAttribute('aria-orientation',tall?'horizontal':'vertical');Object.assign(LOOK,LAYOUT[shapeName()],LOOK.bars?.[shapeName()]);look()}
 try{Object.assign(LOOK,JSON.parse(localStorage.getItem('btb-look')))}catch{}
 function look(k,d){if(k)LOOK[k]=Math.max(LIMIT[k][0],Math.min(LIMIT[k][1],LOOK[k]+d));
+  if(k in LAYOUT.wide)((LOOK.bars??={})[shapeName()]??={})[k]=LOOK[k];
   for(const x of['f','z'])document.documentElement.style.setProperty('--'+x,LOOK[x]/100);
   for(const[x,id]of[['mh','hbar'],['sp','vbar'],['st','vbar']]){if(x=='st'&&!tall||x=='sp'&&tall){document.documentElement.style.setProperty('--'+x,LOOK[x]);continue}document.documentElement.style.setProperty('--'+x,LOOK[x]);$(id).setAttribute('aria-valuenow',Math.round(LOOK[x]))}
   if(k){try{localStorage.setItem('btb-look',JSON.stringify(LOOK))}catch{}follow=true;placePanels();if(k=='z'&&S)size(),paint();showVol()}}
@@ -572,7 +575,7 @@ function grip(id,key,part){const b=$(id); // key() names the setting this bar ch
     let v=down()?(e.clientY-off-m.top)/c.height*100:(e.clientX-off-m.left)/c.width*100;
     if(k=='sp'){const min=Math.min(45,130*LOOK.z/c.width);v=Math.max(min,Math.min(100-min,v))} // neither side gets too thin to use
     look(k,v-LOOK[k])};
-  let off=0;const home=()=>look(key(),LOOK_HOME[key()]-LOOK[key()]);
+  let off=0;const home=()=>look(key(),LAYOUT[shapeName()][key()]-LOOK[key()]);
   b.onpointerdown=e=>{e.preventDefault();const r=b.getBoundingClientRect();off=down()?e.clientY-r.top:e.clientX-r.left;b.setPointerCapture(e.pointerId);b.classList.add('on')};
   b.onpointermove=e=>{if(b.classList.contains('on'))to(e)};
   b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>b.classList.remove('on');
@@ -638,6 +641,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/27/26','2.4',['New starting sizes for the map, log and orders on unfolded, portrait and sideways screens, and each one remembers its own','The map starts zoomed all the way out']],
   ['12/27/26','2.3',['Buttons to change an amount by 1, 5 or 10 without opening the keyboard','Previous games stay on the list until you delete them with the x, and show while you are in a game too','A removed player can join again with the code']],
   ['12/27/26','2.2',['Sound and ambience are twice as loud','A shorter top bar: Co-op and Settings moved beside the Log title, and rates are in brackets','Phones held sideways show the orders at full height, beside the map and log','The screen curve can be turned off in Settings','Support status shows help on its way and which partners are about to be raided','Ore, gas and technology for a partner now travel, at the game speed, like units do','New games ask for a speed, and more messages show real time next to game time','Change your name during a game','The host can remove a player','The log is easier to read: bold orders, indented answers and dim times','Comets are animated']],
   ['12/27/26','2.1',['Team Skirmish: 1 v 1, 2 v 2 and 3 v 3 between real players, or up to five of you against as many computers','One lane per player, and everyone has their own energy','Computers fill empty seats and cover for anyone who drops out','Tap a lane on the map to pick it']],
@@ -1236,9 +1240,8 @@ function gate(o,t,d){const[x,y]=pos(o);for(let i=0;i<34;i++){const q=i/34*Math.P
 const V={k:1,x:0,y:0}, ZMAX=9;
 function viewFit(){const m=$('map'),w=m.clientWidth,h=m.clientHeight;V.k=Math.max(1,Math.min(ZMAX,V.k));V.x=Math.min(0,Math.max(w-w*V.k,V.x));V.y=Math.min(0,Math.max(h-h*V.k,V.y));
   const v=homeAt();$('vz').hidden=!!SK||Math.abs(V.k-v.k)<.02&&Math.abs(V.x-v.x)<3&&Math.abs(V.y-v.y)<3;labels()}
-// The starting view: your own region fills the map
-function homeAt(){const m=$('map'),w=m.clientWidth,h=m.clientHeight,e=extent();if(!S?.homes?.[me]||S.regions<2)return{k:1,x:0,y:0};const k=e.w/CELL[0]>2?2.6:1.9,o=S.homes[me];
-  const px=(.02+.96*(o.x+2.6)/e.w)*w*k,py=(.05+.84*o.y/e.h)*h*k;return{k,x:Math.min(0,Math.max(w-w*k,w/2-px)),y:Math.min(0,Math.max(h-h*k,h/2-py))}}
+// The starting view: zoomed all the way out, with every region on screen
+const homeAt=()=>({k:1,x:0,y:0});
 function homeView(){Object.assign(V,homeAt());viewFit()}
 function zoomAt(px,py,k){k=Math.max(1,Math.min(ZMAX,k));V.x=px-(px-V.x)*k/V.k;V.y=py-(py-V.y)*k/V.k;V.k=k;viewFit()}
 function mapTouch(){const m=$('map'),pts=new Map();let moved=false,last=null;
