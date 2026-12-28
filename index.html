@@ -57,7 +57,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 #ngw .pnl{position:static;transform:none;width:min(400px,100%);max-height:100%}#ngw .pnl button{grid-column:1/-1;padding:8px 12px;text-align:left}#ngw .pnl small{display:block;font-size:17px;color:var(--dim)}
 .pnl details{grid-column:1/-1;border:1px solid var(--line)}.pnl summary{min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 10px;cursor:var(--point);list-style:none}.pnl summary::-webkit-details-marker{display:none}.pnl summary::before{content:"+";color:var(--hi)}.pnl details[open]>summary::before{content:"-"}.pnl summary span:first-of-type{flex:1}.pnl summary .t{color:var(--dim)}
 .pnl .in{padding:2px 12px 10px;display:block}.pnl .in p,.pnl .in ul{margin:0 0 8px}.pnl .in ul{padding-left:18px}.pnl .in a{color:var(--hi)}.pnl .day{display:flex;justify-content:space-between;color:var(--hi)}
-.pnl .past{grid-column:1/-1;display:grid;gap:6px}.pnl .past>div{display:flex;gap:6px}.pnl .past button{text-align:left;padding:4px 10px}.pnl .past button+button{flex:0 0 44px;text-align:center}.pnl .past small{display:block;font-size:16px;color:var(--dim)}
+.pnl .past{grid-column:1/-1;display:grid;gap:6px}.pnl .past>div{display:flex;gap:6px}.pnl .past button{text-align:left;padding:4px 10px}.pnl .past button+button{flex:0 0 36px;padding:0;text-align:center;color:var(--dim)}.pnl .past button.sure{flex-basis:74px;color:var(--ink);border-color:var(--hi)}.pnl .past small{display:block;font-size:16px;color:var(--dim)}
 #map{position:relative;flex:none;height:calc(var(--mh,36)*1%);margin:0 calc(-1*var(--e));background:#04060a;overflow:hidden}
 #map .dep{font-size:calc(15px*var(--f,1));padding-top:28px;opacity:.9}
 #map canvas{display:block;image-rendering:pixelated}
@@ -133,6 +133,9 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 #sug div span{color:var(--dim);font-size:calc(17px*var(--f,1))}
 #sug div.on,#sug div:hover{background:var(--acc);color:var(--onacc);text-shadow:none}
 #sug div.on span,#sug div:hover span{color:var(--onacc)}
+#step{flex:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.7fr) repeat(3,minmax(0,1fr));gap:5px;padding:5px 6px;border-top:2px solid var(--acc);background:var(--bg)}#step[hidden]{display:none}
+#step button{min-height:44px;padding:0;border:1px solid var(--line);touch-action:manipulation}#step button:hover{border-color:var(--hi)}#step button:active{background:var(--acc);color:var(--onacc)}#step button:disabled{color:var(--dim);border-style:dashed}
+#step output{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:.95;text-align:center;color:var(--hi)}#step b{font-weight:400}#step small{font-size:calc(16px*var(--f,1))}
 #side{flex:1 1 0;min-height:0;overflow-y:auto;padding-bottom:6px}
 #side .its{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(118px*var(--f,1)),1fr));gap:6px;padding:0 6px 6px}#side .its button{width:auto;margin:0}
 #side h2{font:inherit;margin:0 0 6px;padding:0 10px;min-height:44px;display:flex;align-items:center;background:var(--deep);color:var(--head);position:sticky;top:0}
@@ -154,6 +157,7 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 <section id="right" aria-label="Orders">
 <div id="side" aria-label="Things you can type"></div>
 <div id="pop"><div id="brief" hidden></div><div id="sug" role="listbox" hidden></div></div>
+<div id="step" role="group" aria-label="Change the amount" hidden><button type="button" data-n="-10" aria-label="Take away 10"></button><button type="button" data-n="-5" aria-label="Take away 5"></button><button type="button" data-n="-1" aria-label="Take away 1"></button><output><b></b><small></small></output><button type="button" data-n="1" aria-label="Add 1"></button><button type="button" data-n="5" aria-label="Add 5"></button><button type="button" data-n="10" aria-label="Add 10"></button></div>
 <form id="f"><label for="cmd">&gt;</label><input id="cmd" role="combobox" aria-controls="sug" aria-expanded="false" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send" placeholder="type an order"><button type="button" id="clr">Clear</button><button id="ent">Enter</button></form>
 </section>
 </main>
@@ -276,7 +280,7 @@ function removePlayer(i){
     if(f.mode=='gift'&&f.to==-1-i){const p=f.p==i?heir:f.p;f.p=p;f.to=-1-p;go(f,at,S.homes[p])}
     else if((f.p||0)==i){f.p=heir;if(f.back)go(f,at,S.homes[heir])}}
   S.raids=S.raids.filter(r=>r.to!=-1-i);
-  (S.ban??=[]).push(S.pl[i].id);S.pl[i]=null;S.roles[i]='both';
+  S.ban=[...(S.ban||[]).slice(-9),S.pl[i].id] /* only so their screen can say what happened; they can join again */;S.pl[i]=null;S.roles[i]='both';
   if(S.pool){if(['build','fight'].some(j=>!doing(j).length))for(const p of rest)S.roles[p]='both';if(n<2)setPool(false)}
   who=act();report(name+' was removed from the game. '+(n>1?'What they had was shared out.':'What they had is yours now.'),'ev')}
 const cleanName=t=>t.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,14);
@@ -634,6 +638,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/27/26','2.3',['Buttons to change an amount by 1, 5 or 10 without opening the keyboard','Previous games stay on the list until you delete them with the x, and show while you are in a game too','A removed player can join again with the code']],
   ['12/27/26','2.2',['Sound and ambience are twice as loud','A shorter top bar: Co-op and Settings moved beside the Log title, and rates are in brackets','Phones held sideways show the orders at full height, beside the map and log','The screen curve can be turned off in Settings','Support status shows help on its way and which partners are about to be raided','Ore, gas and technology for a partner now travel, at the game speed, like units do','New games ask for a speed, and more messages show real time next to game time','Change your name during a game','The host can remove a player','The log is easier to read: bold orders, indented answers and dim times','Comets are animated']],
   ['12/27/26','2.1',['Team Skirmish: 1 v 1, 2 v 2 and 3 v 3 between real players, or up to five of you against as many computers','One lane per player, and everyone has their own energy','Computers fill empty seats and cover for anyone who drops out','Tap a lane on the map to pick it']],
   ['12/27/26','2.0',['The universe is unexplored: every place starts Unknown until a probe reaches it, and every new game has a new map','Dying stars, black holes, meteor showers, ion storms and wormholes','Shipwrecks to salvage, with lost technology, star charts and traps','Evacuate a doomed world, or relocate your homeworld','The Swarm and the Elder spread to new worlds','World traits: rich, fortress, shipyard and ancient ruins','Up to six players, and each one brings a new region with six more worlds','Pick what counts as winning, and how many wrecks are trapped','New game and Co-op are in Settings now','Games from before this version were removed']],
@@ -1088,11 +1093,25 @@ function brief(){
   b.hidden=!L.length;
   const key=JSON.stringify(L);if(b.dataset.k==key)return;b.dataset.k=key;
   b.replaceChildren(...L.map(([c,t])=>{const p=document.createElement('p');p.className=c;p.textContent=t;return p}))}
-function closePop(){$('sug').hidden=$('brief').hidden=true;$('cmd').setAttribute('aria-expanded',false)}
+// Buttons above the typing bar that change the last amount in the order, so units can be picked without the keyboard
+const STEPS=[-10,-5,-1,0,1,5,10];
+function amount(){if(SK)return null;const v=$('cmd').value,first=v.trim().toLowerCase().split(/\s+/)[0],verb=Object.hasOwn(ALIAS,first)?ALIAS[first]:first;
+  if(!['build','send','attack','salvage','harvest','recall'].includes(verb))return null;
+  const to=verb=='send'?v.match(/\s+to(\s.*)?$/i)?.[0]||'':'',t=v.slice(0,v.length-to.length).trimEnd(),l=t.toLowerCase(),i=verb=='build'||verb=='send'?-1:findSite(l.slice(first.length).trim()),at=S.sites[i];let m,k,pre,n;
+  if(verb=='send'&&(m=l.match(/^(.*\s)(\d+)\s+(ore|gas)$/)))return{pre:t.slice(0,m[1].length),n:+m[2],by:10,max:Math.floor(S[m[3]]),name:()=>m[3],to};
+  if(/\bwith$/.test(l)){if(at?.type!='dep'&&at?.type!='wreck')return null;k='worker';pre=t+' ';n=0}
+  else{const x=NAMES.find(([w])=>l.endsWith(' '+w));if(!x)return null;k=x[1];pre=t.slice(0,-x[0].length);const d=pre.match(/(\d+)\s+$/);n=d?+d[1]:1;if(d)pre=pre.slice(0,-d[0].length)}
+  const max=verb=='build'?UNITS[k].max?Math.max(1,limit(UNITS[k])):9999:verb=='harvest'?Math.min(S.dock.worker||0,slots()-(S.work[i]||0)):verb=='recall'?S.work[i]||0:S.dock[k]||0;
+  return{pre,n,by:1,max,name:n=>n==1?UNITS[k].name:pl(k),to}}
+function steps(){const a=amount(),b=$('step');b.hidden=!a;if(!a)return;
+  STEPS.forEach((d,j)=>{const e=b.children[j];if(!d){e.firstChild.textContent=a.n;e.lastChild.textContent=a.name(a.n);return}
+    e.textContent=(d>0?'+':'')+d*a.by;e.disabled=d<0?a.n<=1:a.n>=a.max})}
+function stepBy(d){const a=amount();if(!a)return;const n=Math.max(Math.min(1,a.max),Math.min(a.max,(a.n==1&&d>1?0:a.n)+d*a.by));if(n>0)setCmd(a.pre+n+' '+a.name(n)+a.to)} // from 1, +5 makes 5 and +10 makes 10
+function closePop(){steps();$('sug').hidden=$('brief').hidden=true;$('cmd').setAttribute('aria-expanded',false)}
 let sg=[], on=-1;
 function showSug(){sg=suggest($('cmd').value);on=-1;const b=$('sug');b.hidden=!sg.length;$('cmd').setAttribute('aria-expanded',!!sg.length);
   b.innerHTML=sg.map((x,i)=>`<div role="option" data-i="${i}"><b style="font-weight:400"></b><span></span></div>`).join('');
-  [...b.children].forEach((d,i)=>{d.firstChild.textContent=sg[i][1];d.lastChild.textContent=sg[i][2]});b.scrollTop=0;brief()}
+  [...b.children].forEach((d,i)=>{d.firstChild.textContent=sg[i][1];d.lastChild.textContent=sg[i][2]});b.scrollTop=0;brief();steps()}
 // Only a mouse-and-keyboard device gets focus from script; on touch the keyboard waits for a tap on the typing bar
 const DESK=matchMedia('(hover:hover) and (pointer:fine)');
 function setCmd(t){const c=$('cmd');c.value=t;if(DESK.matches)c.focus();if(document.activeElement==c)c.setSelectionRange(t.length,t.length);else c.scrollLeft=1e6;showSug()}
@@ -1118,6 +1137,7 @@ function pick(a,v){
   if(a=='cmd'){if(CMDS[v].arg)return setCmd(v+' ');$('cmd').value='';showSug();return run(v)}
   if(a=='item'){if(verb=='info')return setCmd('info '+UNITS[v].name);
     const same=l.match(/^(.*?)(\d+) ([a-z ]+)$/);if(same&&(same[3]==pl(v)||same[3]==UNITS[v].name))return setCmd(same[1]+(+same[2]+1)+' '+pl(v)); // tapping again adds one
+    const had=['build','send'].includes(verb)||/ with\b/.test(l)?l.match(new RegExp('\\s(\\d+) (?:'+pl(v)+'|'+UNITS[v].name+')\\b')):null;if(had&&!/\sto\s/.test(l))return setCmd(l.replace(had[0],'')+' '+(+had[1]+1)+' '+pl(v)); // already in the order: bring it to the end, where the amount buttons work on it
     const n=l.match(/\b(\d+)$/),name=n&&n[1]!=1?pl(v):UNITS[v].name;
     if(['build','send'].includes(verb)||/^\w+ \w+ with\b/.test(l))return setCmd(c+(n&&!/with$/.test(l)?' ':' 1 ')+name);
     return setCmd('build 1 '+UNITS[v].name)}
@@ -1526,11 +1546,11 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
   async rename(n){let why='';try{await this.tx(r=>{if(!r.pl[this.seat])return false;if(r.pl.some((p,i)=>p&&i!=this.seat&&p.name.toLowerCase()==n.toLowerCase())){why='Somebody here is already called that.';return false}
       r.pl[this.seat].name=n;for(const p of r.roster)if(p.seat==this.seat)p.name=n})}catch(e){why=e.message}if(!why){this.name=LOOK.name=n;saveLook();this.keep(true)}return why},
   async kick(i){if(this.host()!=this.seat)return say('Only the host can remove players.','bad');const x=SK?.phase=='play'?this.room.roster.findIndex(p=>p.seat==i):-1;
-    try{await this.tx(r=>{if(!r.pl[i])return false;(r.ban??=[]).push(r.pl[i].id);r.pl[i]=null});if(x>=0&&!SK.g.pw[x].ai)this.send(['a',x])}catch(e){say('That did not go through: '+e.message,'bad')}},
+    try{await this.tx(r=>{if(!r.pl[i])return false;r.ban=[...(r.ban||[]).slice(-9),r.pl[i].id];r.pl[i]=null});if(x>=0&&!SK.g.pw[x].ai)this.send(['a',x])}catch(e){say('That did not go through: '+e.message,'bad')}},
   set(fn){if(this.host()!=this.seat)return;return this.tx(r=>{if(r.phase!='lobby')return false;fn(r);skFit(r)}).catch(e=>say('That did not go through: '+e.message,'bad'))},
   async create(name){await net.lib();this.id=crypto.randomUUID();this.name=name;this.seat=0;this.code=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>LETTERS[b%32]).join('');
     await net.fb.set(this.ref(this.code,'s'),JSON.stringify({k:'sk',v:1,vs:'cpu',n:2,level:'normal',phase:'lobby',round:0,at:0,seed:0,roster:[],pl:[{id:this.id,name,s:0},null,null,null,null,null]}));await this.open()},
-  async join(code,name,id){if(LOOK.out?.includes(code))throw Error('The host removed you from that room.');await net.lib();if(this.on)this.leave();this.code=code;this.name=name;this.id=id||crypto.randomUUID();let why='That room was not found. Check the code.';
+  async join(code,name,id){await net.lib();if(this.on)this.leave();this.code=code;this.name=name;this.id=id||crypto.randomUUID();let why='That room was not found. Check the code.';
     const live=await new Promise(ok=>net.fb.onValue(this.ref(code,'on'),s=>ok(s.val()||{}),()=>ok({}),{onlyOnce:true}));
     const ok=await this.tx(r=>{let i=r.pl.findIndex(p=>p&&p.id==this.id);
       if(i<0){i=r.pl.findIndex(p=>p&&p.name.toLowerCase()==name.toLowerCase());if(i>=0){if(live[i]){why='Someone with that name is in the room right now. Pick another name.';return false}r.pl[i].id=this.id}}
@@ -1546,7 +1566,7 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
     clearInterval(this.timer);this.timer=setInterval(()=>this.watch(),1000)},
   hello(){if(!this.on)return;const m=this.ref(this.code,'on/'+this.seat);net.fb.onDisconnect(m).remove().catch(()=>{});net.fb.set(m,true).catch(()=>{})},
   receive(raw){if(!this.on)return;if(raw===null){say('That room is closed.','bad');this.drop();SK={phase:'menu',lane:0,me:0};return skSide()}
-    const r=JSON.parse(raw),was=this.room;this.room=r;if(r.pl[this.seat]?.id!=this.id){const out=r.ban?.includes(this.id);if(out){(LOOK.out??=[]).push(this.code);saveLook();this.keep(false);const m=this.ref(this.code,'on/'+this.seat);net.fb.onDisconnect(m).cancel().catch(()=>{});net.fb.remove(m).catch(()=>{})}say(out?'The host removed you from the battle.':'Your seat was taken over by another device.','bad');this.drop();SK={phase:'menu',lane:0,me:0};skSide();return paint()}
+    const r=JSON.parse(raw),was=this.room;this.room=r;if(r.pl[this.seat]?.id!=this.id){const out=r.ban?.includes(this.id);if(out){this.keep(false);const m=this.ref(this.code,'on/'+this.seat);net.fb.onDisconnect(m).cancel().catch(()=>{});net.fb.remove(m).catch(()=>{})}say(out?'The host removed you from the battle. You can join again with the code.':'Your seat was taken over by another device.','bad');this.drop();SK={phase:'menu',lane:0,me:0};skSide();return paint()}
     if(was)was.pl.forEach((p,i)=>{const q=r.pl[i];if(p&&!q&&r.ban?.includes(p.id))say(p.name+' was removed.','ev');else if(p&&q&&p.id==q.id&&p.name!=q.name)say(p.name+' is now called '+q.name+'.','ev')});
     if(r.phase=='lobby'){if(SK.phase!='room'||!was){const first=!was;SK={phase:'room',lane:0,me:0};if(first){Q=[];cur=null;$('out').textContent='';say('TEAM BATTLE  room '+this.code+'.','good');say('Send the invite link to your friends. Seats nobody takes are played by computers.')}else say('Back in the room.')}
       skSide();return paint()}
@@ -1608,13 +1628,17 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
   store(){return this.tab?sessionStorage:localStorage},
   load(){try{const t=JSON.parse(sessionStorage.getItem('btb-coop')),c=t||JSON.parse(localStorage.getItem('btb-coop'));if(c&&CODE.test(c.code)&&this.url()){this.saved=c;this.tab=!!t}}catch{}},
   keep(){try{const s=this.store();this.saved?s.setItem('btb-coop',JSON.stringify(this.saved)):s.removeItem('btb-coop')}catch{}},
-  // Every co-op game this browser has played in, so it can go back to one after leaving
+  // Every co-op game this browser has played in. A game only leaves this list when the player presses its x
   past(){try{return JSON.parse(localStorage.getItem('btb-games'))||[]}catch{return[]}},
-  setPast(l){try{localStorage.setItem('btb-games',JSON.stringify(l.slice(0,8)))}catch{}},
+  setPast(l){try{localStorage.setItem('btb-games',JSON.stringify(l))}catch{}},
   note(){const{code,id,name}=this.saved,k=this.past().find(g=>g.code==code&&g.name==name),e={code,id,name,with:others().map(nm),day:Math.floor(S.t/24)+1,at:Date.now()};
     if(k&&k.id==id&&k.day==e.day&&k.with.join()==e.with.join()&&Date.now()-k.at<6e5)return;this.setPast([e,...this.past().filter(g=>!(g.code==code&&g.name==name))])},
-  async rejoin(g){this.saved={code:g.code,id:g.id,name:g.name};this.resume=null;
-    try{await this.open();this.keep()}catch(e){if(!this.on){this.saved=null;this.keep()}if(/not found/.test(e.message))this.setPast(this.past().filter(x=>x.id!=g.id));throw e}},
+  async rejoin(g){const f=await this.lib(),raw=await new Promise((ok,no)=>f.onValue(f.ref(f.db,'games/'+g.code+'/s'),s=>ok(s.val()),no,{onlyOnce:true}));
+    if(raw===null)throw Error('That game is no longer in the database. It stays on this list until you press its x.');
+    const o=JSON.parse(raw);if(o.v!=4)throw Error(OLD);if(this.on)this.leave();this.resume=null;
+    if(!o.pl.some(p=>p&&p.id==g.id))return this.join(g.code,g.name); // removed, or the seat went to another device: come in as a new arrival
+    this.saved={code:g.code,id:g.id,name:g.name};
+    try{await this.open();this.keep()}catch(e){if(!this.on){this.saved=null;this.keep()}throw e}},
   async lib(){if(!this.fb){const[a,d]=await Promise.all([import(SDK+'firebase-app.js'),import(SDK+'firebase-database.js')]);
       const db=d.getDatabase(a.initializeApp({databaseURL:this.url()}));this.fb={...d,db};
       d.onValue(d.ref(db,'.info/serverTimeOffset'),s=>{this.off=s.val()||0});
@@ -1648,9 +1672,9 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
   receive(raw){
     if(raw===null){if(this.on){say('This co-op game no longer exists.','bad');this.leave()}return}
     const first=!this.on,o=wire(JSON.parse(raw)),was=this.on?S:null;
-    if(o.v!=4){say(OLD,'bad');this.setPast(this.past().filter(g=>g.code!=this.saved.code));return this.leave()}
+    if(o.v!=4){say(OLD,'bad');return this.leave()}
     if(first)this.since=Date.now();
-    const seat=o.pl.findIndex(p=>p&&p.id==this.saved.id);if(seat<0){const out=o.ban?.includes(this.saved.id);if(out){(LOOK.out??=[]).push(this.saved.code);saveLook();this.setPast(this.past().filter(g=>g.code!=this.saved.code))}say(out?'The host removed you from that co-op game.':'Your place in this co-op game was taken over by another device.','bad');return this.leave()}
+    const seat=o.pl.findIndex(p=>p&&p.id==this.saved.id);if(seat<0){const out=o.ban?.includes(this.saved.id);say(out?'The host removed you from that co-op game. You can join again with the code, or from Previous games.':'Your place in this co-op game was taken over by another device.','bad');return this.leave()}
     if(o.pl[seat].name!=this.saved.name){this.setPast(this.past().filter(g=>g.id!=this.saved.id));LOOK.name=this.saved.name=o.pl[seat].name;saveLook()}
     me=seat;S=o;who=act();this.on=true;this.idle=0;
     const seen=first?this.saved.seen??S.rn:this.seen,fresh=Math.min(S.reports.length,Math.max(0,S.rn-seen));
@@ -1670,7 +1694,7 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
   async host(name,opt){await this.lib();const id=crypto.randomUUID(),code=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>LETTERS[b%32]).join('');
     this.saved={code,id,name,seen:0};me=0;
     await this.fb.set(this.node('s'),JSON.stringify({...freshCoop([{id,name}],opt),real:this.now()}));this.keep();await this.open()},
-  async join(code,name){if(LOOK.out?.includes(code))throw Error('The host removed you from that game.');const f=await this.lib(),id=crypto.randomUUID();this.saved={code,id,name};let why='That game was not found. Check the code.';
+  async join(code,name){const f=await this.lib(),id=crypto.randomUUID();this.saved={code,id,name};let why='That game was not found. Check the code.';
     const live=await new Promise(ok=>f.onValue(this.node('on'),s=>ok(s.val()||{}),()=>ok({}),{onlyOnce:true}));
     const r=await this.tx(()=>{ // the same name gets its own place back, for a new phone or cleared browser
       const same=S.pl.findIndex(p=>p&&p.name.toLowerCase()==name.toLowerCase());
@@ -1700,7 +1724,7 @@ let msg='';
 function whoForm(kind){const team=sn.on,list=team?sn.room.pl.map((p,i)=>p&&i!=sn.seat?[i,p.name]:0).filter(Boolean):others().map(i=>[i,nm(i)]);
   mixer(false);coPanel(false);$('ngw').hidden=false;
   $('ng').innerHTML=kind=='name'?'<p>Change my name</p><input class="tx full" id="nn1" maxlength="14" autocomplete="off" aria-label="Your name"><button type="button" class="go" data-g="nsave">Save</button><p class="t" id="skm"></p><button type="button" data-g="no">Cancel</button>'
-    :'<p>Remove a player</p>'+list.map(([i])=>`<button type="button" data-g="out" data-i="${i}"></button>`).join('')+'<p class="t">'+(team?'A computer takes their seat.':'What they had goes to everyone still in the game.')+' They cannot come back from the same browser.</p><button type="button" data-g="no">Cancel</button>';
+    :'<p>Remove a player</p>'+list.map(([i])=>`<button type="button" data-g="out" data-i="${i}"></button>`).join('')+'<p class="t">'+(team?'A computer takes their seat.':'What they had goes to everyone still in the game.')+' They can join again if they have the code.</p><button type="button" data-g="no">Cancel</button>';
   if(kind=='name')$('nn1').value=team?sn.name:nm(me);else $('ng').querySelectorAll('[data-i]').forEach((b,x)=>b.textContent=list[x][1])}
 async function whoClick(g,b){
   if(g=='nsave'){const n=cleanName($('nn1').value);if(!n)return skNote('Type a name first.');
@@ -1711,6 +1735,7 @@ async function whoClick(g,b){
 const JOBS={build:'builds',fight:'fights',both:'does both'};
 function note(t){msg=t;const n=$('con');if(n)n.textContent=t}
 function coPanel(open){if(open){mixer(false);msg='';$('co').dataset.k=''}$('co').hidden=!open;$('cob').setAttribute('aria-expanded',!!open);if(open){placePanels();coPaint()}}
+const pastList=()=>{const l=net.past().map((g,i)=>net.on&&g.code==net.saved.code?'':`<div><button type="button" data-past="${i}"><span></span><small></small></button><button type="button" data-drop="${i}" aria-label="Delete this game from the list">x</button></div>`).join('');return l?'<p>Previous games</p><div class="past">'+l+'</div>':''};
 function coPaint(){
   const here=net.on?1+others().filter(i=>net.up[i]).length:0;
   $('cob').hidden=!net.on&&!net.saved;$('cob').textContent=!net.on?'Co-op':S.wait?'Co-op: stopped':others().length?'Co-op '+here+'/'+active().length:'Co-op';$('cob').setAttribute('aria-label',net.on?'Co-op, '+here+' of '+active().length+' online':'Co-op');
@@ -1719,14 +1744,15 @@ function coPaint(){
   const mine=S.pool?S.roles[me]:'allied',roles=[['allied','Own empires'],['build','I build'],['fight','I fight'],...(S.pool&&others().length>1?[['both','I do both']]:[])];
   const half=$('con1')?.value,half2=$('coc')?.value;
   $('co').innerHTML='<div class="ph"><span>Co-op</span><button type="button" data-x="1">Close</button></div>'+(mode=='none'?'<p>Co-op is not set up in this copy of the game.</p><p class="t">It needs a free online database. The README in the GitHub repo has the steps, and the address goes in config.js.</p>'
-    :mode=='out'?'<label for="con1">Your name</label><input class="tx" id="con1" maxlength="14" autocomplete="off">'+goalPicks('co')+'<button type="button" class="all" id="coh">Start a new co-op game</button><label for="coc">Code</label><input class="tx" id="coc" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="all" id="coj">Join with a code</button><p class="t" id="con"></p>'+(net.past().length?'<p>Previous games</p><div class="past">'+net.past().map((g,i)=>`<div><button type="button" data-past="${i}"><span></span><small></small></button><button type="button" data-drop="${i}" aria-label="Forget this game">x</button></div>`).join('')+'</div>':'')+(net.resume?'<button type="button" class="all" id="cor">Carry on with my current game</button>':'')
+    :mode=='out'?'<label for="con1">Your name</label><input class="tx" id="con1" maxlength="14" autocomplete="off">'+goalPicks('co')+'<button type="button" class="all" id="coh">Start a new co-op game</button><label for="coc">Code</label><input class="tx" id="coc" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" class="all" id="coj">Join with a code</button><p class="t" id="con"></p>'+pastList()+(net.resume?'<button type="button" class="all" id="cor">Carry on with my current game</button>':'')
     :mode=='stuck'?'<p>Trying to reach your co-op game.</p><button type="button" class="all" id="col">Leave it and play solo</button>'
     :(S.wait?'<button type="button" class="all go" id="cos">Start the clock</button><p class="t">Start now or wait for people. They can join after it starts too.</p>':'')
      +'<p>Game code <b id="cok"></b></p><button type="button" class="all" id="cop">Copy invite link</button><div class="all col" id="cow"></div>'
      +(others().length?'<div class="two">'+roles.map(r=>`<button type="button" data-role="${r[0]}" aria-pressed="${r[0]==mine}">${r[1]}</button>`).join('')+'</div><p class="t">I build or I fight merges every empire into one. Own empires splits everything evenly again.</p>':'')
-     +'<div class="two"><button type="button" data-who="name">Change my name</button>'+(others().length&&active()[0]==me?'<button type="button" data-who="kick">Remove a player</button>':'')+'</div><button type="button" class="all" id="col">Leave this game</button><p class="t" id="con"></p>');
+     +'<div class="two"><button type="button" data-who="name">Change my name</button>'+(others().length&&active()[0]==me?'<button type="button" data-who="kick">Remove a player</button>':'')+'</div><button type="button" class="all" id="col">Leave this game</button><p class="t" id="con"></p>'+pastList());
   if(mode=='out'){$('con1').value=half||LOOK.name||'';if(half2)$('coc').value=half2;
-    document.querySelectorAll('#co [data-past]').forEach(b=>{const g=net.past()[b.dataset.past];b.firstChild.textContent=g.code+' as '+g.name;b.lastChild.textContent=(g.with?.length?'with '+and(g.with)+', ':'')+'day '+g.day+', played '+new Date(g.at).toLocaleDateString()})}
+    }
+  document.querySelectorAll('#co [data-past]').forEach(b=>{const g=net.past()[b.dataset.past];b.firstChild.textContent=g.code+' as '+g.name;b.lastChild.textContent=(g.with?.length?'with '+and(g.with)+', ':'')+'day '+g.day+', played '+new Date(g.at).toLocaleDateString()})
   if(net.on){$('cok').textContent=net.saved.code;
     $('cow').replaceChildren(...S.pl.map((p,i)=>{const d=document.createElement('span');d.textContent=p?p.name+(i==me?' (you)':net.up[i]?', online':', offline')+(i==active()[0]?', host':'')+(S.pool?', '+JOBS[S.roles[i]]:''):'Open seat';d.style.color=p?pcol(i):'var(--dim)';return d}))}
   note(msg)}
@@ -1734,9 +1760,9 @@ async function coClick(e){const b=e.target.closest('button');if(!b)return;if(b.d
   if(b.dataset.role)return run('role '+b.dataset.role);
   if(b.id=='cos')return run('start');
   if(b.id=='cor')return net.resume();
-  if(b.dataset.drop){net.setPast(net.past().filter((_,i)=>i!=b.dataset.drop));$('co').dataset.k='';return coPaint()}
+  if(b.dataset.drop){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete?';b.classList.add('sure');return}net.setPast(net.past().filter((_,i)=>i!=b.dataset.drop));$('co').dataset.k='';return coPaint()}
   if(b.dataset.past){const g=net.past()[b.dataset.past];save();note('Connecting...');b.disabled=true;
-    try{await net.rejoin(g);if(location.hash)history.replaceState(null,'',location.pathname);coPanel(false)}catch(x){$('co').dataset.k='';coPaint();note(/not found/.test(x.message)?'That game no longer exists, so it was taken off the list.':x.message)}return}
+    try{await net.rejoin(g);if(location.hash)history.replaceState(null,'',location.pathname);coPanel(false)}catch(x){$('co').dataset.k='';coPaint();note(x.message)}return}
   if(b.id=='col')return b.dataset.sure?(coPanel(false),net.leave()):(b.dataset.sure=1,b.textContent='Tap again to leave');
   if(b.id=='cop'){const l=location.origin+location.pathname+'#'+net.saved.code;try{await navigator.clipboard.writeText(l);note('Link copied.')}catch{note(l)}return}
   const name=$('con1').value.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,14),code=$('coc').value.trim().toUpperCase();
@@ -1761,6 +1787,8 @@ function start(d){
   $('labels').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i===undefined)return;if(i[0]=='L')return skLane(+i.slice(1));if(document.body.classList.contains('uni'))universe(false);if(i[0]=='s')return setCmd('info '+S.stars[i.slice(1)].name.toLowerCase());i<0?pick('cmd','status'):pick('site',+i)};
   $('pop').onpointerdown=$('pop').onmousedown=e=>e.preventDefault();
   $('sug').onclick=e=>{const x=e.target.closest('[data-i]');if(!x)return;const t=sg[x.dataset.i][0];if(Object.hasOwn(CMDS,t)&&!CMDS[t].arg){$('cmd').value=t;submit()}else setCmd(t)};
+  $('step').onpointerdown=$('step').onmousedown=e=>e.preventDefault(); // the keyboard stays as it was, up or down
+  $('step').onclick=e=>{const b=e.target.closest('button');if(b)stepBy(+b.dataset.n)};
   $('f').onsubmit=e=>{e.preventDefault();submit()};
   const c=$('cmd');c.oninput=c.onfocus=showSug;c.onblur=closePop;
   c.onkeydown=e=>{const open=!$('sug').hidden;

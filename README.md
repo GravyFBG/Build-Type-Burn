@@ -69,7 +69,7 @@ A separate three-minute battle. Press **Settings → New game**, choose **Skirmi
 1. Press **Settings → Co-op**, type your name, pick the goal and start a game.
 2. Send the invite link to up to five people.
 3. Press **Start the clock** whenever you like, alone or with everyone in. People can still join later. Each one brings a new region with six more worlds, and the enemy home bases get tougher.
-4. Left a game? Press **Settings → Co-op** and pick it under **Previous games**. To get your place back on a new phone, join with the same code and the same name.
+4. Left a game? Press **Settings → Co-op** and pick it under **Previous games**. Games stay there until you delete them with the x, which only takes them off your list. To get your place back on a new phone, join with the same code and the same name.
 
 **Testing alone:** open the invite link in another tab and join with a different name. Each tab plays as its own player.
 
@@ -79,7 +79,7 @@ A separate three-minute battle. Press **Settings → New game**, choose **Skirmi
 - `say` sends everyone a message. Orders that change the game show in everyone's log, with the player's name.
 - Speed is shared, and any player can change it. You also pick one when the game starts.
 - **Change my name** is in Settings and in the Co-op panel, or type `name Gravy`.
-- The host (whoever started the game) can **remove a player**, or type `kick sam`. Their ships, ore and gas are split between everyone left. They can't come back from the same browser, but someone with the code could still join from another one, so share it with care.
+- The host (whoever started the game) can **remove a player**, or type `kick sam`. Their ships, ore and gas are split between everyone left. They can join again with the code.
 
 ## Good to know
 - Updated from an older version? Paste `database-rules.json` into the **Rules** tab again, so players five and six show as online. Games from before version 2.0 can't be played any more. You can delete them under `games` on the **Data** tab.
