@@ -440,7 +440,7 @@ function raidHits(r){
     const x=fight(r.ships,d,FACTIONS[r.by].shield,has('shields')?.25:0),keep={...x.def},lost=lostOf(d,keep);
     for(const k of ARMY)if(k in S.dock)S.dock[k]=keep[k]||0;
     if(home&&S.bld.turret)S.bld.turret-=tur-(keep.turret||0);
-    if(!x.win)return report((r.eggs?'The things that hatched on ':'Raid on ')+where+(r.eggs?' were killed':' beaten off')+'. {You} lost '+list(lost)+'.','good');
+    if(!x.win)return report((r.eggs?'The things that hatched on ':'Raid on ')+where+(r.eggs?' were killed':' ended')+'. {You} lost '+list(lost)+'.','good');
     if(home){const o=Math.round(S.ore*.4),g=Math.round(S.gas*.4);S.ore-=o;S.gas-=g;
       let gone=Math.ceil(((S.dock.worker||0)+Object.values(S.work).reduce((a,b)=>a+b,0))/3);const dead=gone; // a third of the workers die too
       for(const[o,k]of[[S.dock,'worker'],...Object.keys(S.work).map(k=>[S.work,k])]){const x=Math.min(gone,o[k]||0);if(x){o[k]-=x;gone-=x}}
@@ -532,12 +532,17 @@ let ac=null, noise=null, sfxOut=null, ambOut=null;
 const vol=k=>LOOK.vol?.[k]??VOL[k];
 function levels(){if(!ac)return;const t=ac.currentTime;sfxOut.gain.setTargetAtTime(vol('sfx')/50*LOUD,t,.02);ambOut.gain.setTargetAtTime(vol('amb')/50*LOUD,t,.4);
   LOOK.mute||document.hidden?ac.suspend():ac.resume()}
-function wake(){if(LOOK.mute)return; // browsers only allow audio after a tap or key press
-  try{if(!ac){ac=new AudioContext();sfxOut=ac.createGain();ambOut=ac.createGain();ambOut.gain.value=0;const cap=ac.createDynamicsCompressor();cap.threshold.value=-4;cap.knee.value=2;cap.ratio.value=20;cap.attack.value=.001;cap.release.value=.08; // stops loud moments from crackling
-      sfxOut.connect(cap);ambOut.connect(cap);cap.connect(ac.destination);
-      noise=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-      ambience(ac,ambOut);levels();setTimeout(diskLoop,4000)}
-    if(ac.state=='suspended'&&!document.hidden)ac.resume()}catch{}}
+// Browsers only allow audio after a touch or key press, and a phone can cut it off while you are in another app. So every touch
+// checks that it is really playing, and starts it afresh if it is stuck
+let stuck=0, lastBeat=-1, disks=false;
+function newAudio(){ac?.close().catch(()=>{});ac=new AudioContext();lastBeat=-1;sfxOut=ac.createGain();ambOut=ac.createGain();ambOut.gain.value=0;const cap=ac.createDynamicsCompressor();cap.threshold.value=-4;cap.knee.value=2;cap.ratio.value=20;cap.attack.value=.001;cap.release.value=.08; // stops loud moments from crackling
+  sfxOut.connect(cap);ambOut.connect(cap);cap.connect(ac.destination);
+  noise=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  ambience(ac,ambOut);levels();if(!disks){disks=true;setTimeout(diskLoop,4000)}}
+function wake(){if(LOOK.mute||document.hidden)return;
+  try{if(!ac||stuck>1)stuck=0,newAudio();else if(ac.state!='running'){const a=ac;a.resume().catch(()=>{});setTimeout(()=>{if(a==ac&&a.state!='running'&&!document.hidden)stuck=2},500)}}catch{}}
+// Twice in a row with no progress while it claims to play means it is stuck
+setInterval(()=>{if(!ac||document.hidden||LOOK.mute||ac.state!='running'){lastBeat=-1;return}stuck=ac.currentTime==lastBeat?stuck+1:0;lastBeat=ac.currentTime},1500);
 function burst(c,out,t,v,hz,len,q=1.6){const n=c.createBufferSource(),b=c.createBiquadFilter(),g=c.createGain();
   n.buffer=noise;b.type='bandpass';b.frequency.value=hz;b.Q.value=q;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+len);
   n.connect(b).connect(g).connect(out);n.start(t,Math.random()*.03,len+.005)}
@@ -652,6 +657,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/28/26','2.11',['The last warning fits the game speed: 5 seconds before at fast, 20 at normal, and at real speed both 10 minutes and 20 seconds before','Sound starts with any touch, and comes back by itself after you switch apps']],
   ['12/27/26','2.10',['Full screen fills the app with the map without putting the browser in full screen','The resize bars breathe for ten seconds when a warning comes in, and again for the last ten seconds']],
   ['12/27/26','2.9',['The stars zoom and drift a little with the map, so space has depth','The top bar counts down to the next raid, dying star or meteor shower','The resize bars flash when a warning comes in and again in the last ten minutes, instead of staying lit for hours at real speed']],
   ['12/27/26','2.8',['The resize bars flash when something threatens you, then stay faintly lit until it passes: red for raids, orange for dying stars, yellow for meteors',"Chrome's password and card shortcuts no longer sit above the keyboard"]],
@@ -1712,18 +1718,19 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
     if(l&&(!c||c==l.code)){skOpen(true);say('Getting back into your team battle...');history.replaceState(null,'',location.pathname);this.rejoin()}
     else if(c&&CODE.test(c)){skOpen();skForm(c)}}};
 
-// What is about to hit you. The resize bars breathe for BREATHE seconds when a warning comes in, and again for the last
-// BREATHE seconds before it hits. In between they are faintly lit, but only within CLOSE real minutes: a raid at real speed is hours away, and a light that is always on says nothing.
+// What is about to hit you. The resize bars breathe when a warning comes in and again shortly before it hits. How long, in real
+// seconds, depends on the speed: FIRST is the length of the first one, and LAST says how long before the hit the others start.
+// In between they are faintly lit, but only within CLOSE real minutes: a raid at real speed is hours away, and a light that is always on says nothing.
 // Until then the top bar counts down to whatever comes first, like the status line of an old terminal
-const CLOSE=10, BREATHE=10, KINDS=['raid','star','meteor'];
+const CLOSE=10, FIRST={fast:3,normal:10,real:10}, LAST={fast:[5],normal:[20],real:[600,20]}, KINDS=['raid','star','meteor'];
 let known=new Set();
 const timer=h=>{const s=Math.max(0,h*SPEEDS[S.speed]);return s>=3600?Math.floor(s/3600)+'h '+String(Math.floor(s/60%60)).padStart(2,'0')+'m':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
-function threats(){const l=[],b=document.body,add=(kind,key,end)=>{const h=end-S.t;l.push({kind,key,h,close:h*SPEEDS[S.speed]<=CLOSE*60,last:h*SPEEDS[S.speed]<=BREATHE})};
+function threats(){const l=[],b=document.body,add=(kind,key,end)=>{const h=end-S.t;const sec=h*SPEEDS[S.speed];l.push({kind,key,h,sec,close:sec<=CLOSE*60,stage:LAST[S.speed].filter(x=>sec<=x).length})};
   if(!SK&&!S.won&&!S.wait){const me_=to=>to<0?S.pool||-1-to==me:S.pool||(S.sites[to].p||0)==me,hits=s=>{const p=stakes(s);return S.pool?p.length:p.includes(me)};
     for(const r of S.raids)if(me_(r.to))add('raid','r'+r.by+r.start.toFixed(2)+r.to,r.end);for(const s of S.stars)if(s.end&&hits(s))add('star','s'+s.name+s.end.toFixed(2),s.end);for(const m of S.meteors)if(hits(m))add('meteor','m'+m.end.toFixed(2),m.end)}
-  const now=KINDS.find(k=>l.some(x=>x.kind==k&&x.close))||'',fresh=l.find(x=>!known.has(x.key)||x.last&&!known.has(x.key+'!'));
-  if(!flashing&&(b.dataset.threat||'')!=now)now?b.dataset.threat=now:delete b.dataset.threat;known=new Set(l.flatMap(x=>x.last?[x.key,x.key+'!']:[x.key]));
-  if(fresh&&!calm){b.dataset.threat=fresh.kind;b.classList.add('warn');flashing=performance.now()+BREATHE*1000}
+  const now=KINDS.find(k=>l.some(x=>x.kind==k&&x.close))||'',fresh=l.find(x=>!known.has(x.key+x.stage));
+  if(!flashing&&(b.dataset.threat||'')!=now)now?b.dataset.threat=now:delete b.dataset.threat;known=new Set(l.map(x=>x.key+x.stage));
+  if(fresh&&!calm){b.dataset.threat=fresh.kind;b.classList.add('warn');const steps=LAST[S.speed];flashing=performance.now()+1000*(fresh.stage==steps.length?Math.max(1,fresh.sec):FIRST[S.speed])}
   else if(flashing&&(performance.now()>flashing||!l.length)){flashing=0;b.classList.remove('warn')}
   // the countdown takes the place of the title. Narrow screens have no title, so there it takes turns with the clock
   const first=l.sort((a,b)=>a.h-b.h)[0],text=first?first.kind.toUpperCase()+' '+timer(first.h):'',t=$('ttl'),c=$('clk'),slim=b.classList.contains('slim'),turn=slim&&text&&Math.floor(performance.now()/3000)%2==0;
@@ -2013,6 +2020,7 @@ function start(d){
   $('snd').onclick=()=>mixer($('mix').hidden);
   document.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest?.('#mix,#snd'))mixer(false);if(!t.closest?.('#co,#cob,#sco'))coPanel(false);if(!t.closest?.('#gm,#gmb,#cog'))gmPanel(false)});
   document.addEventListener('visibilitychange',()=>{levels();sn.away();if(!document.hidden)checkVer()});
+  for(const k of['pointerup','touchend','keydown'])document.addEventListener(k,()=>wake(),{capture:true,passive:true}); // a drag or a pinch counts too
   document.addEventListener('click',e=>{wake();if(e.detail&&e.target.closest?.('button,#sug [data-i]'))snd('click')},true);
   const o=$('out');o.onclick=()=>{closePop();if(!String(getSelection()))flush()};
   const peek=()=>setTimeout(()=>{follow=o.scrollHeight-o.clientHeight-o.scrollTop<40},120);o.onwheel=peek;o.ontouchmove=()=>{follow=false};o.ontouchend=()=>setTimeout(peek,500);
