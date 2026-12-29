@@ -77,6 +77,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 <div class="two play"><button type="button" id="sng">New game</button><button type="button" id="sco">Co-op</button></div>
 <div class="two" id="whos"><button type="button" id="snm">Change my name</button><button type="button" id="skk">Remove a player</button></div>
 <label for="vsfx">SFX</label><input type="range" id="vsfx" min="0" max="100"><output id="nsfx"></output>
+<label for="vkey">Keyboard</label><input type="range" id="vkey" min="0" max="100"><output id="nkey"></output>
 <label for="vamb">Ambience</label><input type="range" id="vamb" min="0" max="100"><output id="namb"></output>
 <label for="thm">Theme</label><select id="thm"></select>
 <span>Font size</span><div><button type="button" data-k="f" data-d="-10" aria-label="Smaller font">-</button><button type="button" data-k="f" data-d="10" aria-label="Bigger font">+</button></div><output id="nf"></output>
@@ -538,16 +539,16 @@ function advance(to,soft){ // soft = move the clock and income only, and stop ju
 // ---- Sound: all made in code. Volumes run 0 to 100, and 50 is the normal level. LOUD doubles everything ----
 const LOUD=2;
 const SND={drop:[.4,240,.07],boom:[1.1,120,.45],click:[.28,1300,.03],log:[.044,3400,.01]}; // [volume, pitch in Hz, length in seconds]
-const VOL={sfx:50,amb:50};
-let ac=null, noise=null, sfxOut=null, ambOut=null;
-const vol=k=>LOOK.vol?.[k]??VOL[k];
-function levels(){if(!ac)return;const t=ac.currentTime;sfxOut.gain.setTargetAtTime(vol('sfx')/50*LOUD,t,.02);ambOut.gain.setTargetAtTime(vol('amb')/50*LOUD,t,.4);
+const VOL={sfx:50,key:50,amb:50}, VNAME={sfx:'SFX',key:'Keyboard',amb:'Ambience'};
+let ac=null, noise=null, sfxOut=null, keyOut=null, ambOut=null;
+const vol=k=>LOOK.vol?.[k]??(k=='key'?LOOK.vol?.sfx:null)??VOL[k]; // typing used to share the SFX volume, so it starts out where that was
+function levels(){if(!ac)return;const t=ac.currentTime;sfxOut.gain.setTargetAtTime(vol('sfx')/50*LOUD,t,.02);keyOut.gain.setTargetAtTime(vol('key')/50*LOUD,t,.02);ambOut.gain.setTargetAtTime(vol('amb')/50*LOUD,t,.4);
   LOOK.mute||document.hidden?ac.suspend():ac.resume()}
 // Browsers only allow audio after a touch or key press, and a phone can cut it off while you are in another app. So every touch
 // checks that it is really playing, and starts it afresh if it is stuck
 let stuck=0, lastBeat=-1, disks=false;
-function newAudio(){ac?.close().catch(()=>{});ac=new AudioContext();lastBeat=-1;sfxOut=ac.createGain();ambOut=ac.createGain();ambOut.gain.value=0;const cap=ac.createDynamicsCompressor();cap.threshold.value=-4;cap.knee.value=2;cap.ratio.value=20;cap.attack.value=.001;cap.release.value=.08; // stops loud moments from crackling
-  sfxOut.connect(cap);ambOut.connect(cap);cap.connect(ac.destination);
+function newAudio(){ac?.close().catch(()=>{});ac=new AudioContext();lastBeat=-1;sfxOut=ac.createGain();keyOut=ac.createGain();ambOut=ac.createGain();ambOut.gain.value=0;const cap=ac.createDynamicsCompressor();cap.threshold.value=-4;cap.knee.value=2;cap.ratio.value=20;cap.attack.value=.001;cap.release.value=.08; // stops loud moments from crackling
+  sfxOut.connect(cap);keyOut.connect(cap);ambOut.connect(cap);cap.connect(ac.destination);
   noise=ac.createBuffer(1,ac.sampleRate*.1,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
   ambience(ac,ambOut);levels();if(!disks){disks=true;setTimeout(diskLoop,4000)}}
 function wake(){if(LOOK.mute||document.hidden)return;
@@ -562,8 +563,8 @@ function ping(c,out,t,v,hz,len){const o=c.createOscillator(),g=c.createGain();o.
 function keySound(c,out,t,big){const p=rnd(.92,1.08)*(big?.75:1),v=rnd(.8,1)*.5; // .5 = keyboard loudness
   burst(c,out,t,.42*v,3600*p,.012,.9);burst(c,out,t+.004,(big?.75:.5)*v,big?210:330*p,.05,1.1);ping(c,out,t+.003,.011*v,2450*p,.09);
   const up=t+rnd(.065,.095);burst(c,out,up,.2*v,4300*p,.009,.9);burst(c,out,up+.002,.16*v,520*p,.025,1.1)}
-function snd(k,big){if(LOOK.mute||!ac||document.hidden||!vol('sfx'))return;if(k=='log'&&ac.state!='running')return;
-  if(k=='key')return keySound(ac,sfxOut,ac.currentTime,big);
+function snd(k,big){if(LOOK.mute||!ac||document.hidden||!vol(k=='key'?'key':'sfx'))return;if(k=='log'&&ac.state!='running')return;
+  if(k=='key')return keySound(ac,keyOut,ac.currentTime,big);
   const[v,hz,len]=SND[k];burst(ac,sfxOut,ac.currentTime,v*rnd(.75,1),hz*rnd(.88,1.12),len)}
 // Background: mains hum, a wobbling fan and the drive motor
 function ambience(c,out){
@@ -580,7 +581,7 @@ function disk(n=rint(5,16)){if(!ac||ac.state!='running'||!vol('amb'))return;let 
   else for(let i=0;i<n;i++){burst(ac,ambOut,t,rnd(.04,.09),rnd(900,1700),.012,2.2);t+=Math.random()<.2?rnd(.12,.25):rnd(.025,.07)}}
 function diskLoop(){disk();setTimeout(diskLoop,rnd(8,24)*1000)}
 function saveLook(){try{localStorage.setItem('btb-look',JSON.stringify(LOOK))}catch{}}
-function setVol(k,v){LOOK.vol={sfx:vol('sfx'),amb:vol('amb'),[k]:Math.max(0,Math.min(100,Math.round(v)))};if(v>0)LOOK.mute=false;wake();levels();showVol();saveLook()}
+function setVol(k,v){LOOK.vol={sfx:vol('sfx'),key:vol('key'),amb:vol('amb'),[k]:Math.max(0,Math.min(100,Math.round(v)))};if(v>0)LOOK.mute=false;wake();levels();showVol();saveLook()}
 // Text and app size belong to this device, so they are kept apart from the saved game
 const LOOK={f:100,z:100,mh:36,sp:50,st:34}, LIMIT={f:[80,160],z:[70,150],mh:[12,70],sp:[20,80],st:[12,75]}; // mh = map height %, sp = log width %, st = log height % on tall screens
 // Where the bars start on each screen shape. Moving a bar changes only the shape you are on, and a double tap on it goes back to these
@@ -668,6 +669,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/28/26','2.16',['Typing sounds have their own Keyboard volume in Settings','Tapping a comet is quieter again']],
   ['12/28/26','2.15',['Typing hints underline the first letter instead of making it glow','Tapping a comet is quieter','Choices above the typing bar grow to fit their text at every size']],
   ['12/28/26','2.14',['New speeds. A game hour takes 15 seconds on fast, 1 minute on normal, 5 minutes on slow and an hour on real','Games already going keep the pace they had, so one that was normal now says fast','New games start with 700 ore and 120 gas, so the opening moves along']],
   ['12/28/26','2.13',['Jump buttons on the map: All, Home and one for each partner. All replaces Reset zoom']],
@@ -713,7 +715,7 @@ function showVol(){
   const team=sn.on,boss=team?sn.room&&sn.host()==sn.seat&&sn.room.pl.filter(Boolean).length>1:net.on&&host()==me&&others().length>0;$('whos').hidden=!team&&!net.on;$('skk').hidden=!boss;
   document.querySelectorAll('#mix [data-k]').forEach(b=>b.disabled=LOOK[b.dataset.k]==LIMIT[b.dataset.k][b.dataset.d>0?1:0]);
   document.querySelectorAll('#mix [data-speed]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.speed==spd()));
-  for(const k of['sfx','amb']){$('v'+k).value=LOOK.mute?0:vol(k);$('n'+k).textContent=LOOK.mute?'off':vol(k)}}
+  for(const k in VOL){$('v'+k).value=LOOK.mute?0:vol(k);$('n'+k).textContent=LOOK.mute?'off':vol(k)}}
 function mixer(open){if(open){coPanel(false);gmPanel(false)}$('mix').hidden=!open;$('snd').setAttribute('aria-expanded',!!open);if(open){placePanels();showVol()}}
 
 // ---- Log: lines are queued, typed out, and pushed slowly upward ----
@@ -994,11 +996,11 @@ const CMDS={
   reports:{hint:'recent reports',run(){S.reports.length?S.reports.filter(r=>!typed(r)&&visible(r)).slice(-8).forEach(show):say('No reports yet.')}},
   cancel:{hint:'drop last build, 75% back',run(){if(barred('build'))return;const j=S.jobs.pop();if(!j)return say('Nothing is being built.','bad');const u=UNITS[j.k];S.ore+=Math.round(j.n*u.ore*.75);S.gas+=Math.round(j.n*u.gas*.75);say('Cancelled '+num(j.k,j.n)+'.')}},
   speed:{hint:'fast, normal, slow or real',arg:1,run(a){const k=PACES.find(k=>a.includes(k));if(!k)return say('Speed is '+spdName()+': a game hour takes '+secs(SPEEDS[spd()])+'. Options: '+PACES.map(k=>k+' ('+secs(SPEEDS[k])+')').join(', ')+'.');S.speed='real';S.pace=k;S.e?report('{n'+me+'} set the speed to '+k+'.','ev'):say('Speed set to '+k+'.')}},
-  sound:{hint:'volume of SFX and ambience',arg:1,run(a){
-    const m=a.match(/\b(sfx|amb\w*)\s+(\d+)/),o=a.match(/\b(on|off)\b/);
-    if(m){const k=m[1]=='sfx'?'sfx':'amb';setVol(k,+m[2]);return say((k=='sfx'?'SFX':'Ambience')+' set to '+vol(k)+'.')}
+  sound:{hint:'volume of SFX, keyboard and ambience',arg:1,run(a){
+    const m=a.match(/\b(sfx|key\w*|typing|amb\w*)\s+(\d+)/),o=a.match(/\b(on|off)\b/);
+    if(m){const k=m[1]=='sfx'?'sfx':m[1][0]=='a'?'amb':'key';setVol(k,+m[2]);return say(VNAME[k]+' set to '+vol(k)+'.')}
     if(o){LOOK.mute=o[1]=='off';saveLook();wake();levels();showVol();return say('Sound '+o[1]+'.')}
-    mixer(true);say('SFX '+vol('sfx')+', ambience '+vol('amb')+(LOOK.mute?', muted':'')+'. Try: sound ambience 20, or sound off')}},
+    mixer(true);say('SFX '+vol('sfx')+', keyboard '+vol('key')+', ambience '+vol('amb')+(LOOK.mute?', muted':'')+'. Try: sound ambience 20, or sound off')}},
   theme:{hint:'change the colors',arg:1,run(a){const n=['Green CRT',...THEMES.map(t=>t[0])],m=n.find(x=>x.toLowerCase()==a.trim())||n.find(x=>a.trim()&&x.toLowerCase().startsWith(a.trim()));if(!m)return say('No theme by that name. Type THEME and a space to see the list, or open Settings.','bad');setTheme(m);say('Theme set to '+m+'.')}},
   settings:{hint:'new game, co-op, sound, sizes and more',run(){mixer(true)}},
   help:{hint:'how to play',run(){
@@ -1071,7 +1073,7 @@ function suggest(v){
     const have=ARMY.filter(k=>S.dock[k]);
     if(!tail)return[[head+'all','all','every docked unit'],...have.map(k=>[head+num(k,S.dock[k]),num(k,S.dock[k]),'docked'])];
     return tail=='all'?[]:items(head,tail,have,k=>S.dock[k]+' docked')}
-  const words=c=='theme'?['green crt',...THEMES.map(t=>t[0].toLowerCase())]:c=='speed'?PACES:c=='new'?['yes']:c=='sound'?['sfx 25','sfx 50','sfx 100','ambience 0','ambience 25','ambience 50','ambience 100','off','on']:c=='info'?[...S.sites.filter(x=>x.known&&!x.gone).map(x=>x.name.toLowerCase()),...S.stars.map(x=>x.name.toLowerCase()),...Object.keys(FACTIONS).map(k=>k.toLowerCase()),...Object.values(UNITS).map(u=>u.name),...Object.keys(TECH)]:[];
+  const words=c=='theme'?['green crt',...THEMES.map(t=>t[0].toLowerCase())]:c=='speed'?PACES:c=='new'?['yes']:c=='sound'?['sfx 25','sfx 50','sfx 100','keyboard 0','keyboard 25','keyboard 50','keyboard 100','ambience 0','ambience 25','ambience 50','ambience 100','off','on']:c=='info'?[...S.sites.filter(x=>x.known&&!x.gone).map(x=>x.name.toLowerCase()),...S.stars.map(x=>x.name.toLowerCase()),...Object.keys(FACTIONS).map(k=>k.toLowerCase()),...Object.values(UNITS).map(u=>u.name),...Object.keys(TECH)]:[];
   return words.filter(w=>w.startsWith(rest)&&w!=rest).map(w=>[c0+' '+w,w,''])}
 // ---- Breakdown of the order being typed. Uses only what the player has seen, never the true garrison ----
 const COUNTER=['tank','bomber','fighter']; // best answer to light, heavy, air
@@ -1352,7 +1354,7 @@ const COMET=3;
 function comets(e){if(SK)return false;const r=$('map').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H,near=22/PX;
   const f=flyers.find(f=>{if(!(f.n>30))return false;const m=Math.hypot(f.vx,f.vy)||1,q=Math.max(0,Math.min(f.n*.6,((f.x-x)*f.vx+(f.y-y)*f.vy)/m));return Math.hypot(f.x-f.vx/m*q-x,f.y-f.vy/m*q-y)<near});if(!f)return false;
   flyers=flyers.filter(z=>z!=f);for(let i=0;i<26;i++){const a=rnd(0,6.3),v=rnd(6,34);flyers.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,n:1,life:rnd(.5,1.1),glow:1.1,c:[oneOf(['#fff','#9fe8ff','#4a90c8','#ffe9a8'])]})}
-  if(!LOOK.mute&&ac?.state=='running')[880,1175,1568].forEach((hz,i)=>ping(ac,sfxOut,ac.currentTime+i*.07,.04,hz,.25));
+  if(!LOOK.mute&&ac?.state=='running')[880,1175,1568].forEach((hz,i)=>ping(ac,sfxOut,ac.currentTime+i*.07,.015,hz,.25));
   net.on?net.order(cometGift):(cometGift(),save(),paint());return true}
 function cometGift(){const last=(S.cm??={})[me],r=Math.random();if(last!==undefined&&S.t-last<COMET)return say('The comet broke up into dust. Comets carry something again in '+wait(COMET-(S.t-last))+'.');S.cm[me]=S.t;
   const u=r<.2&&unknown().sort((a,b)=>far(a,home())-far(b,home()))[0];if(u){const n=label(u);reveal(u);return report('{You} caught a comet. Its light showed what '+n+' is: '+describe(u),'good',1)}
@@ -2056,7 +2058,7 @@ function start(d){
     else if(!open&&(e.key=='ArrowUp'||e.key=='ArrowDown')){e.preventDefault();hi=Math.max(0,Math.min(hist.length,hi+(e.key=='ArrowUp'?-1:1)));c.value=hist[hi]||''}};
   c.addEventListener('input',e=>{wake();snd('key',e.data==' '||/^delete/.test(e.inputType))});
   c.addEventListener('keydown',e=>{if(e.key=='Enter'){wake();snd('key',true)}});
-  for(const k of['sfx','amb']){$('v'+k).oninput=e=>setVol(k,+e.target.value);$('v'+k).onchange=()=>{if(k=='sfx')snd('key')}}
+  for(const k in VOL){$('v'+k).oninput=e=>setVol(k,+e.target.value);$('v'+k).onchange=()=>{if(k=='sfx')snd('click');if(k=='key')snd('key')}}
   $('clr').onmousedown=$('clr').onpointerdown=e=>e.preventDefault(); // leaves the keyboard as it was, up or down
   $('clr').onclick=()=>{$('cmd').value='';showSug()};
   $('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return mixer(false);if(b.id=='snm'||b.id=='skk')return whoForm(b.id=='snm'?'name':'kick');if(b.dataset.hint){LOOK.nohint=b.dataset.hint=='off';saveLook();showVol()}else if(b.dataset.curve){LOOK.flat=b.dataset.curve=='off';saveLook();curve();size();paint();showVol()}else if(b.dataset.k)look(b.dataset.k,+b.dataset.d);else if(b.dataset.speed){run('speed '+b.dataset.speed);showVol()}else if(b.id=='hlp'){mixer(false);run('help')}};
