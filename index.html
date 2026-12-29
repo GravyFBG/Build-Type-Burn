@@ -83,7 +83,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 <span>App size</span><div><button type="button" data-k="z" data-d="-10" aria-label="Smaller app">-</button><button type="button" data-k="z" data-d="10" aria-label="Bigger app">+</button></div><output id="nz"></output>
 <span>Speed</span><div class="wide"><button type="button" data-speed="fast">Fast</button><button type="button" data-speed="normal">Normal</button><button type="button" data-speed="slow">Slow</button><button type="button" data-speed="real">Real</button></div>
 <span>Screen curve</span><div class="wide"><button type="button" data-curve="on">On</button><button type="button" data-curve="off">Off</button></div>
-<span>Typing hints</span><div class="wide"><button type="button" data-hint="on">On</button><button type="button" data-hint="off">Off</button></div>
+<span class="full" id="hintl">Enable typing hints on text</span><div class="full wide" role="group" aria-labelledby="hintl"><button type="button" data-hint="on">On</button><button type="button" data-hint="off">Off</button></div>
 <button type="button" id="hlp">Help</button>
 <details id="abt"><summary><span>About</span><span class="t" id="ver"></span></summary><div class="in">
 <p>Build Type Burn is a space war game you play by typing orders, like the browser games of 1999. Play the long game alone or with up to five friends, or a three-minute skirmish by yourself or in teams.</p>
@@ -136,6 +136,7 @@ form input{flex:1;height:52px;padding:0 8px;font-size:calc(22px*var(--f,1));care
 form>#clr{height:40px;margin-right:8px;padding:0 12px;border:1px solid var(--line)}form>#clr:hover{border-color:var(--hi)}
 form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);text-shadow:none}
 #pop{flex:0 1 auto;max-height:64%;min-height:0;display:flex;flex-direction:column}
+#sug,.pnl{grid-auto-rows:max-content}/* rows are as tall as their text, and the list scrolls when it runs out of room */
 #sug{flex:0 1 auto;min-height:62px;max-height:min(270px,38vh);overflow-y:auto;background:var(--bg);border-top:2px solid var(--acc);padding:6px;display:grid;gap:6px}
 #brief{flex:0 1 auto;overflow-y:auto;background:var(--bg);border-top:2px solid var(--acc);padding:8px 14px}
 #brief p{margin:0;overflow-wrap:anywhere}#brief .hd{color:var(--hi)}#brief .odds{color:var(--hi);margin-bottom:4px}
@@ -154,7 +155,7 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 #side button{display:block;width:calc(100% - 12px);margin:0 6px 6px;border:1px solid var(--line);min-height:44px;padding:4px 8px;text-align:left;line-height:1.05}
 #side button:hover{background:var(--deep);border-color:var(--hi)}
 #side .ord{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(84px*var(--f,1)),1fr));gap:6px;padding:0 6px 6px}#side .ord button{width:auto;margin:0;flex:1 1 auto;padding:4px 6px;min-height:40px}
-.h{text-decoration:none}body.hint .h{color:color-mix(in srgb,var(--hint,var(--hi)) 80%,#fff);text-shadow:0 0 3px var(--hint,var(--hi)),0 0 9px var(--hint,var(--hi))}body.hint .no .h,body.hint .lo .h{opacity:.75}body.hint .go .h,body.hint button[aria-pressed=true] .h{color:inherit;text-shadow:none}
+.h{text-decoration:none}body.hint .h{text-decoration:underline;text-decoration-thickness:max(1px,.09em);text-underline-offset:.16em;text-decoration-skip-ink:none}
 #side small{display:block;font-size:calc(16px*var(--f,1));color:var(--dim)}
 #right{container-type:inline-size}
 @container(max-width:320px){form{flex-wrap:wrap;padding-left:10px}form input{flex:1 1 calc(100% - 30px)}form>#clr,form>#ent{flex:1 0 40%;height:44px;margin:0;padding:0 4px}form>#clr{margin-left:-10px;border-width:1px 0 0}}
@@ -651,13 +652,13 @@ const THEMES=[
   ['Motherboard',0,'#000000','#020A03','#B8FFC4','#3DBA5A','#0F3D18','#00FF41','#000000','#FF5C5C']];
 const lum=h=>{h=h.slice(1);if(h.length==3)h=[...h].map(c=>c+c).join('');const[r,g,b]=[0,2,4].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const clear=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5};
-const THEME_VARS=['bg','mid','ink','dim','line','acc','onacc','deep','hi','ev','bad','head','glow','vig','arrow','ns','ew','hint','mapink'], CURSORS={};
+const THEME_VARS=['bg','mid','ink','dim','line','acc','onacc','deep','hi','ev','bad','head','glow','vig','arrow','ns','ew','mapink'], CURSORS={};
 for(const c of['arrow','ns','ew'])CURSORS[c]=getComputedStyle(document.documentElement).getPropertyValue('--'+c);
 function setTheme(name){
   const d=document.documentElement.style,t=THEMES.find(x=>x[0]==name);LOOK.theme=t?name:'Green CRT';
   for(const v of THEME_VARS)d.removeProperty('--'+v);d.colorScheme='';
   if(t){const[,light,bg,sf,ink,mute,line,acc,on,bad]=t,ok=c=>clear(c,bg)&&clear(c,sf),hi=ok(acc)?acc:ink,mix=(a,p,b)=>`color-mix(in srgb,${a} ${p}%,${b})`;
-    const v={bg,mid:sf,ink,dim:mix(mute,ok(mute)?100:55,ink),line:mix(mute,55,line),acc,onacc:clear(on,acc)?on:clear('#000',acc)?'#000':'#fff',head:ink,deep:mix(sf,86,acc),hi,ev:mix(ink,50,hi),bad:mix(bad,62,ink),hint:light?hi:clear(acc,sf)&&acc.toLowerCase()!=ink.toLowerCase()?acc:hi,...(light?{mapink:'#e8e8f0'}:{}),glow:light?'transparent':mix(acc,35,'transparent'),vig:light?'#0003':'#0009'};
+    const v={bg,mid:sf,ink,dim:mix(mute,ok(mute)?100:55,ink),line:mix(mute,55,line),acc,onacc:clear(on,acc)?on:clear('#000',acc)?'#000':'#fff',head:ink,deep:mix(sf,86,acc),hi,ev:mix(ink,50,hi),bad:mix(bad,62,ink),...(light?{mapink:'#e8e8f0'}:{}),glow:light?'transparent':mix(acc,35,'transparent'),vig:light?'#0003':'#0009'};
     for(const c in CURSORS)v[c]=CURSORS[c].replaceAll('%234be36c','%23'+acc.slice(1));
     for(const x in v)d.setProperty('--'+x,v[x]);d.colorScheme=light?'light':'dark'}
   $('thm').value=LOOK.theme;
@@ -667,6 +668,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/28/26','2.15',['Typing hints underline the first letter instead of making it glow','Tapping a comet is quieter','Choices above the typing bar grow to fit their text at every size']],
   ['12/28/26','2.14',['New speeds. A game hour takes 15 seconds on fast, 1 minute on normal, 5 minutes on slow and an hour on real','Games already going keep the pace they had, so one that was normal now says fast','New games start with 700 ore and 120 gas, so the opening moves along']],
   ['12/28/26','2.13',['Jump buttons on the map: All, Home and one for each partner. All replaces Reset zoom']],
   ['12/28/26','2.12',['Skirmish uses the detailed art for units, turrets and bases','Buttons start with a capital letter, and it glows as a typing hint. Turn that off in Settings','The log sits closer to the left edge']],
@@ -1173,7 +1175,7 @@ function mark(i){on=(i+sg.length)%sg.length;[...$('sug').children].forEach((d,j)
 function submit(){if($('cmd').value.trim())disk(4);run($('cmd').value);$('cmd').value='';showSug()}
 
 // ---- Right-hand list ----
-// Buttons start with a capital. With typing hints on, that letter glows: it is the one to type first
+// Buttons start with a capital. With typing hints on, that letter is underlined: it is the one to type first
 const hot1=t=>'<u class="h">'+t[0].toUpperCase()+'</u>'+t.slice(1);
 let sideHtml='';
 function side(){
@@ -1350,7 +1352,7 @@ const COMET=3;
 function comets(e){if(SK)return false;const r=$('map').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H,near=22/PX;
   const f=flyers.find(f=>{if(!(f.n>30))return false;const m=Math.hypot(f.vx,f.vy)||1,q=Math.max(0,Math.min(f.n*.6,((f.x-x)*f.vx+(f.y-y)*f.vy)/m));return Math.hypot(f.x-f.vx/m*q-x,f.y-f.vy/m*q-y)<near});if(!f)return false;
   flyers=flyers.filter(z=>z!=f);for(let i=0;i<26;i++){const a=rnd(0,6.3),v=rnd(6,34);flyers.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,n:1,life:rnd(.5,1.1),glow:1.1,c:[oneOf(['#fff','#9fe8ff','#4a90c8','#ffe9a8'])]})}
-  if(!LOOK.mute&&ac?.state=='running')[880,1175,1568].forEach((hz,i)=>ping(ac,sfxOut,ac.currentTime+i*.07,.12,hz,.25));
+  if(!LOOK.mute&&ac?.state=='running')[880,1175,1568].forEach((hz,i)=>ping(ac,sfxOut,ac.currentTime+i*.07,.04,hz,.25));
   net.on?net.order(cometGift):(cometGift(),save(),paint());return true}
 function cometGift(){const last=(S.cm??={})[me],r=Math.random();if(last!==undefined&&S.t-last<COMET)return say('The comet broke up into dust. Comets carry something again in '+wait(COMET-(S.t-last))+'.');S.cm[me]=S.t;
   const u=r<.2&&unknown().sort((a,b)=>far(a,home())-far(b,home()))[0];if(u){const n=label(u);reveal(u);return report('{You} caught a comet. Its light showed what '+n+' is: '+describe(u),'good',1)}
