@@ -38,14 +38,25 @@ Every new game makes a new map, and everything on it starts as **Unknown**.
 
 **Other events.** Meteor showers do damage and leave new ore behind. Ion storms slow fleets and blind probes. Wormholes are shortcuts. Dangerous events only begin while someone is playing.
 
-**Shipwrecks.** `salvage drift with 2 workers and 5 tanks` sends a crew. Searching takes 3 hours. Inside: ships, ore and gas, a star chart, or lost technology, which one player holds and can `send` to another. Some wrecks are trapped (10% unless you change it when the game starts). The clue a probe gives is always true, so read it first.
+**Shipwrecks.** `salvage drift with 2 workers and 5 tanks` sends a crew. Searching takes 6 hours with one worker, 3 with two, and 1 with six, which is as fast as it gets. A crew of four or more is out before a hot reactor can blow. Inside: ships, ore and gas, a star chart, or lost technology, which one player holds and can `send` to another. Some wrecks are trapped (10% unless you change it when the game starts). The clue a probe gives is always true, so read it first.
+
+## Food, guards and upgrades
+
+- **Food.** Every unit eats: 1 for workers and infantry, 2 for tanks and aircraft, 6 for battle cruisers. Your homeworld feeds 60, each farm 8, and each captured world 15 to 40. Farms get more expensive as you add them.
+- **Guards.** Units only defend the place they are at. `station dusk with 5 tanks` guards a world, `spread` shares half of what is docked over all your worlds, and `build 2 turrets at dusk` adds up to 4 turrets. `recall dusk` brings them home. A fifth of the fleet that takes a world stays to hold it.
+- **Build lines.** Extra barracks, factories and starports each build at the same time as the others.
+- **Upgrades.** `upgrade` lists them: weapons and armor for ground and air, engines, mining gear and your homeworld. A lab opens the higher levels.
+- **Attacking.** End an attack with `careful` or `reckless`, or with `from dusk` to send a garrison.
+- **Scanner.** `scan 7` shows a place at once, every 12 game hours, and raids on you are spotted sooner.
+- **Being sacked.** Raiders take 40% of what is outside your vault, which holds at least 1,000 ore and 300 gas. Then your homeworld is left alone for 12 game hours.
+- `disband 10 troopers` frees their food.
 
 ## Ore and gas
 Deposits hold ore and gas. You start with workers on one, and probes find the rest. Workers shuttle between them and your homeworld.
 
 - `build 2 workers`, then `harvest flint with 2 workers`. `recall flint` brings them home.
 - `deposits` lists what's left. Deposits run dry, and the richer ones are further out.
-- Each player can have up to 8 workers on one deposit.
+- Each player can have up to 8 workers on one deposit. It gets crowded: the first three bring home the most and each one after that brings less, so spreading out pays.
 - If your homeworld is sacked, a third of your workers die.
 
 ## Several games at once
