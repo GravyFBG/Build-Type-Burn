@@ -53,18 +53,23 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 .skp{margin:0;padding:0 10px 8px;color:var(--dim)}.skw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;padding:0 6px 8px}.skw span{border:1px solid var(--line);padding:6px 10px;color:var(--hi)}
 #labels .lane{padding:2px 5px;margin-top:0;transform:none;font-size:calc(16px*var(--f,1));opacity:.85}#labels .lane.on{outline:1px solid currentColor;opacity:1}#side .skr.lo button{border-style:dashed;color:var(--dim)}
 @container(max-width:300px){#side .skr{gap:4px;padding:0 4px 4px}#side .skr button{flex:0 0 46px}#side .skr small,.skr i{display:none}}
-#home{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,26px);padding:16px;overflow-y:auto}#home[hidden]{display:none}
-#hmt{text-align:center;color:var(--maphi,var(--hi))}#hmt h1{font:inherit;font-size:clamp(46px,13cqw,104px);line-height:.85;margin:0;text-transform:uppercase;text-shadow:0 0 14px currentColor,3px 3px 0 #000}#hmt p{margin:6px 0 0;color:var(--mapink,var(--ink));text-shadow:0 0 6px #000}
-#hml{display:grid;gap:7px;width:min(430px,100%)}#hml button{display:flex;align-items:baseline;gap:12px;min-height:46px;padding:7px 14px;text-align:left;background:#000c;border:1px solid var(--line);color:var(--mapink,var(--ink));font-size:23px;line-height:1.05}#hml button:hover,#hml button:focus-visible{border-color:var(--maphi,var(--hi));background:#102018e8;outline:none}#hml .go{border-color:var(--maphi,var(--hi));color:var(--maphi,var(--hi))}#hml i{font-style:normal;opacity:.65}#hml span{flex:1}#hml small{display:block;font-size:17px;opacity:.75}#hml small.hot{opacity:1;color:#ff8a7a}
-#hmv{margin:0;font-size:17px;color:var(--mapink,var(--ink));opacity:.75;text-shadow:0 0 6px #000}
+#home{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(10px,3vh,26px);padding:16px;overflow-y:auto}#home[hidden]{display:none}
+#hmt{text-align:center;color:var(--maphi,var(--hi))}#hmt h1{font:inherit;font-size:min(14.5cqw,calc(clamp(46px,13cqw,104px)*var(--f,1)));line-height:.85;margin:0;text-transform:uppercase;text-align:center;text-shadow:0 0 14px currentColor,3px 3px 0 #000}#hmt p{margin:6px 0 0;font-size:calc(22px*var(--f,1));color:var(--mapink,var(--ink));text-shadow:0 0 6px #000}
+#hml{display:grid;gap:7px;width:min(calc(430px*max(1,var(--f,1))),100%)}#hml button{display:flex;align-items:baseline;gap:12px;min-height:46px;padding:7px 14px;text-align:left;background:#000c;border:1px solid var(--line);color:var(--mapink,var(--ink));font-size:calc(23px*var(--f,1));line-height:1.05}#hml button:hover,#hml button:focus-visible{border-color:var(--maphi,var(--hi));background:#102018e8;outline:none}#hml .go{border-color:var(--maphi,var(--hi));color:var(--maphi,var(--hi))}#hml i{font-style:normal;opacity:.65}#hml span{flex:1}#hml small{display:block;font-size:calc(17px*var(--f,1));opacity:.75}#hml small.hot{opacity:1;color:#ff8a7a}
+#hmv{margin:0;font-size:calc(17px*var(--f,1));color:var(--mapink,var(--ink));opacity:.75;text-shadow:0 0 6px #000}
 body.home #bar,body.home main,body.home #hbar,body.home #labels,body.home #mapb,body.home #mapv,body.home .play,body.home #whos{display:none!important}body.home #map{flex:1!important;height:auto!important;min-height:0;margin:0 calc(-1*var(--e)) calc(-1*var(--b))!important}
-body.home #crt{display:flex!important;flex-direction:column}body.short #home{gap:8px;padding:8px 16px}body.short #hmt h1{font-size:44px}body.short #hmt p{display:none}body.short #hml{grid-template-columns:1fr 1fr;width:min(720px,100%)}body.short #hml .go{grid-column:1/-1}
+body.home #crt{display:flex!important;flex-direction:column}body.short #home{gap:8px;padding:8px 16px}body.short #hmt h1{font-size:min(12cqw,calc(44px*var(--f,1)))}body.short #hmt p{display:none}body.short #hml{grid-template-columns:1fr 1fr;width:min(calc(720px*max(1,var(--f,1))),100%)}body.short #hml .go{grid-column:1/-1}
 #ngw{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;background:#000a;padding:16px}#ngw[hidden]{display:none}
-#ngw .pnl{position:static;transform:none;width:min(400px,100%);max-height:100%}#ngw .pnl button{grid-column:1/-1;padding:8px 12px;text-align:left}#ngw .pnl small{display:block;font-size:17px;color:var(--dim)}
+#ng,#co,#gm{font-size:calc(20px*var(--f,1))}#co,#gm{width:min(calc(380px*max(1,var(--f,1))),calc(100%*var(--z,1) - 32px))}/* Settings keeps one size, so its buttons stay under your finger while you change the font */
+body.home #mix,body.home #co,body.home #gm{top:50%!important;left:50%;right:auto;transform-origin:center;transform:translate(-50%,-50%) scale(calc(1/var(--z,1)));box-shadow:0 0 0 200vmax #000a}
+body.home:has(#mix:not([hidden]),#co:not([hidden]),#gm:not([hidden])) #home{pointer-events:none}
+#ng .seg{grid-column:1/-1}#ng .seg button{text-align:center}#ng .hd{color:var(--hi)}#ng .howto p{margin:0 0 9px}#ng .howto{grid-column:1/-1;display:block}#ng .howto b{user-select:auto}#ng .bar button{width:100%}#ng .bar p:empty{display:none}#ng .bar{display:block;position:sticky;bottom:-10px;grid-column:1/-1;background:var(--bg);padding:4px 0 10px;margin-bottom:-10px}
+#ng .rm{grid-column:1/-1;display:block}#ng .rm h2{font:inherit;margin:10px 0 4px;color:var(--hi)}#ng .rm h2:first-child{margin-top:0}#ng .rm .its,#ng .rm .ord{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(110px*var(--f,1)),1fr));gap:6px;padding:0;margin-top:6px}#ng .rm .ord button{text-align:center}#ngw #ng .rm button{grid-column:auto}#ngw .pnl .go small,#ngw .pnl [aria-pressed=true] small{color:var(--onacc)}#ngw .pnl [aria-pressed=true]:disabled{color:var(--onacc);opacity:.75}#ng .rm .skw{padding:0}#ng .rm .skp{padding:6px 0}
+#ngw .pnl{position:static;transform:none;width:min(calc(400px*max(1,var(--f,1))),100%);max-height:100%}#ngw .pnl button{grid-column:1/-1;padding:8px 12px;text-align:left}#ngw .pnl small{display:block;font-size:calc(17px*var(--f,1));color:var(--dim)}
 .pnl details{grid-column:1/-1;border:1px solid var(--line)}.pnl summary{min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 10px;cursor:var(--point);list-style:none}.pnl summary::-webkit-details-marker{display:none}.pnl summary::before{content:"+";color:var(--hi)}.pnl details[open]>summary::before{content:"-"}.pnl summary span:first-of-type{flex:1}.pnl summary .t{color:var(--dim)}
 .pnl .in{padding:2px 12px 10px;display:block}.pnl .in p,.pnl .in ul{margin:0 0 8px}.pnl .in ul{padding-left:18px}.pnl .in a{color:var(--hi)}.pnl .day{display:flex;justify-content:space-between;color:var(--hi)}
 #left #gmb.alarm{background:var(--acc);color:var(--onacc);text-shadow:none}.pnl .past .now{border-color:var(--hi);border-style:solid;color:var(--hi)}.pnl .past .hot small{color:var(--hi)}
-.pnl .past{grid-column:1/-1;display:grid;gap:6px}.pnl .past>div{display:flex;gap:6px}.pnl .past button{text-align:left;padding:4px 10px}.pnl .past button+button{flex:0 0 36px;padding:0;text-align:center;color:var(--dim)}.pnl .past button.sure{flex-basis:74px;color:var(--ink);border-color:var(--hi)}.pnl .past small{display:block;font-size:16px;color:var(--dim)}
+.pnl .past{grid-column:1/-1;display:grid;gap:6px}.pnl .past>div{display:flex;gap:6px}.pnl .past button{text-align:left;padding:4px 10px}.pnl .past button+button{flex:0 0 36px;padding:0;text-align:center;color:var(--dim)}.pnl .past button.sure{flex-basis:74px;color:var(--ink);border-color:var(--hi)}.pnl .past small{display:block;font-size:calc(16px*var(--f,1));color:var(--dim)}
 #map{position:relative;flex:none;height:calc(var(--mh,36)*1%);margin:0 calc(-1*var(--e));background:#04060a;overflow:hidden}
 #map .dep{font-size:calc(15px*var(--f,1));padding-top:28px;opacity:.9}
 #map canvas{display:block;image-rendering:pixelated}
@@ -77,7 +82,7 @@ body.home #crt{display:flex!important;flex-direction:column}body.short #home{gap
 <header id="bar"><h1 id="ttl">Build Type Burn</h1><span id="ore"></span><span id="gas"></span><span id="food"></span><span id="clk"></span></header>
 <div id="co" class="pnl" role="group" aria-label="Co-op" hidden></div>
 <div id="gm" class="pnl" role="group" aria-label="Games" hidden></div>
-<nav id="home" aria-label="Main menu" hidden><div id="hmt"><h1>Build Type Burn</h1><p>fleet command terminal</p></div><div id="hml"></div><p id="hmv"></p></nav>
+<nav id="home" aria-label="Main menu" hidden><div id="hmt"><h1>Build Type Burn</h1><p>command terminal</p></div><div id="hml"></div><p id="hmv"></p></nav>
 <div id="ngw" hidden><div id="ng" class="pnl" role="dialog" aria-modal="true" aria-label="New game"></div></div>
 <div id="mix" class="pnl" role="group" aria-label="Settings" hidden>
 <div class="ph"><span>Settings</span><button type="button" data-x="1">Close</button></div>
@@ -209,8 +214,8 @@ const UNITS={
   turret:{name:'turret',plural:'turrets',b:1,ore:60,gas:0,h:1,max:10,cls:1,hp:26,atk:5,vs:[1,1,1],info:'Defends your homeworld. Add a name to put it on a captured world: build 2 turrets at dusk.'},
   mine:{name:'mine',b:1,ore:120,gas:0,h:2,max:8,info:'+8 ore an hour.'},
   refinery:{name:'refinery',plural:'refineries',b:1,ore:100,gas:0,h:2,max:6,info:'+4 gas an hour.'},
-  farm:{name:'farm',b:1,ore:120,gas:0,h:1.5,max:60,info:'Feeds 8 more units. Each one costs more than the last.'},
-  barracks:{name:'barracks',plural:'barracks',b:1,ore:150,gas:0,h:3,max:4,info:'You start with one. Each extra one trains more troopers and medics at the same time.'},
+  farm:{name:'farm',b:1,ore:120,gas:0,h:1.5,max:60,info:'Feeds 8. An idle worker moves in to run it. Each farm costs more than the last.'},
+  barracks:{name:'barracks',plural:'barracks',b:1,ore:150,gas:0,h:3,max:4,info:'Trains troopers and medics. Each extra one trains more at the same time.'},
   factory:{name:'factory',plural:'factories',b:1,ore:150,gas:20,h:3,max:4,info:'Unlocks tanks. Each extra one builds more tanks at the same time.'},
   starport:{name:'starport',b:1,ore:200,gas:80,h:4,max:4,need:'factory',info:'Unlocks fighters and bombers. Each extra one builds more aircraft at the same time.'},
   lab:{name:'lab',b:1,ore:300,gas:200,h:6,max:1,need:'starport',info:'Unlocks battle cruisers and the higher upgrades, and runs a second upgrade at the same time.'},
@@ -250,7 +255,8 @@ const TECH={ // lost technology: one player holds each piece, and can SEND it to
 const TRAPS={ambush:'faint engine heat nearby',stowaways:'something organic aboard',beacon:'still transmitting',reactor:'power readings unstable',ghost:'no crew, but its systems respond'};
 const WINS={bases:'Destroy both enemy home bases',most:'Hold 75% of the worlds',all:'Take every world'};
 const SLOTS=8; // most workers one player can have on one deposit
-const START={ore:700,gas:120,units:{trooper:20}}, INCOME={ore:20,gas:5}, GIVES={mine:8,refinery:4};
+// Games from 3.2 on carry r4: you start with one worker, a farm needs a worker of its own, barracks have to be built, and disasters strike. Older games keep the rules they began with
+const START={ore:700,gas:120,units:{trooper:20}}, INCOME={ore:20,gas:5}, START4={ore:100,gas:0,units:{worker:1}}, INCOME4={ore:10,gas:1}, FOOD4=10, RICH4=1.4, FIRST4=[40,46], TROUBLE={first:[60,84],every:[36,60],warn:6}, GIVES={mine:8,refinery:4};
 const PROBE=15, MOVE={ore:250,gas:100}, SALVAGE=6, CREW=6; // probe cost in ore, cost of moving home, hours for one worker to search a wreck, most workers that speed it up
 const searchTime=f=>SALVAGE/Math.max(1,Math.min(CREW,f.worker||1));
 const EVENTS={first:[26,40],every:[48,96],swell:12,hole:12,storm:12,worm:30,meteor:4}; // hours
@@ -290,7 +296,7 @@ function addRegion(o,p){
     const s={type:'dep',name:newName(o),x:at.x+.8,y:at.y,res:'ore',left:1500,load:8,known:1};o.sites.push(s);return o.sites.length-1}
   const home={x:cell[0]*CELL[0]+rnd(1.6,2.6),y:cell[1]*CELL[1]+rnd(2.2,4.8)};o.homes[p]=home;o.draft=[];
   const add=s=>o.draft.push(s);let first=null;
-  for(const[res,left,rate,range]of LODES){const at=spotNear(o,cell,home,first?range:[.6,.95],first?undefined:p=>p.y<home.y-.3||Math.abs(p.x-home.x)>.7),trip=Math.max(.5,far(at,home)),s={type:'dep',name:newName(o),...at,res,left,load:+(2*trip*rate).toFixed(2)};add(s);first??=s}
+  for(const[res,left,rate,range]of LODES){const at=spotNear(o,cell,home,first?range:[.6,.95],first?undefined:p=>p.y<home.y-.3||Math.abs(p.x-home.x)>.7),trip=Math.max(.5,far(at,home)),s={type:'dep',name:newName(o),...at,res,left,load:+(2*trip*rate*(o.r4?RICH4:1)).toFixed(2)};add(s);first??=s}
   for(const[owner,g,ore,gas,range,base]of TIERS.slice(0,REGION[n])){const f=rnd(.88,1.12),g0=Object.fromEntries(Object.entries(g).map(([k,v])=>[k,Math.max(1,Math.round(v*f))]));
     const trait=!base&&Math.random()<.38?oneOf(Object.keys(TRAITS)):'',m=trait=='rich'?2:1;
     add({type:'world',name:newName(o),...spotNear(o,cell,home,range),owner,g:{...g0},g0,ore:ore*m,gas:gas*m,...(base?{base:1}:{}),...(trait?{trait}:{})})}
@@ -298,18 +304,18 @@ function addRegion(o,p){
   for(let i=0;i<40;i++){const at=spotNear(o,cell,home,[2.4,7]),r=+rnd(1.7,2.5).toFixed(2);if(i<39&&[...o.sites,...o.draft].some(s=>s.base&&far(s,at)<r+.3))continue;o.stars.push({name:newName(o),...at,r});break}
   shuffle(o.draft);first.known=1;const at=o.sites.length+o.draft.indexOf(first);o.sites.push(...o.draft);delete o.draft;return at} // the deposit your first workers are on
 const blank=(opt={})=>({v:4,t:0,real:Date.now(),speed:'real',pace:SPEEDS[opt.speed]?opt.speed:'normal',win:WINS[opt.win]?opt.win:'bases',traps:opt.traps??10,regions:0,sites:[],stars:[],homes:[],holes:[],storms:[],worms:[],meteors:[],eggs:[],
-  fleets:[],raids:[],next:{Swarm:FACTIONS.Swarm.first,Elder:FACTIONS.Elder.first},spread:{Swarm:rnd(26,40),Elder:rnd(50,70)},nextEv:rnd(...EVENTS.first),reports:[],won:false,r3:1,quiet:{}});
-const empire=dep=>({ore:START.ore,gas:START.gas,dock:{...START.units},work:{[dep]:4},bld:{},jobs:[],tech:{},ghost:0,up:{},scan:0});
-const fresh=opt=>{const o=blank(opt),d=addRegion(o,0);return Object.assign(o,empire(d))};
+  fleets:[],raids:[],next:{Swarm:rnd(...FIRST4),Elder:72},spread:{Swarm:rnd(26,40),Elder:rnd(50,70)},nextEv:rnd(...EVENTS.first),reports:[],won:false,r3:1,r4:1,nextDis:rnd(...TROUBLE.first),quiet:{}});
+const empire=(dep,r4)=>({ore:(r4?START4:START).ore,gas:(r4?START4:START).gas,dock:{...(r4?START4:START).units},work:r4?{}:{[dep]:4},bld:{},jobs:[],tech:{},ghost:0,up:{},scan:0});
+const fresh=opt=>{const o=blank(opt),d=addRegion(o,0);return Object.assign(o,empire(d,1))};
 const EMPIRE=['ore','gas','dock','bld','jobs','work','tech','ghost','up','scan'], SEATS=6, JOIN_WINDOW=6;
 const raidRate=k=>1+.35*(k-1); // how much more often raids come with k players
 function freshCoop(players,opt){
-  const o=wire({...blank(opt),v:5,e:Array(SEATS).fill(null),pl:Array(SEATS).fill(null),pool:false,roles:Array(SEATS).fill('both'),wait:true,rn:0});
+  const o=wire({...blank(opt),v:6,e:Array(SEATS).fill(null),pl:Array(SEATS).fill(null),pool:false,roles:Array(SEATS).fill('both'),wait:true,rn:0});
   players.forEach((p,i)=>{if(p)enter(i,p,o)});return o}
 // A player takes a seat and brings a new region of the universe with them. The enemy bases get tougher to match
 function enter(i,p,o=S){
   const before=o.pl.filter(Boolean).length,r0=o.regions,S0=S;S=o;
-  try{o.pl[i]=p;const d=addRegion(o,i);o.e[i]=empire(d);
+  try{o.pl[i]=p;const d=addRegion(o,i);o.e[i]=empire(d,o.r4);
     if(before){if(o.regions>r0)for(const w of o.sites)if(w.base&&w.owner!='You')for(const g of['g','g0'])for(const u in w[g])w[g][u]=Math.round(w[g][u]*(1+.4/before));
       if(o.pool){absorb(i);o.roles[i]='fight'}
       report('{n'+i+'} joined'+(o.regions>r0?', and a new region of the universe opened up.':'.'),'good')}}
@@ -349,7 +355,7 @@ const seats=()=>S.pool?active():[who];                    // whose homeworlds th
 function fit(o){if(o.r3)return false;const S0=S,w0=who;S=o;try{o.r3=1;if(o.e)o.v=5;o.quiet??={};
     for(const i of empires())as(i,()=>{S.up??={};S.scan??=0;const short=foodUsed()-foodCap();if(short>0)S.bld.farm=(S.bld.farm||0)+Math.min(30,Math.ceil(short/FOOD.farm)+1);const l=worlds().filter(isMine),f=halfArmy();if(l.length&&count(f))for(const[w,g]of share(f,l)){for(const k in g)S.dock[k]-=g[k];addTo(w.g,g)}})}
   finally{S=S0;who=w0}return true}
-const okV=o=>o?.v==4||o?.v==5, read=raw=>{const o=wire(JSON.parse(raw));if(okV(o))fit(o);return o};
+const okV=o=>o?.v>=4&&o.v<=6, read=raw=>{const o=wire(JSON.parse(raw));if(okV(o))fit(o);return o};
 const FITTED='New rules since you last played: your army only defends where it is. Half of what was docked now guards your worlds. SPREAD and STATION move them. Units also need food now, so farms were added for the ones you had.';
 const halfArmy=()=>Object.fromEntries(ARMY.filter(k=>k!='bc').map(k=>[k,Math.floor((S.dock[k]||0)/2)]).filter(x=>x[1]));
 // Splits units over worlds so that every one ends up about equally strong, counting what is there or on its way
@@ -362,8 +368,9 @@ const worlds=()=>S.sites.filter(s=>s.type=='world'&&!s.gone), deps=()=>S.sites.f
 const isOurs=s=>s.type=='world'&&s.owner=='You', isMine=s=>isOurs(s)&&(!S.e||S.pool||(s.p||0)==who);
 // Food: every unit eats, wherever it is. Homeworlds, farms and captured worlds feed them
 const foodOf=w=>w.base?40:Math.max(15,Math.min(35,Math.round(w.ore/(w.trait=='rich'?2:1)/5)*5)), eats=f=>Object.keys(f).reduce((a,k)=>a+(UNITS[k]?.food||0)*Math.floor(f[k]||0),0);
-const foodCap=()=>(FOOD.home*(S.pool?active().length:1))+FOOD.farm*(S.bld.farm||0)+FOOD.level*up('home')+worlds().reduce((a,w)=>a+(isMine(w)?foodOf(w):0),0);
-const foodUsed=()=>eats(S.dock)+Object.values(S.work).reduce((a,b)=>a+b,0)+worlds().reduce((a,w)=>a+(isMine(w)?eats(w.g):0),0)+S.fleets.reduce((a,f)=>a+(f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who)?eats(f.ships):0),0)+S.jobs.reduce((a,j)=>a+(UNITS[j.k].food||0)*j.n,0);
+const foodCap=()=>((S.r4?FOOD4:FOOD.home)*(S.pool?active().length:1))+FOOD.farm*(S.bld.farm||0)+FOOD.level*up('home')+worlds().reduce((a,w)=>a+(isMine(w)?foodOf(w):0),0);
+const farmers=()=>S.r4?owned('farm'):0; // each farm has a worker living on it
+const foodUsed=()=>farmers()+eats(S.dock)+Object.values(S.work).reduce((a,b)=>a+b,0)+worlds().reduce((a,w)=>a+(isMine(w)?eats(w.g):0),0)+S.fleets.reduce((a,f)=>a+(f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who)?eats(f.ships):0),0)+S.jobs.reduce((a,j)=>a+(UNITS[j.k].food||0)*j.n,0);
 const up=k=>S.pool?Math.max(S.shup?.[k]||0,...active().map(i=>S.e[i]?.up?.[k]||0)):S.up?.[k]||0;
 const setUp=(k,lv)=>{if(S.pool)(S.shup??={})[k]=lv;else(S.up??={})[k]=lv};
 const mods=()=>({g:[1+boost(up('gweap')),1+boost(up('garm'))],a:[1+boost(up('aweap')),1+boost(up('aarm'))]}); // damage and health, for ground and air
@@ -388,7 +395,7 @@ const yields=(i,n)=>n>0?rate(i)*pay(n):0, adds=(i,n,at=S.work[i]||0)=>yields(i,a
 const army=(f=S.dock)=>Object.fromEntries(Object.entries(f).filter(([k,n])=>n>0&&!UNITS[k].civ));
 // Every kind of thing has its own build lines: workers at home, infantry in barracks, tanks in factories, aircraft in starports, buildings, upgrades
 const lineType=k=>UNITS[k].r?'r':UNITS[k].b?'c':k=='worker'?'h':k=='trooper'||k=='medic'?'b':k=='tank'?'f':'s';
-const lines=t=>{const n=S.pool?active().length:1;return t=='h'?n:t=='b'?n+(S.bld.barracks||0):t=='f'?S.bld.factory||0:t=='s'?S.bld.starport||0:t=='c'?n+up('home'):1+(S.bld.lab?1:0)};
+const lines=t=>{const n=S.pool?active().length:1;return t=='h'?n:t=='b'?(S.r4?0:n)+(S.bld.barracks||0):t=='f'?S.bld.factory||0:t=='s'?S.bld.starport||0:t=='c'?n+up('home'):1+(S.bld.lab?1:0)};
 const freeLines=t=>Array.from({length:Math.max(1,lines(t))},(_,l)=>Math.max(S.t,...S.jobs.filter(j=>lineType(j.k)==t&&(j.l||0)==l).map(j=>j.end)));
 function planJobs(k,n,free=freeLines(lineType(k))){const h=buildTime(k),got=free.map(()=>0);for(let i=0;i<n;i++){let b=0;for(let l=1;l<free.length;l++)if(free[l]<free[b]-1e-9)b=l;free[b]+=h;got[b]++}return got.map((n,l)=>({l,n,end:free[l]})).filter(x=>x.n)}
 const PRICEY=['farm','barracks','factory','starport'], ordered=(k,at)=>S.jobs.reduce((a,j)=>a+(j.k==k&&j.at===at?j.n:0),0), owned=k=>(S.bld[k]||0)+ordered(k);
@@ -399,14 +406,14 @@ const count=f=>Object.values(f).reduce((a,b)=>a+Math.floor(b),0);
 const pl=k=>k=='militia'?'militia':UNITS[k].plural||UNITS[k].name+'s';
 const num=(k,n)=>n+' '+(n==1?UNITS[k].name:pl(k));
 const list=f=>Object.keys(f).filter(k=>Math.floor(f[k])).map(k=>num(k,Math.floor(f[k]))).join(', ')||'nothing';
-const inc=r=>+(INCOME[r]*(S.pool?active().length:1)+(r=='ore'?30:10)*up('home')+haul(r)+(r=='ore'?GIVES.mine*(S.bld.mine||0):GIVES.refinery*(S.bld.refinery||0))+worlds().reduce((a,w)=>a+(isMine(w)?w[r]:0),0)).toFixed(1);
+const inc=r=>+((S.r4?INCOME4:INCOME)[r]*(S.pool?active().length:1)+(r=='ore'?30:10)*up('home')+haul(r)+(r=='ore'?GIVES.mine*(S.bld.mine||0):GIVES.refinery*(S.bld.refinery||0))+worlds().reduce((a,w)=>a+(isMine(w)&&!w.shut?w[r]:0),0)).toFixed(1);
 const price=u=>u.ore+' ore'+(u.gas?' '+u.gas+' gas':''), priceNow=k=>price(costOf(k));
 // what a shipment to a partner holds
 const cargo=f=>and([count(f.ships)?list(f.ships):'',f.bag?.ore?f.bag.ore+' ore':'',f.bag?.gas?f.bag.gas+' gas':'',f.tech?'the '+f.tech.toUpperCase()+' technology':''].filter(Boolean))||'nothing';
 const dur=h=>{const m=Math.max(1,Math.round(h*60));return ((m>=60?Math.floor(m/60)+'h ':'')+(m%60||m<60?m%60+'m':'')).trim()};
 const wait=h=>{const s=h*SPEEDS[spd()];return dur(h)+(spd()=='real'?'':' ('+(s<90?Math.ceil(s)+' sec':s<5400?Math.round(s/60)+' min':dur(s/3600))+')')};
 const stamp=()=>'Day '+(Math.floor(S.t/24)+1)+' '+String(Math.floor(S.t%24)).padStart(2,'0')+':'+String(Math.floor(S.t*60%60)).padStart(2,'0');
-const locked=k=>UNITS[k].need&&!S.bld[UNITS[k].need]?UNITS[k].need:'';
+const needOf=k=>S.r4&&(k=='trooper'||k=='medic')?'barracks':UNITS[k].need, locked=k=>needOf(k)&&!S.bld[needOf(k)]?needOf(k):'';
 const cap=s=>s[0].toUpperCase()+s.slice(1), and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a.at(-1);
 // Garrison reports get vaguer with age: exact for 6 hours, then rounded, then a wide range
 const fuzz=w=>!w.seen||teamHas('deep scanner')?0:Math.max(0,Math.min(.6,(S.t-(w.seenT||0)-6)/100));
@@ -432,12 +439,14 @@ const own=(f,fn)=>as(act(f.p||0),fn);
 
 function reveal(s,full=true){s.known=1;delete s.hostile;if(s.type=='world'&&full){s.seen=Object.fromEntries(Object.entries(s.g).map(([k,n])=>[k,Math.floor(n)]));s.seenT=S.t}}
 function describe(s){
+  if(upset(s))return s.name+(s.shut?' is '+upset(s):' is in danger: '+upset(s))+'.';
   if(s.type=='dep')return s.name+' holds '+(s.left>0?Math.round(s.left)+' '+s.res+', '+dur(trip(s))+' away':'nothing, it is mined out')+'.';
   if(s.type=='wreck')return s.name+' is a shipwreck: '+(s.done?'already searched':s.trap?TRAPS[s.trap]:'cold, dark and quiet')+'.';
   return s.name+(s.owner=='You'?' is '+(holder(s)=='You'?'yours':'held by '+holder(s)):s.base?' is the home base of the '+s.owner:' is held by '+(s.owner=='Independent'?'independents':'the '+s.owner))+(s.trait?', and it is '+TRAITS[s.trait]:'')+'.'+(s.owner=='You'?' +'+s.ore+' ore, +'+s.gas+' gas an hour, food for '+foodOf(s)+'. Guarding it: '+(count(s.g)?list(s.g):'nobody but its militia')+'.':' Garrison: '+garrison(s)+'.')}
 function probeHits(f){const s=S.sites[f.to];drop(f);
   if(s.gone)return own(f,()=>report('A probe found only empty space where '+label(s)+' was.','ev',1));
   if(S.storms.some(z=>far(z,s)<z.r))return own(f,()=>report('An ion storm fried the probe before it could read '+label(s)+'.','bad'));
+  if(s.shut&&(s.type=='dep'||isOurs(s)))return own(f,()=>{const t=settle(s);report('PROBE: '+t,/lost|ruins/.test(t)?'bad':/safe again[.,] (The|and)/.test(t)?'good':'ev')});
   const risk=s.type!='world'||own(f,()=>has('cloaking'))?0:s.base?.4:s.owner=='Swarm'?.15:s.owner=='Elder'?.25:0;
   if(Math.random()<risk){if(!s.known)s.hostile=1;return own(f,()=>report('A probe was shot down at '+label(s)+'. Whatever is there is hostile.','bad'))}
   const was=s.known;reveal(s);own(f,()=>report((was?'New readings: ':'DISCOVERY, was Unknown '+(f.to+1)+': ')+describe(s),'ev'))}
@@ -522,7 +531,7 @@ function raidHits(r){
       let gone=Math.ceil(((S.dock.worker||0)+Object.values(S.work).reduce((a,b)=>a+b,0))/3);const dead=gone; // a third of the workers die too
       for(const[o,k]of[[S.dock,'worker'],...Object.keys(S.work).map(k=>[S.work,k])]){const x=Math.min(gone,o[k]||0);if(x){o[k]-=x;gone-=x}}
       report('The '+r.by+' sacked '+where+' and took '+o+' ore and '+g+' gas. The vault kept the rest. {You} lost '+list({...lost,worker:dead})+'. No raid will reach you for '+wait(CALM)+'.','bad')}
-    else{w.owner=r.by;delete w.p;w.g={...x.att};w.g0={...r.ships};reveal(w);S.next[r.by]??=S.t+30;S.spread[r.by]??=S.t+40;report(w.name+' has fallen to the '+r.by+'. {You} lost '+list(lost)+'.','bad')}})}
+    else{w.owner=r.by;delete w.p;delete w.dis;delete w.shut;w.g={...x.att};w.g0={...r.ships};reveal(w);S.next[r.by]??=S.t+30;S.spread[r.by]??=S.t+40;report(w.name+' has fallen to the '+r.by+'. {You} lost '+list(lost)+'.','bad')}})}
 // A fleet that was sent to guard a world
 function stationed(f){const w=S.sites[f.to];if(w.gone||!isOurs(w)){own(f,()=>report(label(w)+(w.gone?' is gone.':' is no longer ours.')+' The fleet is heading home.','ev',1));return homeward(f)}
   drop(f);addTo(w.g,f.ships);own(f,()=>report(list(f.ships)+' now guard '+w.name+'.','ev',1))}
@@ -541,6 +550,25 @@ const online=()=>S.e?[me,...others().filter(i=>net.up[i])]:[0];
 const inRing=s=>[...S.sites.filter(x=>!x.gone&&far(x,s)<s.r)];
 const stakes=s=>active().filter(p=>far(S.homes[p],s)<s.r||inRing(s).some(x=>isOurs(x)&&(x.p||0)==p||as(act(p),()=>S.work[idx(x)]>0))); // players with something to lose
 const danger=()=>S.stars.some(s=>s.end)||S.meteors.length;
+// Disasters strike places you use: the more of them you have, the more often. Afterwards nobody can work there until a probe or a scan has checked it
+const TROUBLES={dep:['cave-in','gas leak','quake'],world:['quake','plague','eruption']};
+const users=s=>active().filter(p=>isOurs(s)&&(s.p||0)==p||s.type=='dep'&&as(act(p),()=>S.work[idx(s)]>0));
+function trouble(){
+  if(!live){S.nextDis=Math.max(advTo,S.t)+rnd(.5,3);return} // nobody is here: it waits
+  const here=online(),l=S.sites.filter(s=>!s.gone&&s.known&&TROUBLES[s.type]&&users(s).length),ok=l.filter(s=>!s.dis&&!s.shut&&!inDanger(s)&&!S.homes.some(h=>h&&far(h,s)<.01)&&users(s).every(p=>here.includes(p)));
+  S.nextDis=S.t+Math.max(8,rnd(...TROUBLE.every)/(1+.12*l.length));if(!ok.length)return;
+  const s=oneOf(ok),p=users(s)[0],k=oneOf(TROUBLES[s.type]);s.dis={k,p,end:S.t+TROUBLE.warn};
+  as(act(p),()=>report('WARNING: '+(k=='eruption'?'an ':'a ')+k+' will hit '+s.name+' in '+wait(TROUBLE.warn)+'. RECALL '+(s.type=='dep'?'the workers':'whoever is stationed there')+' before it does.','bad'))}
+function disHits(s){const{k,p}=s.dis,i=idx(s);delete s.dis;if(s.type=='world'&&!isOurs(s))return;s.shut=k;let hurt=0;
+  if(s.type=='dep')for(const e of empires())as(e,()=>{const n=S.work[i]||0;if(!n)return;hurt=1;const dead=Math.ceil(n/2);S.work[i]=0;S.dock.worker=(S.dock.worker||0)+n-dead;report('The '+k+' at '+s.name+' killed '+num('worker',dead)+' of {yours}.'+(n>dead?' The rest are home and idle.':''),'bad')});
+  else{const lost={};for(const u in s.g){const n=Math.floor((s.g[u]||0)*.35+.5);if(n){s.g[u]-=n;lost[u]=n}}if(count(lost)){hurt=1;as(act(s.p||0),()=>report('The '+k+' on '+s.name+' killed '+list(lost)+' of {yours}.','bad'))}}
+  as(act(active().includes(p)?p:active()[0]),()=>report((hurt?'':'The '+k+' hit '+s.name+', and nobody was hurt. ')+s.name+' is closed'+(s.type=='world'?' and brings in nothing':'')+' until you PROBE it to see what is left.',hurt?'bad':'ev'))}
+// What the probe finds
+function settle(s){const r=Math.random(),k=s.shut,w=s.type=='world';delete s.shut;
+  if(r<.5)return s.name+' is safe again. The '+k+' did no lasting harm.';
+  if(r<.8){if(w){s.ore=Math.round(s.ore*.7);s.gas=Math.round(s.gas*.7);return s.name+' is safe again, but damaged. It now brings in '+s.ore+' ore and '+s.gas+' gas an hour.'}s.left=Math.round(s.left*.6);return s.name+' is safe again, but part of it is buried. '+s.left+' '+s.res+' left.'}
+  if(r<.9){if(w){s.ore=Math.round(s.ore*.35);s.gas=Math.round(s.gas*.35);return s.name+' is in ruins. It now brings in only '+s.ore+' ore and '+s.gas+' gas an hour.'}s.left=0;return s.name+' is lost. The '+k+' destroyed what was left of it.'}
+  if(w){const n=rint(20,41)*10;S.ore+=n;return s.name+' is safe again, and the '+k+' uncovered a buried cache: '+n+' ore.'}s.left=Math.round(s.left*1.4);return s.name+' is safe again, and the '+k+' opened a new vein. '+s.left+' '+s.res+' left.'}
 function universeEvent(){
   const soon=()=>S.nextEv=S.t+rnd(...EVENTS.every)/Math.sqrt(S.regions);
   const here=online(),stars=danger()?[]:S.stars.filter(s=>stakes(s).every(p=>here.includes(p)));
@@ -583,7 +611,7 @@ let ran=0; // how many events the last advance worked through
 function advance(to,soft){ // soft = move the clock and income only, and stop just short of the next event
   ran=0;advTo=to;
   for(;;){
-    const take=(l,x)=>l.splice(l.indexOf(x),1),ev=[...Object.entries(S.next).map(([k,t])=>[t,()=>launch(k)]),...Object.entries(S.spread).map(([k,t])=>[t,()=>spreadOut(k)]),[S.nextEv,universeEvent],
+    const take=(l,x)=>l.splice(l.indexOf(x),1),ev=[...Object.entries(S.next).map(([k,t])=>[t,()=>launch(k)]),...Object.entries(S.spread).map(([k,t])=>[t,()=>spreadOut(k)]),[S.nextEv,universeEvent],...(S.r4?[[S.nextDis,trouble]]:[]),...S.sites.filter(s=>s.dis&&!s.gone).map(s=>[s.dis.end,()=>disHits(s)]),
       ...S.stars.filter(s=>s.end).flatMap(s=>[[s.end,()=>collapse(s)],...[[s.end-6,0],[s.end-2,1]].filter(x=>s.told==x[1]).map(x=>[x[0],()=>starWarns(s)])]),
       ...S.meteors.map(m=>[m.end,()=>meteorHits(m)]),...S.eggs.map(e=>[e.t,()=>{take(S.eggs,e);hatch(e)}]),
       ...S.holes.map(h=>[h.end,()=>{take(S.holes,h);report('The black hole has faded. There is nothing left there but empty space.','ev')}]),
@@ -592,7 +620,7 @@ function advance(to,soft){ // soft = move the clock and income only, and stop ju
       ...empires().flatMap(i=>as(i,()=>S.jobs.map(j=>[j.end,()=>as(i,()=>{take(S.jobs,j);if(UNITS[j.k].r){setUp(j.k,Math.max(up(j.k),j.lv));return report('Upgrade done: '+upName(j)+'. '+UNITS[j.k].info,'good',1)}
         if(j.at!==undefined&&!holds(j.y||i,j.at)){S.ore+=j.ore||0;return report('The turrets for '+label(S.sites[j.at])+' were called off, because it is no longer {yours}. The ore is back.','ev',1)}
         if(j.at!==undefined){addTo(S.sites[j.at].g,{[j.k]:j.n});return report('Construction: '+num(j.k,j.n)+' on '+S.sites[j.at].name+'.','ev',1)}
-        const b=UNITS[j.k].b?S.bld:S.dock;b[j.k]=(b[j.k]||0)+j.n;report((UNITS[j.k].b?'Construction: ':'Ready: ')+num(j.k,j.n)+'.'+(UNITS[j.k].b&&(S.bld[j.k]||0)<=1&&UNITS[j.k].need!==undefined||j.k=='factory'&&S.bld[j.k]==1?' '+UNITS[j.k].info:''),'ev',1)})]))),
+        const b=UNITS[j.k].b?S.bld:S.dock;b[j.k]=(b[j.k]||0)+j.n;report((UNITS[j.k].b?'Construction: ':'Ready: ')+num(j.k,j.n)+'.'+(UNITS[j.k].b&&(S.bld[j.k]||0)<=1&&UNITS[j.k].need!==undefined||(j.k=='factory'||j.k=='barracks')&&S.bld[j.k]==1?' '+UNITS[j.k].info:''),'ev',1)})]))),
       ...S.fleets.flatMap(f=>{const l=[[f.end,()=>{
         if(f.back&&f.from!=null){if(holds(f.p,f.from)){const w=S.sites[f.from];drop(f);addTo(w.g,f.ships);return own(f,()=>report('Fleet back at '+w.name+' from '+label(S.sites[f.to])+': '+list(f.ships)+'.','ev',1))}const at=S.sites[f.from];delete f.from;return go(f,at,S.homes[f.p||0])}
         if(f.back||f.mode=='gift')own({p:f.mode=='gift'?-1-f.to:f.p},()=>{drop(f);for(const k in f.ships)S.dock[k]=(S.dock[k]||0)+f.ships[k];if(f.bag){S.ore+=f.bag.ore||0;S.gas+=f.bag.gas||0}if(f.tech)S.tech[f.tech]=1;
@@ -743,6 +771,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/29/26','3.2',['Skirmish is set up in the main menu, team battles included, and starts the moment you enter it','How to play opens in the main menu, and every main menu pop-up sits in the middle of the screen','Font size now changes all of the main menu and its pop-ups','The raiders behind the main menu shoot back','New games start with one worker and food for 10. Every farm needs a worker, and the barracks has to be built','No raid reaches you in the first two days','Disasters strike deposits and worlds you use. Recall everyone in time, then probe the place to open it again','Units shows how many workers you have in all, and how many are idle','Games already under way keep their old rules, without disasters']],
   ['12/29/26','3.1',['A main menu when you open the game. The Menu button in the log brings you back to it, and solo games pause while it is open','When a skirmish ends, the losing side blows up and the winners throw a party']],
   ['12/29/26','3.0',['Food: every unit eats. Your homeworld, farms and captured worlds feed your army, and the top bar shows it','Units only defend where they are. STATION guards a world, SPREAD shares units out for you, and turrets can go on worlds','Extra barracks, factories and starports build more at once','UPGRADE: weapons, armor, engines, mining and your homeworld','A scanner, careful and reckless attacks, and DISBAND','A vault keeps part of your ore and gas safe, and nobody raids your homeworld for 12 hours after it is sacked. Raids never stop growing']],
   ['12/29/26','2.17',['Deposits get crowded: the first three workers bring home more than before, and each one after that brings less','More workers search a wreck faster: 6 hours with one, 3 with two, 1 with six','A big enough crew gets out before a hot reactor can blow']],
@@ -881,7 +910,7 @@ const home=()=>S.homes[me];
 const partnerFleets=(i,eta)=>S.e&&!S.pool?S.fleets.filter(f=>f.p!=me&&f.mode=='attack'&&!f.back&&f.to==i&&Math.abs(f.end-eta)<=JOIN_WINDOW):[];
 function setPool(on){
   if(on&&!S.pool){if(!active().includes(0))S.e[0]=null;S.e[0]??=BARE();for(const i of active())if(i)absorb(i);S.pool=true}
-  else if(!on&&S.pool){const ps=active(),n=ps.length,a=S.e[0],cutUp=o=>ps.map((_,i)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,UNITS[k]?.max==1?v:Math.max(v&&(k=='factory'||k=='starport')?1:0,Math.floor(v/n)+(i<v%n?1:0))])));
+  else if(!on&&S.pool){const ps=active(),n=ps.length,a=S.e[0],cutUp=o=>ps.map((_,i)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,UNITS[k]?.max==1?v:Math.max(v&&(k=='factory'||k=='starport'||k=='barracks')?1:0,Math.floor(v/n)+(i<v%n?1:0))])));
     const dock=cutUp(a.dock),work=ps.map(()=>({})),bld=cutUp(a.bld),tech=Object.keys(a.tech),own_=ps.map(p=>S.e[p]?.up||{}),mixUp=i=>{const u={...own_[i]};for(const k in S.shup||{})u[k]=Math.max(u[k]||0,S.shup[k]);return u}; // everyone keeps their own upgrades, plus those researched together
     for(const k in a.work){let n_=a.work[k];const near=ps.map((p,i)=>[far(S.homes[p],S.sites[k]),i]).sort((x,y)=>x[0]-y[0]);for(const[,i]of near){const x=Math.min(SLOTS,n_);if(x)work[i][k]=x;n_-=x}} // workers stay with whoever lives closest
     ps.forEach((p,i)=>S.e[p]={ore:a.ore/n,gas:a.gas/n,dock:dock[i],work:work[i],bld:bld[i],jobs:a.jobs.filter(j=>(j.y||0)==p).map(({y,...j})=>j),tech:Object.fromEntries(tech.filter((_,j)=>j%n==i).map(k=>[k,1])),ghost:i?0:a.ghost,up:mixUp(i),scan:a.scan||0});delete S.shup;if(!ps.includes(0))S.e[0]=null;S.pool=false}
@@ -897,7 +926,8 @@ const upLine=k=>{const w=upWhy(k),lv=up(k)+(k=='home'?1:0),n=(UPS[k].top||UPS[k]
 // Who a gift is for: the name after "to", or the only partner there is
 function toWhom(a){const o=others(),m=a.match(/\bto\s+(.+)$/);if(m){const n=m[1].trim(),i=o.find(i=>nm(i).toLowerCase()==n)??o.find(i=>nm(i).toLowerCase().startsWith(n));if(i===undefined)say('Nobody here is called "'+n+'". Playing with: '+and(o.map(nm))+'.','bad');return i}
   if(o.length==1)return o[0];say(o.length?'To whom? End it with a name, like: to '+nm(o[0]).toLowerCase():'Nobody else has joined yet.','bad')}
-const depNote=s=>s.res+', '+(s.left>0?Math.round(s.left)+' left':'empty')+((S.work[idx(s)]||0)?', '+num('worker',S.work[idx(s)]):'');
+const upset=s=>s.shut?'closed by a '.replace('a ',s.shut=='eruption'?'an ':'a ')+s.shut+', probe it':s.dis?s.dis.k+' in '+wait(s.dis.end-S.t):'';
+const depNote=s=>upset(s)||s.res+', '+(s.left>0?Math.round(s.left)+' left':'empty')+((S.work[idx(s)]||0)?', '+num('worker',S.work[idx(s)]):'');
 const perHour=n=>'+'+(+n.toFixed(1));
 // How many workers an order means: a number, or all of them if none is given
 const wanted=(a,all)=>{const m=a.match(/-?\d+(\.\d+)?/);if(m)return Number.isInteger(+m[0])?+m[0]:null;const w=a.split(/\s+/).find(x=>WORDS[x]&&x!='a'&&x!='an');return w?WORDS[w]:all};
@@ -912,7 +942,7 @@ const CMDS={
     const nums=[...a.matchAll(/\d+/g)].map(m=>+m[0]-1).filter(n=>S.sites[n]&&!S.sites[n].known),old=[...a.matchAll(/\d+/g)].map(m=>S.sites[+m[0]-1]).filter(s=>s?.known),named=findSite(a),l=[...new Set(nums.length?nums:named>=0?[named]:[])].filter(i=>!S.sites[i].gone);
     for(const s of old)say('That one is '+s.name+' now.');if(!l.length)return old.length||say(a.trim()?'Nothing to probe there. Use the number on an unknown place, or the name of a known one.':'Probe what? Try: probe '+((idx(unknown()[0])+1)||'dusk'),'bad');
     for(const i of l){const s=S.sites[i];if(S.ore<PROBE)return say('A probe costs '+PROBE+' ore.','bad');
-      if(s.type=='world'&&s.known&&isOurs(s)){say(s.name+' is ours already.');continue}
+      if(s.type=='world'&&s.known&&isOurs(s)&&!s.shut){say(s.name+' is ours already.');continue}
       if(S.fleets.some(f=>f.mode=='probe'&&f.to==i)){say('A probe is already on its way to '+label(s)+'.');continue}
       S.ore-=PROBE;const f=go({p:me,mode:'probe',to:i,ships:{}},home(),s,{probe:1});S.fleets.push(f);say('Probe away to '+label(s)+', there in '+wait(f.end-S.t)+'.')}}},
   send:{hint:'units, ore, gas or technology to a partner',arg:1,run(a){
@@ -949,6 +979,7 @@ const CMDS={
     if(barred('build'))return;
     const i=siteOf(a,'dep');if(i<0)return a.trim()?say(findSite(a)>=0&&!S.sites[findSite(a)].known?'Nobody knows what that is yet. Send a probe first.':'No deposit by that name. Type DEPOSITS for the list.','bad'):CMDS.deposits.run();
     const s=S.sites[i];if(!(s.left>0))return say(s.name+' is empty.','bad');
+    if(s.shut)return say(s.name+' is closed after the '+s.shut+'. Try: probe '+s.name.toLowerCase(),'bad');
     const idle=S.dock.worker||0,room=slots()-(S.work[i]||0),n=wanted(afterPlace(a),idle);
     if(!idle)return say('No idle workers. Build some, or type RECALL to bring some back.','bad');
     if(n===null||n<1)return say('How many? Try: harvest '+s.name.toLowerCase()+' with 2 workers','bad');
@@ -996,7 +1027,7 @@ const CMDS={
     if(!S.e)return say('Nobody to talk to. Open Co-op in Settings to play with someone.','bad');
     const t=(raw||a).trim().slice(0,200);if(!t)return say('Say what?','bad');
     report('{n'+me+'}: '+t.replace(/[{}]/g,''),'good')}},
-  skirmish:{hint:'three-minute battle, alone or in teams',run(){skOpen()}},
+  skirmish:{hint:'three-minute battle, alone or in teams',run(){skMenu()}},
   coop:{hint:'play with partners',run(){coPanel(true)}},
   build:{hint:'units or buildings',arg:1,run(a){if(a=='status')return CMDS['build status'].run();
     const f=parse(a);if(!f||!count(f))return say('Build what? Try: build 4 troopers','bad');
@@ -1008,7 +1039,9 @@ const CMDS={
       if(u.max&&at===undefined&&owned(k)+f[k]>limit(u))return say('Limit is '+num(k,limit(u))+'. You have '+owned(k)+' built or on order.','bad');
       const c=costOf(k,f[k]);ore+=c.ore;gas+=c.gas}
     const no=eats(f)&&hungry(eats(f));if(no)return say(no,'bad');
+    if(S.r4&&f.farm>(S.dock.worker||0))return say(f.farm==1?'A farm needs an idle worker to run it. BUILD 1 WORKER, or RECALL one.':'Each farm needs an idle worker to run it. You have '+(S.dock.worker||0)+'.','bad');
     if(ore>S.ore||gas>S.gas)return say('That costs '+ore+' ore, '+gas+' gas. You can afford it in '+wait(Math.max((ore-S.ore)/inc('ore'),(gas-S.gas)/inc('gas')))+'.','bad');
+    if(S.r4&&f.farm)S.dock.worker-=f.farm;
     const free={},o=S.t.toFixed(4)+Math.random().toString(36).slice(2,5),ps=S.pool?active():null;
     for(const k of ks){const c=costOf(k,f[k]),l=planJobs(k,f[k],free[lineType(k)]??=freeLines(lineType(k)));S.ore-=c.ore;S.gas-=c.gas;
       l.forEach((x,i)=>S.jobs.push({k,n:x.n,end:x.end,l:x.l,o,ore:Math.round(c.ore*x.n/f[k]),gas:Math.round(c.gas*x.n/f[k]),...(at!==undefined?{at}:{}),...(ps?{y:ps[x.l%ps.length]}:{})}));
@@ -1021,9 +1054,9 @@ const CMDS={
     if(S.e&&!S.pool)report('{You} started an upgrade: '+upName(j)+'.','ev');say('Upgrading: '+upName(j)+'. Done in '+wait(x.end-S.t)+'.')}},
   scan:{hint:'see any place at once, needs a scanner',arg:1,run(a){
     if(barred('fight'))return;if(!S.bld.scanner)return say('You have no scanner. Try: build 1 scanner','bad');if(S.scan>S.t)return say('The scanner is recharging for another '+wait(S.scan-S.t)+'.','bad');
-    const i=findSite(a),s=S.sites[i];if(i<0||s.gone)return say('Scan what? Use the number on an unknown place, or the name of a known one.','bad');if(isOurs(s))return say(s.name+' is ours already.');
+    const i=findSite(a),s=S.sites[i];if(i<0||s.gone)return say('Scan what? Use the number on an unknown place, or the name of a known one.','bad');if(isOurs(s)&&!s.shut)return say(s.name+' is ours already.');
     if(S.storms.some(z=>far(z,s)<z.r))return say('An ion storm is in the way.','bad');
-    const was=s.known;S.scan=S.t+SCAN;reveal(s);report((was?'SCAN: ':'DISCOVERY, was Unknown '+(i+1)+': ')+describe(s),'ev')}},
+    S.scan=S.t+SCAN;if(s.shut&&(s.type=='dep'||isOurs(s)))return report('SCAN: '+settle(s),'ev');const was=s.known;reveal(s);report((was?'SCAN: ':'DISCOVERY, was Unknown '+(i+1)+': ')+describe(s),'ev')}},
   station:{hint:'send units to guard a world',arg:1,run(a){
     const x=extras(a),i=findSite(x.a),w=S.sites[i];if(i<0||!w.known||!isOurs(w)||w.gone)return say('Guard which of your worlds? Try: station '+(worlds().find(isMine)?.name.toLowerCase()||'dusk')+' with 5 troopers','bad');
     if(barred('fight'))return;const src=source(x,i);if(!src)return;const f=sending(afterPlace(x.a),src.f,'station '+w.name.toLowerCase());if(!f)return;
@@ -1059,14 +1092,16 @@ const CMDS={
       else for(const i of others())say(nm(i)+(net.up[i]?', online':', offline')+'. Docked: '+as(i,()=>list(army()))+'.')}
     const w=worlds(),n=w.filter(isOurs).length;
     say('Goal: '+WINS[S.win].toLowerCase()+'. '+(S.e?'Your side holds ':'You hold ')+n+' of '+w.length+' worlds. Unexplored: '+unknown().length+'.');
-    say('Food: '+foodUsed()+' of '+foodCap()+(foodUsed()>foodCap()?', so nothing new can be built until that drops':'')+'.',foodUsed()>foodCap()?'bad':'');say('Docked: '+list(army())+'.');{const g=guards();if(g.length)say('On guard: '+g.map(w=>w.name+' '+list(w.g)).join('; ')+'.');const e=worlds().filter(w=>isMine(w)&&!count(w.g));if(e.length)say('Held by militia alone: '+and(e.map(w=>w.name))+'.','bad')}say('Workers: '+(S.dock.worker||0)+' idle'+Object.keys(S.work).filter(i=>S.work[i]).map(i=>', '+S.work[i]+' at '+S.sites[i].name).join('')+'.');say('Buildings: '+[num('barracks',1+(S.bld.barracks||0)),...Object.keys(S.bld).filter(k=>k!='barracks'&&S.bld[k]).map(k=>num(k,S.bld[k]))].join(', ')+'.');{const l=Object.keys(UPS).filter(k=>up(k));if(l.length)say('Upgrades: '+l.map(k=>upName({k,lv:up(k)})).join(', ')+'.')}
+    say('Food: '+foodUsed()+' of '+foodCap()+(foodUsed()>foodCap()?', so nothing new can be built until that drops':'')+'.',foodUsed()>foodCap()?'bad':'');say('Docked: '+list(army())+'.');{const g=guards();if(g.length)say('On guard: '+g.map(w=>w.name+' '+list(w.g)).join('; ')+'.');const e=worlds().filter(w=>isMine(w)&&!count(w.g));if(e.length)say('Held by militia alone: '+and(e.map(w=>w.name))+'.','bad')}say('Workers: '+crewAll()+' in all, '+(S.dock.worker||0)+' idle'+(farmers()?', '+farmers()+' running farms':'')+Object.keys(S.work).filter(i=>S.work[i]).map(i=>', '+S.work[i]+' at '+S.sites[i].name).join('')+'.');say('Buildings: '+[...(S.r4&&!S.bld.barracks?[]:[num('barracks',(S.r4?0:1)+(S.bld.barracks||0))]),...Object.keys(S.bld).filter(k=>k!='barracks'&&S.bld[k]).map(k=>num(k,S.bld[k]))].join(', ').replace(/^$/,'none yet')+'.');{const l=Object.keys(UPS).filter(k=>up(k));if(l.length)say('Upgrades: '+l.map(k=>upName({k,lv:up(k)})).join(', ')+'.')}
     const t=Object.keys(S.tech);if(t.length)say('Lost technology: '+t.map(k=>k+' ('+TECH[k]+')').join('; ')+'.');
     if(S.jobs.length)say('Being built: '+S.jobs.length+(S.jobs.length==1?' order':' orders')+', next done in '+next(S.jobs)+'. More: BUILD STATUS');
     if(S.fleets.length)say('Fleets out: '+S.fleets.length+', next arrival in '+next(S.fleets)+'. More: ATTACK STATUS');
     if(S.raids.length)say('Raids incoming: '+S.raids.length+', first hits in '+next(S.raids)+'. More: ATTACK STATUS','bad');
-    if(danger()||S.holes.length||S.storms.length||S.worms.length)say('Something is going on out there. More: EVENTS',danger()?'bad':'ev')}},
+    {const l=S.sites.filter(s=>!s.gone&&s.shut);if(l.length)say('Closed until you probe them: '+and(l.map(s=>s.name))+'.','bad')}
+    if(danger()||S.sites.some(s=>s.dis&&!s.gone)||S.holes.length||S.storms.length||S.worms.length)say('Something is going on out there. More: EVENTS',danger()||S.sites.some(s=>s.dis)?'bad':'ev')}},
   events:{hint:'stars, storms, wormholes and wrecks',run(){let any=0;const sayIt=(t,c)=>{any=1;say(t,c)};
     S.stars.filter(s=>s.end).forEach(s=>{sayIt(s.name+' collapses in '+wait(s.end-S.t)+'. '+cap(ringText(s).replace(/^: /,'In its ring: ').replace(/^, though n/,'N').replace(/\{h(\d)\}/g,(_,p)=>place(-1-p)))+'.','bad')});
+    S.sites.filter(s=>!s.gone&&(s.dis||s.shut)).forEach(s=>sayIt(s.name+': '+upset(s)+'.','bad'));
     S.meteors.forEach(m=>sayIt('A meteor shower hits in '+wait(m.end-S.t)+'.','bad'));
     S.holes.forEach(h=>sayIt('A black hole is open for another '+wait(h.end-S.t)+'. Flying through it is fatal.','bad'));
     S.storms.forEach(h=>sayIt('An ion storm lasts another '+wait(h.end-S.t)+'.','ev'));S.worms.forEach(h=>sayIt('A wormhole is open for another '+wait(h.end-S.t)+'.','good'));
@@ -1124,7 +1159,7 @@ const CMDS={
     if(!u.foe)say('  Costs '+priceNow(k)+', '+dur(u.h)+(u.food?', eats '+u.food+' food':'')+(u.need?', needs a '+u.need:''))}},
   reports:{hint:'recent reports',run(){S.reports.length?S.reports.filter(r=>!typed(r)&&visible(r)).slice(-8).forEach(show):say('No reports yet.')}},
   cancel:{hint:'drop last build, 75% back',run(){if(barred('build'))return;const last=S.jobs.at(-1);if(!last)return say('Nothing is being built.','bad');const l=S.jobs.filter(j=>j==last||j.o&&j.o==last.o&&j.k==last.k&&j.at===last.at);S.jobs=S.jobs.filter(j=>!l.includes(j)); // one order can sit on several build lines
-    for(const j of l){const u=UNITS[j.k];S.ore+=Math.round((j.ore??j.n*u.ore)*.75);S.gas+=Math.round((j.gas??j.n*u.gas)*.75)}say('Cancelled '+jobName({...last,n:l.reduce((a,j)=>a+j.n,0)})+'.')}},
+    for(const j of l){const u=UNITS[j.k];S.ore+=Math.round((j.ore??j.n*u.ore)*.75);S.gas+=Math.round((j.gas??j.n*u.gas)*.75);if(S.r4&&j.k=='farm')S.dock.worker=(S.dock.worker||0)+j.n}say('Cancelled '+jobName({...last,n:l.reduce((a,j)=>a+j.n,0)})+'.')}},
   speed:{hint:'fast, normal, slow or real',arg:1,run(a){const k=PACES.find(k=>a.includes(k));if(!k)return say('Speed is '+spdName()+': a game hour takes '+secs(SPEEDS[spd()])+'. Options: '+PACES.map(k=>k+' ('+secs(SPEEDS[k])+')').join(', ')+'.');S.speed='real';S.pace=k;S.e?report('{n'+me+'} set the speed to '+k+'.','ev'):say('Speed set to '+k+'.')}},
   sound:{hint:'volume of SFX, keyboard and ambience',arg:1,run(a){
     const m=a.match(/\b(sfx|key\w*|typing|amb\w*)\s+(\d+)/),o=a.match(/\b(on|off)\b/);
@@ -1140,10 +1175,11 @@ const CMDS={
     say('Everything starts Unknown. PROBE 7 finds out what place 7 is: a world, a deposit or a shipwreck. Garrison reports get less reliable as they age.');
     say('Workers haul ore and gas from deposits with HARVEST, and search shipwrecks with SALVAGE. A deposit gets crowded after three workers, so spread out. A wreck is searched faster with more, up to six. A probe\'s clue about a wreck is always right, so read it before sending anyone.');
     say('Units are light, heavy or air, and some units can\'t hit air at all. Probe first, then bring the right mix. Units only defend the place they are at.');
-    say('Everything eats. Your homeworld, FARMS and every world you take feed more units. STATION DUSK WITH 5 TANKS guards a world, SPREAD does it for you, and BUILD 2 TURRETS AT DUSK helps. A world with no guards has only its militia.');
+    say('Everything eats. Your homeworld, FARMS and every world you take feed more units. Each farm needs a worker to run it. STATION DUSK WITH 5 TANKS guards a world, SPREAD does it for you, and BUILD 2 TURRETS AT DUSK helps. A world with no guards has only its militia.');
     say('ATTACK can end with CAREFUL, which pulls out early, or RECKLESS, which hits harder and bleeds more. Add FROM DUSK to send a garrison instead.');
     say('UPGRADE shows what your ore can improve. More barracks, factories and starports build more at once.');
     say('Tap a comet to catch it. It may carry some ore or gas, or light up an unknown place.');
+    say('Disasters strike deposits and worlds you use. RECALL everyone before it hits, then PROBE the place to open it again.');
     say('When a giant star swells, everything in its ring is doomed. RECALL workers, EVACUATE your worlds, and RELOCATE if it threatens your homeworld.');
     if(S.e){say('Co-op: SEND units, ore, gas or technology to a partner (end with TO and a name if there are several), and use SAY to talk.');say('Attacks that would land within '+wait(JOIN_WINDOW)+' of each other wait and strike together.');say('ROLE BUILD or ROLE FIGHT merges you into one empire. ROLE ALLIED splits it evenly again.')}
     say('With the page closed, fast, normal and slow stop after '+AWAY_CAP+' game hours. Real never stops, but dangerous events only begin while someone is playing.')}},
@@ -1171,8 +1207,8 @@ function run(raw){
   Object.hasOwn(CMDS,k)?CMDS[k].run(arg):say('Unknown order "'+c+'". Type HELP.','bad');
   save();paint()}
 function intro(){const d=deps().find(s=>s.known),u=unknown().sort((a,b)=>far(a,S.homes[me])-far(b,S.homes[me]))[0];
-  say('BUILD TYPE BURN  fleet command terminal');verLine();say('You hold one world, 20 troopers and 4 workers at '+d.name+'. Everything else out there is unknown.');
-  say('Goal: '+WINS[S.win].toLowerCase()+'.');say('The first raid comes in about a day. Try: probe '+(idx(u)+1)+', then build 2 workers, then build 10 troopers.');say('')}
+  say('BUILD TYPE BURN  fleet command terminal');verLine();say('You hold one world and have one worker. There is '+d.res+' at '+d.name+'. Everything else out there is unknown.');
+  say('Goal: '+WINS[S.win].toLowerCase()+'.');say('Nobody raids you in the first two days. Try: harvest '+d.name.toLowerCase()+' with 1 worker, then build 1 worker. Probe '+(idx(u)+1)+' when you have ore to spare.');say('')}
 
 // ---- Suggestions: [full text, label, note] ----
 function suggest(v){
@@ -1190,10 +1226,10 @@ function suggest(v){
   if(c=='build')return[...more,...items(c0+' ',rest,[...MINE,...BUILD].sort((a,b)=>!!locked(a)-!!locked(b)),k=>locked(k)?'needs '+locked(k):priceNow(k)+', '+wait(buildTime(k))),
     ...(/^(\d+ )?turrets?( (at?|on?|at .*|on .*)?)?$/.test(rest)?worlds().filter(w=>isMine(w)&&far(w,home())>.01&&w.name.toLowerCase().startsWith(rest.match(/ (?:at|on) (.*)$/)?.[1]??'')&&!rest.endsWith(' '+w.name.toLowerCase())).map(w=>[c0+' '+rest.match(/^(\d+ )?turrets?/)[0]+' at '+w.name.toLowerCase(),'at '+w.name,(w.g.turret||0)+' of '+WTURRETS+' there']):[])];
   if(c=='upgrade')return Object.keys(UPS).filter(k=>UPS[k].name.startsWith(rest)&&UPS[k].name!=rest.trim()).sort((a,b)=>!!upWhy(a)-!!upWhy(b)).map(k=>[c0+' '+UPS[k].name,UPS[k].name,(up(k)?'level '+(up(k)+(k=='home'?1:0))+', ':'')+(upWhy(k)||priceNow(k)+', '+wait(buildTime(k)))]);
-  if(c=='scan')return places([...unknown(),...worlds().filter(w=>w.known&&!isOurs(w))].sort((a,b)=>!!a.known-!!b.known),'',x=>x.known?'seen '+dur(S.t-(x.seenT||0))+' ago':'unexplored');
+  if(c=='scan')return places([...S.sites.filter(x=>x.shut&&!x.gone),...unknown(),...worlds().filter(w=>w.known&&!isOurs(w)&&!w.shut)].sort((a,b)=>!!b.shut-!!a.shut||!!a.known-!!b.known),'',x=>x.shut?'is it safe?':x.known?'seen '+dur(S.t-(x.seenT||0))+' ago':'unexplored');
   if(c=='disband')return items(c0+' ',rest,MINE.filter(k=>S.dock[k]),k=>S.dock[k]+(k=='worker'?' idle':' docked')+', eats '+UNITS[k].food);
   if(c=='spread')return[['','half of what is docked'],['all','everything docked']].filter(x=>x[0]&&x[0].startsWith(rest)&&x[0]!=rest).map(x=>[c0+' '+x[0],x[0],x[1]]).concat(items(c0+' ',rest,ARMY.filter(k=>S.dock[k]),k=>S.dock[k]+' docked'));
-  if(c=='probe')return places([...unknown(),...worlds().filter(w=>w.known&&!isOurs(w))].sort((a,b)=>!!a.known-!!b.known),'',x=>half(x)+(x.known?', seen '+dur(S.t-(x.seenT||0))+' ago':' away'));
+  if(c=='probe')return places([...S.sites.filter(x=>x.shut&&!x.gone),...unknown(),...worlds().filter(w=>w.known&&!isOurs(w)&&!w.shut)].sort((a,b)=>!!b.shut-!!a.shut||!!a.known-!!b.known),'',x=>half(x)+(x.shut?', is it safe?':x.known?', seen '+dur(S.t-(x.seenT||0))+' ago':' away'));
   if(c=='evacuate')return places(worlds().filter(w=>isMine(w)&&inDanger(w)),'',w=>'collapses in '+wait(inDanger(w).end-S.t));
   if(c=='relocate')return places(worlds().filter(w=>isMine(w)&&far(w,home())>.01),'',w=>inDanger(w)?'in danger too':hrs(w)+' away');
   if(c=='send'){const t=rest.match(/^(.*\S)\s+to\s*(.*)$/);if(t)return others().filter(i=>nm(i).toLowerCase().startsWith(t[2])&&nm(i).toLowerCase()!=t[2]).map(i=>[c0+' '+t[1]+' to '+nm(i).toLowerCase(),nm(i),net.up[i]?'online':'offline']);
@@ -1204,7 +1240,7 @@ function suggest(v){
   if(c=='recall')return[...('all'.startsWith(rest)&&rest!='all'?[[c0+' all','all','every worker']]:[]),...places(S.sites.filter((x,i)=>S.work[i]||x.type=='world'&&isMine(x)&&count(troops(x.g))||x.type=='wreck'&&salvageHere(i).length),'',x=>x.type=='wreck'?'salvage crew':x.type=='world'?list(troops(x.g)):num('worker',S.work[idx(x)]))];
   const fm=(c=='attack'||c=='station')&&rest.match(/^(.*\S)\s+from(?:\s+(.*))?$/);if(fm)return[...guards().filter(w=>w.name.toLowerCase().startsWith(fm[2]||'')&&w.name.toLowerCase()!=fm[2]).map(w=>[c0+' '+fm[1]+' from '+w.name.toLowerCase(),'from '+w.name,list(troops(w.g))])];
   const at=findSite(rest),tail=at<0?'':afterPlace(rest).replace(/^\s+(with\s*)?/,''),head=c0+' '+(at<0?'':key(S.sites[at]))+' with ',split=at>=0&&/\s/.test(rest.slice(rest.search(/\w/)));
-  if(c=='harvest'){const idle=S.dock.worker||0;if(at<0||!split||S.sites[at].type!='dep')return places(deps().filter(x=>x.known),' with ',depNote);
+  if(c=='harvest'){const idle=S.dock.worker||0;if(at<0||!split||S.sites[at].type!='dep')return places(deps().filter(x=>x.known&&!x.shut),' with ',depNote);
     const top=Math.min(idle,slots()-(S.work[at]||0));return tail?[]:[...new Set([top,4,2,1])].filter(n=>n>0&&n<=top).map(n=>[head+num('worker',n),num('worker',n),perHour(adds(at,n))+' '+S.sites[at].res+' an hour'])}
   if(c=='salvage'){if(at<0||!split||S.sites[at].type!='wreck')return places(S.sites.filter(x=>x.type=='wreck'&&x.known&&!x.done),' with ',x=>x.trap?TRAPS[x.trap]:'cold and quiet');
     const m=tail.match(/^(.*\band\s+|.*?\bworkers?\s+)?(.*)$/),idle=S.dock.worker||0;if(!tail)return[1,2,4,6].filter(n=>n<=idle).map(n=>[head+num('worker',n),num('worker',n),'search takes '+dur(searchTime({worker:n}))]);
@@ -1269,7 +1305,7 @@ function buildBrief(a){
   L.push(['','Cost: '+ore+' ore, '+gas+' gas.']);
   L.push(['','Ready in '+wait(all-S.t)+(used>1?', on '+used+' build lines':'')+(all-S.t>mine+.02&&ks.length<2?', including the queue ahead of it':'')+'.']);
   const eat=eats(f),cap_=foodCap(),now=foodUsed();if(eat)L.push([now+eat>cap_?'warn':'','Food: '+now+' of '+cap_+' used, this adds '+eat+'.'+(now+eat>cap_?' Too much. Build farms or take more worlds.':'')]);
-  for(const k of ks){if(ks.length==1&&f[k]&&!(at>=0))L.push(['',UNITS[k].info]);if(locked(k))L.push(['warn','Needs a '+locked(k)+' first.'])}
+  for(const k of ks){if(ks.length==1&&f[k]&&!(at>=0))L.push(['',UNITS[k].info]);if(locked(k))L.push(['warn','Needs a '+locked(k)+' first.']);if(S.r4&&k=='farm')L.push([f.farm>(S.dock.worker||0)?'warn':'','Takes '+num('worker',f.farm)+' to run. Idle: '+(S.dock.worker||0)+'.'])}
   if(ks.length==1&&ks[0]!='farm'&&PRICEY.includes(ks[0])&&owned(ks[0]))L.push(['','Each one costs more than the last.']);
   if(ore>S.ore||gas>S.gas)L.push(['warn','Not enough yet. You can afford it in '+wait(Math.max((ore-S.ore)/inc('ore'),(gas-S.gas)/inc('gas')))+'.']);
   return L}
@@ -1283,10 +1319,11 @@ function holdOdds(r,d){let n=0;for(let i=0;i<20;i++)n+=!fight(r.ships,d,FACTIONS
 function spreadBrief(){const l=worlds().filter(w=>isMine(w)&&!inDanger(w)&&far(w,home())>.01),h=halfArmy();return l.length?[['hd','Spread over '+l.length+(l.length==1?' world':' worlds')],['','Evens out how strong each one is. Press Enter now to send half of what is docked: '+list(h)+'.'],...l.filter(w=>!count(w.g)&&!S.fleets.some(f=>f.mode=='station'&&f.to==idx(w))).slice(0,6).map(w=>['warn',w.name+' has only its militia.'])]:[]}
 function scanBrief(a){const i=findSite(a),s=S.sites[i];if(i<0||s.gone||!S.bld.scanner)return[];return[['hd','Scan '+label(s)],S.scan>S.t?['warn','Recharging for another '+wait(S.scan-S.t)+'.']:['','Shows it at once. Then the scanner recharges for '+wait(SCAN)+'.']]}
 function probeBrief(a){const i=findSite(a),s=S.sites[i];if(i<0||s.gone)return[];const L=[['hd','Probe '+label(s)]];tripLines(L,s,{probe:1});L.push(['','Costs '+PROBE+' ore.']);if(S.ore<PROBE)L.push(['warn','Not enough ore yet.']);
+  if(s.shut)L.push(['','Finds out if it is safe again, and what the '+s.shut+' did to it.']);
   if(s.known&&s.type=='world'&&!isOurs(s))L.push(['','Last report: '+garrison(s)+(s.seen?', seen '+dur(S.t-s.seenT)+' ago':'')+'.']);if((s.hostile||s.known&&s.owner!='Independent'&&s.type=='world')&&!has('cloaking'))L.push(['warn','It might be shot down there.']);
   if(S.storms.some(z=>far(z,s)<z.r))L.push(['warn','It is inside an ion storm, so the probe would see nothing.']);return L}
 function harvestBrief(a){const i=siteOf(a,'dep');if(i<0)return[];const d=S.sites[i],at=S.work[i]||0,idle=S.dock.worker||0,L=[['hd',d.name+', '+d.res+' deposit']];
-  if(!(d.left>0))return[...L,['warn','Empty.']];
+  if(!(d.left>0))return[...L,['warn','Empty.']];if(d.shut)return[...L,['warn','Closed after the '+d.shut+'. PROBE it to see if it is safe.']];if(d.dis)L.push(['warn','A disaster is coming: '+upset(d)+'. Workers there will die.']);
   const n=Math.max(0,Math.min(wanted(afterPlace(a),idle)||0,slots()-at,idle)),c=flow(i)+adds(i,n);
   L.push(['','Round trip: '+wait(trip(d)*2)+'. The first '+(slots()/SLOTS*3)+' workers bring home '+perHour(yields(i,1))+' an hour each, and after that each one brings less.'],['','You have '+num('worker',at)+' there, room for '+Math.max(0,slots()-at)+' more. Idle: '+idle+'.']);
   if(n)L.splice(1,0,['odds','Adds '+perHour(adds(i,n))+' '+d.res+' an hour with '+num('worker',n)+(n>1?', the last one '+perHour(adds(i,1,at+n-1)):'')+'.']);else L.push(['warn',idle?'No room left there.':'No idle workers. Build some, or recall others.']);
@@ -1315,7 +1352,7 @@ function amount(){if(SK)return null;const v=$('cmd').value,first=v.trim().toLowe
   if(verb=='send'&&(m=l.match(/^(.*\s)(\d+)\s+(ore|gas)$/)))return{pre:t.slice(0,m[1].length),n:+m[2],by:10,max:Math.floor(S[m[3]]),name:()=>m[3],to};
   if(/\bwith$/.test(l)){if(at?.type!='dep'&&at?.type!='wreck')return null;k='worker';pre=t+' ';n=0}
   else{const x=NAMES.find(([w])=>l.endsWith(' '+w));if(!x)return null;k=x[1];pre=t.slice(0,-x[0].length);const d=pre.match(/(\d+)\s+$/);n=d?+d[1]:1;if(d)pre=pre.slice(0,-d[0].length)}
-  const max=verb=='build'?UNITS[k].max?Math.max(1,/\s(at|on)\s/.test(to+' ')?WTURRETS:limit(UNITS[k])-owned(k)):Math.max(1,Math.min(9999,Math.floor((foodCap()-foodUsed())/(UNITS[k].food||1)))):verb=='harvest'?Math.min(S.dock.worker||0,slots()-(S.work[i]||0)):verb=='recall'?(at?.type=='world'?Math.floor(at.g[k]||0):S.work[i]||0):Math.floor((ex&&ex.from!=null&&!ex.bad?S.sites[ex.from].g:S.dock)[k]||0);
+  const max=verb=='build'?UNITS[k].max?Math.max(1,/\s(at|on)\s/.test(to+' ')?WTURRETS:S.r4&&k=='farm'?Math.min(S.dock.worker||0,limit(UNITS[k])-owned(k)):limit(UNITS[k])-owned(k)):Math.max(1,Math.min(9999,Math.floor((foodCap()-foodUsed())/(UNITS[k].food||1)))):verb=='harvest'?Math.min(S.dock.worker||0,slots()-(S.work[i]||0)):verb=='recall'?(at?.type=='world'?Math.floor(at.g[k]||0):S.work[i]||0):Math.floor((ex&&ex.from!=null&&!ex.bad?S.sites[ex.from].g:S.dock)[k]||0);
   return{pre,n,by:1,max,name:n=>n==1?UNITS[k].name:pl(k),to}}
 function steps(){const a=amount(),b=$('step');b.hidden=!a;if(!a)return;
   STEPS.forEach((d,j)=>{const e=b.children[j];if(!d){e.firstChild.textContent=a.n;e.lastChild.textContent=a.name(a.n);return}
@@ -1336,16 +1373,18 @@ function submit(){if($('cmd').value.trim())disk(4);run($('cmd').value);$('cmd').
 // Buttons start with a capital. With typing hints on, that letter is underlined: it is the one to type first
 const hot1=t=>'<u class="h">'+t[0].toUpperCase()+'</u>'+t.slice(1);
 let sideHtml='';
+// Every worker you have: idle, hauling, searching wrecks and running farms
+const crewAll=()=>(S.dock.worker||0)+Object.values(S.work).reduce((a,b)=>a+b,0)+farmers()+S.fleets.reduce((a,f)=>a+(f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who)?f.ships.worker||0:0),0);
 function side(){
   const b=(a,v,t,n,no)=>`<button type="button" data-a="${a}" data-v="${v}"${no?' class="no"':''}>${hot1(t)}<small>${n}</small></button>`;
-  const item=k=>{const u=UNITS[k],l=locked(k),n=u.b?S.bld[k]||0:S.dock[k]||0,full=u.max&&n>=limit(u);return b('item',k,cap(u.name)+(n?' x'+n+(u.civ?' idle':''):''),l?'needs '+l:full?(u.max==1?'built':'at limit'):priceNow(k)+(u.food>1?', '+u.food+' food':''),l||full)};
+  const item=k=>{const u=UNITS[k],l=locked(k),n=u.b?S.bld[k]||0:u.civ?crewAll():S.dock[k]||0,full=u.max&&n>=limit(u);return b('item',k,cap(u.name)+(n?' x'+n:''),l?'needs '+l:full?(u.max==1?'built':'at limit'):priceNow(k)+(u.food>1?', '+u.food+' food':'')+(k=='farm'&&S.r4?', 1 worker':'')+(u.civ?', '+(S.dock[k]||0)+' idle':''),l||full)};
   const upg=k=>{const w=upWhy(k);return b('up',k,UPS[k].name+(up(k)?' '+(up(k)+(k=='home'?1:0)):''),w||priceNow(k),w)};
   const near=(a,b)=>far(a,home())-far(b,home()),sec=(t,l)=>l.length?'<h2>'+t+'</h2><div class="its">'+l.join('')+'</div>':'',known=S.sites.filter(s=>s.known&&!s.gone).sort(near),un=unknown().sort(near);
   const h=GROUPS.map(([g,l])=>{const o=l.filter(k=>orders().includes(k));return o.length?'<h2>'+g+'</h2><div class="ord">'+o.map(k=>`<button type="button" data-a="cmd" data-v="${k}">${hot1(k)}</button>`).join('')+'</div>':''}).join('')
     +sec('Units',MINE.map(item))+sec('Buildings',BUILD.map(item))+sec('Upgrades',Object.keys(UPS).map(upg))
     +sec('Deposits',known.filter(s=>s.type=='dep').map(s=>b('dep',idx(s),s.name,depNote(s),!(s.left>0))))
     +sec('Wrecks',known.filter(s=>s.type=='wreck'&&!s.done).map(s=>b('wreck',idx(s),s.name,s.trap?TRAPS[s.trap]:'cold and quiet')))
-    +sec('Worlds',known.filter(s=>s.type=='world').map(s=>b('world',idx(s),s.name,(isOurs(s)?holder(s).replace('You','yours'):holder(s))+(s.base?' home base':'')+', '+(isOurs(s)?(count(s.g)?count(s.g)+' on guard':'militia only'):dur(far(s,home()))))))
+    +sec('Worlds',known.filter(s=>s.type=='world').map(s=>b('world',idx(s),s.name,(isOurs(s)?holder(s).replace('You','yours'):holder(s))+(s.base?' home base':'')+', '+(isOurs(s)&&upset(s)?upset(s):isOurs(s)?(count(s.g)?count(s.g)+' on guard':'militia only'):dur(far(s,home()))))))
     +(un.length?'<h2>Unknown</h2><div class="ord unk">'+un.map(s=>`<button type="button" data-a="unk" data-v="${idx(s)}"${s.hostile?' class="no"':''} aria-label="${label(s)}">${idx(s)+1}</button>`).join('')+'</div>':'');
   if(h!=sideHtml){const t=$('side').scrollTop;$('side').innerHTML=sideHtml=h;$('side').scrollTop=t}}
 function pick(a,v){
@@ -1364,6 +1403,7 @@ function pick(a,v){
   if(verb=='info')return setCmd('info '+k);
   if(!s.known&&verb=='scan')return setCmd('scan '+k);
   if(!s.known)return setCmd(verb=='attack'?'attack '+k+' with ':verb=='probe'&&/\d$/.test(l)&&!l.split(/\s+/).includes(String(k))?c+' '+k:'probe '+k);
+  if(s.shut&&(s.type=='dep'||isOurs(s)))return setCmd((verb=='scan'?'scan ':'probe ')+k);if(s.dis&&(s.type=='dep'?S.work[v]>0:isMine(s)&&count(troops(s.g))))return setCmd('recall '+k);
   if(s.type=='dep')return setCmd(verb=='recall'?'recall '+k:'harvest '+k+' with ');
   if(s.type=='wreck')return setCmd(verb=='recall'?'recall '+k:s.done?'info '+k:'salvage '+k+' with ');
   if(isOurs(s))return setCmd(verb=='relocate'?'relocate '+k:isMine(s)&&inDanger(s)?'evacuate '+k:verb=='recall'?'recall '+k:verb=='build'&&/ turrets?\b/.test(l)?l.replace(/\s+(at|on)\b.*$/,'')+' at '+k:/\sfrom\s*$/.test(c)?c.trimEnd()+' '+k:'station '+k+' with ');
@@ -1570,7 +1610,7 @@ let labKey='';
 function labels(){const L=$('labels');if(SK){labKey='';return skLabels()}
   jumps();const h0=$('map').clientHeight||1;V.pad=$('mapv').offsetHeight;V.s=Math.max(.56,Math.min(.84,(h0-V.pad-34)/h0-.05));
   const m=$('map'),small=m.clientWidth*m.clientHeight*V.k*V.k/S.sites.length<10500,l=[]; // short labels when it gets crowded
-  S.sites.forEach((s,i)=>{if(!s.gone&&!(s.done&&s.type=='wreck'))l.push([i,s.known?s.name:small?'?'+(i+1):(s.hostile?'Hostile ':'Unknown ')+(i+1),!s.known?(s.hostile?'#e88':'#8b8b99'):s.type=='world'?wcol(s):s.type=='dep'?(s.left>0?COL[s.res]:'#888'):'#9fd8c8',s,s.known&&s.type=='world'?(s.base?'big':''):'dep'])});
+  S.sites.forEach((s,i)=>{if(!s.gone&&!(s.done&&s.type=='wreck'))l.push([i,s.known?s.name+(s.dis||s.shut?' !':''):small?'?'+(i+1):(s.hostile?'Hostile ':'Unknown ')+(i+1),!s.known?(s.hostile?'#e88':'#8b8b99'):s.dis||s.shut?'#ffb347':s.type=='world'?wcol(s):s.type=='dep'?(s.left>0?COL[s.res]:'#888'):'#9fd8c8',s,s.known&&s.type=='world'?(s.base?'big':''):'dep'])});
   active().forEach(p=>l.push([-1-p,p==me?'Home':nm(p),pcol(p),S.homes[p],'big']));S.stars.forEach((s,i)=>l.push(['s'+i,s.name,s.end?'#ff7a60':'#ffeeb0',s,'dep']));
   L.classList.toggle('near',closeUp());
   const key=JSON.stringify(l.map(x=>[x[0],x[1],x[2],x[4]]));
@@ -1592,6 +1632,7 @@ function draw(){
   for(const m of S.meteors){ring(m,m.r,'#ff9b4a',5,t*.4);const[x,y]=pos(m),[a,b]=span(m.r);for(let i=0;i<9;i++){const q=(t*.5+i*.37)%1,ox=((i*47)%20/10-1)*a*.8,oy=((i*31)%20/10-1)*b*.6;cx.fillStyle=q>.6?'#a05a30':'#ffcf90';for(let k=0;k<4;k++)cx.fillRect(Math.round(x+ox+(1-q)*14+k),Math.round(y+oy-(1-q)*14-k),1,1)}}
   for(const h of S.holes)hole(h,t);
   for(const w of S.worms){const a=pos(w.a),b=pos(w.b);cx.fillStyle='#4a6a9a';for(let i=0;i<40;i++){const q=((i+t*2)%40)/40;cx.fillRect(Math.round(a[0]+(b[0]-a[0])*q),Math.round(a[1]+(b[1]-a[1])*q+Math.sin(q*9+t)*2),1,1)}gate(w.a,t,1);gate(w.b,t,-1)}
+  for(const s of S.sites)if((s.dis||s.shut)&&!s.gone&&s.known&&seen(pos(s),60)){if(s.dis)ring(s,.3+.12*((t*.6)%1),'#ff9b4a',4,0);else ring(s,.36,'#8a6a4a',6,0)} // about to be hit, and closed
   for(const s of S.stars)if(seen(pos(s),200))giant(s,t,now);
   // workers going back and forth, carrying something on the way home. At slow and real speed they would seem to stand still, so there the pace is for show
   for(const e of empires())as(e,()=>{for(const i in S.work){const s=S.sites[i],n=Math.min(6,S.work[i]||0);if(!n||!(s.left>0)||s.gone)continue;const from=S.pool?seat:[e],turn=SPEEDS[spd()]>=300?t/(40+trip(s)*20):calm?0:now/(2*trip(s)),b=pos(s); // a full round trip, on the game clock
@@ -1710,6 +1751,21 @@ const skName=k=>SKU[k].n>1?SKU[k].n+' '+pl(k):UNITS[k].name;
 const skLanes=()=>SK?.g?.lanes||2, laneName=l=>skLanes()<3?LANES[l]:'lane '+(l+1);
 const mySide=()=>SK.g?.pw[SK.me].s||0;
 let skBack=false; // did we come here from the main menu?
+let popKind=''; // which pop-up #ng shows: '', 'who' (a name form) or 'room'
+const skLevel=()=>LEVELS[LOOK.skl]?LOOK.skl:'normal';
+// Everything about a skirmish is settled here first, so the battle is ready to go when the game screen opens
+function skMenu(why=''){mixer(false);coPanel(false);gmPanel(false);popKind='';$('ngw').hidden=false;const l=sn.last(),web=!!net.url();
+  $('ng').innerHTML='<p class="hd">Skirmish</p><p class="t">Three minutes. Break their base, or have more turrets standing at the end.</p><p>Play alone, computer is on</p><div class="seg">'+Object.keys(LEVELS).map(k=>`<button type="button" data-lv="${k}" aria-pressed="${k==skLevel()}">${cap(k)}</button>`).join('')+'</div><button type="button" class="go" data-g="skplay">Start the battle</button>'
+    +(l?`<button type="button" data-g="skre">Go back to your battle<small>${l.code}</small></button>`:'')
+    +`<button type="button" data-g="skteam"${web?'':' disabled'}>Team battle<small>${web?'With friends: up to 3 v 3, or 5 against computers':'Only on the website version of the game'}</small></button><p class="t" id="skm"></p><button type="button" data-g="${HOME?'no':'back'}">Back</button>`;skNote2(why)}
+const skNote2=t=>{const m=$('skm');if(m)m.textContent=t||''};
+// Say something in the log, and in the pop-up if the log can't be seen
+const tell=(t,c='bad')=>{say(t,c);if(HOME)skNote2(t)};
+function skPlay(){newGame(false);skOpen(true);skStart(skLevel());say('Break their base, or have more turrets standing when time runs out. Units cost energy, which refills by itself. Tap a unit and a lane, or type things like TANK TOP.')}
+// The waiting room of a team battle, inside the main menu
+function roomPop(){if(popKind=='who'&&!$('ngw').hidden)return;const y=$('ng').scrollTop,m=popKind=='room'?$('skm')?.textContent:'';popKind='room';mixer(false);$('ngw').hidden=false;$('ng').innerHTML='<div class="rm"></div><div class="bar"><p class="t" id="skm"></p><button type="button" data-g="skquit">Leave the room</button></div>';skRoom($('ng').firstChild);skNote2(m);$('ng').scrollTop=y}
+// From the main menu straight into a battle
+function skShow(){if(!HOME)return;newGame(false);$('ng').innerHTML='';skBack=true;document.body.classList.add('sk');$('cmd').value='';goHome(false)}
 function skOpen(quiet){if(SK)return skLeave();skBack=HOME;goHome(false);
   save();mixer(false);coPanel(false);newGame(false);SK={phase:'menu',lane:0,me:0};Q=[];cur=null;$('out').textContent='';$('cmd').value='';closePop();
   if(!quiet){say('SKIRMISH  a three-minute battle, alone or in teams.','good');
@@ -1718,36 +1774,39 @@ function skOpen(quiet){if(SK)return skLeave();skBack=HOME;goHome(false);
     say((net.on?'Your co-op game keeps running.':spd()=='real'?'Your long game keeps running in real time.':'Your long game is paused.')+' Pick a level to play alone, or start a team battle.')}
   document.body.classList.add('sk');$('cmd').placeholder='tank top';skSide();size();paint()}
 function skLeave(){sn.leave();SK=null;if(!net.on&&spd()!='real')S.real=Date.now();document.body.classList.remove('sk');homeView();$('cmd').placeholder='type an order';$('cmd').value='';closePop();
-  Q=[];cur=null;$('out').textContent='';say('Back to the long game.');tick(AWAY_CAP);CMDS.status.run();sideHtml='';size();paint();if(skBack){skBack=false;goHome(true)}}
+  Q=[];cur=null;$('out').textContent='';say(HOME||skBack?'Back from the skirmish.':'Back to the long game.');tick(AWAY_CAP);CMDS.status.run();sideHtml='';size();paint();if(skBack){skBack=false;goHome(true)}}
 const goalPicks=p=>`<label class="full" for="${p}win">Goal</label><select class="full" id="${p}win">${Object.entries(WINS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select><label for="${p}speed">Speed</label><select id="${p}speed">${PACES.map(k=>`<option value="${k}"${k==nextSpeed()?' selected':''}>${cap(k)}: ${k=='real'?'real time':secs(SPEEDS[k])+' an hour'}</option>`).join('')}</select><label for="${p}trap">Trapped wrecks</label><select id="${p}trap">${[0,10,20,30,50].map(n=>`<option value="${n}"${n==10?' selected':''}>${n?n+'%':'None'}</option>`).join('')}</select>`;
 const picked=p=>({win:$(p+'win').value,traps:+$(p+'trap').value,speed:$(p+'speed').value});
-function newGame(open){$('ngw').hidden=!open;if(!open)return;mixer(false);coPanel(false);gmPanel(false);const first=!net.on&&!net.saved&&untouched()&&soloIds().length<2;
+function newGame(open){popKind='';$('ngw').hidden=!open;if(!open)return;mixer(false);coPanel(false);gmPanel(false);const first=!net.on&&!net.saved&&untouched()&&soloIds().length<2;
   $('ng').innerHTML='<p>'+(first?'What do you want to play?':'New game')+'</p>'
-    +`<button type="button" data-g="long">Long game<small>${first?'Explore, build up and take worlds, over hours or days':'On your own, on a new map. The game you are in stays under Games'}</small></button>`
+    +`<button type="button" data-g="long">Long game<small>${first?'Explore, build up and take worlds, over hours or days':'On your own, on a new map. The game you are in stays under My games'}</small></button>`
     +'<button type="button" data-g="sk">Skirmish<small>A three-minute battle, alone or in teams</small></button>'
     +'<button type="button" data-g="co">Co-op<small>Up to six players on one long game</small></button>'
     +(net.on?'<button type="button" data-g="redo">Restart this co-op game<small>Wipes it for everyone in it, on a new map</small></button>':'')
     +(first?'':'<button type="button" data-g="no">Keep playing</button>')}
-function ngClick(e){const b=e.target.closest('button'),g=b?.dataset.g;if(!g)return;
+function ngClick(e){const b=e.target.closest('button'),g=b?.dataset.g;if(b?.dataset.lv){LOOK.skl=b.dataset.lv;saveLook();for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x==b);return}if(b?.dataset.a)return skPick(b.dataset.a,b.dataset.v);if(!g)return;
   if(g=='nsave'||g=='out')return whoClick(g,b);
+  if(g=='sk')return skMenu();if(g=='skplay')return skPlay();if(g=='skteam')return skForm();if(g=='skback')return skMenu();if(g=='skquit'){skLeave();return skMenu()}
+  if(g=='skre'){skNote2('Connecting...');b.disabled=true;return sn.rejoin()}
   if(g=='skhost'||g=='skin')return skEnter(g,b);
   if(g=='long'||g=='redo'){$('ngw').hidden=false;$('ng').innerHTML='<p>'+(g=='redo'?'Restart this co-op game':'Long game')+'</p>'+goalPicks('ng')+`<p class="t">Trapped wrecks is how many shipwrecks hide a nasty surprise. A probe always gives a true hint.</p><button type="button" class="go" data-g="${g=='redo'?'wipe':'go'}">${g=='redo'?'Wipe it and start over':'Start'}</button><button type="button" data-g="back">Back</button>`;return}
   if(g=='back')return newGame(!HOME);
   if(g=='go'||g=='wipe'){const o=picked('ng');newGame(false);goHome(false);return g=='go'?newSolo(o):run('new yes '+o.win+' traps '+o.traps+' '+o.speed)}
-  newGame(false);if(g=='sk')skOpen();if(g=='co')coPanel(true,true)}
+  newGame(false);if(HOME&&sn.on)return skSide();if(g=='co')coPanel(true,true)}
 function skBegin(o){SK={phase:'play',lane:0,me:0,acc:0,last:performance.now(),seen:new Set(),snaps:[],evs:new Map(),...o};SK.lane=SK.g.n>1?SK.g.pw[SK.me].home:0;
   $('cmd').placeholder=SK.g.lanes>2?'tank '+(SK.lane+1):'tank top';Q=[];cur=null;$('out').textContent=''}
 function skStart(level){skBegin({level,g:skNew([{s:0},{s:1,ai:level,gain:LEVELS[level].gain}],Date.now())});say('Fight! The computer is on '+level+'.','good');skSide();paint()}
 const skBtn=(a,v,t,n='',o='')=>`<button type="button" data-a="${a}" data-v="${v}"${o}>${t}<small>${n}</small></button>`;
-function skSide(){sideHtml='';const s=$('side'),energy='<h2 id="ske"><span id="skn"></span><i id="skf"></i></h2><p id="skq"></p>';
+function skSide(){sideHtml='';if(HOME){if(SK?.phase=='room'&&sn.on)return roomPop();const why=$('skm')?.textContent;if(SK)skLeave();return skMenu(why)}
+  const s=$('side'),energy='<h2 id="ske"><span id="skn"></span><i id="skf"></i></h2><p id="skq"></p>';
   if(SK.phase=='play')s.innerHTML=energy+(skLanes()<3
     ?'<div class="skg">'+SKN.map(k=>`<div class="skr" data-k="${k}"><span>${hot1(UNITS[k].name)} <b>${SKU[k].cost}</b><small>${SKU[k].tip}</small></span>${LANES.map((l,i)=>`<button type="button" data-a="sk" data-v="${k} ${i}" aria-label="${UNITS[k].name} ${l}">${i?hot1('Bot')+'<i>tom</i>':hot1('Top')}</button>`).join('')}</div>`).join('')+'</div>'
     :'<div class="skl" role="group" aria-label="Lane">'+Array.from({length:skLanes()},(_,l)=>`<button type="button" data-a="skln" data-v="${l}" aria-label="Lane ${l+1}" aria-pressed="${l==SK.lane}">${l+1}</button>`).join('')+'</div><div class="its sku">'
       +SKN.map(k=>`<button type="button" class="skr" data-k="${k}" data-a="sk" data-v="${k}">${hot1(UNITS[k].name)} <b>${SKU[k].cost}</b><small>${SKU[k].tip}</small></button>`).join('')+'</div>');
   else if(SK.phase=='room')skRoom(s);
-  else if(sn.on)s.innerHTML='<h2>Again?</h2><div class="its">'+skBtn('skagain','','Back to the room','same people, new battle')+skBtn('skx','','Leave','to the long game')+'</div>';
+  else if(sn.on)s.innerHTML='<h2>Again?</h2><div class="its">'+skBtn('skagain','','Back to the room','same people, new battle')+skBtn('skx','','Leave',skBack?'to the main menu':'to the long game')+'</div>';
   else s.innerHTML='<h2>'+(SK.phase=='done'?'Again?':'Alone')+'</h2><div class="its">'+Object.keys(LEVELS).map(l=>skBtn('skl',l,cap(l),{easy:'slow and careless',normal:'a fair fight',hard:'quick, with extra energy'}[l])).join('')+'</div><h2>With other people</h2><div class="its">'
-    +(sn.last()?skBtn('skre','','Go back to your battle',sn.last().code):'')+skBtn('skt','','Team battle','up to 3 v 3, or 5 against computers')+skBtn('skx','','Back','to the long game')+'</div>';
+    +(sn.last()?skBtn('skre','','Go back to your battle',sn.last().code):'')+skBtn('skt','','Team battle','up to 3 v 3, or 5 against computers')+skBtn('skx','','Back',skBack?'to the main menu':'to the long game')+'</div>';
   s.scrollTop=0;labels()}
 function skRoom(s){const r=sn.room,host=sn.host()==sn.seat,list=r.vs=='pvp'?[0,1]:[0],o=(a,v,t,on)=>`<button type="button" data-a="${a}" data-v="${v}" aria-pressed="${on}"${host?'':' disabled'}>${t}</button>`;
   s.innerHTML=`<h2>Team battle ${sn.code}</h2><div class="its">${skBtn('sklink','','Copy invite link','send it to your friends')}${host?skBtn('skgo','','Start the battle',skCount(r),' class="go"'):''}</div>`+(host?'':'<p class="skp">The host picks the battle and starts it.</p>')
@@ -1864,14 +1923,14 @@ const SIZES={cpu:[2,3,4,5],pvp:[1,2,3]};
 function skFit(r){r.n=Math.max(SIZES[r.vs][0],Math.min(SIZES[r.vs].at(-1),r.n));const l=r.pl.filter(Boolean);
   if(r.vs=='cpu'){for(const p of l)p.s=0;r.n=Math.max(r.n,l.length)}
   else{r.n=Math.max(r.n,Math.ceil(l.length/2));for(const s of[0,1]){const t=l.filter(p=>p.s==s);for(const p of t.slice(3))p.s=1-s;r.n=Math.max(r.n,Math.min(3,t.length))}}}
-function skForm(t){if(!net.url())return say('Team battles need the online database, so they only work on the GitHub Pages version of the game.','bad');
-  $('ngw').hidden=false;$('ng').innerHTML='<p>Team battle</p><label for="skn1">Your name</label><input type="search" class="tx" id="skn1" maxlength="14" autocomplete="off"><button type="button" class="go" data-g="skhost">Start a new room</button><label for="skc1">Code</label><input type="search" class="tx" id="skc1" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" data-g="skin">Join with a code</button><p class="t" id="skm"></p><button type="button" data-g="no">Cancel</button>';
+function skForm(t){popKind='';if(!net.url())return tell('Team battles need the online database, so they only work on the GitHub Pages version of the game.','bad');
+  $('ngw').hidden=false;$('ng').innerHTML='<p>Team battle</p><label for="skn1">Your name</label><input type="search" class="tx" id="skn1" maxlength="14" autocomplete="off"><button type="button" class="go" data-g="skhost">Start a new room</button><label for="skc1">Code</label><input type="search" class="tx" id="skc1" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false"><button type="button" data-g="skin">Join with a code</button><p class="t" id="skm"></p><button type="button" data-g="skback">Back</button>';
   $('skn1').value=LOOK.name||'';if(t)$('skc1').value=t;skNote(t?'You were invited to a team battle. Check your name, then press Join.':'')}
 function skNote(t){const m=$('skm');if(m)m.textContent=t;else if(t)say(t,'bad')}
 async function skEnter(g,b){const name=cleanName($('skn1').value),code=$('skc1').value.trim().toUpperCase();
   if(!name)return skNote('Type your name first.');if(g=='skin'&&!CODE.test(code))return skNote('The code is 8 letters and numbers.');
   LOOK.name=name;saveLook();skNote('Connecting...');b.disabled=true;
-  try{await(g=='skhost'?sn.create(name):sn.join(code,name));newGame(false);history.replaceState(null,'',location.pathname)}catch(e){console.warn(e);b.disabled=false;skNote(e?.message||'Could not connect.')}}
+  try{await(g=='skhost'?sn.create(name):sn.join(code,name));if(!HOME)newGame(false);history.replaceState(null,'',location.pathname)}catch(e){console.warn(e);b.disabled=false;skNote(e?.message||'Could not connect.')}}
 const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
   ref(code,p){return net.fb.ref(net.fb.db,'games/'+code+'/'+p)},
   // every seat keeps its orders under a code worked out from the room's, so nobody waits for anybody
@@ -1885,7 +1944,7 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
       r.pl[this.seat].name=n;for(const p of r.roster)if(p.seat==this.seat)p.name=n})}catch(e){why=e.message}if(!why){this.name=LOOK.name=n;saveLook();this.keep(true)}return why},
   async kick(i){if(this.host()!=this.seat)return say('Only the host can remove players.','bad');const x=SK?.phase=='play'?this.room.roster.findIndex(p=>p.seat==i):-1;
     try{await this.tx(r=>{if(!r.pl[i])return false;r.ban=[...(r.ban||[]).slice(-9),r.pl[i].id];r.pl[i]=null});if(x>=0&&!SK.g.pw[x].ai)this.send(['a',x])}catch(e){say('That did not go through: '+e.message,'bad')}},
-  set(fn){if(this.host()!=this.seat)return;return this.tx(r=>{if(r.phase!='lobby')return false;fn(r);skFit(r)}).catch(e=>say('That did not go through: '+e.message,'bad'))},
+  set(fn){if(this.host()!=this.seat)return;return this.tx(r=>{if(r.phase!='lobby')return false;fn(r);skFit(r)}).catch(e=>tell('That did not go through: '+e.message))},
   async create(name){await net.lib();this.id=crypto.randomUUID();this.name=name;this.seat=0;this.code=Array.from(crypto.getRandomValues(new Uint8Array(8)),b=>LETTERS[b%32]).join('');
     await net.fb.set(this.ref(this.code,'s'),JSON.stringify({k:'sk',v:1,vs:'cpu',n:2,level:'normal',phase:'lobby',round:0,at:0,seed:0,roster:[],pl:[{id:this.id,name,s:0},null,null,null,null,null]}));await this.open()},
   async join(code,name,id){await net.lib();if(this.on)this.leave();this.code=code;this.name=name;this.id=id||crypto.randomUUID();let why='That room was not found. Check the code.';
@@ -1897,20 +1956,20 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
         i=r.pl.findIndex(p=>!p);const a=r.pl.filter(p=>p&&!p.s).length;r.pl[i]={id:this.id,name,s:r.vs=='pvp'&&n-a<a?1:0};skFit(r)}
       this.seat=i});
     if(!ok){this.code=null;throw Error(why)}await this.open()},
-  async rejoin(){const c=this.last();if(!c)return skSide();try{await this.join(c.code,c.name,c.id)}catch(e){this.keep(false);say(e.message,'bad');if(SK)skSide()}},
-  async open(){const f=net.fb;this.on=true;this.room=null;this.up={};this.gone={};if(!SK)skOpen(true);this.hello();this.keep(true);
+  async rejoin(){const c=this.last();if(!c)return HOME?skMenu():skSide();try{await this.join(c.code,c.name,c.id)}catch(e){this.keep(false);tell(e.message);if(SK)skSide()}},
+  async open(){const f=net.fb;this.on=true;this.room=null;this.up={};this.gone={};if(!SK){if(HOME)SK={phase:'menu',lane:0,me:0};else skOpen(true)}this.hello();this.keep(true);
     this.stop.push(f.onValue(this.ref(this.code,'on'),s=>{const v=s.val()||{};if(this.room&&SK?.phase!='play')for(const i in this.room.pl)if(this.room.pl[i]&&i!=this.seat&&!!v[i]!=!!this.up[i])say(this.room.pl[i].name+(v[i]?' is here.':' went offline.'),'ev');this.up={...v};this.seenOn=true;if(SK?.phase=='room')skSide()},()=>{}));
     await new Promise((ok,no)=>this.stop.push(f.onValue(this.ref(this.code,'s'),s=>{this.receive(s.val());ok()},no)));
     clearInterval(this.timer);this.timer=setInterval(()=>this.watch(),1000)},
   hello(){if(!this.on)return;const m=this.ref(this.code,'on/'+this.seat);net.fb.onDisconnect(m).remove().catch(()=>{});net.fb.set(m,true).catch(()=>{})},
-  receive(raw){if(!this.on)return;if(raw===null){say('That room is closed.','bad');this.drop();SK={phase:'menu',lane:0,me:0};return skSide()}
-    const r=JSON.parse(raw),was=this.room;this.room=r;if(r.pl[this.seat]?.id!=this.id){const out=r.ban?.includes(this.id);if(out){this.keep(false);const m=this.ref(this.code,'on/'+this.seat);net.fb.onDisconnect(m).cancel().catch(()=>{});net.fb.remove(m).catch(()=>{})}say(out?'The host removed you from the battle. You can join again with the code.':'Your seat was taken over by another device.','bad');this.drop();SK={phase:'menu',lane:0,me:0};skSide();return paint()}
+  receive(raw){if(!this.on)return;if(raw===null){tell('That room is closed.');this.drop();SK={phase:'menu',lane:0,me:0};return skSide()}
+    const r=JSON.parse(raw),was=this.room;this.room=r;if(r.pl[this.seat]?.id!=this.id){const out=r.ban?.includes(this.id);if(out){this.keep(false);const m=this.ref(this.code,'on/'+this.seat);net.fb.onDisconnect(m).cancel().catch(()=>{});net.fb.remove(m).catch(()=>{})}tell(out?'The host removed you from the battle. You can join again with the code.':'Your seat was taken over by another device.');this.drop();SK={phase:'menu',lane:0,me:0};skSide();return paint()}
     if(was)was.pl.forEach((p,i)=>{const q=r.pl[i];if(p&&!q&&r.ban?.includes(p.id))say(p.name+' was removed.','ev');else if(p&&q&&p.id==q.id&&p.name!=q.name)say(p.name+' is now called '+q.name+'.','ev')});
     if(r.phase=='lobby'){if(SK.phase!='room'||!was){const first=!was;SK={phase:'room',lane:0,me:0};if(first){Q=[];cur=null;$('out').textContent='';say('TEAM BATTLE  room '+this.code+'.','good');say('Send the invite link to your friends. Seats nobody takes are played by computers.')}else say('Back in the room.')}
       skSide();return paint()}
     if(!was||was.phase!='play'||was.round!=r.round)this.battle();else if(SK.names){SK.names=r.roster.map(p=>p.name||'');labels()}},
   battle(){const r=this.room,me=r.roster.findIndex(p=>p.seat==this.seat);if(me<0){SK={phase:'room',lane:0,me:0};say('This battle started without you. You are in the next one.');return skSide()}
-    (this.books||[]).forEach(f=>f());this.books=[];this.mine=[];this.ready=false;this.gone={};this.tried=-99;
+    skShow();(this.books||[]).forEach(f=>f());this.books=[];this.mine=[];this.ready=false;this.gone={};this.tried=-99;
     skBegin({g:skNew(r.roster,r.seed),me,names:r.roster.map(p=>p.name||''),round:r.round});SK.ev=r.roster.map(()=>[]);
     say(r.vs=='cpu'?r.n+' of you against '+r.n+' computers on '+r.level+'.':'Your side: '+and(r.roster.filter(p=>p.s==r.roster[me].s).map(p=>p.name||'a computer'))+'. Against: '+and(r.roster.filter(p=>p.s!=r.roster[me].s).map(p=>p.name||'a computer'))+'.','good');
     say((SK.g.lanes>2?'Lane '+(SK.lane+1):'The '+LANES[SK.lane]+' lane')+' is yours to look after, but you can send units down any lane.');
@@ -1933,11 +1992,11 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
     const r=this.room.roster,first=r.filter(p=>p.seat>=0&&(p.seat==this.seat||this.up[p.seat]&&this.room.pl[p.seat])).map(p=>p.seat).sort((a,b)=>a-b)[0];
     r.forEach((p,i)=>{if(p.seat<0||p.seat==this.seat)return;if(this.up[p.seat]&&this.room.pl[p.seat]||g.pw[i].ai)return this.gone[i]=0;if((this.gone[i]=(this.gone[i]||0)+1)>=3&&first==this.seat){this.gone[i]=-5;this.send(['a',i])}})},
   away(){if(this.on&&SK?.phase=='play'&&document.hidden&&!SK.g.over&&!SK.g.pw[SK.me].ai)this.send(['a',SK.me])},
-  start(){if(this.host()!=this.seat)return say('The host starts the battle.','bad');const now=net.now(),seed=crypto.getRandomValues(new Int32Array(1))[0];
+  start(){if(this.host()!=this.seat)return tell('The host starts the battle.');const now=net.now(),seed=crypto.getRandomValues(new Int32Array(1))[0];
     return this.tx(r=>{if(r.phase!='lobby')return false;skFit(r);r.phase='play';r.round++;r.at=now+3500;r.seed=seed;
-      r.roster=[0,1].flatMap(s=>{const l=r.pl.map((p,i)=>p&&p.s==s?{s,seat:i,name:p.name}:0).filter(Boolean);return Array.from({length:r.n},(_,i)=>({...(l[i]||(r.vs=='cpu'&&s?{s,seat:-1,ai:r.level,gain:LEVELS[r.level].gain}:{s,seat:-1,ai:'normal'})),home:i}))})}).catch(e=>say('Could not start: '+e.message,'bad'))},
-  again(){return this.tx(r=>{if(r.phase!='play'||r.round!=SK.round)return false;r.phase='lobby';r.pl=r.pl.map((p,i)=>p&&(i==this.seat||this.up[i])?p:null)}).catch(e=>say('That did not go through: '+e.message,'bad'))},
-  async link(){const l=location.origin+location.pathname+'#S-'+this.code;try{await navigator.clipboard.writeText(l);say('Link copied.','good')}catch{say(l)}},
+      r.roster=[0,1].flatMap(s=>{const l=r.pl.map((p,i)=>p&&p.s==s?{s,seat:i,name:p.name}:0).filter(Boolean);return Array.from({length:r.n},(_,i)=>({...(l[i]||(r.vs=='cpu'&&s?{s,seat:-1,ai:r.level,gain:LEVELS[r.level].gain}:{s,seat:-1,ai:'normal'})),home:i}))})}).catch(e=>tell('Could not start: '+e.message))},
+  again(){return this.tx(r=>{if(r.phase!='play'||r.round!=SK.round)return false;r.phase='lobby';r.pl=r.pl.map((p,i)=>p&&(i==this.seat||this.up[i])?p:null)}).catch(e=>tell('That did not go through: '+e.message))},
+  async link(){const l=location.origin+location.pathname+'#S-'+this.code;try{await navigator.clipboard.writeText(l);tell('Link copied.','good')}catch{tell(l,'')}},
   drop(){this.on=false;clearInterval(this.timer);[...this.stop,...(this.books||[])].forEach(f=>f());this.stop=[];this.books=[];this.room=null;this.up={};this.seenOn=false},
   leave(){if(!this.on)return;const f=net.fb,r=this.room,seat=this.seat,playing=SK?.phase=='play'&&!SK.g.over,alone=r&&!r.pl.some((p,i)=>p&&i!=seat&&this.up[i]);
     if(playing&&!alone)this.send(['a',SK.me]);const books=r?r.pl.map((p,i)=>this.book(i)):[];
@@ -1947,7 +2006,7 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
     this.keep(playing&&!alone);this.drop()},
   boot(){const c=location.hash.toUpperCase().match(/^#S-(.{8})$/)?.[1],l=this.last();
     if(l&&(!c||c==l.code)){skOpen(true);say('Getting back into your team battle...');history.replaceState(null,'',location.pathname);this.rejoin()}
-    else if(c&&CODE.test(c)){skOpen();skForm(c)}}};
+    else if(c&&CODE.test(c)){goHome(true);skForm(c)}}};
 
 // What is about to hit you. The resize bars breathe when a warning comes in and again shortly before it hits. How long, in real
 // seconds, depends on the speed: FIRST is the length of the first one, and LAST says how long before the hit the others start.
@@ -1956,15 +2015,15 @@ const sn={on:false,code:null,id:null,seat:-1,room:null,up:{},stop:[],gone:{},
 const CLOSE=10, FIRST={rush:3,fast:10,normal:10,slow:10,real:10}, LAST={rush:[5],fast:[20],normal:[60,20],slow:[300,20],real:[600,20]}, KINDS=['raid','star','meteor'];
 let known=new Set();
 const timer=h=>{const s=Math.max(0,h*SPEEDS[spd()]);return s>=3600?Math.floor(s/3600)+'h '+String(Math.floor(s/60%60)).padStart(2,'0')+'m':Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')};
-function threats(){const l=[],b=document.body,add=(kind,key,end)=>{const h=end-S.t;const sec=h*SPEEDS[spd()];l.push({kind,key,h,sec,close:sec<=CLOSE*60,stage:LAST[spd()].filter(x=>sec<=x).length})};
+function threats(){const l=[],b=document.body,add=(kind,key,end,word)=>{const h=end-S.t;const sec=h*SPEEDS[spd()];l.push({kind,key,h,sec,word:word||kind,close:sec<=CLOSE*60,stage:LAST[spd()].filter(x=>sec<=x).length})};
   if(!SK&&!S.won&&!S.wait){const me_=to=>to<0?S.pool||-1-to==me:S.pool||(S.sites[to].p||0)==me,hits=s=>{const p=stakes(s);return S.pool?p.length:p.includes(me)};
-    for(const r of S.raids)if(me_(r.to))add('raid','r'+r.by+r.start.toFixed(2)+r.to,r.end);for(const s of S.stars)if(s.end&&hits(s))add('star','s'+s.name+s.end.toFixed(2),s.end);for(const m of S.meteors)if(hits(m))add('meteor','m'+m.end.toFixed(2),m.end)}
+    for(const r of S.raids)if(me_(r.to))add('raid','r'+r.by+r.start.toFixed(2)+r.to,r.end);for(const s of S.stars)if(s.end&&hits(s))add('star','s'+s.name+s.end.toFixed(2),s.end);for(const m of S.meteors)if(hits(m))add('meteor','m'+m.end.toFixed(2),m.end);for(const s of S.sites)if(s.dis&&!s.gone&&(S.pool||users(s).includes(me)))add('meteor','d'+s.name+s.dis.end.toFixed(2),s.dis.end,s.dis.k)}
   const now=KINDS.find(k=>l.some(x=>x.kind==k&&x.close))||'',fresh=l.find(x=>!known.has(x.key+x.stage));
   if(!flashing&&(b.dataset.threat||'')!=now)now?b.dataset.threat=now:delete b.dataset.threat;known=new Set(l.map(x=>x.key+x.stage));
   if(fresh&&!calm){b.dataset.threat=fresh.kind;b.classList.add('warn');const steps=LAST[spd()];flashing=performance.now()+1000*(fresh.stage==steps.length?Math.max(1,fresh.sec):FIRST[spd()])}
   else if(flashing&&(performance.now()>flashing||!l.length)){flashing=0;b.classList.remove('warn')}
   // the countdown takes the place of the title. Narrow screens have no title, so there it takes turns with the clock
-  const first=l.sort((a,b)=>a.h-b.h)[0],text=first?first.kind.toUpperCase()+' '+timer(first.h):'',t=$('ttl'),c=$('clk'),slim=b.classList.contains('slim'),turn=slim&&text&&Math.floor(performance.now()/3000)%2==0;
+  const first=l.sort((a,b)=>a.h-b.h)[0],text=first?first.word.toUpperCase()+' '+timer(first.h):'',t=$('ttl'),c=$('clk'),slim=b.classList.contains('slim'),turn=slim&&text&&Math.floor(performance.now()/3000)%2==0;
   t.textContent=!slim&&text||'Build Type Burn';t.classList.toggle('inv',!slim&&!!text);if(turn)c.textContent=text;c.classList.toggle('inv',!!turn)}
 let flashing=0;
 // ---- Several games at once. Solo games are numbered and saved in this browser; co-op games are the ones this browser has played in ----
@@ -1981,7 +2040,7 @@ function loadSolo(id,why){const o=soloRead(id);S=o||fresh();const fitted=S.fitte
   if(!o){size();homeView();intro();save();paint();coPaint();return}
   say('BUILD TYPE BURN  solo game '+id+'.');if(fitted)say(FITTED,'ev');if(why)say(why);const m=S.missed,t=S.t;delete S.missed;if(m){say('While you were gone:','ev');S.reports.slice(-m).forEach(show)}
   tick(AWAY_CAP);if(S.t-t>.1)say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run();size();homeView();save();paint();coPaint()}
-const untouched=()=>!S.e&&S.t<2&&!S.jobs.length&&!S.fleets.length&&!Object.keys(S.bld).length&&(S.dock.trooper||0)==START.units.trooper;
+const untouched=()=>!S.e&&S.t<2&&!S.jobs.length&&!S.fleets.length&&!Object.keys(S.bld).length&&(S.r4?S.dock.worker==1:(S.dock.trooper||0)==START.units.trooper);
 // A new solo game gets its own number, and the one you were in stays on the list. A game nobody has touched yet is simply replaced
 function newSolo(opt){const again=!net.on&&!net.saved&&untouched();if(net.on)net.detach();else if(!again)putAway();
   const id=again?soloCur():String(Math.max(0,...soloIds().map(Number))+1);try{localStorage.setItem('btb-solo-cur',id)}catch{}
@@ -1996,6 +2055,7 @@ function dangers(o,seat,now){return inside(o,seat,()=>{
   const mine=to=>to<0?S.pool||-1-to==me:S.pool||(S.sites[to].p||0)==me;
   for(const r of S.raids)if(mine(r.to))l.push({k:'r'+r.by+r.start.toFixed(2)+r.to,h:r.end-t,x:r.by+' raid hits '+place(r.to)+' in '+wait(Math.max(.02,r.end-t))});
   for(const s of S.stars)if(s.end&&(S.pool?stakes(s).length:stakes(s).includes(me)))l.push({k:'s'+s.name+s.end.toFixed(2),h:s.end-t,x:'the star '+s.name+' collapses in '+wait(Math.max(.02,s.end-t))});
+  for(const s of S.sites)if(s.dis&&!s.gone&&(S.pool||users(s).includes(me)))l.push({k:'d'+s.name+s.dis.end.toFixed(2),h:s.dis.end-t,x:'the '+s.dis.k+' hits '+s.name+' in '+wait(Math.max(.02,s.dis.end-t))});
   return l.sort((a,b)=>a.h-b.h)})}
 // Watches the games you are not looking at, and keeps the ones at real speed moving
 const bg={subs:{},st:{},on:{},warn:{},seen:new Set(),wait:false,
@@ -2030,20 +2090,37 @@ function homeItems(){const fresh_=!net.on&&!net.saved&&untouched()&&soloIds().le
     {g:'long',go:fresh_,t:fresh_?'Long game':'New long game',n:'Explore, build up and take worlds'},{g:'sk',t:'Skirmish',n:'A three-minute battle, alone or in teams'},{g:'co',t:'Co-op',n:'Up to six players on one long game'},
     ...(n>1?[{g:'games',t:'My games',n:n+' to jump between',hot:warn?(warn==1?'One is':warn+' are')+' in danger.':''}]:[]),{g:'set',t:'Settings'},{g:'help',t:'How to play'}]}
 const gmCount=()=>new Set([...soloIds().map(x=>'s'+x),...net.past().map(g=>'c'+g.code),...(net.on?['c'+net.saved.code]:[])]).size;
+const HOWTO=[['Your goal','Break the enemy home bases, or whatever goal you picked for the game. You start with one world and one worker. Everything else is unknown.'],
+  ['First steps','HARVEST the deposit you know with your worker, and BUILD more workers. Then farms, then a barracks for troopers. PROBE unknown places to see what they are. Tap a place on the map, or a button, and the order is typed for you.'],
+  ['Food','Every unit eats. Your homeworld feeds 10. Farms and captured worlds feed the rest, and each farm needs an idle worker to run it.'],
+  ['Fighting','Units are light, heavy or air, and some can\'t hit air at all. Probe a world, bring the right mix, then ATTACK it. The box above the typing bar tells you your chances.'],
+  ['Guarding','Units only defend where they are. STATION sends some to a world and SPREAD shares them out for you.'],
+  ['Spending','UPGRADE weapons, armor, engines and your homeworld. Extra barracks, factories and starports build more at once.'],
+  ['Danger','Nobody raids you in the first two days. After that raids are announced hours ahead, and the top bar counts down. When a disaster is coming, RECALL everyone there, then PROBE the place afterwards to open it again. When a star swells, RECALL workers and EVACUATE worlds inside its ring.'],
+  ['Skirmish','A separate three-minute battle. Tap a unit and a lane. Break their base, or have more turrets standing at the end.'],
+  ['Co-op','Up to six people in one long game. SEND each other units and ore, or attack the same world together.']];
+function howTo(){mixer(false);popKind='';$('ngw').hidden=false;$('ng').innerHTML='<p class="hd">How to play</p><div class="howto">'+HOWTO.map(([h,t])=>`<p><b>${h}.</b> ${t}</p>`).join('')+'<p class="t">In a game, type HELP for every order.</p></div><div class="bar"><button type="button" class="go" data-g="no">Close</button></div>';$('ng').scrollTop=0}
 function homePaint(){if(!HOME)return;const l=homeItems(),k=JSON.stringify(l);if(k==homeKey)return;homeKey=k;const at=[...$('hml').children].indexOf(document.activeElement);
   $('hml').replaceChildren(...l.map((x,i)=>{const b=document.createElement('button'),n=document.createElement('i'),s=document.createElement('span');b.type='button';b.dataset.g=x.g;if(x.go)b.className='go';n.textContent=i+1;s.textContent=x.t;for(const t of[x.n,x.hot])if(t){const m=document.createElement('small');m.textContent=t;if(t==x.hot)m.className='hot';s.append(m)}b.append(n,s);return b}));
   if(at>=0)$('hml').children[Math.min(at,l.length-1)].focus();$('hmv').textContent='Version '+VER}
-function homeClick(e){const g=e.target.closest('button')?.dataset.g;if(!g)return;if(g=='on')return goHome(false);if(g=='up')return update();if(g=='games')return gmPanel(true);if(g=='set')return mixer(true);if(g=='co')return coPanel(true,true);if(g=='help'){goHome(false);return run('help')}ngClick(e)}
-function homeKeys(e){if(!HOME||!$('ngw').hidden||['mix','co','gm'].some(x=>!$(x).hidden)||e.ctrlKey||e.metaKey||e.altKey)return;const l=[...$('hml').children],i=l.indexOf(document.activeElement);
+function homeClick(e){const g=e.target.closest('button')?.dataset.g;if(!g)return;if(g=='on')return goHome(false);if(g=='up')return update();if(g=='games')return gmPanel(true);if(g=='set')return mixer(true);if(g=='co')return coPanel(true,true);if(g=='help')return howTo();ngClick(e)}
+function homeKeys(e){if(HOME&&e.key=='Escape'){if(!$('ngw').hidden){if(!sn.on)newGame(false);return}for(const x of['mix','co','gm'])if(!$(x).hidden){mixer(false);coPanel(false);return gmPanel(false)}}
+  if(!HOME||!$('ngw').hidden||['mix','co','gm'].some(x=>!$(x).hidden)||e.ctrlKey||e.metaKey||e.altKey)return;const l=[...$('hml').children],i=l.indexOf(document.activeElement);
   if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();l[(i+(e.key=='ArrowDown'?1:i<0?0:-1)+l.length)%l.length].focus()}else if(l[+e.key-1]){e.preventDefault();l[+e.key-1].click()}else if(e.key=='Escape'&&l.some(b=>b.dataset.g=='on'))goHome(false)}
 // The scene behind the menu: a big ringed planet, a moon, and a fleet with raiders on its tail
 function homeDraw(){const t=calm?6:performance.now()/1000,dt=Math.min(.2,t-drawn);drawn=t;cx.clearRect(0,0,W,H);backdrop(t,dt);
   const r=Math.round(Math.min(W,H)*.3),bx=W*.86,by=H*.88;globe(bx,by,r,COL.You,true,'',902);globe(W*.13+Math.sin(t*.05)*W*.02,H*.2,Math.round(r*.32),'#ff7a7a',false,'Swarm',8);
   const q=(t%26)/26,X=W*(-.25+q*1.55),Y=H*(.36-.1*Math.sin(q*3)),jet=(x,y,b)=>{const l=4+Math.round(2+Math.sin(t*20+y)*2);cx.fillStyle='#ffb347';cx.fillRect(Math.round(x-b-l),Math.round(y)-1,l,3);cx.fillStyle='#fff0c0';cx.fillRect(Math.round(x-b-(l>>1)),Math.round(y),l>>1,1)};
-  const one=(k,x,y,b)=>{y+=Math.sin(t*1.7+x*.01+b)*2;jet(x,y+(k=='bc'?5:0),b);if(k=='bc')jet(x,y-5,b);ship(k,x,y,'#fff',false)};
-  one('bc',X,Y,18);one('fighter',X+34,Y-18,9);one('fighter',X+42,Y+17,9);one('bomber',X-30,Y+22,9);
-  for(let i=0;i<3;i++){const hit=.38+i*.15,x=X-W*.3-i*20,y=Y+(i-1)*24+Math.sin(t*2+i*2)*4;if(q<hit){ship('Swarm',x,y,'#ff6666',false,Math.sin(t*4+i)>0?'#fff27a':'#ff9a3a');const p=(t*1.6+i*.4)%1;cx.fillStyle=COL.You;cx.fillRect(Math.round(X-20+(x-X+20)*p),Math.round(Y+(y-Y)*p),4,1)}
-    else{const a=(q-hit)*26/.9;if(a<1){cx.globalAlpha=1-a;for(let j=0;j<20;j++){const an=j*2.4,rr=20*a*(.5+((j*7)%5)/8);cx.fillStyle=j%3?'#ffb347':'#fff';cx.fillRect(Math.round(W*(-.25+hit*1.55)-W*.3-i*20+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr),3,3)}cx.globalAlpha=1}}}}
+  // The raiders shoot back: every pass, two of the escorts and all three raiders are lost, never in the same order. Times are parts of a pass
+  const n=Math.floor(t/26)%3,A=[['bc',0,0,18,9],...[['fighter',34,-18,9],['fighter',42,17,9],['bomber',-30,22,9]].map((a,i)=>[...a,[.44,.62,9][(i+n)%3]])],F=[0,1,2].map(i=>[.5,.6,.72][(i+n*2)%3]);
+  const shipAt=(i,q)=>[W*(-.25+q*1.55)+A[i][1],H*(.36-.1*Math.sin(q*3))+A[i][2]+Math.sin(q*44+A[i][3]+i)*2],foeAt=(i,q)=>[W*(-.25+q*1.55)-W*.22-i*20,H*(.36-.1*Math.sin(q*3))+(i-1)*24+Math.sin(q*52+i*2)*4];
+  const boom=([x,y],a,big)=>{if(a<0||a>1)return;cx.globalAlpha=1-a;for(let j=0;j<(big?26:20);j++){const an=j*2.4,rr=(big?26:20)*a*(.5+((j*7)%5)/8);cx.fillStyle=j%3?'#ffb347':'#fff';cx.fillRect(Math.round(x+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr),3,3)}cx.globalAlpha=1};
+  const shot=(a,b,p,c)=>{cx.fillStyle=c;cx.fillRect(Math.round(a[0]+(b[0]-a[0])*p),Math.round(a[1]+(b[1]-a[1])*p),4,1);if(p>.86){cx.fillStyle='#fff';for(const[u,v]of[[-2,-2],[2,-1],[0,2]])cx.fillRect(Math.round(b[0]+u),Math.round(b[1]+v),1,1)}};
+  A.forEach(([k,,,b,end],i)=>{if(q<end){const[x,y]=shipAt(i,q);jet(x,y+(k=='bc'?5:0),b);if(k=='bc')jet(x,y-5,b);ship(k,x,y,'#fff',false)}else boom(shipAt(i,end),(q-end)*26/.9)});
+  F.forEach((end,i)=>{if(q>=end)return boom(foeAt(i,end),(q-end)*26/.9);const p=foeAt(i,q);ship('Swarm',p[0],p[1],'#ff6666',false,Math.sin(t*4+i)>0?'#fff27a':'#ff9a3a');
+    // each raider fires at the next ship that is about to go, or at the big one, and gets fire back
+    const aim=A.map((a,j)=>[a[4],j]).filter(a=>a[0]<9&&q<a[0]).sort((a,b)=>a[0]-b[0])[i%2]?.[1]??0;shot(p,shipAt(aim,q),(t*1.3+i*.37)%1,'#ff6a5a');shot(shipAt(0,q),p,(t*1.6+i*.4)%1,COL.You)});
+  if(q>.5&&q<.95&&Math.sin(t*9)>.2){const[x,y]=shipAt(0,q);cx.fillStyle='#ff9a3a';cx.fillRect(Math.round(x-7),Math.round(y-4),2,2);cx.fillStyle='#777';cx.fillRect(Math.round(x-12-(t*9)%6),Math.round(y-7),2,1)}} // the cruiser limps home smoking
 
 // ---- The Games panel ----
 function gmPanel(open){if(open){mixer(false);coPanel(false);bg.sync();$('gm').dataset.k=''}$('gm').hidden=!open;if(open){placePanels();gmPaint()}}
@@ -2072,7 +2149,7 @@ function tick(cap=1e9){if(net.on)return net.tick();if(net.saved||S.e||(SK&&spd()
 // The game is one JSON string. Every order runs inside a transaction, so two orders at once can't undo each other.
 // Whoever is online works out battles and raids as they fall due, and the first result saved is the one everyone sees.
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/', LETTERS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', CODE=/^[A-HJ-NP-Z2-9]{8}$/;
-const oldWhy=o=>o?.v>5?'That game was saved by a newer version. Press CHECK FOR UPDATES in Settings, under About.':OLD;
+const oldWhy=o=>o?.v>6?'That game was saved by a newer version. Press CHECK FOR UPDATES in Settings, under About.':OLD;
 const OLD='That game is from an older version, before the unexplored universe, so it can no longer be played.';
 const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],busy:false,
   url:()=>(window.BTB_CONFIG?.databaseURL||'').trim().replace(/\/$/,''),
@@ -2183,16 +2260,16 @@ const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],
 let msg='';
 // Changing your name and removing a player work the same in co-op and in team battles
 function whoForm(kind){const team=sn.on,list=team?sn.room.pl.map((p,i)=>p&&i!=sn.seat?[i,p.name]:0).filter(Boolean):others().map(i=>[i,nm(i)]);
-  mixer(false);coPanel(false);$('ngw').hidden=false;
+  mixer(false);coPanel(false);$('ngw').hidden=false;popKind='who';
   $('ng').innerHTML=kind=='name'?'<p>Change my name</p><input type="search" class="tx full" id="nn1" maxlength="14" autocomplete="off" aria-label="Your name"><button type="button" class="go" data-g="nsave">Save</button><p class="t" id="skm"></p><button type="button" data-g="no">Cancel</button>'
     :'<p>Remove a player</p>'+list.map(([i])=>`<button type="button" data-g="out" data-i="${i}"></button>`).join('')+'<p class="t">'+(team?'A computer takes their seat.':'What they had goes to everyone still in the game.')+' They can join again if they have the code.</p><button type="button" data-g="no">Cancel</button>';
   if(kind=='name')$('nn1').value=team?sn.name:nm(me);else $('ng').querySelectorAll('[data-i]').forEach((b,x)=>b.textContent=list[x][1])}
 async function whoClick(g,b){
   if(g=='nsave'){const n=cleanName($('nn1').value);if(!n)return skNote('Type a name first.');
     if(sn.on){const why=await sn.rename(n);if(why)return skNote(why)}else{if(others().some(i=>nm(i).toLowerCase()==n.toLowerCase()))return skNote('Somebody here is already called that.');net.order(()=>CMDS.name.run('',n))}
-    return newGame(false)}
+    newGame(false);if(HOME&&sn.on)skSide();return}
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again to remove '+b.textContent;return}
-  const i=+b.dataset.i;newGame(false);sn.on?sn.kick(i):net.order(()=>CMDS.kick.run(nm(i)))}
+  const i=+b.dataset.i;newGame(false);if(HOME&&sn.on)skSide();sn.on?sn.kick(i):net.order(()=>CMDS.kick.run(nm(i)))}
 const JOBS={build:'builds',fight:'fights',both:'does both'};
 function note(t){msg=t;const n=$('con');if(n)n.textContent=t}
 let coNew=false; // showing the form for another co-op game while still in one
@@ -2268,11 +2345,11 @@ function start(d){
   for(const k in VOL){$('v'+k).oninput=e=>setVol(k,+e.target.value);$('v'+k).onchange=()=>{if(k=='sfx')snd('click');if(k=='key')snd('key')}}
   $('clr').onmousedown=$('clr').onpointerdown=e=>e.preventDefault(); // leaves the keyboard as it was, up or down
   $('clr').onclick=()=>{$('cmd').value='';showSug()};
-  $('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return mixer(false);if(b.id=='snm'||b.id=='skk')return whoForm(b.id=='snm'?'name':'kick');if(b.dataset.hint){LOOK.nohint=b.dataset.hint=='off';saveLook();showVol()}else if(b.dataset.curve){LOOK.flat=b.dataset.curve=='off';saveLook();curve();size();paint();showVol()}else if(b.dataset.k)look(b.dataset.k,+b.dataset.d);else if(b.dataset.speed){run('speed '+b.dataset.speed);showVol()}else if(b.id=='hlp'){mixer(false);goHome(false);run('help')}};
+  $('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return mixer(false);if(b.id=='snm'||b.id=='skk')return whoForm(b.id=='snm'?'name':'kick');if(b.dataset.hint){LOOK.nohint=b.dataset.hint=='off';saveLook();showVol()}else if(b.dataset.curve){LOOK.flat=b.dataset.curve=='off';saveLook();curve();size();paint();showVol()}else if(b.dataset.k)look(b.dataset.k,+b.dataset.d);else if(b.dataset.speed){run('speed '+b.dataset.speed);showVol()}else if(b.id=='hlp'){if(HOME)return howTo();mixer(false);run('help')}};
   $('skb').onclick=()=>SK&&skLeave();document.addEventListener('keydown',homeKeys);$('sng').onclick=()=>newGame(true);$('sco').onclick=()=>coPanel(true);
   $('upb').onclick=update;$('chk').onclick=()=>{mixer(false);checkVer(true)};if(/^\?v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
   if(HOSTED){setTimeout(checkVer,4000);setInterval(()=>{if(!document.hidden)checkVer()},18e5)}
-  $('ng').onclick=ngClick;$('ng').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='nn1'){e.preventDefault();$('ng').querySelector('.go').click()}};$('ngw').onpointerdown=e=>{if(e.target==$('ngw'))newGame(false)};
+  $('ng').onclick=ngClick;$('ng').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='nn1'){e.preventDefault();$('ng').querySelector('.go').click()}};$('ngw').onpointerdown=e=>{if(e.target==$('ngw')&&!(HOME&&sn.on))newGame(false)};
   $('gmb').onclick=()=>goHome(true);$('hml').onclick=homeClick;$('gm').onclick=gmClick;
   $('cob').onclick=()=>coPanel($('co').hidden);$('co').onclick=coClick;$('co').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='coc'){e.preventDefault();$('coj').click()}};
   $('snd').onclick=()=>mixer($('mix').hidden);

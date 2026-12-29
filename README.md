@@ -40,9 +40,12 @@ Every new game makes a new map, and everything on it starts as **Unknown**.
 
 **Shipwrecks.** `salvage drift with 2 workers and 5 tanks` sends a crew. Searching takes 6 hours with one worker, 3 with two, and 1 with six, which is as fast as it gets. A crew of four or more is out before a hot reactor can blow. Inside: ships, ore and gas, a star chart, or lost technology, which one player holds and can `send` to another. Some wrecks are trapped (10% unless you change it when the game starts). The clue a probe gives is always true, so read it first.
 
+**Disasters.** From day 3 on, quakes, cave-ins, gas leaks, plagues and eruptions strike deposits you work and worlds you hold, more often the more you have. You get 6 game hours of warning. `recall` everyone, because half the workers and a third of the guards there die. Afterwards the place is closed until you `probe` or `scan` it, which shows whether it is fine, damaged, ruined or better than before.
+
 ## Food, guards and upgrades
 
-- **Food.** Every unit eats: 1 for workers and infantry, 2 for tanks and aircraft, 6 for battle cruisers. Your homeworld feeds 60, each farm 8, and each captured world 15 to 40. Farms get more expensive as you add them.
+- **Food.** Every unit eats: 1 for workers and infantry, 2 for tanks and aircraft, 6 for battle cruisers. Your homeworld feeds 10, each farm 8, and each captured world 15 to 40. Farms get more expensive as you add them, and each one needs an idle worker to run it.
+- **The start.** A new game begins with one worker, 100 ore and nothing else. Build workers and farms first, then a barracks for troopers and medics. No raid reaches you in the first two days. Games started before version 3.2 keep their old rules.
 - **Guards.** Units only defend the place they are at. `station dusk with 5 tanks` guards a world, `spread` shares half of what is docked over all your worlds, and `build 2 turrets at dusk` adds up to 4 turrets. `recall dusk` brings them home. A fifth of the fleet that takes a world stays to hold it.
 - **Build lines.** Extra barracks, factories and starports each build at the same time as the others.
 - **Upgrades.** `upgrade` lists them: weapons and armor for ground and air, engines, mining gear and your homeworld. A lab opens the higher levels.
@@ -52,7 +55,7 @@ Every new game makes a new map, and everything on it starts as **Unknown**.
 - `disband 10 troopers` frees their food.
 
 ## Ore and gas
-Deposits hold ore and gas. You start with workers on one, and probes find the rest. Workers shuttle between them and your homeworld.
+Deposits hold ore and gas. You know one from the start, and probes find the rest. Workers shuttle between them and your homeworld.
 
 - `build 2 workers`, then `harvest flint with 2 workers`. `recall flint` brings them home.
 - `deposits` lists what's left. Deposits run dry, and the richer ones are further out.
@@ -71,7 +74,7 @@ The game opens on a main menu, and the **Menu** button brings you back to it. So
 Pinch or scroll to zoom. Up close, planets, ships and deposits are drawn in more detail. Tap a comet to catch it: it may bring ore, gas, or light up an unknown place. Comets carry something at most once every 3 game hours.
 
 ## Skirmish
-A separate three-minute battle. Press **Settings → New game**, choose **Skirmish**, then play alone or press **Team battle**. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
+A separate three-minute battle. Choose **Skirmish** in the main menu, pick how hard the computer plays and start, or press **Team battle**. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
 
 - A turret guards every lane and each side has a base. Break the enemy base, or have more turrets standing when time runs out. A tie gets one extra minute.
 - Units cost energy, which refills by itself and twice as fast in the last minute.
