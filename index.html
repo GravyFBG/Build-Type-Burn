@@ -53,6 +53,12 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 .skp{margin:0;padding:0 10px 8px;color:var(--dim)}.skw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;padding:0 6px 8px}.skw span{border:1px solid var(--line);padding:6px 10px;color:var(--hi)}
 #labels .lane{padding:2px 5px;margin-top:0;transform:none;font-size:calc(16px*var(--f,1));opacity:.85}#labels .lane.on{outline:1px solid currentColor;opacity:1}#side .skr.lo button{border-style:dashed;color:var(--dim)}
 @container(max-width:300px){#side .skr{gap:4px;padding:0 4px 4px}#side .skr button{flex:0 0 46px}#side .skr small,.skr i{display:none}}
+#home{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,3vh,26px);padding:16px;overflow-y:auto}#home[hidden]{display:none}
+#hmt{text-align:center;color:var(--maphi,var(--hi))}#hmt h1{font:inherit;font-size:clamp(46px,13cqw,104px);line-height:.85;margin:0;text-transform:uppercase;text-shadow:0 0 14px currentColor,3px 3px 0 #000}#hmt p{margin:6px 0 0;color:var(--mapink,var(--ink));text-shadow:0 0 6px #000}
+#hml{display:grid;gap:7px;width:min(430px,100%)}#hml button{display:flex;align-items:baseline;gap:12px;min-height:46px;padding:7px 14px;text-align:left;background:#000c;border:1px solid var(--line);color:var(--mapink,var(--ink));font-size:23px;line-height:1.05}#hml button:hover,#hml button:focus-visible{border-color:var(--maphi,var(--hi));background:#102018e8;outline:none}#hml .go{border-color:var(--maphi,var(--hi));color:var(--maphi,var(--hi))}#hml i{font-style:normal;opacity:.65}#hml span{flex:1}#hml small{display:block;font-size:17px;opacity:.75}#hml small.hot{opacity:1;color:#ff8a7a}
+#hmv{margin:0;font-size:17px;color:var(--mapink,var(--ink));opacity:.75;text-shadow:0 0 6px #000}
+body.home #bar,body.home main,body.home #hbar,body.home #labels,body.home #mapb,body.home #mapv,body.home .play,body.home #whos{display:none!important}body.home #map{flex:1!important;height:auto!important;min-height:0;margin:0 calc(-1*var(--e)) calc(-1*var(--b))!important}
+body.home #crt{display:flex!important;flex-direction:column}body.short #home{gap:8px;padding:8px 16px}body.short #hmt h1{font-size:44px}body.short #hmt p{display:none}body.short #hml{grid-template-columns:1fr 1fr;width:min(720px,100%)}body.short #hml .go{grid-column:1/-1}
 #ngw{position:absolute;inset:0;z-index:7;display:flex;align-items:center;justify-content:center;background:#000a;padding:16px}#ngw[hidden]{display:none}
 #ngw .pnl{position:static;transform:none;width:min(400px,100%);max-height:100%}#ngw .pnl button{grid-column:1/-1;padding:8px 12px;text-align:left}#ngw .pnl small{display:block;font-size:17px;color:var(--dim)}
 .pnl details{grid-column:1/-1;border:1px solid var(--line)}.pnl summary{min-height:44px;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:0 10px;cursor:var(--point);list-style:none}.pnl summary::-webkit-details-marker{display:none}.pnl summary::before{content:"+";color:var(--hi)}.pnl details[open]>summary::before{content:"-"}.pnl summary span:first-of-type{flex:1}.pnl summary .t{color:var(--dim)}
@@ -71,6 +77,7 @@ div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex
 <header id="bar"><h1 id="ttl">Build Type Burn</h1><span id="ore"></span><span id="gas"></span><span id="food"></span><span id="clk"></span></header>
 <div id="co" class="pnl" role="group" aria-label="Co-op" hidden></div>
 <div id="gm" class="pnl" role="group" aria-label="Games" hidden></div>
+<nav id="home" aria-label="Main menu" hidden><div id="hmt"><h1>Build Type Burn</h1><p>fleet command terminal</p></div><div id="hml"></div><p id="hmv"></p></nav>
 <div id="ngw" hidden><div id="ng" class="pnl" role="dialog" aria-modal="true" aria-label="New game"></div></div>
 <div id="mix" class="pnl" role="group" aria-label="Settings" hidden>
 <div class="ph"><span>Settings</span><button type="button" data-x="1">Close</button></div>
@@ -165,7 +172,7 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 <div id="hbar" class="grip" role="separator" aria-orientation="horizontal" aria-label="Resize the map" tabindex="0"></div>
 <main id="main">
 <section id="left" aria-label="Log">
-<header><h2>Log</h2><button type="button" id="upb" class="hb" hidden>Update</button><button type="button" id="skb" class="hb">Back</button><button type="button" id="cob" class="hb" hidden aria-expanded="false" aria-controls="co">Co-op</button><button type="button" id="gmb" class="hb" aria-expanded="false" aria-controls="gm">Games</button><button type="button" id="snd" class="hb" aria-expanded="false" aria-controls="mix">Settings</button></header>
+<header><h2>Log</h2><button type="button" id="upb" class="hb" hidden>Update</button><button type="button" id="skb" class="hb">Back</button><button type="button" id="cob" class="hb" hidden aria-expanded="false" aria-controls="co">Co-op</button><button type="button" id="gmb" class="hb" aria-label="Main menu">Menu</button><button type="button" id="snd" class="hb" aria-expanded="false" aria-controls="mix">Settings</button></header>
 <div id="out" role="log" aria-live="polite" tabindex="0"></div>
 </section>
 <div id="vbar" class="grip" role="separator" aria-orientation="vertical" aria-label="Resize the log" tabindex="0"></div>
@@ -628,6 +635,8 @@ function ping(c,out,t,v,hz,len){const o=c.createOscillator(),g=c.createGain();o.
 function keySound(c,out,t,big){const p=rnd(.92,1.08)*(big?.75:1),v=rnd(.8,1)*.5; // .5 = keyboard loudness
   burst(c,out,t,.42*v,3600*p,.012,.9);burst(c,out,t+.004,(big?.75:.5)*v,big?210:330*p,.05,1.1);ping(c,out,t+.003,.011*v,2450*p,.09);
   const up=t+rnd(.065,.095);burst(c,out,up,.2*v,4300*p,.009,.9);burst(c,out,up+.002,.16*v,520*p,.025,1.1)}
+// A short tune for a victory, from the same kind of square wave an old PC speaker made
+function fanfare(){if(LOOK.mute||!ac||document.hidden||!vol('sfx'))return;const t=ac.currentTime+.02;[[523,0,.11],[659,.12,.11],[784,.24,.11],[1047,.36,.2],[784,.58,.1],[1047,.7,.42]].forEach(([hz,at,len])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=hz;g.gain.setValueAtTime(.022,t+at);g.gain.setValueAtTime(.022,t+at+len*.7);g.gain.linearRampToValueAtTime(0,t+at+len);o.connect(g).connect(sfxOut);o.start(t+at);o.stop(t+at+len)})}
 function snd(k,big){if(LOOK.mute||!ac||document.hidden||!vol(k=='key'?'key':'sfx'))return;if(k=='log'&&ac.state!='running')return;
   if(k=='key')return keySound(ac,keyOut,ac.currentTime,big);
   const[v,hz,len]=SND[k];burst(ac,sfxOut,ac.currentTime,v*rnd(.75,1),hz*rnd(.88,1.12),len)}
@@ -718,13 +727,13 @@ const THEMES=[
   ['Motherboard',0,'#000000','#020A03','#B8FFC4','#3DBA5A','#0F3D18','#00FF41','#000000','#FF5C5C']];
 const lum=h=>{h=h.slice(1);if(h.length==3)h=[...h].map(c=>c+c).join('');const[r,g,b]=[0,2,4].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const clear=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5};
-const THEME_VARS=['bg','mid','ink','dim','line','acc','onacc','deep','hi','ev','bad','head','glow','vig','arrow','ns','ew','mapink'], CURSORS={};
+const THEME_VARS=['bg','mid','ink','dim','line','acc','onacc','deep','hi','ev','bad','head','glow','vig','arrow','ns','ew','mapink','maphi'], CURSORS={};
 for(const c of['arrow','ns','ew'])CURSORS[c]=getComputedStyle(document.documentElement).getPropertyValue('--'+c);
 function setTheme(name){
   const d=document.documentElement.style,t=THEMES.find(x=>x[0]==name);LOOK.theme=t?name:'Green CRT';
   for(const v of THEME_VARS)d.removeProperty('--'+v);d.colorScheme='';
   if(t){const[,light,bg,sf,ink,mute,line,acc,on,bad]=t,ok=c=>clear(c,bg)&&clear(c,sf),hi=ok(acc)?acc:ink,mix=(a,p,b)=>`color-mix(in srgb,${a} ${p}%,${b})`;
-    const v={bg,mid:sf,ink,dim:mix(mute,ok(mute)?100:55,ink),line:mix(mute,55,line),acc,onacc:clear(on,acc)?on:clear('#000',acc)?'#000':'#fff',head:ink,deep:mix(sf,86,acc),hi,ev:mix(ink,50,hi),bad:mix(bad,62,ink),...(light?{mapink:'#e8e8f0'}:{}),glow:light?'transparent':mix(acc,35,'transparent'),vig:light?'#0003':'#0009'};
+    const v={bg,mid:sf,ink,dim:mix(mute,ok(mute)?100:55,ink),line:mix(mute,55,line),acc,onacc:clear(on,acc)?on:clear('#000',acc)?'#000':'#fff',head:ink,deep:mix(sf,86,acc),hi,ev:mix(ink,50,hi),bad:mix(bad,62,ink),...(light?{mapink:'#e8e8f0',maphi:'#fff'}:{}),glow:light?'transparent':mix(acc,35,'transparent'),vig:light?'#0003':'#0009'};
     for(const c in CURSORS)v[c]=CURSORS[c].replaceAll('%234be36c','%23'+acc.slice(1));
     for(const x in v)d.setProperty('--'+x,v[x]);d.colorScheme=light?'light':'dark'}
   $('thm').value=LOOK.theme;
@@ -734,6 +743,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/29/26','3.1',['A main menu when you open the game. The Menu button in the log brings you back to it, and solo games pause while it is open','When a skirmish ends, the losing side blows up and the winners throw a party']],
   ['12/29/26','3.0',['Food: every unit eats. Your homeworld, farms and captured worlds feed your army, and the top bar shows it','Units only defend where they are. STATION guards a world, SPREAD shares units out for you, and turrets can go on worlds','Extra barracks, factories and starports build more at once','UPGRADE: weapons, armor, engines, mining and your homeworld','A scanner, careful and reckless attacks, and DISBAND','A vault keeps part of your ore and gas safe, and nobody raids your homeworld for 12 hours after it is sacked. Raids never stop growing']],
   ['12/29/26','2.17',['Deposits get crowded: the first three workers bring home more than before, and each one after that brings less','More workers search a wreck faster: 6 hours with one, 3 with two, 1 with six','A big enough crew gets out before a hot reactor can blow']],
   ['12/28/26','2.16',['Typing sounds have their own Keyboard volume in Settings','Tapping a comet is quieter again']],
@@ -1142,14 +1152,15 @@ const CMDS={
     const opt={win:Object.keys(WINS).find(k=>a.includes(k))||S.win,traps:+(a.match(/\btraps (\d+)/)?.[1]??S.traps),speed:PACES.find(k=>a.includes(k))||nextSpeed()};
     if(S.e){const keep=S.pl.filter(Boolean),seat=S.pl.map((p,i)=>p?i:-1).filter(i=>i>=0),rn=S.rn,pl=S.pl,ban=S.ban,h=host();S=freshCoop(pl,opt);S.host=h;S.rn=rn;if(ban)S.ban=ban;S.reports=[];S.wait=false;S.real=net.now();who=act();return report('{n'+me+'} started a new game. Goal: '+WINS[S.win].toLowerCase()+'.','ev')}
     newSolo(opt)}},
+  menu:{hint:'the main menu',run(){goHome(true)}},
   games:{hint:'all your games, and jump between them',run(){gmPanel(true)}}};
 // The side list's groups, in the order they appear. Help and suggestions follow the same order
 const GROUPS=[['Status',['status','build status','attack status','support status','reports','worlds','deposits','events','info']],
   ['Orders',['build','upgrade','cancel','probe','scan','harvest','recall','salvage','attack','station','spread','disband','evacuate','relocate']],['Co-op',['start','send','say','role','name','kick']]];
-const ALL_ORDERS=[...GROUPS.flatMap(g=>g[1]),'games','new','skirmish','coop','settings','theme','speed','sound','help'];
+const ALL_ORDERS=[...GROUPS.flatMap(g=>g[1]),'menu','games','new','skirmish','coop','settings','theme','speed','sound','help'];
 const COOP_ONLY=['start','send','say','role','name','kick'], orders=()=>ALL_ORDERS.filter(k=>k=='scan'?S.bld.scanner:k=='station'||k=='spread'?worlds().some(isMine):k=='disband'?foodUsed()>foodCap()*.7:k=='start'?S.e&&S.wait:k=='support status'?S.e&&!S.pool&&others().length:k=='kick'?S.e&&host()==me&&others().length:S.e||!COOP_ONLY.includes(k));
 const SHARED=['build','attack','probe','cancel','speed','new','send','role','say','name','kick','start','harvest','recall','salvage','evacuate','relocate','upgrade','scan','station','spread','disband']; // in co-op these change the shared game
-const ALIAS={game:'games',jump:'games',switch:'games',support:'support status',rename:'name',remove:'kick',boot:'kick',make:'build',buy:'build',train:'build',invade:'attack',give:'send',gather:'harvest',mine:'harvest',collect:'harvest',deposit:'deposits',begin:'start',chat:'say',tell:'say',roles:'role','co-op':'coop',guard:'station',garrison:'station',defend:'station',research:'upgrade',improve:'upgrade',dismiss:'disband',scout:'probe',explore:'probe',search:'salvage',move:'relocate',look:'info',event:'events',report:'reports',fleets:'attack status',raids:'attack status',queue:'build status',units:'status',map:'worlds','?':'help',restart:'new'};
+const ALIAS={home:'menu',main:'menu',quit:'menu',exit:'menu',game:'games',jump:'games',switch:'games',support:'support status',rename:'name',remove:'kick',boot:'kick',make:'build',buy:'build',train:'build',invade:'attack',give:'send',gather:'harvest',mine:'harvest',collect:'harvest',deposit:'deposits',begin:'start',chat:'say',tell:'say',roles:'role','co-op':'coop',guard:'station',garrison:'station',defend:'station',research:'upgrade',improve:'upgrade',dismiss:'disband',scout:'probe',explore:'probe',search:'salvage',move:'relocate',look:'info',event:'events',report:'reports',fleets:'attack status',raids:'attack status',queue:'build status',units:'status',map:'worlds','?':'help',restart:'new'};
 function run(raw){
   if(SK)return skRun(raw);
   const s=raw.trim().toLowerCase();if(!s)return;
@@ -1381,7 +1392,7 @@ const SKYPAD=.12; // the clouds are drawn a little larger than the screen, so th
 function nebula(){sky=document.createElement('canvas');const w=sky.width=Math.ceil(W*(1+SKYPAD*2)),h=sky.height=Math.ceil(H*(1+SKYPAD*2)),c=sky.getContext('2d'); // two faint dithered clouds
   for(const[px,py,r,col]of[[.33,.75,.3,'#2a1238'],[.72,.3,.34,'#0c2440']]){const ox=W*(px+SKYPAD),oy=H*(py+SKYPAD);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const d=Math.hypot((i-ox)/(r*W),(j-oy)/(r*H*1.9));if(d<1&&Math.random()<(1-d)*.5&&(i+j)&1){c.fillStyle=col;c.fillRect(i,j,1,1)}}}}
 // Where the middle of the view is, from -.5 to .5 across the whole map
-const view=()=>{const m=$('map'),w=m.clientWidth||1,h=m.clientHeight||1;return SK||V.k<=1?{k:1,x:0,y:0}:{k:V.k,x:(w/2-V.x)/V.k/w-.5,y:(h/2-V.y)/V.k/h-.5}};
+const view=()=>{const m=$('map'),w=m.clientWidth||1,h=m.clientHeight||1;return SK||HOME||V.k<=1?{k:1,x:0,y:0}:{k:V.k,x:(w/2-V.x)/V.k/w-.5,y:(h/2-V.y)/V.k/h-.5}};
 // Moves a point of a background layer. power = how strongly the layer follows the zoom: 0 not at all, 1 like the map itself
 function depth(c,power){const z=c.k**power,p=.25+power;return(x,y)=>{const f=(v,L,o)=>{const T=L*z;return((v-L/2-o*L*p)*z+T/2+T*4)%T+(L-T)/2};return[f(x,W,c.x),f(y,H,c.y)]}}
 // A comet at 10 frames a second: dust streams away from the head and spreads, while the head throbs and throws sparks in an 8-frame loop
@@ -1570,6 +1581,7 @@ function paint(){
   $('ore').textContent='Ore '+Math.floor(S.ore)+' (+'+inc('ore')+')';$('gas').textContent='Gas '+Math.floor(S.gas)+' (+'+inc('gas')+')';$('food').textContent='Food '+foodUsed()+'/'+foodCap();$('food').classList.toggle('inv',foodUsed()>foodCap());$('clk').textContent=document.body.classList.contains('slim')?stamp().replace('Day ','D'):stamp();
   labels();side()}
 function draw(){
+  if(HOME)return homeDraw();
   if(SK){skFrame();return SK&&skDraw()}
   const t=calm?0:performance.now()/1000,dt=Math.min(.2,t-drawn);drawn=t;
   // the game clock steps 4 times a second; this fills in between so ships glide
@@ -1697,7 +1709,8 @@ const skClock=n=>{n=Math.max(0,Math.ceil(n));return Math.floor(n/60)+':'+String(
 const skName=k=>SKU[k].n>1?SKU[k].n+' '+pl(k):UNITS[k].name;
 const skLanes=()=>SK?.g?.lanes||2, laneName=l=>skLanes()<3?LANES[l]:'lane '+(l+1);
 const mySide=()=>SK.g?.pw[SK.me].s||0;
-function skOpen(quiet){if(SK)return skLeave();
+let skBack=false; // did we come here from the main menu?
+function skOpen(quiet){if(SK)return skLeave();skBack=HOME;goHome(false);
   save();mixer(false);coPanel(false);newGame(false);SK={phase:'menu',lane:0,me:0};Q=[];cur=null;$('out').textContent='';$('cmd').value='';closePop();
   if(!quiet){say('SKIRMISH  a three-minute battle, alone or in teams.','good');
     say('Break their base, or have more turrets standing when time runs out. A tie gets one extra minute, and the next turret to fall decides it.');
@@ -1705,7 +1718,7 @@ function skOpen(quiet){if(SK)return skLeave();
     say((net.on?'Your co-op game keeps running.':spd()=='real'?'Your long game keeps running in real time.':'Your long game is paused.')+' Pick a level to play alone, or start a team battle.')}
   document.body.classList.add('sk');$('cmd').placeholder='tank top';skSide();size();paint()}
 function skLeave(){sn.leave();SK=null;if(!net.on&&spd()!='real')S.real=Date.now();document.body.classList.remove('sk');homeView();$('cmd').placeholder='type an order';$('cmd').value='';closePop();
-  Q=[];cur=null;$('out').textContent='';say('Back to the long game.');tick(AWAY_CAP);CMDS.status.run();sideHtml='';size();paint()}
+  Q=[];cur=null;$('out').textContent='';say('Back to the long game.');tick(AWAY_CAP);CMDS.status.run();sideHtml='';size();paint();if(skBack){skBack=false;goHome(true)}}
 const goalPicks=p=>`<label class="full" for="${p}win">Goal</label><select class="full" id="${p}win">${Object.entries(WINS).map(([k,t])=>`<option value="${k}">${t}</option>`).join('')}</select><label for="${p}speed">Speed</label><select id="${p}speed">${PACES.map(k=>`<option value="${k}"${k==nextSpeed()?' selected':''}>${cap(k)}: ${k=='real'?'real time':secs(SPEEDS[k])+' an hour'}</option>`).join('')}</select><label for="${p}trap">Trapped wrecks</label><select id="${p}trap">${[0,10,20,30,50].map(n=>`<option value="${n}"${n==10?' selected':''}>${n?n+'%':'None'}</option>`).join('')}</select>`;
 const picked=p=>({win:$(p+'win').value,traps:+$(p+'trap').value,speed:$(p+'speed').value});
 function newGame(open){$('ngw').hidden=!open;if(!open)return;mixer(false);coPanel(false);gmPanel(false);const first=!net.on&&!net.saved&&untouched()&&soloIds().length<2;
@@ -1718,9 +1731,9 @@ function newGame(open){$('ngw').hidden=!open;if(!open)return;mixer(false);coPane
 function ngClick(e){const b=e.target.closest('button'),g=b?.dataset.g;if(!g)return;
   if(g=='nsave'||g=='out')return whoClick(g,b);
   if(g=='skhost'||g=='skin')return skEnter(g,b);
-  if(g=='long'||g=='redo'){$('ng').innerHTML='<p>'+(g=='redo'?'Restart this co-op game':'Long game')+'</p>'+goalPicks('ng')+`<p class="t">Trapped wrecks is how many shipwrecks hide a nasty surprise. A probe always gives a true hint.</p><button type="button" class="go" data-g="${g=='redo'?'wipe':'go'}">${g=='redo'?'Wipe it and start over':'Start'}</button><button type="button" data-g="back">Back</button>`;return}
-  if(g=='back')return newGame(true);
-  if(g=='go'||g=='wipe'){const o=picked('ng');newGame(false);return g=='go'?newSolo(o):run('new yes '+o.win+' traps '+o.traps+' '+o.speed)}
+  if(g=='long'||g=='redo'){$('ngw').hidden=false;$('ng').innerHTML='<p>'+(g=='redo'?'Restart this co-op game':'Long game')+'</p>'+goalPicks('ng')+`<p class="t">Trapped wrecks is how many shipwrecks hide a nasty surprise. A probe always gives a true hint.</p><button type="button" class="go" data-g="${g=='redo'?'wipe':'go'}">${g=='redo'?'Wipe it and start over':'Start'}</button><button type="button" data-g="back">Back</button>`;return}
+  if(g=='back')return newGame(!HOME);
+  if(g=='go'||g=='wipe'){const o=picked('ng');newGame(false);goHome(false);return g=='go'?newSolo(o):run('new yes '+o.win+' traps '+o.traps+' '+o.speed)}
   newGame(false);if(g=='sk')skOpen();if(g=='co')coPanel(true,true)}
 function skBegin(o){SK={phase:'play',lane:0,me:0,acc:0,last:performance.now(),seen:new Set(),snaps:[],evs:new Map(),...o};SK.lane=SK.g.n>1?SK.g.pw[SK.me].home:0;
   $('cmd').placeholder=SK.g.lanes>2?'tank '+(SK.lane+1):'tank top';Q=[];cur=null;$('out').textContent=''}
@@ -1793,7 +1806,7 @@ function skFrame(){ // runs with the drawing loop. Alone, the battle pauses if y
   if(!SK.rush&&!g.extra&&g.left<=SKR.rushAt){SK.rush=1;say('Last minute. Energy comes twice as fast.','ev')}
   if(g.over&&(!sn.on||sn.target()-g.k>24)){SK.phase='done';const{w,why}=g.over,r=w<0?'DRAW':w!=my?'DEFEAT':'VICTORY',they=w!=my;
     const t=r+(w<0?'. Neither side could finish it.':why=='base'?(they?'. Your base is gone.':'. Their base is gone.'):why=='health'?(they?'. Their buildings were in better shape.':'. Your buildings were in better shape.'):'. Turrets left: '+(g.n>1?'your side ':'you ')+skTurrets(g,my)+', them '+skTurrets(g,1-my)+'.');
-    if(SK.ended!=t){SK.ended=t;say(t,w<0?'':they?'bad':'good')}skSide()}
+    if(w>=0)skFinale(w);if(SK.ended!=t){SK.ended=t;say(t,w<0?'':they?'bad':'good')}skSide()}
   skPaint()}
 function skPaint(){const g=SK.g,p=g?.pw[SK.me],my=mySide();
   $('ore').textContent=g?'Energy '+Math.floor(p.e):sn.on?'Team battle':'Skirmish';$('gas').textContent=g?'Turrets '+skTurrets(g,my)+' v '+skTurrets(g,1-my):'';$('food').textContent='';$('food').classList.remove('inv');$('clk').textContent=g?(g.extra?'Extra ':'')+skClock(g.left):'';
@@ -1808,6 +1821,21 @@ function skLabels(){const L=$('labels');L.replaceChildren();const g=SK.g;if(!g||
 // You are cyan, your team gets its own colors, and the other side is always red
 const skCol=i=>{const g=SK.g;if(!g)return i?'#ff7a7a':COL.You;const p=g.pw[i];return i==SK.me?COL.You:p.s!=g.pw[SK.me].s?'#ff7a7a':FRIENDS[g.pw.filter((q,j)=>q.s==p.s&&j!=SK.me&&j<i).length]};
 const FOE=8; // which face the enemy base wears
+// When a battle ends the losing side blows up, piece by piece and the base last, and the winners celebrate. Only for show: the battle itself is over
+function skFinale(w){const g=SK.g,lose=[...g.units.filter(u=>u.s!=w),...g.blds.filter(b=>b.s!=w&&b.k!='base')],n=lose.length,gap=Math.min(.14,2.2/Math.max(1,n)),die=new Map(lose.map((o,i)=>[o,.2+((i*7)%n||0)*gap])),end=.5+n*gap;
+  for(const b of g.blds)if(b.s!=w&&b.k=='base')die.set(b,end);
+  const own=g.units.filter(u=>u.s==w),N=g.lanes,more=Array.from({length:Math.max(0,14-own.length)},(_,i)=>{const x=(w?92:8)+(w?-1:1)*(4+i*3),p=g.pw.findIndex(p=>p.s==w);return{k:['trooper','trooper','medic','tank'][i%4],s:w,p,lane:i%N,x,px:x,off:0,id:i,hp:1,max:1,came:1}}); // a thin victory still gets a crowd: they run out of the base
+  SK.fin={at:performance.now(),w,die,end,more};
+  for(const t of[.25,.7,1.2])if(n&&t<end)setTimeout(()=>SK?.fin&&snd('boom'),t*1000);if(die.size>n)setTimeout(()=>SK?.fin&&snd('boom'),end*1000);
+  if(w==mySide())setTimeout(()=>SK?.fin&&fanfare(),end*1000+350)}
+const CONFETTI=['#ff5f5f','#ffd23f','#5fff8a','#5fd4ff','#d98cff','#ffffff'];
+function skParty(el){ // confetti over the whole field, and fireworks above the winners' half
+  const f=SK.fin,q=el-f.end;if(q<0||calm)return;const left=(f.w==mySide());
+  for(let i=0;i<120;i++){const v=26+(i*13)%31,y=q*v-((i*37)%120)*H/170,yy=((y%(H+10))+H+10)%(H+10);if(y<0)continue;cx.fillStyle=CONFETTI[i%6];const e=Math.floor(q*7+i)&1;cx.fillRect(Math.round((i*97.3)%W+Math.sin(q*2+i)*5),Math.round(yy)-5,e?3:2,e?1:3)}
+  for(const k of[0,1]){const n=Math.floor((q+k*.45)/.9),a=((q+k*.45)%.9)/.9,h=x=>((Math.sin(x*127.1+k*31)*43758.5)%1+1)%1,x=W*((left?0:.4)+h(n+1)*.6),y=H*(.12+h(n+7)*.4),r=4+a*(12+h(n+3)*8);cx.globalAlpha=1-a;cx.fillStyle=CONFETTI[Math.floor(h(n+5)*6)];for(let i=0;i<18;i++){const an=i*.349;cx.fillRect(Math.round(x+Math.cos(an)*r*(i&1?1:.6)),Math.round(y+Math.sin(an)*r*(i&1?1:.6)+a*a*5),2,2)}cx.globalAlpha=1}}
+// How a unit dances: people hop and turn, tanks rock, aircraft fly loops
+function dance(u,el){const p=(u.id||0)*1.7;if(calm)return{x:0,y:0,flip:false};if(SKU[u.k].cls==2){const a=el*2.6+p,r=u.k=='bc'?6:9;return{x:Math.cos(a)*r,y:Math.sin(a)*r*.8,flip:Math.sin(a)>0}}
+  if(u.k=='tank')return{x:Math.sin(el*9+p)*1.6,y:-Math.max(0,Math.sin(el*4.5+p))*2,flip:Math.floor(el*.9+p)%2==1};return{x:0,y:-Math.abs(Math.sin(el*6.5+p))*7,flip:Math.floor(el*2+p)%2==1}}
 function skDraw(){
   const t=calm?0:performance.now()/1000,dt=Math.min(.2,t-drawn);drawn=t;cx.clearRect(0,0,W,H);backdrop(t,dt);
   const g=SK.g||(SK.show??=skNew()),my=mySide(),N=g.lanes,sc=2/N,X=x=>W*(.05+.9*(my?100-x:x)/100),Y=l=>H*skY(l),B=s=>s!=my?'#ff7a7a':COL.You,C=o=>o.p===undefined?B(o.s):SK.g?skCol(o.p):B(o.s),q=SK.phase!='play'?1:sn.on?Math.max(0,Math.min(1,sn.frac())):SK.acc/SKR.step;
@@ -1816,15 +1844,18 @@ function skDraw(){
   // the detailed art needs room between the lanes; five lanes on a small map keep the small art
   const near=H*(skY(1)-skY(0))>=34,rb=near?Math.round(Math.min(24,W*.058,H*.15)):14,air=o=>SKU[o.k].cls==2;
   const spot=o=>o.b?[X(o.x),Y(o.lane)-(o.lane<0?0:near?8:4)]:[X(o.px+(o.x-o.px)*q)+(near&&o.k=='trooper'?(o.id%3-1)*7:0),Y(o.lane)+o.off*H*.045*sc-(air(o)?Math.max(H*.06*sc,near?13:0):near?5:0)];
-  for(const b of g.blds){const[x,y]=spot(b);const foe=b.s!=my;if(b.k=='base')near?globe(x,y,rb,B(b.s),true,foe?'Swarm':'',foe?FOE:902):planet(x,y,14,B(b.s),true,foe?'Swarm':'');else near?ship('turret',x,y,B(b.s),foe):sprite(ART.turret,x,y,B(b.s),foe);bar(Math.round(x),Math.round(y)-(b.k=='base'?rb+8:near?13:11),b.k=='base'?30:18,b)}
-  for(const u of g.units){const[x,y]=spot(u),foe=u.s!=my,c=u.k=='medic'?(foe?'#ffc0c0':'#c8ffff'):C(u);
+  const fin=SK.phase=='done'?SK.fin:null,el=fin?calm?99:(performance.now()-fin.at)/1000:0,dead=o=>fin&&el>=(fin.die.get(o)??1e9),glad=o=>fin&&o.s==fin.w&&el>fin.end;
+  for(const b of g.blds){if(dead(b))continue;const[x,y]=spot(b);const foe=b.s!=my;if(b.k=='base')near?globe(x,y,rb,B(b.s),true,foe?'Swarm':'',foe?FOE:902):planet(x,y,14,B(b.s),true,foe?'Swarm':'');else near?ship('turret',x,y,B(b.s),foe):sprite(ART.turret,x,y,B(b.s),foe);bar(Math.round(x),Math.round(y)-(b.k=='base'?rb+8:near?13:11),b.k=='base'?30:18,b)}
+  for(const u of fin&&el>fin.end?[...g.units,...fin.more]:g.units){if(dead(u))continue;let[x,y]=spot(u),foe=u.s!=my;if(glad(u)){const m=dance(u,el),run=u.came?Math.max(0,1-(el-fin.end)/1.2):0;x+=m.x+((u.s!=my?W*.95:W*.05)-x)*run;y+=m.y;if(m.flip)foe=!foe}const c=u.k=='medic'?(u.s!=my?'#ffc0c0':'#c8ffff'):C(u);
     if(near){const back=HI[u.k][0].length/2;ship(u.k,x,y,c,foe,u.k=='medic'?'#25b553':'#ffb347');
-      if(air(u)&&u.x!=u.px)for(const[o,k]of[[1,'#ffb347'],[0,'#fff0c0']]){const l=(3+Math.round(2+Math.sin(g.t*22+u.id)*2))>>(o?0:1);for(const b of u.k=='bc'?[-5,5]:[0]){cx.fillStyle=k;cx.fillRect(Math.round(foe?x+back-1:x-back+1-l),Math.round(y)+b-1,l,o?3:1)}}
-      bar(Math.round(x),Math.round(y)-(HI[u.k].length>>1)-4,u.k=='bc'?26:u.k=='tank'||u.k=='bomber'?18:10,u)}
-    else{sprite(ART[u.k],x,y,c,foe);bar(Math.round(x),Math.round(y)-(u.k=='bc'?11:8),u.k=='bc'?18:10,u)}}
+      if(air(u)&&(u.x!=u.px||glad(u)))for(const[o,k]of[[1,'#ffb347'],[0,'#fff0c0']]){const l=(3+Math.round(2+Math.sin(g.t*22+u.id)*2))>>(o?0:1);for(const b of u.k=='bc'?[-5,5]:[0]){cx.fillStyle=k;cx.fillRect(Math.round(foe?x+back-1:x-back+1-l),Math.round(y)+b-1,l,o?3:1)}}
+      if(!glad(u))bar(Math.round(x),Math.round(y)-(HI[u.k].length>>1)-4,u.k=='bc'?26:u.k=='tank'||u.k=='bomber'?18:10,u)}
+    else{sprite(ART[u.k],x,y,c,foe);if(!glad(u))bar(Math.round(x),Math.round(y)-(u.k=='bc'?11:8),u.k=='bc'?18:10,u)}}
   for(const o of[...g.units,...g.blds])if(o.shoot&&o.shoot.hp>0&&SK.phase=='play'){const a=spot(o),b=spot(o.shoot),heal=o.k=='medic',p=(g.t*(o.b?2.2:3)+(o.id||o.x)*.37)%1;
     cx.fillStyle=heal?'#7dff9a':o.k=='tank'||o.b?'#ffe08a':C(o);const x=Math.round(a[0]+(b[0]-a[0])*p),y=Math.round(a[1]+(b[1]-a[1])*p),big=o.b||o.k=='tank'||o.k=='bc'||o.k=='bomber'?2:1;cx.fillRect(x,y,big+1,big);if(heal)cx.fillRect(x,y-1,1,3)}
-  for(const f of g.fx){const a=(g.t-f.t)/(f.big?1.2:.5),r=(f.big?22:7)*a,x=X(f.x),y=Y(f.lane)+f.off*H*.045*sc,n=f.big?26:9;for(let i=0;i<n;i++){const an=i*2.4,rr=r*(.5+((i*7)%5)/8);cx.globalAlpha=1-a;cx.fillStyle=i%3?'#ffb347':'#fff';cx.fillRect(Math.round(x+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr),f.big?3:2,f.big?3:2)}cx.globalAlpha=1}}
+  const blast=fin&&!calm?[...fin.die].filter(([,t])=>el>=t&&el<t+1.2).map(([o,t])=>{const[x,y]=spot(o);return{big:o.b||o.k=='bc',t:g.t-(el-t),at:[x,y]}}):[];
+  for(const f of[...g.fx,...blast]){const a=(g.t+(f.at?0:el)-f.t)/(f.big?1.2:.5);if(a>1)continue;const r=(f.big?22:7)*a,x=f.at?f.at[0]:X(f.x),y=f.at?f.at[1]:Y(f.lane)+f.off*H*.045*sc,n=f.big?26:9;for(let i=0;i<n;i++){const an=i*2.4,rr=r*(.5+((i*7)%5)/8);cx.globalAlpha=1-a;cx.fillStyle=i%3?'#ffb347':'#fff';cx.fillRect(Math.round(x+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr),f.big?3:2,f.big?3:2)}cx.globalAlpha=1}
+  if(fin)skParty(el)}
 
 // ---- Team battles: a waiting room, then a shared battle, in the same database as co-op ----
 // The room is one JSON string that everyone sees. Once the battle starts, each player writes only their own list of orders,
@@ -1983,13 +2014,39 @@ const bg={subs:{},st:{},on:{},warn:{},seen:new Set(),wait:false,
       inside(o,0,h=>{live=false;const d=Math.max(0,(n-S.real)/36e5);S.real=n;advance(S.t+d);if(h.length)S.missed=Math.min(12,(S.missed||0)+h.length);soloWrite(id,S)})}
     if(net.online)for(const g of this.list()){const o=this.st[g.code];if(o&&spd(o)=='real'&&!o.wait&&!Object.keys(this.on[g.code]||{}).length&&this.seat(g)>=0)this.run(g).catch(console.warn)}
     this.check()},
-  check(){const w={},add=(key,title,l)=>{if(!l.length)return;w[key]=l[0].x;for(const d of l){const k=key+d.k;if(this.seen.has(k))continue;this.seen.add(k);say('In '+title+': '+d.x+'. Press GAMES to jump there.','bad')}};
+  check(){const w={},add=(key,title,l)=>{if(!l.length)return;w[key]=l[0].x;for(const d of l){const k=key+d.k;if(this.seen.has(k))continue;this.seen.add(k);say('In '+title+': '+d.x+'. Type GAMES to jump there.','bad')}};
     for(const id of soloIds()){if(!S.e&&id==soloCur())continue;const o=soloRead(id);if(o&&spd(o)=='real')add('s:'+id,'solo game '+id,dangers(o,0,Date.now()))}
     for(const g of this.list()){const o=this.st[g.code],i=this.seat(g);if(o&&i>=0)add('c:'+g.code,g.with?.length?'your co-op game with '+and(g.with):'co-op game '+g.code,dangers(o,i,net.now()))}
-    this.warn=w;const n=Object.keys(w).length,b=$('gmb');b.classList.toggle('alarm',n>0);b.textContent=n?'Games !':'Games';b.setAttribute('aria-label',n?'Games, '+n+' in danger':'Games');if(!$('gm').hidden)gmPaint()}};
+    this.warn=w;const n=Object.keys(w).length,b=$('gmb');b.classList.toggle('alarm',n>0);b.textContent=n?'Menu !':'Menu';b.setAttribute('aria-label',n?'Main menu, '+n+(n==1?' game':' games')+' in danger':'Main menu');homePaint();if(!$('gm').hidden)gmPaint()}};
+
+// ---- Main menu. The game you are in stays loaded behind it. A solo game pauses unless it runs at real speed; co-op carries on ----
+let HOME=false, homeKey='';
+function goHome(open){if(HOME==open)return;if(open&&SK)return skLeave();HOME=open;document.body.classList.toggle('home',open);$('home').hidden=!open;mixer(false);coPanel(false);gmPanel(false);closePop();
+  if(open){save();universeOff();homeKey='';homePaint();if(DESK.matches)$('hml').firstChild?.focus()}else{if(!net.on&&!S.e)tick();if(DESK.matches)$('cmd').focus()}size();refit();paint()}
+const universeOff=()=>{if(document.body.classList.contains('uni'))universe(false)};
+function homeItems(){const fresh_=!net.on&&!net.saved&&untouched()&&soloIds().length<2,o=S,left=o.sites.filter(s=>s.type=='world'&&!s.gone),day='day '+(Math.floor(o.t/24)+1)+', '+left.filter(isOurs).length+' of '+left.length+' worlds';
+  const risk=net.on?dangers(S,me,net.now())[0]:S.raids.length?{x:'A raid is on its way'}:null,n=gmCount(),warn=Object.keys(bg.warn).length;
+  return[...(nextVer?[{g:'up',go:1,t:'Update',n:'Version '+nextVer+' is out, you have '+VER}]:[]),...(fresh_?[]:[{g:'on',go:1,t:'Continue',n:net.on?coTitle({code:net.saved.code,with:others().map(nm)})+', '+day:net.saved?'Reconnecting to your co-op game...':'Solo '+soloCur()+', '+day+(o.won?', won':''),hot:risk&&!o.won?cap(risk.x)+'.':''}]),
+    {g:'long',go:fresh_,t:fresh_?'Long game':'New long game',n:'Explore, build up and take worlds'},{g:'sk',t:'Skirmish',n:'A three-minute battle, alone or in teams'},{g:'co',t:'Co-op',n:'Up to six players on one long game'},
+    ...(n>1?[{g:'games',t:'My games',n:n+' to jump between',hot:warn?(warn==1?'One is':warn+' are')+' in danger.':''}]:[]),{g:'set',t:'Settings'},{g:'help',t:'How to play'}]}
+const gmCount=()=>new Set([...soloIds().map(x=>'s'+x),...net.past().map(g=>'c'+g.code),...(net.on?['c'+net.saved.code]:[])]).size;
+function homePaint(){if(!HOME)return;const l=homeItems(),k=JSON.stringify(l);if(k==homeKey)return;homeKey=k;const at=[...$('hml').children].indexOf(document.activeElement);
+  $('hml').replaceChildren(...l.map((x,i)=>{const b=document.createElement('button'),n=document.createElement('i'),s=document.createElement('span');b.type='button';b.dataset.g=x.g;if(x.go)b.className='go';n.textContent=i+1;s.textContent=x.t;for(const t of[x.n,x.hot])if(t){const m=document.createElement('small');m.textContent=t;if(t==x.hot)m.className='hot';s.append(m)}b.append(n,s);return b}));
+  if(at>=0)$('hml').children[Math.min(at,l.length-1)].focus();$('hmv').textContent='Version '+VER}
+function homeClick(e){const g=e.target.closest('button')?.dataset.g;if(!g)return;if(g=='on')return goHome(false);if(g=='up')return update();if(g=='games')return gmPanel(true);if(g=='set')return mixer(true);if(g=='co')return coPanel(true,true);if(g=='help'){goHome(false);return run('help')}ngClick(e)}
+function homeKeys(e){if(!HOME||!$('ngw').hidden||['mix','co','gm'].some(x=>!$(x).hidden)||e.ctrlKey||e.metaKey||e.altKey)return;const l=[...$('hml').children],i=l.indexOf(document.activeElement);
+  if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();l[(i+(e.key=='ArrowDown'?1:i<0?0:-1)+l.length)%l.length].focus()}else if(l[+e.key-1]){e.preventDefault();l[+e.key-1].click()}else if(e.key=='Escape'&&l.some(b=>b.dataset.g=='on'))goHome(false)}
+// The scene behind the menu: a big ringed planet, a moon, and a fleet with raiders on its tail
+function homeDraw(){const t=calm?6:performance.now()/1000,dt=Math.min(.2,t-drawn);drawn=t;cx.clearRect(0,0,W,H);backdrop(t,dt);
+  const r=Math.round(Math.min(W,H)*.3),bx=W*.86,by=H*.88;globe(bx,by,r,COL.You,true,'',902);globe(W*.13+Math.sin(t*.05)*W*.02,H*.2,Math.round(r*.32),'#ff7a7a',false,'Swarm',8);
+  const q=(t%26)/26,X=W*(-.25+q*1.55),Y=H*(.36-.1*Math.sin(q*3)),jet=(x,y,b)=>{const l=4+Math.round(2+Math.sin(t*20+y)*2);cx.fillStyle='#ffb347';cx.fillRect(Math.round(x-b-l),Math.round(y)-1,l,3);cx.fillStyle='#fff0c0';cx.fillRect(Math.round(x-b-(l>>1)),Math.round(y),l>>1,1)};
+  const one=(k,x,y,b)=>{y+=Math.sin(t*1.7+x*.01+b)*2;jet(x,y+(k=='bc'?5:0),b);if(k=='bc')jet(x,y-5,b);ship(k,x,y,'#fff',false)};
+  one('bc',X,Y,18);one('fighter',X+34,Y-18,9);one('fighter',X+42,Y+17,9);one('bomber',X-30,Y+22,9);
+  for(let i=0;i<3;i++){const hit=.38+i*.15,x=X-W*.3-i*20,y=Y+(i-1)*24+Math.sin(t*2+i*2)*4;if(q<hit){ship('Swarm',x,y,'#ff6666',false,Math.sin(t*4+i)>0?'#fff27a':'#ff9a3a');const p=(t*1.6+i*.4)%1;cx.fillStyle=COL.You;cx.fillRect(Math.round(X-20+(x-X+20)*p),Math.round(Y+(y-Y)*p),4,1)}
+    else{const a=(q-hit)*26/.9;if(a<1){cx.globalAlpha=1-a;for(let j=0;j<20;j++){const an=j*2.4,rr=20*a*(.5+((j*7)%5)/8);cx.fillStyle=j%3?'#ffb347':'#fff';cx.fillRect(Math.round(W*(-.25+hit*1.55)-W*.3-i*20+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr),3,3)}cx.globalAlpha=1}}}}
 
 // ---- The Games panel ----
-function gmPanel(open){if(open){mixer(false);coPanel(false);bg.sync();$('gm').dataset.k=''}$('gm').hidden=!open;$('gmb').setAttribute('aria-expanded',!!open);if(open){placePanels();gmPaint()}}
+function gmPanel(open){if(open){mixer(false);coPanel(false);bg.sync();$('gm').dataset.k=''}$('gm').hidden=!open;if(open){placePanels();gmPaint()}}
 function gmRows(){const rows=[],solo=!S.e,line=o=>'day '+(Math.floor(o.t/24)+1)+', '+o.sites.filter(s=>s.type=='world'&&!s.gone&&s.owner=='You').length+' of '+o.sites.filter(s=>s.type=='world'&&!s.gone).length+' worlds, '+spdName(o);
   if(net.on)rows.push({now:1,t:coTitle({code:net.saved.code,with:others().map(nm)}),i:line(S)});
   for(const id of soloIds()){const now=solo&&id==soloCur(),o=now?S:soloRead(id);if(o)rows.push({now,k:'s:'+id,t:'Solo '+id,i:line(o)+(now?'':o.won?', won':spd(o)=='real'?', still running':', paused')})}
@@ -2004,10 +2061,10 @@ async function gmClick(e){const b=e.target.closest('button');if(!b)return;if(b.d
   if(b.dataset.del){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete?';b.classList.add('sure');if(t=='s')$('gmm').textContent='Deleting a solo game cannot be undone.';return}
     if(g)net.setPast(net.past().filter(x=>x!=g&&!(x.code==c&&x.id==id)));else try{localStorage.removeItem(soloKey(c));localStorage.setItem('btb-solo-ids',JSON.stringify(soloIds().filter(x=>x!=c)))}catch{}
     bg.check();$('gm').dataset.k='';return gmPaint()}
-  if(t=='s'){if(net.on||net.saved)net.detach();else putAway();gmPanel(false);loadSolo(c);return bg.beat()}
+  if(t=='s'){if(net.on||net.saved)net.detach();else putAway();gmPanel(false);loadSolo(c);goHome(false);return bg.beat()}
   $('gmm').textContent='Connecting...';b.disabled=true;
-  try{await net.rejoin(g);gmPanel(false);bg.beat()}catch(x){$('gm').dataset.k='';gmPaint();$('gmm').textContent=x.message}}
-function tick(cap=1e9){if(net.on)return net.tick();if(net.saved||S.e||(SK&&spd()!='real'))return;if(S.paused){S.real=Date.now();delete S.paused} // the long game waits during a skirmish
+  try{await net.rejoin(g);gmPanel(false);goHome(false);bg.beat()}catch(x){$('gm').dataset.k='';gmPaint();$('gmm').textContent=x.message}}
+function tick(cap=1e9){if(net.on)return net.tick();if(net.saved||S.e||(SK&&spd()!='real'))return;if(HOME&&spd()!='real'){S.real=Date.now();return}if(S.paused){S.real=Date.now();delete S.paused} // the long game waits during a skirmish
  
   const n=Date.now(),h=Math.max(0,(n-S.real)/1000/SPEEDS[spd()]);live=n-S.real<9e4;S.real=n;advance(S.t+Math.min(h,spd()=='real'?1e9:cap))}
 
@@ -2163,11 +2220,11 @@ function coPaint(){
   note(msg)}
 async function coClick(e){const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return coPanel(false);if(b.dataset.who)return whoForm(b.dataset.who);
   if(b.dataset.role)return run('role '+b.dataset.role);
-  if(b.id=='cos')return run('start');
-  if(b.id=='cor')return net.resume();
+  if(b.id=='cos'){goHome(false);return run('start')}
+  if(b.id=='cor'){goHome(false);return net.resume()}
   if(b.dataset.drop){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Delete?';b.classList.add('sure');return}net.setPast(net.past().filter((_,i)=>i!=b.dataset.drop));$('co').dataset.k='';return coPaint()}
   if(b.dataset.past){const g=net.past()[b.dataset.past];if(net.on&&g.code==net.saved.code)return coPanel(false);save();note('Connecting...');b.disabled=true;
-    try{await net.rejoin(g);if(location.hash)history.replaceState(null,'',location.pathname);coPanel(false)}catch(x){$('co').dataset.k='';coPaint();note(x.message)}return}
+    try{await net.rejoin(g);goHome(false);if(location.hash)history.replaceState(null,'',location.pathname);coPanel(false)}catch(x){$('co').dataset.k='';coPaint();note(x.message)}return}
   if(b.id=='cog')return gmPanel(true);
   if(b.id=='col'){if(!net.on){coPanel(false);return net.leave()}
     if(!b.dataset.sure){b.dataset.sure=1;b.textContent=others().length?'Tap again to leave for good':'Tap again to delete it';return note(others().length?'What you have goes to the others. To come back later instead, just jump to another game.':'You are the only player, so this deletes the game.')}
@@ -2179,7 +2236,7 @@ async function coClick(e){const b=e.target.closest('button');if(!b)return;if(b.d
   if(net.on&&code==net.saved.code&&b.id=='coj')return note('You are in that game already.');
   LOOK.name=name;saveLook();save();note('Connecting...');b.disabled=true;
   const opt=b.id=='coh'?picked('co'):0;
-  try{await net.away(()=>opt?net.host(name,opt):net.join(code,name));coNew=false;if(location.hash)history.replaceState(null,'',location.pathname);if(S.wait){$('co').dataset.k='';msg='';coPaint()}else coPanel(false)}
+  try{await net.away(()=>opt?net.host(name,opt):net.join(code,name));goHome(false);coNew=false;if(location.hash)history.replaceState(null,'',location.pathname);if(S.wait){$('co').hidden=false;placePanels();$('co').dataset.k='';msg='';coPaint()}else coPanel(false)}
   catch(x){if(!net.on){net.saved=null;net.keep()}$('co').dataset.k='';const m=x?.message||'Could not connect.';msg=m;coPaint();note(m);if($('coc'))$('coc').value=code}}
 
 function start(d){
@@ -2211,12 +2268,12 @@ function start(d){
   for(const k in VOL){$('v'+k).oninput=e=>setVol(k,+e.target.value);$('v'+k).onchange=()=>{if(k=='sfx')snd('click');if(k=='key')snd('key')}}
   $('clr').onmousedown=$('clr').onpointerdown=e=>e.preventDefault(); // leaves the keyboard as it was, up or down
   $('clr').onclick=()=>{$('cmd').value='';showSug()};
-  $('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return mixer(false);if(b.id=='snm'||b.id=='skk')return whoForm(b.id=='snm'?'name':'kick');if(b.dataset.hint){LOOK.nohint=b.dataset.hint=='off';saveLook();showVol()}else if(b.dataset.curve){LOOK.flat=b.dataset.curve=='off';saveLook();curve();size();paint();showVol()}else if(b.dataset.k)look(b.dataset.k,+b.dataset.d);else if(b.dataset.speed){run('speed '+b.dataset.speed);showVol()}else if(b.id=='hlp'){mixer(false);run('help')}};
-  $('skb').onclick=()=>SK&&skLeave();$('sng').onclick=()=>newGame(true);$('sco').onclick=()=>coPanel(true);
+  $('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return mixer(false);if(b.id=='snm'||b.id=='skk')return whoForm(b.id=='snm'?'name':'kick');if(b.dataset.hint){LOOK.nohint=b.dataset.hint=='off';saveLook();showVol()}else if(b.dataset.curve){LOOK.flat=b.dataset.curve=='off';saveLook();curve();size();paint();showVol()}else if(b.dataset.k)look(b.dataset.k,+b.dataset.d);else if(b.dataset.speed){run('speed '+b.dataset.speed);showVol()}else if(b.id=='hlp'){mixer(false);goHome(false);run('help')}};
+  $('skb').onclick=()=>SK&&skLeave();document.addEventListener('keydown',homeKeys);$('sng').onclick=()=>newGame(true);$('sco').onclick=()=>coPanel(true);
   $('upb').onclick=update;$('chk').onclick=()=>{mixer(false);checkVer(true)};if(/^\?v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
   if(HOSTED){setTimeout(checkVer,4000);setInterval(()=>{if(!document.hidden)checkVer()},18e5)}
   $('ng').onclick=ngClick;$('ng').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='nn1'){e.preventDefault();$('ng').querySelector('.go').click()}};$('ngw').onpointerdown=e=>{if(e.target==$('ngw'))newGame(false)};
-  $('gmb').onclick=()=>gmPanel($('gm').hidden);$('gm').onclick=gmClick;
+  $('gmb').onclick=()=>goHome(true);$('hml').onclick=homeClick;$('gm').onclick=gmClick;
   $('cob').onclick=()=>coPanel($('co').hidden);$('co').onclick=coClick;$('co').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='coc'){e.preventDefault();$('coj').click()}};
   $('snd').onclick=()=>mixer($('mix').hidden);
   document.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest?.('#mix,#snd'))mixer(false);if(!t.closest?.('#co,#cob,#sco'))coPanel(false);if(!t.closest?.('#gm,#gmb,#cog'))gmPanel(false)});
@@ -2229,12 +2286,12 @@ function start(d){
     e.style.clipPath=LOOK.flat?'':`path('M${b+r} ${b-1} Q${w/2} ${-b+1} ${w-b-r} ${b-1} Q${w-b} ${b} ${w-b+1} ${b+r} Q${w+b-1} ${h/2} ${w-b+1} ${h-b-r} Q${w-b} ${h-b} ${w-b-r} ${h-b+1} Q${w/2} ${h+b-1} ${b+r} ${h-b+1} Q${b} ${h-b} ${b-1} ${h-b-r} Q${-b+1} ${h/2} ${b-1} ${b+r} Q${b} ${b} ${b+r} ${b-1}Z')`};
   const ro=new ResizeObserver(()=>{shape();size();paint();curve();V.on==null?viewFit():refit()});ro.observe($('map'));ro.observe($('crt'));curve();
   setTimeout(()=>bg.beat(),2500);setInterval(()=>bg.beat(),3e4);
-  let n=0;setInterval(()=>{tick(AWAY_CAP);paint();threats();if(++n%10==0)save();if(n%4==0&&!$('brief').hidden)brief()},250);
+  let n=0;setInterval(()=>{tick(AWAY_CAP);if(!HOME){paint();threats()}else if(n%4==0)homePaint();if(++n%10==0)save();if(n%4==0&&!$('brief').hidden)brief()},250);
   addEventListener('pagehide',()=>{save();if(net.on)net.fb.remove(net.node('on/'+me)).catch(()=>{});if(sn.on)net.fb.remove(sn.ref(sn.code,'on/'+sn.seat)).catch(()=>{})});
   addEventListener('pageshow',e=>{if(e.persisted){if(net.on)net.hello();sn.hello()}});frame();
   net.boot();
-  if(!back&&!net.saved&&!location.hash&&!sn.last())newGame(true);sn.boot();
-  if(d?.cmd)setCmd(d.cmd);else if(DESK.matches)c.focus()}
+  if(!location.hash&&!sn.last()&&!d?.S)goHome(true);sn.boot();
+  if(d?.cmd)setCmd(d.cmd);else if(DESK.matches&&!HOME)c.focus()}
 if('serviceWorker'in navigator&&isSecureContext&&/github\.io$/.test(location.hostname))navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({S:net.on||net.saved?null:S,cmd:$('cmd').value}));

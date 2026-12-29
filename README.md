@@ -60,12 +60,12 @@ Deposits hold ore and gas. You start with workers on one, and probes find the re
 - If your homeworld is sacked, a third of your workers die.
 
 ## Several games at once
-The **Games** button lists every solo and co-op game on this browser. Tap one to jump to it. The x deletes a solo game for good, or takes a co-op game off your list.
+The game opens on a main menu, and the **Menu** button brings you back to it. Solo games pause while it is open, except at `real` speed. **My games** in the menu lists every solo and co-op game on this browser. Tap one to jump to it. The x deletes a solo game for good, or takes a co-op game off your list.
 
 - Four speeds. A game hour takes 15 seconds on `fast`, 1 minute on `normal`, 5 minutes on `slow` and a real hour on `real`.
 - Solo games at `fast`, `normal` or `slow` pause while you're in another game. Solo games at `real` speed keep running.
 - Co-op games follow their own clock, whoever is in them.
-- If a raid or a dying star threatens you in another game, the log says so and the button changes to **Games !**. This only works while the game is open.
+- If a raid or a dying star threatens you in another game, the log says so and the button changes to **Menu !**. This only works while the game is open.
 
 ## The map
 Pinch or scroll to zoom. Up close, planets, ships and deposits are drawn in more detail. Tap a comet to catch it: it may bring ore, gas, or light up an unknown place. Comets carry something at most once every 3 game hours.
@@ -91,7 +91,7 @@ A separate three-minute battle. Press **Settings → New game**, choose **Skirmi
 1. Press **Settings → Co-op**, type your name, pick the goal and start a game.
 2. Send the invite link to up to five people.
 3. Press **Start the clock** whenever you like, alone or with everyone in. People can still join later. Each one brings a new region with six more worlds, and the enemy home bases get tougher.
-4. Want to do something else for a while? Press **Games** and jump to another one. Your seat stays yours. **Leave this game for good** in the Co-op panel gives everything you have to the others, or deletes the game if you're the only one in it. On a new phone, join with the same code and the same name to get your place back.
+4. Want to do something else for a while? Press **Menu**, then **My games**, and jump to another one. Your seat stays yours. **Leave this game for good** in the Co-op panel gives everything you have to the others, or deletes the game if you're the only one in it. On a new phone, join with the same code and the same name to get your place back.
 
 **Testing alone:** open the invite link in another tab and join with a different name. Each tab plays as its own player.
 
