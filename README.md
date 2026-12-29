@@ -40,7 +40,7 @@ Every new game makes a new map, and everything on it starts as **Unknown**.
 
 **Shipwrecks.** `salvage drift with 2 workers and 5 tanks` sends a crew. Searching takes 6 hours with one worker, 3 with two, and 1 with six, which is as fast as it gets. A crew of four or more is out before a hot reactor can blow. Inside: ships, ore and gas, a star chart, or lost technology, which one player holds and can `send` to another. Some wrecks are trapped (10% unless you change it when the game starts). The clue a probe gives is always true, so read it first.
 
-**Disasters.** From day 3 on, quakes, cave-ins, gas leaks, plagues and eruptions strike deposits you work and worlds you hold, more often the more you have. You get 6 game hours of warning. `recall` everyone, because half the workers and a third of the guards there die. Afterwards the place is closed until you `probe` or `scan` it, which shows whether it is fine, damaged, ruined or better than before.
+**Disasters.** From day 3 on, quakes, cave-ins, gas leaks, plagues and eruptions strike deposits you work and worlds you hold, more often the more you have and the more players are online. While you are away they are rare and nobody dies. You get 6 game hours of warning, plus 4 for each level of `upgrade early warning`. `recall` everyone, because half the workers and a third of the guards there die. Afterwards the place is closed until you `probe` or `scan` it, which shows whether it is fine, damaged, ruined or better than before.
 
 ## Food, guards and upgrades
 
@@ -60,7 +60,8 @@ Deposits hold ore and gas. You know one from the start, and probes find the rest
 - `build 2 workers`, then `harvest flint with 2 workers`. `recall flint` brings them home.
 - `deposits` lists what's left. Deposits run dry, and the richer ones are further out.
 - Each player can have up to 8 workers on one deposit. It gets crowded: the first three bring home the most and each one after that brings less, so spreading out pays.
-- If your homeworld is sacked, a third of your workers die.
+- If your homeworld is sacked, a third of your workers die and you move to the nearest other world you hold. If it was your only world, the game is over. In co-op a player with nowhere to go starts again with half of what they had, and the game ends once every player has fallen. A raid that lands while you are away can't take your homeworld.
+- Enemies grow as you grow: each world you take makes raids and garrisons bigger.
 
 ## Several games at once
 The game opens on a main menu, and the **Menu** button brings you back to it. Solo games pause while it is open, except at `real` speed. **My games** in the menu lists every solo and co-op game on this browser. Tap one to jump to it. The x deletes a solo game for good, or takes a co-op game off your list.
