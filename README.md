@@ -46,8 +46,8 @@ Every new game makes a new map, and everything on it starts as **Unknown**.
 
 ## Food, guards and upgrades
 
-- **Food.** Every unit eats: 1 for workers and infantry, 2 for tanks and aircraft, 6 for battle cruisers. Your homeworld feeds 10, each farm 10, each captured world 25 to 60, and a captured home base 80. Farms get more expensive as you add them, and each one needs an idle worker to run it.
-- **The start.** A new game begins with one worker, 100 ore and nothing else. Build workers and farms first, then a barracks for troopers and medics. No raid reaches you in the first two days. Games started before version 3.2 keep their old rules.
+- **Food.** Every unit eats: 1 for workers and infantry, 2 for tanks and aircraft, 6 for battle cruisers. Your homeworld feeds 10, each farm 10, each captured world 25 to 60, and a captured home base 80. Farms get more expensive as you add them. Nobody has to work on them, in games from 4.1 on.
+- **The start.** A new game begins with two workers, 100 ore and nothing else. Build workers and farms first, then a barracks for troopers and medics. No raid reaches you in the first two days. Games started before version 3.2 keep their old rules.
 - **Guards.** Units only defend the place they are at. `station dusk with 5 tanks` guards a world, `spread` shares half of what is docked over all your worlds, and `build 2 turrets at dusk` adds up to 4 turrets. `recall dusk` brings them home. A fifth of the fleet that takes a world stays to hold it.
 - **Build lines.** Extra barracks, factories and starports each build at the same time as the others.
 - **Upgrades.** `upgrade` lists them: weapons and armor for ground and air, engines, mining gear and your homeworld. A lab opens the higher levels.
@@ -55,6 +55,13 @@ Every new game makes a new map, and everything on it starts as **Unknown**.
 - **Scanner.** `scan 7` shows a place at once, every 12 game hours, and raids on you are spotted sooner.
 - **Being sacked.** Raiders take 40% of what is outside your vault, which holds at least 1,000 ore and 300 gas. Then your homeworld is left alone for 12 game hours.
 - `disband 10 troopers` frees their food.
+
+## Workers
+
+- Games from 4.1 on. Every worker has a number and a status: `move worker 3 to mine 1`, `move workers 1 2 5 to gloam`, `move all idle to refinery 1`, `move worker 3 to home`. Or tap them in the Workers list, then tap where they go.
+- Every building needs a worker to put it up, then he waits at home. `build 1 farm with worker 3` picks who does it, even if he is busy hauling or mining.
+- A mine or refinery holds up to 5 workers and never runs out: 6 ore or 3 gas an hour each. You can have 4 mines and 3 refineries. Deposits near home pay better, but run out.
+- Worker numbers start over when a co-op empire is merged or split.
 
 ## Officers
 
@@ -84,7 +91,7 @@ The game opens on a main menu, and the **Menu** button brings you back to it. So
 - If a raid or a dying star threatens you in another game, the log says so and the button changes to **Menu !**. This only works while the game is open.
 
 ## The map
-Pinch or scroll to zoom. Up close, planets, ships and deposits are drawn in more detail. Tap a comet to catch it: it may bring ore, gas, or light up an unknown place. Comets carry something at most once every 3 game hours.
+Pinch or scroll to zoom. Up close, planets, ships and deposits are drawn in more detail. The row of buttons along the bottom jumps to any planet you know and tells you about it, or puts its name into the order you are typing. A ! means a raid or a disaster is coming there. Tap a comet to catch it: it may bring ore, gas, or light up an unknown place. Comets carry something at most once every 3 game hours.
 
 ## Skirmish
 A separate three-minute battle. Choose **Skirmish** in the main menu, pick how hard the computer plays and start, or press **Team battle**. Your long game waits while you play, unless its speed is `real` or it's a co-op game.

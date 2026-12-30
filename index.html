@@ -76,8 +76,8 @@ body.home:has(#mix:not([hidden]),#co:not([hidden]),#gm:not([hidden])) #home{poin
 #labels.near button{padding-top:50px}#labels.near .big{padding-top:64px}#labels.near .dep{padding-top:40px}
 #map{touch-action:none}#view{position:absolute;inset:0;transform-origin:0 0}
 #mapb{position:absolute;right:14px;top:8px;display:flex;gap:6px;z-index:2}#mapb button{min-height:34px;padding:0 10px;font-size:17px;border:1px solid var(--line);background:#000a;color:var(--mapink,var(--ink));position:relative}#mapb button::after{content:"";position:absolute;inset:-5px 0}#mapb button:hover{border-color:var(--hi)}
-#mapv{position:absolute;left:14px;right:14px;bottom:8px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;pointer-events:none}#mapv button{pointer-events:auto;min-height:30px;padding:0 9px;font-size:17px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);background:#000a;color:var(--mapink,var(--ink))}#mapv button:hover{border-color:var(--hi)}#mapv button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}body.uni:not(.flat) #mapv{left:26px;bottom:20px}
-#labels button{position:absolute;transform:translate(-50%,0) scale(var(--lab,1));transform-origin:50% 12px;padding:34px 4px 2px;margin-top:-12px;font-size:calc(17px*var(--f,1));line-height:1;white-space:nowrap;text-shadow:0 0 6px #000,0 0 7px currentColor}
+#mapv{position:absolute;left:14px;right:14px;bottom:8px;display:flex;gap:6px;z-index:2;pointer-events:none}#mapv .pin,#mapv .row{display:flex;gap:6px;flex:none}#mapv .row{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;pointer-events:auto;touch-action:pan-x;overscroll-behavior:contain}#mapv .row::-webkit-scrollbar{display:none}#mapv button{flex:none;pointer-events:auto;min-height:34px;padding:0 10px;font-size:17px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);background:#000a;color:var(--mapink,var(--ink));touch-action:pan-x}#mapv button:hover{border-color:var(--hi)}#mapv button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}#mapv .hot{border-color:#ffb347}#mapv .more{background:#ffb347;color:#000;border-color:#ffb347}#mapv [hidden]{display:none}body.uni:not(.flat) #mapv{left:26px;right:26px;bottom:20px}
+#labels span{display:inline-block}#labels button{position:absolute;transform:translate(-50%,0) scale(var(--lab,1));transform-origin:50% 12px;padding:34px 4px 2px;margin-top:-12px;font-size:calc(17px*var(--f,1));line-height:1;white-space:nowrap;text-shadow:0 0 6px #000,0 0 7px currentColor}
 </style>
 <header id="bar"><h1 id="ttl">Build Type Burn</h1><span id="ore"></span><span id="gas"></span><span id="food"></span><span id="clk"></span></header>
 <div id="co" class="pnl" role="group" aria-label="Co-op" hidden></div>
@@ -179,6 +179,7 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 #side button:hover{background:var(--deep);border-color:var(--hi)}
 #side .ord{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(84px*var(--f,1)),1fr));gap:6px;padding:0 6px 6px}#side .ord button{width:auto;margin:0;flex:1 1 auto;padding:4px 6px;min-height:40px}
 .h{text-decoration:none}body.hint .h{text-decoration:underline;text-decoration-thickness:max(1px,.09em);text-underline-offset:.16em;text-decoration-skip-ink:none}
+#side [aria-pressed=true]{background:var(--acc);color:var(--onacc);border-color:var(--hi);text-shadow:none}#side [aria-pressed=true] small{color:var(--onacc)}body.mv #side{min-height:min(190px,24vh)}
 #side small{display:block;font-size:calc(16px*var(--f,1));color:var(--dim)}
 #right{container-type:inline-size}
 @container(max-width:320px){form{flex-wrap:wrap;padding-left:10px}form input{flex:1 1 calc(100% - 30px)}form>#clr,form>#ent{flex:1 0 40%;height:44px;margin:0;padding:0 4px}form>#clr{margin-left:-10px;border-width:1px 0 0}}
@@ -269,7 +270,7 @@ const TRAPS={ambush:'faint engine heat nearby',stowaways:'something organic aboa
 const WINS={bases:'Destroy both enemy home bases',most:'Hold 75% of the worlds',all:'Take every world'};
 const SLOTS=8; // most workers one player can have on one deposit
 // Games from 3.2 on carry r4: you start with one worker, a farm needs a worker of its own, barracks have to be built, and disasters strike. Older games keep the rules they began with.
-// r4 is 2 from 3.3 on: enemies grow with you instead of with time, losing your only world ends the game, and early warning can be researched. 3 from 4.0 on: officers
+// r4 is 2 from 3.3 on: enemies grow with you instead of with time, losing your only world ends the game, and early warning can be researched. 3 from 4.0 on: officers. 4 from 4.1 on: two workers to start, each with a number, needed to put up buildings and to work the mines. Farms run themselves
 const START={ore:700,gas:120,units:{trooper:20}}, INCOME={ore:20,gas:5}, START4={ore:100,gas:0,units:{worker:1}}, INCOME4={ore:10,gas:1}, FOOD4=10, RICH4=1.4, FIRST4=[40,46], TROUBLE={first:[60,84],every:[36,60],warn:6}, GIVES={mine:8,refinery:4};
 const PROBE=15, MOVE={ore:250,gas:100}, SALVAGE=6, CREW=6; // probe cost in ore, cost of moving home, hours for one worker to search a wreck, most workers that speed it up
 const searchTime=f=>SALVAGE/Math.max(1,Math.min(CREW,f.worker||1));
@@ -318,13 +319,13 @@ function addRegion(o,p){
   for(let i=0;i<40;i++){const at=spotNear(o,cell,home,[2.4,7]),r=+rnd(1.7,2.5).toFixed(2);if(i<39&&[...o.sites,...o.draft].some(s=>s.base&&far(s,at)<r+.3))continue;o.stars.push({name:newName(o),...at,r});break}
   shuffle(o.draft);first.known=1;const at=o.sites.length+o.draft.indexOf(first);o.sites.push(...o.draft);delete o.draft;return at} // the deposit your first workers are on
 const blank=(opt={})=>({v:4,t:0,real:Date.now(),speed:'real',pace:SPEEDS[opt.speed]?opt.speed:'normal',win:WINS[opt.win]?opt.win:'bases',traps:opt.traps??10,regions:0,sites:[],stars:[],homes:[],holes:[],storms:[],worms:[],meteors:[],eggs:[],
-  fleets:[],raids:[],next:{Swarm:rnd(...FIRST4),Elder:72},spread:{Swarm:rnd(26,40),Elder:rnd(50,70)},nextEv:rnd(...EVENTS.first),reports:[],won:false,r3:1,r4:3,off:[],riv:[],nextDis:rnd(...TROUBLE.first),quiet:{}});
-const empire=(dep,r4)=>({ore:(r4?START4:START).ore,gas:(r4?START4:START).gas,dock:{...(r4?START4:START).units},work:r4?{}:{[dep]:4},bld:{},jobs:[],tech:{},ghost:0,up:{},scan:0});
-const fresh=opt=>{const o=blank(opt),d=addRegion(o,0);return Object.assign(o,empire(d,1))};
-const EMPIRE=['ore','gas','dock','bld','jobs','work','tech','ghost','up','scan'], SEATS=6, JOIN_WINDOW=6;
+  fleets:[],raids:[],next:{Swarm:rnd(...FIRST4),Elder:72},spread:{Swarm:rnd(26,40),Elder:rnd(50,70)},nextEv:rnd(...EVENTS.first),reports:[],won:false,r3:1,r4:4,off:[],riv:[],nextDis:rnd(...TROUBLE.first),quiet:{}});
+const empire=(dep,r4)=>({ore:(r4?START4:START).ore,gas:(r4?START4:START).gas,dock:r4>3?{worker:2}:{...(r4?START4:START).units},work:r4?{}:{[dep]:4},bld:{},jobs:[],tech:{},ghost:0,up:{},scan:0,pits:{},crew:[],wid:0});
+const fresh=opt=>{const o=blank(opt),d=addRegion(o,0);return Object.assign(o,empire(d,o.r4))};
+const EMPIRE=['ore','gas','dock','bld','jobs','work','tech','ghost','up','scan','pits','crew','wid'], SEATS=6, JOIN_WINDOW=6;
 const raidRate=k=>1+.35*(k-1); // how much more often raids come with k players
 function freshCoop(players,opt){
-  const o=wire({...blank(opt),v:8,e:Array(SEATS).fill(null),pl:Array(SEATS).fill(null),pool:false,roles:Array(SEATS).fill('both'),wait:true,rn:0});
+  const o=wire({...blank(opt),v:9,e:Array(SEATS).fill(null),pl:Array(SEATS).fill(null),pool:false,roles:Array(SEATS).fill('both'),wait:true,rn:0});
   players.forEach((p,i)=>{if(p)enter(i,p,o)});return o}
 // A player takes a seat and brings a new region of the universe with them. The enemy bases get tougher to match
 function enter(i,p,o=S){
@@ -338,7 +339,7 @@ function enter(i,p,o=S){
 function removePlayer(i,self){
   const rest=active().filter(p=>p!=i),n=rest.length,name=nm(i),near=s=>rest.slice().sort((a,b)=>far(S.homes[a],s)-far(S.homes[b],s))[0],heir=near(S.homes[i]);if(!n)return;
   for(const r of S.reports){if(r[3]==i)r[1]=r[1].replace(/\{You\}/g,name).replace(/\{yours?\}/g,name+"'s");r[1]=r[1].replaceAll('{n'+i+'}',name).replaceAll('{h'+i+'}',name+"'s homeworld")}
-  if(!S.pool){const a=S.e[i],dock={...a.dock};for(const k in a.work)dock.worker=(dock.worker||0)+a.work[k];for(const j of a.jobs){a.ore+=j.ore??UNITS[j.k].ore*j.n;a.gas+=j.gas??UNITS[j.k].gas*j.n}
+  if(!S.pool){const a=S.e[i],dock={...a.dock};for(const k in a.work)dock.worker=(dock.worker||0)+a.work[k];for(const k in a.pits||{})dock.worker=(dock.worker||0)+a.pits[k];{const n=new Set(a.jobs.filter(j=>j.w).map(j=>j.o)).size;if(n)dock.worker=(dock.worker||0)+n}for(const j of a.jobs){a.ore+=j.ore??UNITS[j.k].ore*j.n;a.gas+=j.gas??UNITS[j.k].gas*j.n}
     rest.forEach((p,x)=>as(p,()=>{S.ore+=a.ore/n;S.gas+=a.gas/n;for(const k in dock){const c=Math.floor(dock[k]/n)+(x<dock[k]%n?1:0);if(c)S.dock[k]=(S.dock[k]||0)+c}Object.keys(a.tech).forEach((k,y)=>{if(y%n==x)S.tech[k]=1})}));
     S.e[heir].ghost+=a.ghost;S.e[i]=null}
   for(const w of S.sites)if(w.type=='world'&&w.owner=='You'&&(w.p||0)==i)w.p=near(w);
@@ -354,8 +355,8 @@ function removePlayer(i,self){
   who=act();report(name+(self?' left the game for good. ':' was removed from the game. ')+(n>1?'What they had was shared out.':'What they had is yours now.'),'ev')}
 const host=()=>S.host!==undefined&&S.pl[S.host]?S.host:active()[0]; // who can remove players; it passes to the next player if the host leaves
 const cleanName=t=>t.replace(/[^\p{L}\p{N} _-]/gu,'').trim().slice(0,14);
-const BARE=()=>({ore:0,gas:0,dock:{},work:{},bld:{},jobs:[],tech:{},ghost:0,up:{},scan:0});
-function absorb(i){const a=S.e[0],b=S.e[i];a.ore+=b.ore;a.gas+=b.gas;a.ghost+=b.ghost;Object.assign(a.tech,b.tech);for(const g of['dock','work'])for(const k in b[g])a[g][k]=(a[g][k]||0)+b[g][k];
+const BARE=()=>({ore:0,gas:0,dock:{},work:{},bld:{},jobs:[],tech:{},ghost:0,up:{},scan:0,pits:{},crew:[],wid:0});
+function absorb(i){const a=S.e[0],b=S.e[i];a.ore+=b.ore;a.gas+=b.gas;a.ghost+=b.ghost;Object.assign(a.tech,b.tech);for(const g of['dock','work'])for(const k in b[g])a[g][k]=(a[g][k]||0)+b[g][k];for(const k in b.pits||{})(a.pits??={})[k[0]+(+k.slice(1)+(a.bld[PIT[k[0]].k]||0))]=b.pits[k];a.crew=[];a.wid=0; // numbers start over when empires merge or split
   for(const k in b.bld)a.bld[k]=UNITS[k].max==1?1:(a.bld[k]||0)+b.bld[k];a.jobs.push(...b.jobs.map(j=>({...j,y:i})));S.e[i]={...BARE(),up:b.up||{}}}
 function wire(o){for(const k of EMPIRE)Object.defineProperty(o,k,{get(){return this.e[who][k]},set(v){this.e[who][k]=v},enumerable:false});return o}
 const active=()=>S.e?S.pl.flatMap((p,i)=>p?[i]:[]):[0], others=()=>active().filter(i=>i!=me);
@@ -370,7 +371,7 @@ const seats=()=>S.pool?active():[who];                    // whose homeworlds th
 function fit(o){if(o.r3)return false;const S0=S,w0=who;S=o;try{o.r3=1;if(o.e)o.v=5;o.quiet??={};
     for(const i of empires())as(i,()=>{S.up??={};S.scan??=0;const short=foodUsed()-foodCap();if(short>0)S.bld.farm=(S.bld.farm||0)+Math.min(30,Math.ceil(short/FOOD.farm)+1);const l=worlds().filter(isMine),f=halfArmy();if(l.length&&count(f))for(const[w,g]of share(f,l)){for(const k in g)S.dock[k]-=g[k];addTo(w.g,g)}})}
   finally{S=S0;who=w0}return true}
-const okV=o=>o?.v>=4&&o.v<=8, read=raw=>{const o=wire(JSON.parse(raw));if(okV(o))fit(o);return o};
+const okV=o=>o?.v>=4&&o.v<=9, read=raw=>{const o=wire(JSON.parse(raw));if(okV(o))fit(o);return o};
 const FITTED='New rules since you last played: your army only defends where it is. Half of what was docked now guards your worlds. SPREAD and STATION move them. Units also need food now, so farms were added for the ones you had.';
 const halfArmy=()=>Object.fromEntries(ARMY.filter(k=>k!='bc').map(k=>[k,Math.floor((S.dock[k]||0)/2)]).filter(x=>x[1]));
 // Splits units over worlds so that every one ends up about equally strong, counting what is there or on its way
@@ -384,8 +385,8 @@ const isOurs=s=>s.type=='world'&&s.owner=='You', isMine=s=>isOurs(s)&&(!S.e||S.p
 // Food: every unit eats, wherever it is. Homeworlds, farms and captured worlds feed them
 const foodOf=w=>w.base?80:Math.max(25,Math.min(60,Math.round(w.ore*1.6/(w.trait=='rich'?2:1)/5)*5)), eats=f=>Object.keys(f).reduce((a,k)=>a+(UNITS[k]?.food||0)*Math.floor(f[k]||0),0);
 const foodCap=()=>((S.r4?FOOD4:FOOD.home)*(S.pool?active().length:1))+FOOD.farm*(S.bld.farm||0)+FOOD.level*up('home')+worlds().reduce((a,w)=>a+(isMine(w)?foodOf(w)+(S.off?.length&&perk(governor(idx(w)),'quartermaster')?15:0):0),0)+(S.off?.length&&advice('provider')?15:0);
-const farmers=()=>S.r4?owned('farm'):0; // each farm has a worker living on it
-const foodUsed=()=>farmers()+eats(S.dock)+Object.values(S.work).reduce((a,b)=>a+b,0)+worlds().reduce((a,w)=>a+(isMine(w)?eats(w.g):0),0)+S.fleets.reduce((a,f)=>a+(f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who)?eats(f.ships):0),0)+S.jobs.reduce((a,j)=>a+(UNITS[j.k].food||0)*j.n,0);
+const farmers=()=>S.r4&&!wk()?owned('farm'):0; // each farm has a worker living on it
+const foodUsed=()=>farmers()+pitAll()+crewJobs().length+eats(S.dock)+Object.values(S.work).reduce((a,b)=>a+b,0)+worlds().reduce((a,w)=>a+(isMine(w)?eats(w.g):0),0)+S.fleets.reduce((a,f)=>a+(f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who)?eats(f.ships):0),0)+S.jobs.reduce((a,j)=>a+(UNITS[j.k].food||0)*j.n,0);
 const up=k=>S.pool?Math.max(S.shup?.[k]||0,...active().map(i=>S.e[i]?.up?.[k]||0)):S.up?.[k]||0;
 const setUp=(k,lv)=>{if(S.pool)(S.shup??={})[k]=lv;else(S.up??={})[k]=lv};
 const mods=()=>({g:[1+boost(up('gweap')),1+boost(up('garm'))],a:[1+boost(up('aweap')),1+boost(up('aarm'))]}); // damage and health, for ground and air
@@ -411,17 +412,18 @@ const army=(f=S.dock)=>Object.fromEntries(Object.entries(f).filter(([k,n])=>n>0&
 // Every kind of thing has its own build lines: workers at home, infantry in barracks, tanks in factories, aircraft in starports, buildings, upgrades
 const lineType=k=>UNITS[k].r?'r':UNITS[k].b?'c':k=='worker'?'h':k=='trooper'||k=='medic'?'b':k=='tank'?'f':'s';
 const lines=t=>{const n=S.pool?active().length:1;return t=='h'?n:t=='b'?(S.r4?0:n)+(S.bld.barracks||0):t=='f'?S.bld.factory||0:t=='s'?S.bld.starport||0:t=='c'?n+up('home'):1+(S.bld.lab?1:0)};
-const freeLines=t=>Array.from({length:Math.max(1,lines(t))},(_,l)=>Math.max(S.t,...S.jobs.filter(j=>lineType(j.k)==t&&(j.l||0)==l).map(j=>j.end)));
-function planJobs(k,n,free=freeLines(lineType(k))){const h=buildTime(k),got=free.map(()=>0);for(let i=0;i<n;i++){let b=0;for(let l=1;l<free.length;l++)if(free[l]<free[b]-1e-9)b=l;free[b]+=h;got[b]++}return got.map((n,l)=>({l,n,end:free[l]})).filter(x=>x.n)}
+const freeLines=t=>t=='c'&&wk()?[S.t]:Array.from({length:Math.max(1,lines(t))},(_,l)=>Math.max(S.t,...S.jobs.filter(j=>lineType(j.k)==t&&(j.l||0)==l).map(j=>j.end)));
+function planJobs(k,n,free=freeLines(lineType(k))){const h=buildTime(k);if(wk()&&lineType(k)=='c')return Array.from({length:n},()=>({l:0,n:1,end:free[0]+=h})); // one worker puts them up one after another
+  const got=free.map(()=>0);for(let i=0;i<n;i++){let b=0;for(let l=1;l<free.length;l++)if(free[l]<free[b]-1e-9)b=l;free[b]+=h;got[b]++}return got.map((n,l)=>({l,n,end:free[l]})).filter(x=>x.n)}
 const PRICEY=['farm','barracks','factory','starport'], ordered=(k,at)=>S.jobs.reduce((a,j)=>a+(j.k==k&&j.at===at?j.n:0),0), owned=k=>(S.bld[k]||0)+ordered(k);
 const costOf=(k,n=1)=>{const u=UNITS[k];if(u.r){const c=upCost(k,up(k))||[0,0];return{ore:c[0],gas:c[1]}}let m=n;if(PRICEY.includes(k)){m=0;const h=owned(k)/(k=='farm'&&S.pool?active().length:1);for(let i=0;i<n;i++)m+=k=='farm'?1.12**(h+i):1+.75*(h+i)}return{ore:Math.round(u.ore*m),gas:Math.round(u.gas*m)}}; // each extra production building costs more than the last
 const buildTime=k=>(S.off?.length&&advice('planner')?.9:1)*(UNITS[k].r?upCost(k,up(k))?.[2]||0:UNITS[k].h*(UNITS[k].b?1:(has('forge')?.75:1)*(1-Math.min(.45,.15*worlds().filter(w=>w.trait=='shipyard'&&isMine(w)).length))));
-const limit=u=>(u.max>1&&S.pool?u.max*active().length:u.max)+(u==UNITS.turret?5*up('home'):0);
+const topOf=u=>wk()&&PITMAX[u.name]||u.max, limit=u=>(topOf(u)>1&&S.pool?topOf(u)*active().length:topOf(u))+(u==UNITS.turret?5*up('home'):0);
 const count=f=>Object.values(f).reduce((a,b)=>a+Math.floor(b),0);
 const pl=k=>k=='militia'?'militia':UNITS[k].plural||UNITS[k].name+'s';
 const num=(k,n)=>n+' '+(n==1?UNITS[k].name:pl(k));
 const list=f=>Object.keys(f).filter(k=>Math.floor(f[k])).map(k=>num(k,Math.floor(f[k]))).join(', ')||'nothing';
-const inc=r=>+((S.r4?INCOME4:INCOME)[r]*(S.pool?active().length:1)+(r=='ore'?30:10)*up('home')+haul(r)+(r=='ore'?GIVES.mine*(S.bld.mine||0):GIVES.refinery*(S.bld.refinery||0))+worlds().reduce((a,w)=>a+(isMine(w)&&!w.shut?w[r]*govPay(w,r):0),0)).toFixed(1)*counselPay();
+const inc=r=>+(((S.r4?INCOME4:INCOME)[r]*(S.pool?active().length:1)+(r=='ore'?30:10)*up('home')+haul(r)+(wk()?pitN(r=='ore'?'m':'r')*pitPay(r=='ore'?'m':'r'):r=='ore'?GIVES.mine*(S.bld.mine||0):GIVES.refinery*(S.bld.refinery||0))+worlds().reduce((a,w)=>a+(isMine(w)&&!w.shut?w[r]*govPay(w,r):0),0))*counselPay()).toFixed(1);
 const price=u=>u.ore+' ore'+(u.gas?' '+u.gas+' gas':''), priceNow=k=>price(costOf(k));
 // what a shipment to a partner holds
 const cargo=f=>and([count(f.ships)?list(f.ships):'',f.bag?.ore?f.bag.ore+' ore':'',f.bag?.gas?f.bag.gas+' gas':'',f.tech?'the '+f.tech.toUpperCase()+' technology':''].filter(Boolean))||'nothing';
@@ -453,8 +455,8 @@ const homeward=f=>count(f.ships)?(f.back=true,delete f.stage,go(f,whereIs(f),hol
 const own=(f,fn)=>as(act(f.p||0),fn);
 
 function reveal(s,full=true){s.known=1;delete s.hostile;if(s.type=='world'&&full){s.seen=Object.fromEntries(Object.entries(s.g).map(([k,n])=>[k,Math.floor(n)]));s.seenT=S.t}}
-function describe(s){
-  if(upset(s))return s.name+(s.shut?' is '+upset(s):' is in danger: '+upset(s))+'.';
+const describe=s=>(s.shut?s.name+' is '+upset(s)+'.':told_(s)+(s.dis?' Danger: '+upset(s)+'.':''))+S.raids.filter(r=>r.to==idx(s)).map(r=>' Raid coming: '+r.by+', in '+wait(r.end-S.t)+'.').join('');
+function told_(s){
   if(s.type=='dep')return s.name+' holds '+(s.left>0?Math.round(s.left)+' '+s.res+', '+dur(trip(s))+' away':'nothing, it is mined out')+'.';
   if(s.type=='wreck')return s.name+' is a shipwreck: '+(s.done?'already searched':s.trap?TRAPS[s.trap]:'cold, dark and quiet')+'.';
   return s.name+(s.owner=='You'?' is '+(holder(s)=='You'?'yours':'held by '+holder(s)):s.base?' is the home base of the '+s.owner:' is held by '+(s.owner=='Independent'?'independents':'the '+s.owner))+(s.trait?', and it is '+TRAITS[s.trait]:'')+'.'+(s.owner=='You'?' +'+s.ore+' ore, +'+s.gas+' gas an hour, food for '+foodOf(s)+'. Guarding it: '+(count(s.g)?list(s.g):'nobody but its militia')+'.':' Garrison: '+garrison(s)+'.')}
@@ -559,8 +561,8 @@ function raidHits(r){
     if(!x.win)return report(rows(r.eggs?'The things that hatched on '+where+' were killed':'RAID BEATEN at '+where,['Lost',list(lost)],['Destroyed',!r.eggs&&list(r.ships)]),'good');
     if(home){const v=vault(),o=Math.round(Math.max(0,S.ore-v[0])*.4),g=Math.round(Math.max(0,S.gas-v[1])*.4),p=-1-r.to;S.ore-=o;S.gas-=g;
       (S.quiet??={})[p]=S.t+CALM;for(const q of S.raids)if(q.to==r.to)q.end=Math.max(q.end,S.t+CALM); // nobody hits you again right away
-      let gone=Math.ceil(((S.dock.worker||0)+Object.values(S.work).reduce((a,b)=>a+b,0))/3);const dead=gone; // a third of the workers die too
-      for(const[o,k]of[[S.dock,'worker'],...Object.keys(S.work).map(k=>[S.work,k])]){const x=Math.min(gone,o[k]||0);if(x){o[k]-=x;gone-=x}}
+      let gone=Math.ceil(((S.dock.worker||0)+Object.values(S.work).reduce((a,b)=>a+b,0)+pitAll())/3);const dead=gone; // a third of the workers die too
+      for(const[o,k]of[[S.dock,'worker'],...Object.keys(S.work).map(k=>[S.work,k]),...Object.keys(S.pits||{}).map(k=>[S.pits,k])]){const x=Math.min(gone,o[k]||0);if(x){o[k]-=x;gone-=x}}
       report(rows('SACKED: the '+r.by+' raided '+where,['Taken',o+' ore, '+g+' gas. The vault kept the rest'],['Lost',list({...lost,worker:dead})],['Peace','no raid will reach {your} homeworld for '+wait(CALM)]),'bad');
       if(S.r4>1&&!r.eggs&&live&&online().includes(p))fallen(p,r.by)}
     else{w.owner=r.by;delete w.p;delete w.dis;delete w.shut;w.g={...x.att};w.g0={...r.ships};reveal(w);S.next[r.by]??=S.t+30;S.spread[r.by]??=S.t+40;report(rows('LOST: '+w.name+' has fallen to the '+r.by,['Lost',list(lost)],['It has now',list(w.g)]),'bad');if(offOn()){if(boss){boss.st='base';w.riv=boss.id}for(const o of governors(r.to))caught(o,r.to,r.by)}}});const l=after;after=[];l.forEach(f=>f())}
@@ -651,7 +653,7 @@ function meteorHits(m){S.meteors.splice(S.meteors.indexOf(m),1);let hit=0;
 
 let ran=0; // how many events the last advance worked through
 function advance(to,soft){ // soft = move the clock and income only, and stop just short of the next event
-  ran=0;advTo=to;if(S.lost)return;seedRivals();
+  ran=0;advTo=to;if(S.lost)return;seedRivals();rollAll();
   for(;;){
     const take=(l,x)=>l.splice(l.indexOf(x),1),ev=[...Object.entries(S.next).map(([k,t])=>[t,()=>launch(k)]),...Object.entries(S.spread).map(([k,t])=>[t,()=>spreadOut(k)]),[S.nextEv,universeEvent],...(S.r4?[[S.nextDis,trouble]]:[]),...offEvents(),...S.sites.filter(s=>s.dis&&!s.gone).map(s=>[s.dis.end,()=>disHits(s)]),
       ...S.stars.filter(s=>s.end).flatMap(s=>[[s.end,()=>collapse(s)],...[[s.end-6,0],[s.end-2,1]].filter(x=>s.told==x[1]).map(x=>[x[0],()=>starWarns(s)])]),
@@ -659,10 +661,10 @@ function advance(to,soft){ // soft = move the clock and income only, and stop ju
       ...S.holes.map(h=>[h.end,()=>{take(S.holes,h);report('The black hole has faded. There is nothing left there but empty space.','ev')}]),
       ...S.storms.map(h=>[h.end,()=>{take(S.storms,h);report('The ion storm has passed.','ev')}]),...S.worms.map(h=>[h.end,()=>{take(S.worms,h);report('The wormhole has closed.','ev')}]),
       ...S.raids.flatMap(r=>[[r.end,()=>{take(S.raids,r);raidHits(r)}],...(S.holes.length&&fallsIn(r)!==null?[[fallsIn(r),()=>{take(S.raids,r);if(r.riv)S.riv=S.riv.filter(x=>x.id!=r.riv);report('A '+r.by+' raid flew into the black hole and was lost.','good')}]]:[])]),
-      ...empires().flatMap(i=>as(i,()=>S.jobs.map(j=>[j.end,()=>as(i,()=>{take(S.jobs,j);if(UNITS[j.k].r){setUp(j.k,Math.max(up(j.k),j.lv));return report('Upgrade done: '+upName(j)+'. '+UNITS[j.k].info,'good',1)}
-        if(j.at!==undefined&&!holds(j.y||i,j.at)){S.ore+=j.ore||0;return report('The turrets for '+label(S.sites[j.at])+' were called off, because it is no longer {yours}. The ore is back.','ev',1)}
-        if(j.at!==undefined){addTo(S.sites[j.at].g,{[j.k]:j.n});return report('Construction: '+num(j.k,j.n)+' on '+S.sites[j.at].name+'.','ev',1)}
-        const b=UNITS[j.k].b?S.bld:S.dock;b[j.k]=(b[j.k]||0)+j.n;if(j.k=='academy')(S.grad??={})[who]=S.t+24;report((UNITS[j.k].b?'Construction: ':'Ready: ')+num(j.k,j.n)+'.'+(UNITS[j.k].b&&(S.bld[j.k]||0)<=1&&UNITS[j.k].need!==undefined||(j.k=='factory'||j.k=='barracks')&&S.bld[j.k]==1?' '+UNITS[j.k].info:''),'ev',1)})]))),
+      ...empires().flatMap(i=>as(i,()=>S.jobs.map(j=>[j.end,()=>as(i,()=>{take(S.jobs,j);let done='';if(j.w){const w=crewAt('j'+j.o)[0],more=S.jobs.some(x=>x.o==j.o);if(!more)S.dock.worker=(S.dock.worker||0)+1;if(w){if(!more)w.at='';done=' Worker '+w.n+(more?' starts on the next one.':' is done and idle.')}}if(UNITS[j.k].r){setUp(j.k,Math.max(up(j.k),j.lv));return report('Upgrade done: '+upName(j)+'. '+infoOf(j.k),'good',1)}
+        if(j.at!==undefined&&!holds(j.y||i,j.at)){S.ore+=j.ore||0;return report('The turrets for '+label(S.sites[j.at])+' were called off, because it is no longer {yours}. The ore is back.'+done,'ev',1)}
+        if(j.at!==undefined){addTo(S.sites[j.at].g,{[j.k]:j.n});return report('Construction: '+num(j.k,j.n)+' on '+S.sites[j.at].name+'.'+done,'ev',1)}
+        const b=UNITS[j.k].b?S.bld:S.dock;b[j.k]=(b[j.k]||0)+j.n;if(j.k=='academy')(S.grad??={})[who]=S.t+24;report((UNITS[j.k].b?'Construction: ':'Ready: ')+num(j.k,j.n)+'.'+(UNITS[j.k].b&&(S.bld[j.k]||0)<=1&&UNITS[j.k].need!==undefined||(j.k=='factory'||j.k=='barracks')&&S.bld[j.k]==1?' '+infoOf(j.k):'')+done+(wk()&&PITMAX[j.k]?' Nobody works in '+pitName((j.k=='mine'?'m':'r')+S.bld[j.k])+' yet.':''),'ev',1)})]))),
       ...S.fleets.flatMap(f=>{const l=[[f.end,()=>{
         if(f.back&&f.from!=null){if(holds(f.p,f.from)){const w=S.sites[f.from];drop(f);offHome(f,f.from);addTo(w.g,f.ships);return own(f,()=>report('Fleet back at '+w.name+' from '+label(S.sites[f.to])+': '+list(f.ships)+'.','ev',1))}const at=S.sites[f.from];delete f.from;return go(f,at,S.homes[f.p||0])}
         if(f.back||f.mode=='gift')own({p:f.mode=='gift'?-1-f.to:f.p},()=>{drop(f);offHome(f,-1);for(const k in f.ships)S.dock[k]=(S.dock[k]||0)+f.ships[k];if(f.bag){S.ore+=f.bag.ore||0;S.gas+=f.bag.gas||0}if(f.tech)S.tech[f.tech]=1;
@@ -676,7 +678,7 @@ function advance(to,soft){ // soft = move the clock and income only, and stop ju
     if(dt>0){const f=deps().map(s=>[s,flow(idx(s))]);for(const i of empires())as(i,()=>{S.ore+=inc('ore')*dt;S.gas+=inc('gas')*dt});for(const[s,c]of f)if(c)s.left=Math.max(1e-9,s.left-c*dt);
       for(const w of worlds())if(w.owner!='You'){const f=FACTIONS[w.owner],top=capOf(f,w);if(f.grow)for(const k in w.g0)w.g[k]=Math.max(w.g[k]||0,Math.min(w.g0[k]*top,(w.g[k]||0)+w.g0[k]*f.grow*dt))}}
     S.t=t;if(ev[0]>to)break;
-    ran++;ev[1]();if(S.lost)return}}
+    ran++;ev[1]();rollAll();if(S.lost)return}}
 
 // ---- Sound: all made in code. Volumes run 0 to 100, and 50 is the normal level. LOUD doubles everything ----
 const LOUD=2;
@@ -814,6 +816,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/30/26','4.1',['Every worker has a number, a status and a place in the new Workers list. Tap one or several, then tap where they go','Workers put up every building, then wait at home','Mines and refineries hold up to five workers each, and more workers bring in more. Farms run themselves and feed a full 10','New games start with two workers','A button for every planet you know along the bottom of the map. It zooms there and tells you about it, or goes into the order you are typing','A ! on the button of a planet with a raid or disaster coming','Names on the map move aside instead of covering each other','Games already under way keep the old worker rules']],
   ['12/30/26','4.0',['Officers: find them in shipwrecks and on worlds you capture, promote them from battle, or train them at an academy','An officer leads a fleet, governs a world or sits on the council. They earn three ranks and a perk of your choice at each','Lose the fleet and its officer is captured. Retake the world, pay a ransom or trade a prisoner within five days','Named enemy commanders hold the home bases and lead some of the bigger raids','Officers speak in the log at big moments, with a portrait','Battle reports, warnings and discoveries are short lists of facts','Tapping a unit in the list adds it to your order in one tap','Settings can hide the New! badges','Games already under way keep going without officers']],
   ['12/30/26','3.8',['New! stays on a thing until you pick it','The log has its own font size in Settings','Inside the build menu, the Clear button turns into Back while the typing bar is empty']],
   ['12/30/26','3.7',['Tapping outside a pop-up only closes it, and no longer presses what is behind it. Places on the map still fill in the order you are typing']],
@@ -1081,6 +1084,61 @@ function offEvents(){const l=[];if(!offOn())return l;
     if(o.sv!==undefined)l.push([o.sv,()=>{o.sv=S.t+48;gainXp(o,1)}])}
   for(const i of empires())as(i,()=>{if(S.bld.academy){const t=(S.grad??={})[i];if(t===undefined)S.grad[i]=S.t+30;l.push([S.grad[i],()=>as(i,()=>{const ps=S.pool?active():[i],p=oneOf(ps);S.grad[i]=S.t+rnd(66,90)-8*up('acad');if(mineOff().length<offCap())recruit(p,0,'the academy');else S.grad[i]=S.t+24})])}});
   return l}
+// ---- Workers one by one (games from 4.1 on) ----
+// The rest of the game counts workers by place: idle ones in S.dock, haulers in S.work, S.pits for mines and refineries, a builder on each building order, and salvage crews in their fleets.
+// S.crew gives each of them a number that stays theirs. After every change rollCall() moves the numbers to where the counts say they are. Someone new gets a new number, and a dead worker's number is never used again
+const PITS=5, PIT={m:{k:'mine',res:'ore',n:6},r:{k:'refinery',res:'gas',n:3}}, PITMAX={mine:4,refinery:3};
+const wk=(o=S)=>o.r4>3, gear=()=>1+boost(up('drill'))*.8, pitPay=k=>PIT[k[0]].n*gear(), pitN=t=>Object.entries(S.pits||{}).reduce((a,[k,n])=>a+(k[0]==t?n:0),0), pitAll=()=>pitN('m')+pitN('r');
+const pitKeys=t=>Array.from({length:S.bld[PIT[t].k]||0},(_,i)=>t+(i+1)), pitName=k=>cap(PIT[k[0]].k)+' '+k.slice(1), pitRoom=k=>PITS-(S.pits?.[k]||0);
+const crewJobs=()=>[...new Set(S.jobs.filter(j=>j.w).map(j=>j.o))], myShip=f=>f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who);
+const infoOf=k=>wk()&&{worker:"Works in mines and refineries, hauls from deposits, puts up buildings and searches wrecks. Can't fight.",mine:'Holds up to '+PITS+' workers. Each brings in '+PIT.m.n+' ore an hour. It never runs out.',refinery:'Holds up to '+PITS+' workers. Each brings in '+PIT.r.n+' gas an hour. It never runs out.',farm:'Feeds 10. Nobody has to work there. Each farm costs more than the last.',home:'+30 ore and +10 gas an hour, food for 40 more, 5 more turrets and a bigger vault.',drill:'Workers bring in about 10% more a level, in mines and from deposits. Half that past level 3.'}[k]||UNITS[k].info;
+function rollCall(){if(!wk())return;
+  const P=S.pits??={};for(const k in P){const over=+k.slice(1)>(S.bld[PIT[k[0]].k]||0)?P[k]:Math.max(0,P[k]-PITS);if(over){P[k]-=over;S.dock.worker=(S.dock.worker||0)+over}if(!P[k])delete P[k]}
+  const need={'':S.dock.worker||0};for(const i in S.work)if(S.work[i])need['h'+i]=S.work[i];for(const k in P)need[k]=P[k];for(const o of crewJobs())need['j'+o]=1;
+  for(const f of S.fleets)if(myShip(f)&&f.ships?.worker){f.w??=S.fw=(S.fw||0)+1;need['f'+f.w]=f.ships.worker}
+  const C=S.crew??=[],at={},loose=[];for(const w of C)(at[w.at]??=[]).push(w);
+  for(const k in at){const n=need[k]||0,l=at[k];while(l.length>n)loose.push(k?l.pop():l.shift())} // of the idle ones, the lowest numbers are sent out first
+  loose.sort((a,b)=>a.n-b.n);
+  for(const k in need)for(let n=(at[k]||[]).length;n<need[k];n++){const w=loose.shift();if(w)w.at=k;else C.push({n:S.wid=(S.wid||0)+1,at:k})}
+  if(loose.length)S.crew=C.filter(w=>!loose.includes(w));S.crew.sort((a,b)=>a.n-b.n)}
+const rollAll=()=>{if(wk())for(const i of empires())as(i,rollCall)};
+const crewAt=k=>(S.crew||[]).filter(w=>w.at===k), wName=l=>l.length==1?'Worker '+l[0].n:'Workers '+and(l.map(w=>String(w.n)));
+const canMove=w=>w.at==''||w.at[0]=='h'||w.at[0]=='m'||w.at[0]=='r', busyWhy=w=>w.at[0]=='j'?'is busy building. CANCEL drops the last building order.':'is out searching a wreck. RECALL and the name of the wreck brings the crew back.';
+function doingWhat(w){const k=w.at,i=k.slice(1);if(!k)return'idle at home';if(k[0]=='m')return'mining, '+pitName(k);if(k[0]=='r')return'pumping gas, '+pitName(k);
+  if(k[0]=='h')return'hauling '+S.sites[i].res+' from '+S.sites[i].name;
+  if(k[0]=='j'){const l=S.jobs.filter(j=>j.o==i).sort((a,b)=>a.end-b.end);return l.length?'building '+(l[0].k=='barracks'?'barracks':(/^[aeiou]/.test(UNITS[l[0].k].name)?'an ':'a ')+UNITS[l[0].k].name)+', '+wait(l[0].end-S.t)+' left'+(l.length>1?', then '+(l.length-1)+' more':''):'building'}
+  const f=S.fleets.find(f=>f.w==i);return f?(f.back?'on the way home from ':f.stage=='work'?'searching the wreck ':'on the way to ')+S.sites[f.to].name+', '+wait(f.end-S.t)+' left':'on the way home'}
+// Puts a worker somewhere: '' = idle at home, h7 = the deposit at place 7, m1 = the first mine, r2 = the second refinery
+function putAt(w,to){const add=(k,d)=>{if(!k)S.dock.worker=(S.dock.worker||0)+d;else if(k[0]=='h')S.work[k.slice(1)]=(S.work[k.slice(1)]||0)+d;else{(S.pits??={})[k]=(S.pits[k]||0)+d;if(!S.pits[k])delete S.pits[k]}};add(w.at,-1);add(to,1);w.at=to}
+// Who an order means: worker 3, workers 1 2 5, 2 workers, 3 workers from mine 1, all idle. Gives the workers, or says what is wrong
+function squad(a,quiet){const no=t=>(quiet||say(t,'bad'),null),C=S.crew||[],s=a.replace(/,|\band\b/g,' ').replace(/\s+/g,' ').trim();let m;
+  if(!s)return no('Move who? Try: move worker 1 to mine 1');
+  if(/^(all )?idle( workers?)?$|^all idle$/.test(s))return crewAt('').length?crewAt(''):no('Nobody is idle.');
+  if(m=s.match(/^(all|\d+|[a-z]+)(?: idle)?(?: workers?)?(?: from (.+))?$/)){const from=m[2]?spotIn(m[2]):null;if(m[2]&&from==null)return no('From where? Name a deposit, or a mine like MINE 1.');
+    const n=m[1]=='all'?1e9:/^\d+$/.test(m[1])?+m[1]:WORDS[m[1]];if(n!==undefined&&(from!=null||m[1]=='all'||/workers?$/.test(s))){const l=from!=null?crewAt(from):m[1]=='all'?C.filter(canMove):crewAt('');if(!l.length)return no(from!=null?'Nobody works there.':'No worker is free. Name one instead, like WORKER 1.');if(n<1||n<1e9&&n>l.length)return no('Only '+num('worker',l.length)+(from!=null?' there.':' idle.'));return l.slice(0,n)}}
+  if(!(m=s.match(/^workers? ([\d ]+)$/)))return no('Move who? Try: move worker 1 to mine 1, or move all idle to mine 1');
+  const l=[];for(const n of new Set(m[1].trim().split(' ').map(Number))){const w=C.find(w=>w.n==n);if(!w)return no('There is no worker '+n+'.');if(!canMove(w))return no('Worker '+n+' '+busyWhy(w));l.push(w)}return l}
+// Where an order sends them. Gives the same short names as putAt, w12 for a wreck, or null
+function spotIn(t){t=t.trim();const m=t.match(/^(mine|refinery|refineries)\s*#?(\d*)$/);
+  if(m){const k=m[1][0],l=pitKeys(k);return m[2]?l.includes(k+m[2])?k+m[2]:null:l.find(x=>pitRoom(x)>0)||l[0]||null}
+  if(/^home(world)?$|^idle$/.test(t))return'';const i=findSite(t),s=S.sites[i];return s&&s.known&&!s.gone?s.type=='dep'?'h'+i:s.type=='wreck'?'w'+i:null:null}
+const roomAt=k=>!k||k[0]=='w'?1e9:k[0]=='h'?slots()-(S.work[k.slice(1)]||0):pitRoom(k), spotName=k=>!k?'home':k[0]=='h'||k[0]=='w'?S.sites[k.slice(1)].name:pitName(k);
+// What a move adds and takes away, an hour
+function moveSum(l,to){const o={ore:0,gas:0},by={};for(const w of l)by[w.at]=(by[w.at]||0)+1;for(const k in by){if(k[0]=='h'){const i=k.slice(1);o[S.sites[i].res]+=yields(i,(S.work[i]||0)-by[k])-yields(i,S.work[i]||0)}else if(k)o[PIT[k[0]].res]-=pitPay(k)*by[k]}
+  if(to&&to[0]=='h')o[S.sites[to.slice(1)].res]+=adds(to.slice(1),l.length);else if(to&&to[0]!='w')o[PIT[to[0]].res]+=pitPay(to)*l.length;return o}
+const sumText=o=>['ore','gas'].filter(k=>Math.abs(o[k])>.04).map(k=>(o[k]>0?'+':'')+(+o[k].toFixed(1))+' '+k).join(', ');
+// BUILD 1 FARM WITH WORKER 3: gives the order without that part, and who
+function builderIn(a){const m=a.match(/\s+with\s+workers?\s*(\d*)\s*$/);return m?{a:a.slice(0,m.index),n:m[1]?+m[1]:0}:{a,n:null}}
+function builder(n,quiet){const no=t=>(quiet||say(t,'bad'),null);if(n==null)return crewAt('')[0]||no('No worker is free. Everyone has a job. Build another, MOVE one home, or name one: end the order with WITH WORKER 1.');
+  const w=(S.crew||[]).find(w=>w.n==n);return!w?no(n?'There is no worker '+n+'.':'With which worker?'):canMove(w)?w:no('Worker '+n+' '+busyWhy(w))}
+function moveCrew(a){if(barred('build'))return;const m=a.match(/^(.*?)\s+to\s+(.*)$/),l=squad(m?m[1]:a);if(!l)return;if(!m||!m[2].trim())return say('Move '+wName(l).toLowerCase()+' where? A mine, a refinery, a deposit, a wreck or HOME.','bad');
+  const t=m[2].trim(),to=spotIn(t);if(to==null){const s=S.sites[findSite(t)];return say(/^farms?/.test(t)?'Farms run themselves now. Nobody has to work there.':/^(mine|refiner)/.test(t)?'You have no '+t+'.':s&&!s.known?'Nobody knows what that is yet. Send a probe first.':s?.type=='world'?'Workers have nothing to do on a world. Guards go there with STATION.':'Move them where? A mine, a refinery, a deposit, a wreck or HOME.','bad')}
+  const s=/^[hw]/.test(to)?S.sites[to.slice(1)]:null,go=l.filter(w=>w.at!=to);if(!go.length)return say(wName(l)+(l.length==1?' is':' are')+' there already.');
+  if(to[0]=='w'){if(s.done)return say(s.name+' was already searched.','bad');if(barred('fight'))return;if(S.fleets.some(f=>f.mode=='salvage'&&f.to==+to.slice(1)&&!f.back))return say('A crew is already on it.','bad');for(const w of go)putAt(w,'');
+    const f=CMDS.salvage.run(s.name.toLowerCase()+' with '+num('worker',go.length));if(f?.mode){f.w=S.fw=(S.fw||0)+1;for(const w of go)w.at='f'+f.w}return}
+  if(s){if(!(s.left>0))return say(s.name+' is empty.','bad');if(s.shut)return say(s.name+' is closed after the '+s.shut+'. Try: probe '+s.name.toLowerCase(),'bad')}
+  const room=roomAt(to);if(room<1)return say(spotName(to)+' is full. '+(s?slots():PITS)+' workers is the most it holds.','bad');const x=go.slice(0,room),sum=sumText(moveSum(x,to));for(const w of x)putAt(w,to);
+  say(wName(x)+(to?' sent to '+spotName(to)+(x.length<go.length?', which is now full':''):' came home and '+(x.length==1?'is':'are')+' idle')+'.'+(sum?' That is '+sum+' an hour.':''))}
 // ---- Orders ----
 const WORDS={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,twenty:20,fifty:50,hundred:100};
 const NAMES=[...MINE,...BUILD].flatMap(k=>[[pl(k),k],[UNITS[k].name,k]]).concat([['bcs','bc'],['battlecruisers','bc'],['battlecruiser','bc']]).sort((a,b)=>b[0].length-a[0].length);
@@ -1119,7 +1177,8 @@ function setPool(on){
   else if(!on&&S.pool){const ps=active(),n=ps.length,a=S.e[0],cutUp=o=>ps.map((_,i)=>Object.fromEntries(Object.entries(o).map(([k,v])=>[k,UNITS[k]?.max==1?v:Math.max(v&&(k=='factory'||k=='starport'||k=='barracks')?1:0,Math.floor(v/n)+(i<v%n?1:0))])));
     const dock=cutUp(a.dock),work=ps.map(()=>({})),bld=cutUp(a.bld),tech=Object.keys(a.tech),own_=ps.map(p=>S.e[p]?.up||{}),mixUp=i=>{const u={...own_[i]};for(const k in S.shup||{})u[k]=Math.max(u[k]||0,S.shup[k]);return u}; // everyone keeps their own upgrades, plus those researched together
     for(const k in a.work){let n_=a.work[k];const near=ps.map((p,i)=>[far(S.homes[p],S.sites[k]),i]).sort((x,y)=>x[0]-y[0]);for(const[,i]of near){const x=Math.min(SLOTS,n_);if(x)work[i][k]=x;n_-=x}} // workers stay with whoever lives closest
-    ps.forEach((p,i)=>S.e[p]={ore:a.ore/n,gas:a.gas/n,dock:dock[i],work:work[i],bld:bld[i],jobs:a.jobs.filter(j=>(j.y||0)==p).map(({y,...j})=>j),tech:Object.fromEntries(tech.filter((_,j)=>j%n==i).map(k=>[k,1])),ghost:i?0:a.ghost,up:mixUp(i),scan:a.scan||0});delete S.shup;if(!ps.includes(0))S.e[0]=null;S.pool=false}
+    const pits=ps.map(()=>({}));for(const t of['m','r']){const T=Object.entries(a.pits||{}).reduce((x,[k,v])=>x+(k[0]==t?v:0),0);let rest=0;ps.forEach((_,i)=>{let w=Math.floor(T/n)+(i<T%n?1:0)+rest;rest=0;for(let j=1;w>0&&j<=(bld[i][PIT[t].k]||0);j++){const x=Math.min(PITS,w);pits[i][t+j]=x;w-=x}rest=w});if(rest)dock[0].worker=(dock[0].worker||0)+rest}
+    ps.forEach((p,i)=>S.e[p]={ore:a.ore/n,gas:a.gas/n,dock:dock[i],work:work[i],pits:pits[i],crew:[],wid:0,bld:bld[i],jobs:a.jobs.filter(j=>(j.y||0)==p).map(({y,...j})=>j),tech:Object.fromEntries(tech.filter((_,j)=>j%n==i).map(k=>[k,1])),ghost:i?0:a.ghost,up:mixUp(i),scan:a.scan||0});delete S.shup;if(!ps.includes(0))S.e[0]=null;S.pool=false}
   who=act()}
 // Where an order takes its units from: a garrison if it says so, otherwise the homeworld
 function source(x,to){if(x.bad)return void say('From which of your worlds?','bad');if(x.from===null)return{i:null,at:home(),f:S.dock};if(x.from===to)return void say('They are there already.','bad');const w=S.sites[x.from];if(!count(troops(w.g)))return void say('Nobody is stationed on '+w.name+'.','bad');return{i:x.from,at:w,f:w.g}}
@@ -1131,7 +1190,7 @@ function sending(a,from,eg){let f=inYard(from,()=>parse(a));if(!f)return void sa
   if(!Object.keys(f).length){if(!/\b(all|everything)\b/.test(a))return void say('With what? Try: '+eg+' with all','bad');f=troops(from)}
   for(const k in f){if(UNITS[k].civ)return void say("Workers don't fight.",'bad');if(UNITS[k].b)return void say("Buildings can't travel.",'bad');if(f[k]>(from[k]||0))return void say('You only have '+num(k,Math.floor(from[k]||0))+' there.','bad')}
   if(!count(f))return void say('Nothing to send.','bad');return f}
-const upLine=k=>{const w=upWhy(k),lv=up(k)+(k=='home'?1:0),n=(UPS[k].top||UPS[k].cost.length)+(k=='home'?1:0);return cap(UPS[k].name)+', level '+lv+' of '+n+'. '+(w=='done'?'Nothing more to do.':(w?cap(w)+'. ':'')+(w=='under way'?'':'Next: '+priceNow(k)+', '+dur(buildTime(k))+'. '))+UPS[k].info};
+const upLine=k=>{const w=upWhy(k),lv=up(k)+(k=='home'?1:0),n=(UPS[k].top||UPS[k].cost.length)+(k=='home'?1:0);return cap(UPS[k].name)+', level '+lv+' of '+n+'. '+(w=='done'?'Nothing more to do.':(w?cap(w)+'. ':'')+(w=='under way'?'':'Next: '+priceNow(k)+', '+dur(buildTime(k))+'. '))+infoOf(k)};
 // Who a gift is for: the name after "to", or the only partner there is
 function toWhom(a){const o=others(),m=a.match(/\bto\s+(.+)$/);if(m){const n=m[1].trim(),i=o.find(i=>nm(i).toLowerCase()==n)??o.find(i=>nm(i).toLowerCase().startsWith(n));if(i===undefined)say('Nobody here is called "'+n+'". Playing with: '+and(o.map(nm))+'.','bad');return i}
   if(o.length==1)return o[0];say(o.length?'To whom? End it with a name, like: to '+nm(o[0]).toLowerCase():'Nobody else has joined yet.','bad')}
@@ -1146,6 +1205,7 @@ const salvageHere=i=>S.fleets.filter(f=>f.mode=='salvage'&&f.to==i&&!f.back&&(S.
 const payout=w=>({ore:Math.round(w.ore*12),gas:Math.round(w.gas*12),trooper:8});
 const hungry=n=>foodUsed()+n>foodCap()?'That needs '+n+' food and you have '+Math.max(0,foodCap()-foodUsed())+' free. More farms and more worlds feed more units.':'';
 const CMDS={
+  move:{hint:'give workers a job',arg:1,run(a){return wk()&&!(/^\s*(to\s+)?\S+$/.test(a)&&siteOf(a.replace(/^\s*to\s+/,''),'world')>=0)?moveCrew(a.trim()):CMDS.relocate.run(a)}},
   probe:{hint:'find out what a place is, '+PROBE+' ore',arg:1,run(a){
     if(barred('fight'))return;
     const nums=[...a.matchAll(/\d+/g)].map(m=>+m[0]-1).filter(n=>S.sites[n]&&!S.sites[n].known),old=[...a.matchAll(/\d+/g)].map(m=>S.sites[+m[0]-1]).filter(s=>s?.known),named=findSite(a),l=[...new Set(nums.length?nums:named>=0?[named]:[])].filter(i=>!S.sites[i].gone);
@@ -1187,6 +1247,7 @@ const CMDS={
   harvest:{hint:'send workers to a deposit',arg:1,run(a){
     if(barred('build'))return;
     const i=siteOf(a,'dep');if(i<0)return a.trim()?say(findSite(a)>=0&&!S.sites[findSite(a)].known?'Nobody knows what that is yet. Send a probe first.':'No deposit by that name. Type DEPOSITS for the list.','bad'):CMDS.deposits.run();
+    const one=wk()&&afterPlace(a).match(/^\s*(?:with\s+)?(workers?\s+\d[\d\s,]*(?:and\s+\d+\s*)?)$/);if(one&&S.sites[i])return moveCrew(one[1].trim()+' to '+S.sites[i].name.toLowerCase());
     const s=S.sites[i];if(!(s.left>0))return say(s.name+' is empty.','bad');
     if(s.shut)return say(s.name+' is closed after the '+s.shut+'. Try: probe '+s.name.toLowerCase(),'bad');
     const idle=S.dock.worker||0,room=slots()-(S.work[i]||0),n=wanted(afterPlace(a),idle);
@@ -1198,9 +1259,10 @@ const CMDS={
     say(num('worker',go)+' sent to '+s.name+(go<n?', which is now full':'')+'. That adds '+perHour(more)+' '+s.res+' an hour.')}},
   recall:{hint:'bring workers or guards home',arg:1,run(a){
     if(barred('build'))return;
+    if(wk()){const p=a.trim();if(/^workers?\s+\d/.test(p))return moveCrew(p+' to home');const m=p.match(/^((?:mine|refinery)\s*#?\d+)(?:\s+with\s+(\d+)\s+workers?)?$/);if(m)return moveCrew((m[2]||'all')+' workers from '+m[1]+' to home')}
     const i=findSite(a),s=S.sites[i];
     if(i<0){if(!/\ball\b/.test(a))return say('Recall from where? Name a deposit, or type RECALL ALL','bad');
-      let n=0;for(const k in S.work){n+=S.work[k];S.work[k]=0}S.dock.worker=(S.dock.worker||0)+n;return say(n?num('worker',n)+' home and idle.':'No workers are out.')}
+      let n=0;for(const k in S.work){n+=S.work[k];S.work[k]=0}for(const k in S.pits||{}){n+=S.pits[k];delete S.pits[k]}S.dock.worker=(S.dock.worker||0)+n;return say(n?num('worker',n)+' home and idle.':'No workers are out.')}
     if(s.type=='wreck'){const f=salvageHere(i)[0];if(!f)return say('Nobody of yours is at '+s.name+'.','bad');
       if(f.stage=='work'){const part=(S.t-f.start)/(f.end-f.start);delete f.blow;loot(f,s,part*.8)}else{homeward(f);say('The salvage crew is turning back.')}return}
     if(s.type=='world'){if(!isMine(s)||!count(troops(s.g)))return say('Nobody of yours is stationed on '+label(s)+'.','bad');let f=inYard(s.g,()=>parse(afterPlace(a)));if(!f)return say('Use whole numbers.','bad');if(!count(f))f=troops(s.g);
@@ -1212,13 +1274,14 @@ const CMDS={
   salvage:{hint:'search a shipwreck with workers',arg:1,run(a){
     if(barred('fight'))return;
     const i=siteOf(a,'wreck');if(i<0)return say(findSite(a)>=0&&!S.sites[findSite(a)].known?'Nobody knows what that is yet. Send a probe first.':'Salvage which wreck? Probes find them.','bad');
+    const one=wk()&&afterPlace(a).match(/^\s*(?:with\s+)?(workers?\s+\d[\d\s,]*(?:and\s+\d+\s*)?)$/);if(one&&S.sites[i])return moveCrew(one[1].trim()+' to '+S.sites[i].name.toLowerCase());
     const s=S.sites[i];if(s.done)return say(s.name+' was already searched.','bad');
     if(S.fleets.some(f=>f.mode=='salvage'&&f.to==i&&!f.back))return say('A crew is already on it.','bad');
     let f=parse(afterPlace(a));if(!f)return say('Use whole numbers.','bad');if(!f.worker)f.worker=Math.min(2,S.dock.worker||0);
     if(!f.worker)return say('Salvage needs at least one idle worker.','bad');
     for(const k in f){if(UNITS[k].b)return say("Buildings can't travel.",'bad');if(f[k]>(S.dock[k]||0))return say('You only have '+num(k,S.dock[k]||0)+(k=='worker'?' idle.':' docked.'),'bad')}
     for(const k in f)S.dock[k]-=f[k];const g=go({p:me,mode:'salvage',to:i,ships:f},home(),s);S.fleets.push(g);
-    if(S.e&&!S.pool)report('{You} sent '+list(f)+' to salvage '+s.name+'.','ev');say('Salvage crew away to '+s.name+': '+list(f)+'. There in '+wait(g.end-S.t)+'.')}},
+    if(S.e&&!S.pool)report('{You} sent '+list(f)+' to salvage '+s.name+'.','ev');say('Salvage crew away to '+s.name+': '+list(f)+'. There in '+wait(g.end-S.t)+'.');return g}},
   evacuate:{hint:'save what you can from a doomed world',arg:1,run(a){
     if(barred('fight'))return;
     const i=siteOf(a,'world'),w=S.sites[i];if(i<0||!isMine(w))return say('Evacuate which of your worlds?','bad');
@@ -1239,7 +1302,7 @@ const CMDS={
   skirmish:{hint:'three-minute battle, alone or in teams',run(){skMenu()}},
   coop:{hint:'play with partners',run(){coPanel(true)}},
   build:{hint:'units or buildings',arg:1,run(a){if(a=='status')return CMDS['build status'].run();
-    const f=parse(a);if(!f||!count(f))return say('Build what? Try: build 4 troopers','bad');
+    const by=wk()?builderIn(a):{a,n:null};a=by.a;const f=parse(a);if(!f||!count(f))return say('Build what? Try: build 4 troopers','bad');
     if(barred('build'))return;
     const ks=Object.keys(f).filter(k=>f[k]),m=a.match(/\s(?:at|on)\s+(.+)$/),at=m&&!/^home/.test(m[1])?siteOf(m[1],'world'):undefined;let ore=0,gas=0;
     if(at!==undefined){if(at<0||!isMine(S.sites[at]))return say('Build it where? Name one of your worlds.','bad');if(ks.some(k=>k!='turret'))return say('Only turrets can be built away from home.','bad');
@@ -1248,13 +1311,14 @@ const CMDS={
       if(u.max&&at===undefined&&owned(k)+f[k]>limit(u))return say('Limit is '+num(k,limit(u))+'. You have '+owned(k)+' built or on order.','bad');
       const c=costOf(k,f[k]);ore+=c.ore;gas+=c.gas}
     const no=eats(f)&&hungry(eats(f));if(no)return say(no,'bad');
-    if(S.r4&&f.farm>(S.dock.worker||0))return say(f.farm==1?'A farm needs an idle worker to run it. BUILD 1 WORKER, or RECALL one.':'Each farm needs an idle worker to run it. You have '+(S.dock.worker||0)+'.','bad');
+    const puts=wk()&&ks.some(k=>UNITS[k].b);if(by.n!=null&&!puts)return say('Only buildings need a worker to put them up.','bad');
+    if(S.r4&&!wk()&&f.farm>(S.dock.worker||0))return say(f.farm==1?'A farm needs an idle worker to run it. BUILD 1 WORKER, or RECALL one.':'Each farm needs an idle worker to run it. You have '+(S.dock.worker||0)+'.','bad');
     if(ore>S.ore||gas>S.gas)return say('That costs '+ore+' ore, '+gas+' gas. You can afford it in '+wait(Math.max((ore-S.ore)/inc('ore'),(gas-S.gas)/inc('gas')))+'.','bad');
-    if(S.r4&&f.farm)S.dock.worker-=f.farm;
-    const free={},o=S.t.toFixed(4)+Math.random().toString(36).slice(2,5),ps=S.pool?active():null;
+    if(S.r4&&!wk()&&f.farm)S.dock.worker-=f.farm;const hand=puts?builder(by.n):null;if(puts&&!hand)return;
+    const free={},o=S.t.toFixed(4)+Math.random().toString(36).slice(2,5),ps=S.pool?active():null;if(hand){if(hand.at)putAt(hand,'');S.dock.worker--;hand.at='j'+o}
     for(const k of ks){const c=costOf(k,f[k]),l=planJobs(k,f[k],free[lineType(k)]??=freeLines(lineType(k)));S.ore-=c.ore;S.gas-=c.gas;
-      l.forEach((x,i)=>S.jobs.push({k,n:x.n,end:x.end,l:x.l,o,ore:Math.round(c.ore*x.n/f[k]),gas:Math.round(c.gas*x.n/f[k]),...(at!==undefined?{at}:{}),...(ps?{y:ps[x.l%ps.length]}:{})}));
-      say('Ordered '+num(k,f[k])+(at!==undefined?' for '+S.sites[at].name:'')+'. '+(l.length>1?'Built on '+l.length+' lines, all ready in ':'Ready in ')+wait(Math.max(...l.map(x=>x.end))-S.t)+'.')}}},
+      l.forEach((x,i)=>S.jobs.push({k,n:x.n,end:x.end,l:x.l,o,ore:Math.round(c.ore*x.n/f[k]),gas:Math.round(c.gas*x.n/f[k]),...(at!==undefined?{at}:{}),...(hand&&UNITS[k].b?{w:1,...(ps?{y:me}:{})}:ps?{y:ps[x.l%ps.length]}:{})}));
+      say('Ordered '+num(k,f[k])+(at!==undefined?' for '+S.sites[at].name:'')+'. '+(hand&&UNITS[k].b?'Worker '+hand.n+' is on it, ready in ':l.length>1?'Built on '+l.length+' lines, all ready in ':'Ready in ')+wait(Math.max(...l.map(x=>x.end))-S.t)+'.')}}},
   upgrade:{hint:'better weapons, armor, engines and more',arg:1,run(a){
     const k=upIn(a);if(!k){say(a.trim()?'Nothing by that name to upgrade.':'What can be upgraded:',a.trim()?'bad':'');return upList().forEach(k=>say(upLine(k)))}
     if(barred('build'))return;const why=upWhy(k),c=costOf(k),lv=up(k)+1;if(why)return say(cap(UPS[k].name)+(why=='done'?' is fully upgraded.':why=='under way'?' is being upgraded already.':' '+why+' first.'),'bad');
@@ -1301,7 +1365,7 @@ const CMDS={
       else for(const i of others())say(nm(i)+(net.up[i]?', online':', offline')+'. Docked: '+as(i,()=>list(army()))+'.')}
     const w=worlds(),n=w.filter(isOurs).length;
     say('Goal: '+WINS[S.win].toLowerCase()+'. '+(S.e?'Your side holds ':'You hold ')+n+' of '+w.length+' worlds. Unexplored: '+unknown().length+'.');
-    say('Food: '+foodUsed()+' of '+foodCap()+(foodUsed()>foodCap()?', so nothing new can be built until that drops':'')+'.',foodUsed()>foodCap()?'bad':'');say('Docked: '+list(army())+'.');{const g=guards();if(g.length)say('On guard: '+g.map(w=>w.name+' '+list(w.g)).join('; ')+'.');const e=worlds().filter(w=>isMine(w)&&!count(w.g));if(e.length)say('Held by militia alone: '+and(e.map(w=>w.name))+'.','bad')}say('Workers: '+crewAll()+' in all, '+(S.dock.worker||0)+' idle'+(farmers()?', '+farmers()+' running '+(farmers()==1?'a farm':'farms'):'')+Object.keys(S.work).filter(i=>S.work[i]).map(i=>', '+S.work[i]+' at '+S.sites[i].name).join('')+'.');say('Buildings: '+[...(S.r4&&!S.bld.barracks?[]:[num('barracks',(S.r4?0:1)+(S.bld.barracks||0))]),...Object.keys(S.bld).filter(k=>k!='barracks'&&S.bld[k]).map(k=>num(k,S.bld[k]))].join(', ').replace(/^$/,'none yet')+'.');{const l=Object.keys(UPS).filter(k=>up(k));if(l.length)say('Upgrades: '+l.map(k=>upName({k,lv:up(k)})).join(', ')+'.')}
+    say('Food: '+foodUsed()+' of '+foodCap()+(foodUsed()>foodCap()?', so nothing new can be built until that drops':'')+'.',foodUsed()>foodCap()?'bad':'');say('Docked: '+list(army())+'.');{const g=guards();if(g.length)say('On guard: '+g.map(w=>w.name+' '+list(w.g)).join('; ')+'.');const e=worlds().filter(w=>isMine(w)&&!count(w.g));if(e.length)say('Held by militia alone: '+and(e.map(w=>w.name))+'.','bad')}say('Workers: '+crewAll()+' in all, '+(S.dock.worker||0)+' idle'+(farmers()?', '+farmers()+' running '+(farmers()==1?'a farm':'farms'):'')+(crewJobs().length?', '+crewJobs().length+' building':'')+Object.keys(S.pits||{}).sort().map(k=>', '+S.pits[k]+' in '+pitName(k)).join('')+Object.keys(S.work).filter(i=>S.work[i]).map(i=>', '+S.work[i]+' at '+S.sites[i].name).join('')+'.');say('Buildings: '+[...(S.r4&&!S.bld.barracks?[]:[num('barracks',(S.r4?0:1)+(S.bld.barracks||0))]),...Object.keys(S.bld).filter(k=>k!='barracks'&&S.bld[k]).map(k=>num(k,S.bld[k]))].join(', ').replace(/^$/,'none yet')+'.');{const l=Object.keys(UPS).filter(k=>up(k));if(l.length)say('Upgrades: '+l.map(k=>upName({k,lv:up(k)})).join(', ')+'.')}
     if(mineOff().length)say('Officers: '+mineOff().map(o=>o.n+', '+postOf(o)).join('; ')+'.',mineOff().some(o=>o.at.k=='held')?'bad':'');
     const t=Object.keys(S.tech);if(t.length)say('Lost technology: '+t.map(k=>k+' ('+TECH[k]+')').join('; ')+'.');
     if(S.jobs.length)say('Being built: '+S.jobs.length+(S.jobs.length==1?' order':' orders')+', next done in '+next(S.jobs)+'. More: BUILD STATUS');
@@ -1319,7 +1383,7 @@ const CMDS={
     const quiet=S.stars.filter(s=>!s.end);if(quiet.length)say('Giant stars that could collapse one day: '+and(quiet.map(s=>s.name))+'.');if(!any)say('All quiet.')}},
   'build status':{hint:'what is being built',run(){
     if(!S.jobs.length)return say('Nothing is being built.');
-    S.jobs.slice().sort((x,y)=>x.end-y.end).forEach(j=>say(cap(jobName(j))+': done in '+wait(j.end-S.t)+', '+clock(j.end)+'.'))}},
+    S.jobs.slice().sort((x,y)=>x.end-y.end).forEach(j=>say(cap(jobName(j))+': done in '+wait(j.end-S.t)+', '+clock(j.end)+'.'+(j.w&&crewAt('j'+j.o)[0]?' Worker '+crewAt('j'+j.o)[0].n+' is on it.':'')))}},
   'attack status':{hint:'fleets out and raids coming',run(){
     if(!S.fleets.length)say('No fleets out.');
     S.fleets.slice().sort((x,y)=>x.end-y.end).forEach(f=>{const w=S.sites[f.to],o=S.e&&!S.pool?(f.p==me?'You: ':nm(f.p)+': '):'',in_=wait(f.end-S.t)+', '+clock(f.end);
@@ -1364,12 +1428,12 @@ const CMDS={
     const i=findSite(s);if(i>=0){const p=S.sites[i];return say(p.gone?label(p)+' is gone.':p.known?describe(p):label(p)+' has not been explored. It is '+dur(far(p,home()))+' away.')}
     if(TECH[s])return say(cap(s)+': '+TECH[s]+'.');
     const k=Object.keys(UNITS).find(k=>[k,UNITS[k].name,pl(k)].includes(s));if(!k)return say('Look up what? Try: info tank, or info swarm','bad');
-    const u=UNITS[k];if(u.r)return say(upLine(k));say(cap(u.name)+': '+u.info);
+    const u=UNITS[k];if(u.r)return say(upLine(k));say(cap(u.name)+': '+infoOf(k));
     if(u.vs)say('  Counts as '+VS[u.cls]+'. Health '+u.hp+'. Damage: '+VS.map((n,i)=>n+' '+(u.vs[i]?+(u.atk*u.vs[i]).toFixed(1):'none')).join(', '));
     if(!u.foe)say('  Costs '+priceNow(k)+', '+dur(u.h)+(u.food?', eats '+u.food+' food':'')+(u.need?', needs a '+u.need:''))}},
   reports:{hint:'recent reports',run(){S.reports.length?S.reports.filter(r=>!typed(r)&&visible(r)).slice(-8).forEach(show):say('No reports yet.')}},
   cancel:{hint:'drop last build, 75% back',run(){if(barred('build'))return;const last=S.jobs.at(-1);if(!last)return say('Nothing is being built.','bad');const l=S.jobs.filter(j=>j==last||j.o&&j.o==last.o&&j.k==last.k&&j.at===last.at);S.jobs=S.jobs.filter(j=>!l.includes(j)); // one order can sit on several build lines
-    for(const j of l){const u=UNITS[j.k];S.ore+=Math.round((j.ore??j.n*u.ore)*.75);S.gas+=Math.round((j.gas??j.n*u.gas)*.75);if(S.r4&&j.k=='farm')S.dock.worker=(S.dock.worker||0)+j.n}say('Cancelled '+jobName({...last,n:l.reduce((a,j)=>a+j.n,0)})+'.')}},
+    for(const j of l){const u=UNITS[j.k];S.ore+=Math.round((j.ore??j.n*u.ore)*.75);S.gas+=Math.round((j.gas??j.n*u.gas)*.75);if(S.r4&&!wk()&&j.k=='farm')S.dock.worker=(S.dock.worker||0)+j.n}const w=last.w&&!S.jobs.some(j=>j.o==last.o)&&crewAt('j'+last.o)[0];if(last.w&&!S.jobs.some(j=>j.o==last.o))S.dock.worker=(S.dock.worker||0)+1;if(w)w.at='';say('Cancelled '+jobName({...last,n:l.reduce((a,j)=>a+j.n,0)})+'.'+(w?' Worker '+w.n+' is idle.':''))}},
   speed:{hint:'fast, normal, slow or real',arg:1,run(a){const k=PACES.find(k=>a.includes(k));if(!k)return say('Speed is '+spdName()+': a game hour takes '+secs(SPEEDS[spd()])+'. Options: '+PACES.map(k=>k+' ('+secs(SPEEDS[k])+')').join(', ')+'.');S.speed='real';S.pace=k;S.e?report('{n'+me+'} set the speed to '+k+'.','ev'):say('Speed set to '+k+'.')}},
   sound:{hint:'volume of SFX, keyboard and ambience',arg:1,run(a){
     const m=a.match(/\b(sfx|key\w*|typing|amb\w*)\s+(\d+)/),o=a.match(/\b(on|off)\b/);
@@ -1383,9 +1447,9 @@ const CMDS={
     for(const k of orders())say(k.padEnd(16)+CMDS[k].hint,'hl');
     say('Your goal: '+WINS[S.win].toLowerCase()+'.');
     say('Everything starts Unknown. PROBE 7 finds out what place 7 is: a world, a deposit or a shipwreck. Garrison reports get less reliable as they age.');
-    say('Workers haul ore and gas from deposits with HARVEST, and search shipwrecks with SALVAGE. A deposit gets crowded after three workers, so spread out. A wreck is searched faster with more, up to six. A probe\'s clue about a wreck is always right, so read it before sending anyone.');
+    say(wk()?'Every worker has a number. MOVE WORKER 1 TO MINE 1 gives one a job, and MOVE ALL IDLE TO works too. They haul from deposits, which run out, or work in mines and refineries, up to '+PITS+' in each, which never do. One has to be free to put up any building. They search shipwrecks too. A deposit gets crowded after three, so spread out. A wreck is searched faster with more, up to six. A probe\'s clue about a wreck is always right, so read it before sending anyone.':'Workers haul ore and gas from deposits with HARVEST, and search shipwrecks with SALVAGE. A deposit gets crowded after three workers, so spread out. A wreck is searched faster with more, up to six. A probe\'s clue about a wreck is always right, so read it before sending anyone.');
     say('Units are light, heavy or air, and some units can\'t hit air at all. Probe first, then bring the right mix. Units only defend the place they are at.');
-    say('Everything eats. Your homeworld, FARMS and every world you take feed more units. Each farm needs a worker to run it. STATION DUSK WITH 5 TANKS guards a world, SPREAD does it for you, and BUILD 2 TURRETS AT DUSK helps. A world with no guards has only its militia.');
+    say('Everything eats. Your homeworld, FARMS and every world you take feed more units.'+(wk()?'':' Each farm needs a worker to run it.')+' STATION DUSK WITH 5 TANKS guards a world, SPREAD does it for you, and BUILD 2 TURRETS AT DUSK helps. A world with no guards has only its militia.');
     say('ATTACK can end with CAREFUL, which pulls out early, or RECKLESS, which hits harder and bleeds more. Add FROM DUSK to send a garrison instead.');
     say('UPGRADE shows what your ore can improve. More barracks, factories and starports build more at once.');
     say('Tap a comet to catch it. It may carry some ore or gas, or light up an unknown place.');
@@ -1404,11 +1468,11 @@ const CMDS={
   games:{hint:'all your games, and jump between them',run(){gmPanel(true)}}};
 // The side list's groups, in the order they appear. Help and suggestions follow the same order
 const GROUPS=[['Status',['status','build status','attack status','support status','reports','worlds','deposits','officers','events','info']],
-  ['Orders',['build','upgrade','cancel','probe','scan','harvest','recall','salvage','attack','station','spread','disband','evacuate','relocate']],['Officers',['assign','promote','ransom','trade','retire']],['Co-op',['start','send','say','role','name','kick']]];
+  ['Orders',['build','upgrade','cancel','probe','scan','move','harvest','recall','salvage','attack','station','spread','disband','evacuate','relocate']],['Officers',['assign','promote','ransom','trade','retire']],['Co-op',['start','send','say','role','name','kick']]];
 const ALL_ORDERS=[...GROUPS.flatMap(g=>g[1]),'menu','games','new','skirmish','coop','settings','theme','speed','sound','help'];
-const COOP_ONLY=['start','send','say','role','name','kick'], orders=()=>ALL_ORDERS.filter(k=>k=='officers'?offOn():k=='assign'||k=='retire'?mineOff().length:k=='promote'?mineOff().some(o=>o.q?.length):k=='ransom'?mineOff().some(o=>o.at.k=='held'):k=='trade'?mineOff().some(o=>o.at.k=='held')&&S.riv.some(r=>r.st=='held'&&(S.pool||!S.e||r.o==who)):k=='scan'?S.bld.scanner:k=='station'||k=='spread'?worlds().some(isMine):k=='disband'?foodUsed()>foodCap()*.7:k=='start'?S.e&&S.wait:k=='support status'?S.e&&!S.pool&&others().length:k=='kick'?S.e&&host()==me&&others().length:S.e||!COOP_ONLY.includes(k));
-const SHARED=['build','attack','probe','cancel','speed','new','send','role','say','name','kick','start','harvest','recall','salvage','evacuate','relocate','upgrade','scan','station','spread','disband','assign','promote','ransom','trade','retire']; // in co-op these change the shared game
-const ALIAS={officer:'officers',crew:'officers',post:'assign',appoint:'assign',pay:'ransom',swap:'trade',exchange:'trade',fire:'retire',perk:'promote',home:'menu',main:'menu',quit:'menu',exit:'menu',game:'games',jump:'games',switch:'games',support:'support status',rename:'name',remove:'kick',boot:'kick',make:'build',buy:'build',train:'build',invade:'attack',give:'send',gather:'harvest',mine:'harvest',collect:'harvest',deposit:'deposits',begin:'start',chat:'say',tell:'say',roles:'role','co-op':'coop',guard:'station',garrison:'station',defend:'station',research:'upgrade',improve:'upgrade',dismiss:'disband',scout:'probe',explore:'probe',search:'salvage',move:'relocate',look:'info',event:'events',report:'reports',fleets:'attack status',raids:'attack status',queue:'build status',units:'status',map:'worlds','?':'help',restart:'new'};
+const COOP_ONLY=['start','send','say','role','name','kick'], orders=()=>ALL_ORDERS.filter(k=>k=='move'?wk()&&(S.crew||[]).length:k=='officers'?offOn():k=='assign'||k=='retire'?mineOff().length:k=='promote'?mineOff().some(o=>o.q?.length):k=='ransom'?mineOff().some(o=>o.at.k=='held'):k=='trade'?mineOff().some(o=>o.at.k=='held')&&S.riv.some(r=>r.st=='held'&&(S.pool||!S.e||r.o==who)):k=='scan'?S.bld.scanner:k=='station'||k=='spread'?worlds().some(isMine):k=='disband'?foodUsed()>foodCap()*.7:k=='start'?S.e&&S.wait:k=='support status'?S.e&&!S.pool&&others().length:k=='kick'?S.e&&host()==me&&others().length:S.e||!COOP_ONLY.includes(k));
+const SHARED=['build','attack','probe','cancel','move','speed','new','send','role','say','name','kick','start','harvest','recall','salvage','evacuate','relocate','upgrade','scan','station','spread','disband','assign','promote','ransom','trade','retire']; // in co-op these change the shared game
+const ALIAS={officer:'officers',crew:'officers',post:'assign',appoint:'assign',pay:'ransom',swap:'trade',exchange:'trade',fire:'retire',perk:'promote',home:'menu',main:'menu',quit:'menu',exit:'menu',game:'games',jump:'games',switch:'games',support:'support status',rename:'name',remove:'kick',boot:'kick',make:'build',buy:'build',train:'build',invade:'attack',give:'send',gather:'harvest',mine:'harvest',collect:'harvest',deposit:'deposits',begin:'start',chat:'say',tell:'say',roles:'role','co-op':'coop',guard:'station',garrison:'station',defend:'station',research:'upgrade',improve:'upgrade',dismiss:'disband',scout:'probe',explore:'probe',search:'salvage',worker:'move',workers:'move',look:'info',event:'events',report:'reports',fleets:'attack status',raids:'attack status',queue:'build status',units:'status',map:'worlds','?':'help',restart:'new'};
 function run(raw){
   if(SK)return skRun(raw);
   const s=raw.trim().toLowerCase();if(!s)return;
@@ -1416,12 +1480,12 @@ function run(raw){
   const[c,...r]=s.split(/\s+/),k=Object.hasOwn(ALIAS,c)?ALIAS[c]:c;
   const arg=r.join(' ');
   if(S.lost&&SHARED.includes(k)&&!['new','say','name','kick','speed'].includes(k)&&arg!='status')return say('This game is over. Press Menu to start another one.','bad');
-  if(net.on&&SHARED.includes(k)&&arg!='status'&&!(k=='new'&&!arg))return net.order(()=>CMDS[k].run(arg,raw.trim().replace(/^\S+\s*/,'')),k=='say'?'':raw.trim());
+  if(net.on&&SHARED.includes(k)&&arg!='status'&&!(k=='new'&&!arg))return net.order(()=>{CMDS[k].run(arg,raw.trim().replace(/^\S+\s*/,''));rollAll()},k=='say'?'':raw.trim());
   Object.hasOwn(CMDS,k)?CMDS[k].run(arg):say('Unknown order "'+c+'". Type HELP.','bad');
-  save();paint()}
+  rollAll();save();paint()}
 function intro(){const d=deps().find(s=>s.known),u=unknown().sort((a,b)=>far(a,S.homes[me])-far(b,S.homes[me]))[0];
-  say('BUILD TYPE BURN  fleet command terminal');verLine();say('You hold one world and have one worker. There is '+d.res+' at '+d.name+'. Everything else out there is unknown.');
-  say('Goal: '+WINS[S.win].toLowerCase()+'.');say('Nobody raids you in the first two days. Try: harvest '+d.name.toLowerCase()+' with 1 worker, then build 1 worker. Probe '+(idx(u)+1)+' when you have ore to spare.');say('')}
+  say('BUILD TYPE BURN  fleet command terminal');verLine();say('You hold one world and have two workers. There is '+d.res+' at '+d.name+'. Everything else out there is unknown.');
+  say('Goal: '+WINS[S.win].toLowerCase()+'.');say('Nobody raids you in the first two days. Try: harvest '+d.name.toLowerCase()+' with 1 worker, then build 1 worker. The other one can put up a building. Probe '+(idx(u)+1)+' when you have ore to spare.');say('')}
 
 // ---- Suggestions: [full text, label, note] ----
 function suggest(v){
@@ -1436,6 +1500,8 @@ function suggest(v){
   const places=(l,after,note)=>l.filter(x=>!x.gone&&(key(x).startsWith(rest)||(!x.known&&label(x).toLowerCase().startsWith(rest)))&&key(x)!=rest.trim()).sort(near).slice(0,14).map(x=>[c0+' '+key(x)+after,label(x),note(x)]);
   const more=(c=='build'||c=='attack')&&'status'.startsWith(rest)&&rest!='status'?[[c+' status','status',CMDS[c+' status'].hint]]:[];
   const hrs=x=>wait(travel(home(),x).h),half=x=>wait(travel(home(),x,{probe:1}).h);
+  if(c=='move')return wk()?crewSuggest(c0,rest):[];
+  if(c=='build'&&wk()&&/\swith(\s|$)/.test(rest)){const m=rest.match(/^(.*?)\s+with(?:\s+(.*))?$/),t=(m[2]||'').trim();return(S.crew||[]).filter(canMove).sort((a,b)=>!!a.at-!!b.at||a.n-b.n).map(w=>['worker '+w.n,doingWhat(w)]).filter(x=>x[0].startsWith(t)&&x[0]!=t).map(x=>[c0+' '+m[1]+' with '+x[0],x[0],x[1]])}
   if(c=='build')return[...more,...items(c0+' ',rest,[...MINE,...BUILD].filter(k=>!locked(k)),k=>priceNow(k)+', '+wait(buildTime(k))),
     ...(/^(\d+ )?turrets?( (at?|on?|at .*|on .*)?)?$/.test(rest)?worlds().filter(w=>isMine(w)&&far(w,home())>.01&&w.name.toLowerCase().startsWith(rest.match(/ (?:at|on) (.*)$/)?.[1]??'')&&!rest.endsWith(' '+w.name.toLowerCase())).map(w=>[c0+' '+rest.match(/^(\d+ )?turrets?/)[0]+' at '+w.name.toLowerCase(),'at '+w.name,(w.g.turret||0)+' of '+WTURRETS+' there']):[])];
   if(c=='upgrade')return upList().filter(forSale).filter(k=>UPS[k].name.startsWith(rest)&&UPS[k].name!=rest.trim()).sort((a,b)=>!!upWhy(a)-!!upWhy(b)).map(k=>[c0+' '+UPS[k].name,UPS[k].name,(up(k)?'level '+(up(k)+(k=='home'?1:0))+', ':'')+(upWhy(k)||priceNow(k)+', '+wait(buildTime(k)))]);
@@ -1452,7 +1518,7 @@ function suggest(v){
     return S.e&&!S.pool?[...['100 ore','50 gas'].filter(x=>x.startsWith(rest)&&x!=rest).map(x=>[c0+' '+x,x,others().length==1?'there in '+wait(travel(home(),S.homes[others()[0]]).h):'supplies']),...Object.keys(S.tech).filter(x=>x.startsWith(rest)&&x!=rest).map(x=>[c0+' '+x,x,'technology']),...items(c0+' ',rest,MINE.filter(k=>S.dock[k]),k=>S.dock[k]+' docked')]:[]}
   if(c=='role')return[['allied','each runs their own empire'],['build','share one, you build'],['fight','share one, you fight'],['both','share one, you do both']].filter(x=>S.e&&x[0].startsWith(rest)&&x[0]!=rest).map(x=>[c0+' '+x[0],x[0],x[1]]);
   if(c=='kick')return S.e?others().filter(i=>nm(i).toLowerCase().startsWith(rest)&&nm(i).toLowerCase()!=rest).map(i=>[c0+' '+nm(i).toLowerCase(),nm(i),net.up[i]?'online':'offline']):[];
-  if(c=='recall')return[...('all'.startsWith(rest)&&rest!='all'?[[c0+' all','all','every worker']]:[]),...places(S.sites.filter((x,i)=>S.work[i]||x.type=='world'&&isMine(x)&&count(troops(x.g))||x.type=='wreck'&&salvageHere(i).length),'',x=>x.type=='wreck'?'salvage crew':x.type=='world'?list(troops(x.g)):num('worker',S.work[idx(x)]))];
+  if(c=='recall')return[...('all'.startsWith(rest)&&rest!='all'?[[c0+' all','all','every worker']]:[]),...Object.keys(S.pits||{}).sort().map(k=>[pitName(k).toLowerCase(),k]).filter(x=>x[0].startsWith(rest)&&x[0]!=rest.trim()).map(([t,k])=>[c0+' '+t,t,num('worker',S.pits[k])]),...places(S.sites.filter((x,i)=>S.work[i]||x.type=='world'&&isMine(x)&&count(troops(x.g))||x.type=='wreck'&&salvageHere(i).length),'',x=>x.type=='wreck'?'salvage crew':x.type=='world'?list(troops(x.g)):num('worker',S.work[idx(x)]))];
   const fm=(c=='attack'||c=='station')&&rest.match(/^(.*\S)\s+from(?:\s+(.*))?$/);if(fm)return[...guards().filter(w=>w.name.toLowerCase().startsWith(fm[2]||'')&&w.name.toLowerCase()!=fm[2]).map(w=>[c0+' '+fm[1]+' from '+w.name.toLowerCase(),'from '+w.name,list(troops(w.g))])];
   const at=findSite(rest),tail=at<0?'':afterPlace(rest).replace(/^\s+(with\s*)?/,''),head=c0+' '+(at<0?'':key(S.sites[at]))+' with ',split=at>=0&&/\s/.test(rest.slice(rest.search(/\w/)));
   if(c=='harvest'){const idle=S.dock.worker||0;if(at<0||!split||S.sites[at].type!='dep')return places(deps().filter(x=>x.known&&!x.shut),' with ',depNote);
@@ -1528,17 +1594,18 @@ function attackBrief(a0){
     L.splice(cut,0,...(o?[main_('Chance to win',pct(o.win)),main_('Losses',o.lost<.025?'close to none':o.lost>.975?'your whole fleet':'about '+Math.round(o.lost*20)*5+'% of your fleet')]:[main_('Chance to win','over 95%, no defenders seen')]))}
   return L}
 function buildBrief(a){
-  const f=parse(a);if(!f||!count(f))return[];
+  const by=wk()?builderIn(a):{a,n:null};a=by.a;const f=parse(a);if(!f||!count(f))return[];
   const m=a.match(/\s(?:at|on)\s+(.+)$/),at=m?siteOf(m[1],'world'):-1,L=[['hd','Build '+list(f)+(at>=0?' on '+S.sites[at].name:'')]],ks=Object.keys(f).filter(k=>f[k]),free={};let ore=0,gas=0,all=0,mine=0,used=1;
   for(const k of ks){const c=costOf(k,f[k]),t=lineType(k),had=free[t],l=planJobs(k,f[k],free[t]??=freeLines(t));ore+=c.ore;gas+=c.gas;all=Math.max(all,...l.map(x=>x.end));used=Math.max(used,l.length);if(!had)mine=Math.max(mine,buildTime(k)*Math.max(...l.map(x=>x.n)))}
-  if(ks.length==1&&!(at>=0))L.push(row('About',UNITS[ks[0]].info));
+  if(ks.length==1&&!(at>=0))L.push(row('About',infoOf(ks[0])));
   L.push(costRow(ore,gas));if(ore>S.ore||gas>S.gas)L.push(...short_(ore,gas));L.push(row('Ready','in '+wait(all-S.t)));
-  if(used>1)L.push(row('Built on',used+' lines at once',1));if(all-S.t>mine+.02&&ks.length<2)L.push(row('Queue','waits for earlier orders first',1));
+  if(wk()&&ks.some(k=>UNITS[k].b)){const w=builder(by.n,1);if(w)L.push(row('Built by','Worker '+w.n+(w.at?', now '+doingWhat(w):', idle')+(count(f)>1?', one after another':'')));else L.push(alarm(by.n==null?'No worker is free. Tap one in the list to use it anyway.':by.n?'Worker '+by.n+' can\'t do it right now.':'Which worker? Add a number.'))}
+  if(used>1&&!(wk()&&ks.some(k=>UNITS[k].b)))L.push(row('Built on',used+' lines at once',1));if(all-S.t>mine+.02&&ks.length<2&&!(wk()&&UNITS[ks[0]].b))L.push(row('Queue','waits for earlier orders first',1));
   const eat=eats(f),cap_=foodCap(),now=foodUsed();if(eat){L.push(row('Food','needs '+eat+', you have '+Math.max(0,cap_-now)+' free'));if(now+eat>cap_)L.push(alarm('Not enough food. Build farms or capture worlds.'))}
-  for(const k of ks){if(locked(k))L.push(alarm('You need a '+(UNITS[locked(k)]?.name||locked(k))+' first.'));if(S.r4&&k=='farm'){const n=S.dock.worker||0;L.push(row('Workers','needs '+f.farm+', you have '+n+' idle'));if(f.farm>n)L.push(alarm('Not enough idle workers to run '+(f.farm==1?'it':'them')+'.'))}}
+  for(const k of ks){if(locked(k))L.push(alarm('You need a '+(UNITS[locked(k)]?.name||locked(k))+' first.'));if(S.r4&&!wk()&&k=='farm'){const n=S.dock.worker||0;L.push(row('Workers','needs '+f.farm+', you have '+n+' idle'));if(f.farm>n)L.push(alarm('Not enough idle workers to run '+(f.farm==1?'it':'them')+'.'))}}
   if(ks.length==1&&ks[0]!='farm'&&PRICEY.includes(ks[0])&&owned(ks[0]))L.push(row('Next one','costs more than this one',1));
   return L}
-function upBrief(a){const k=upIn(a);if(!k)return[];const w=upWhy(k),c=costOf(k),L=[['hd','Upgrade '+upName({k,lv:up(k)+(w=='done'?0:1)}).replace(' level ',' to level ')],row('About',UPS[k].info)];if(w=='done')return[...L,row('Status','fully upgraded')];
+function upBrief(a){const k=upIn(a);if(!k)return[];const w=upWhy(k),c=costOf(k),L=[['hd','Upgrade '+upName({k,lv:up(k)+(w=='done'?0:1)}).replace(' level ',' to level ')],row('About',infoOf(k))];if(w=='done')return[...L,row('Status','fully upgraded')];
   if(w=='under way')return[...L,row('Status','already under way')];if(w)return[...L,alarm(cap(w.replace('needs','you need'))+' first.')];const x=planJobs(k,1)[0];L.push(costRow(c.ore,c.gas));
   if(c.ore>S.ore||c.gas>S.gas)L.push(...short_(c.ore,c.gas));L.push(row('Ready','in '+wait(x.end-S.t)));if(x.end-S.t>buildTime(k)+.02)L.push(row('Queue','waits for the upgrade before it',1));return L}
 function stationBrief(a0){const x=extras(a0),i=findSite(x.a),w=S.sites[i];if(i<0||!w.known||!isOurs(w))return[];const src=x.from!=null&&!x.bad?S.sites[x.from]:null,L=[['hd','Guard '+w.name],row('There now',(count(w.g)?list(w.g)+', ':'')+'local militia')];
@@ -1607,6 +1674,20 @@ function offSuggest(c,c0,rest){const l=mineOff(),nm_=o=>o.n.toLowerCase(),o=offI
   if(c=='promote'){if(!o)return names(l.filter(o=>o.q?.length),' ',o=>'pick: '+o.q[0].join(' or '));const t=without(rest,o);return(o.q?.[0]||[]).filter(k=>k.startsWith(t)&&k!=t).map(k=>[c0+' '+nm_(o)+' '+k,k,PERKS[k].d])}
   if(c=='ransom'||c=='trade')return o&&rest.trim()==nm_(o)?[]:names(l.filter(o=>o.at.k=='held'),'',o=>wait(o.at.until-S.t)+' left');
   return o&&rest.trim()==nm_(o)?[]:names(l.filter(o=>o.at.k!='held'&&o.at.k!='fleet'),'',postOf)}
+// ---- Moving workers: the description and the suggestions
+function crewBrief(a){const m=a.match(/^(.*?)\s+to\s+(.*)$/);if(!m)return[];const l=squad(m[1],1),to=spotIn(m[2]);if(!l||to==null)return[];
+  const go=l.filter(w=>w.at!=to),room=roomAt(to),x=go.slice(0,Math.max(0,room)),s=/^[hw]/.test(to)?S.sites[to.slice(1)]:null,L=[['hd',(l.length>4?num('worker',l.length):wName(l))+' to '+spotName(to)]];
+  if(to[0]=='w')return[...L,...salvageBrief(s.name.toLowerCase()+' with '+num('worker',go.length)).slice(1)];
+  const sum=sumText(moveSum(x,to));L.push(main_('Changes',sum?sum+' an hour':'nothing yet'));if(l.length<5)L.push(row('Now',l.map(w=>w.n+' '+doingWhat(w)).join('; ')));
+  if(to)L.push(row('Workers there',(s?S.work[idx(s)]||0:S.pits?.[to]||0)+' of '+(s?slots():PITS)));if(s)L.push(row('Left',Math.round(s.left)+' '+s.res));else if(to)L.push(row('Left','never runs out',1));
+  if(!go.length)L.push(alarm('They are there already.'));else if(room<1)L.push(alarm('It is full.'));else if(x.length<go.length)L.push(alarm('Room for only '+x.length+' of them.'));if(s?.shut)L.push(alarm('It is closed. Probe it first.'));if(s?.dis)L.push(alarm(cap(s.dis.k)+' in '+wait(s.dis.end-S.t)+'. Workers still there will die.'));return L}
+function crewSuggest(c0,rest){const m=rest.match(/^(.*?)\s+to(?:\s+(.*))?$/);
+  if(!m||!squad(m[1],1)){const l=(S.crew||[]).filter(canMove).sort((a,b)=>!!a.at-!!b.at||a.n-b.n);return[...(crewAt('').length>1?[['all idle',num('worker',crewAt('').length)]]:[]),...l.map(w=>['worker '+w.n,doingWhat(w)])].filter(x=>x[0].startsWith(rest)||rest==x[0]).slice(0,14).map(x=>[c0+' '+x[0]+' to ',x[0],x[1]])}
+  const t=(m[2]||'').trim(),pre=c0+' '+m[1]+' to ',near=(a,b)=>far(a,home())-far(b,home()),l=squad(m[1],1),has_=k=>l.every(w=>w.at==k);
+  return[...['m','r'].flatMap(pitKeys).filter(k=>pitRoom(k)>0&&!has_(k)).map(k=>[pitName(k).toLowerCase(),(S.pits?.[k]||0)+' of '+PITS+', '+perHour(pitPay(k))+' '+PIT[k[0]].res+' each']),
+    ...deps().filter(s=>s.known&&!s.gone&&s.left>0&&!s.shut&&roomAt('h'+idx(s))>0&&!has_('h'+idx(s))).sort(near).map(s=>[s.name.toLowerCase(),perHour(adds(idx(s),1))+' '+s.res+' for the next, '+Math.round(s.left)+' left']),
+    ...(has_('')?[]:[['home','idle']]),...S.sites.filter(s=>s.type=='wreck'&&s.known&&!s.done&&!s.gone).sort(near).map(s=>[s.name.toLowerCase(),'wreck, '+(s.trap?TRAPS[s.trap]:'cold and quiet')])].filter(x=>x[0].startsWith(t)&&x[0]!=t).map(x=>[pre+x[0],x[0],x[1]])}
+BRIEFS.move=a=>wk()&&!/^\s*(to\s+)?$/.test(a)&&/worker|idle|\ball\b/.test(a)?crewBrief(a):wk()?[]:moveBrief(a);
 function brief(){
   if(SK){$('brief').hidden=true;return}
   const m=$('cmd').value.toLowerCase().match(/^\s*(\S+)\s+(.*)$/),c=m&&(Object.hasOwn(ALIAS,m[1])?ALIAS[m[1]]:m[1]);
@@ -1624,11 +1705,11 @@ function drawBrief(L){
 const STEPS=[-10,-5,-1,0,1,5,10];
 function amount(){if(SK)return null;const v=$('cmd').value,first=v.trim().toLowerCase().split(/\s+/)[0],verb=Object.hasOwn(ALIAS,first)?ALIAS[first]:first;
   if(!['build','send','attack','salvage','harvest','recall','station','spread','disband'].includes(verb))return null;
-  const to=verb=='send'?v.match(/\s+to(\s.*)?$/i)?.[0]||'':verb=='build'?v.match(/\s+(at|on)(\s.*)?$/i)?.[0]||'':verb=='attack'||verb=='station'?v.match(/\s+(from|careful|reckless|led)\b.*$/i)?.[0]||'':'',ex=to?extras(v.slice(first.length)):null,t=v.slice(0,v.length-to.length).trimEnd(),l=t.toLowerCase(),i=['build','send','spread','disband'].includes(verb)?-1:findSite(l.slice(first.length).trim()),at=S.sites[i];let m,k,pre,n;
+  const to=verb=='send'?v.match(/\s+to(\s.*)?$/i)?.[0]||'':verb=='build'?v.match(/\s+(?:(?:at|on)(?:\s.*)?|with\s+workers?\s*\d*\s*)$/i)?.[0]||'':verb=='attack'||verb=='station'?v.match(/\s+(from|careful|reckless|led)\b.*$/i)?.[0]||'':'',ex=to?extras(v.slice(first.length)):null,t=v.slice(0,v.length-to.length).trimEnd(),l=t.toLowerCase(),i=['build','send','spread','disband'].includes(verb)?-1:findSite(l.slice(first.length).trim()),at=S.sites[i];let m,k,pre,n;
   if(verb=='send'&&(m=l.match(/^(.*\s)(\d+)\s+(ore|gas)$/)))return{pre:t.slice(0,m[1].length),n:+m[2],by:10,max:Math.floor(S[m[3]]),name:()=>m[3],to};
   if(/\bwith$/.test(l)){if(at?.type!='dep'&&at?.type!='wreck')return null;k='worker';pre=t+' ';n=0}
   else{const x=NAMES.find(([w])=>l.endsWith(' '+w));if(!x)return null;k=x[1];pre=t.slice(0,-x[0].length);const d=pre.match(/(\d+)\s+$/);n=d?+d[1]:1;if(d)pre=pre.slice(0,-d[0].length)}
-  const max=verb=='build'?UNITS[k].max?Math.max(1,/\s(at|on)\s/.test(to+' ')?WTURRETS:S.r4&&k=='farm'?Math.min(S.dock.worker||0,limit(UNITS[k])-owned(k)):limit(UNITS[k])-owned(k)):Math.max(1,Math.min(9999,Math.floor((foodCap()-foodUsed())/(UNITS[k].food||1)))):verb=='harvest'?Math.min(S.dock.worker||0,slots()-(S.work[i]||0)):verb=='recall'?(at?.type=='world'?Math.floor(at.g[k]||0):S.work[i]||0):Math.floor((ex&&ex.from!=null&&!ex.bad?S.sites[ex.from].g:S.dock)[k]||0);
+  const max=verb=='build'?UNITS[k].max?Math.max(1,/\s(at|on)\s/.test(to+' ')?WTURRETS:S.r4&&!wk()&&k=='farm'?Math.min(S.dock.worker||0,limit(UNITS[k])-owned(k)):limit(UNITS[k])-owned(k)):Math.max(1,Math.min(9999,Math.floor((foodCap()-foodUsed())/(UNITS[k].food||1)))):verb=='harvest'?Math.min(S.dock.worker||0,slots()-(S.work[i]||0)):verb=='recall'?(at?.type=='world'?Math.floor(at.g[k]||0):S.work[i]||0):Math.floor((ex&&ex.from!=null&&!ex.bad?S.sites[ex.from].g:S.dock)[k]||0);
   return{pre,n,by:1,max,name:n=>n==1?UNITS[k].name:pl(k),to}}
 function steps(){const a=amount(),b=$('step');b.hidden=!a;if(!a)return;
   STEPS.forEach((d,j)=>{const e=b.children[j];if(!d){e.firstChild.textContent=a.n;e.lastChild.textContent=a.name(a.n);return}
@@ -1666,17 +1747,30 @@ const backing=()=>!SK&&!$('cmd').value&&shop!==null;
 function clearBtn(){const b=$('clr'),on=backing();if((b.textContent=='Back')!=on){b.textContent=on?'Back':'Clear';b.classList.toggle('back',on)}}
 function goShop(v){shop=v;side();clearBtn();$('side').scrollTop=0}
 // Every worker you have: idle, hauling, searching wrecks and running farms
-const crewAll=()=>(S.dock.worker||0)+Object.values(S.work).reduce((a,b)=>a+b,0)+farmers()+S.fleets.reduce((a,f)=>a+(f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who)?f.ships.worker||0:0),0);
+const crewAll=()=>(S.dock.worker||0)+Object.values(S.work).reduce((a,b)=>a+b,0)+farmers()+pitAll()+crewJobs().length+S.fleets.reduce((a,f)=>a+(f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who)?f.ships.worker||0:0),0);
+// Tapping a worker picks it. Tapping more adds them, and tapping one again lets it go. The order being typed is the selection
+const chosen=()=>{const m=wk()&&$('cmd').value.toLowerCase().match(/^\s*(?:move|workers?)\s+(?:workers?\s+)?([\d\s,]+|all idle)(?:\s+to\b|\s*$)/);return!m?[]:m[1]=='all idle'?crewAt('').map(w=>w.n):m[1].split(/[\s,]+/).filter(Boolean).map(Number)};
+function pickWorker(n){const c=$('cmd').value.trimEnd(),l=c.toLowerCase(),v=l.split(/\s+/)[0];
+  if(n=='idle')return setCmd('move all idle to ');n=+n;
+  if(v=='build'){const by=builderIn(l),f=parse(by.a);if(f&&Object.keys(f).some(k=>f[k]&&UNITS[k].b))return setCmd(by.a+' with worker '+n)}
+  if((v=='harvest'||v=='salvage')&&findSite(l.slice(v.length))>=0)return setCmd('move worker '+n+' to '+S.sites[findSite(l.slice(v.length))].name.toLowerCase());
+  const had=chosen(),l2=had.includes(n)?had.filter(x=>x!=n):[...had,n].sort((a,b)=>a-b),to=c.match(/\sto(?:\s+.*)?$/i)?.[0].trim()||'to';
+  if(!l2.length){$('cmd').value='';return showSug()}
+  setCmd('move worker'+(l2.length>1?'s ':' ')+l2.join(' ')+' '+to+(to=='to'?' ':''))}
+let pressed=0; // while a finger is on the list it isn't redrawn, so the button under it can't be swapped before the tap counts
 function side(){
+  if(pressed&&Date.now()-pressed<700)return;
+  document.body.classList.toggle('mv',!SK&&/^\s*move\s/i.test($('cmd').value));
   const b=(a,v,t,n,no,nu)=>`<button type="button" data-a="${a}" data-v="${v}"${no?' class="no"':''}>${hot1(t)}${nu?NEW:''}<small>${n}</small></button>`;
-  const item=k=>{const u=UNITS[k],l=locked(k),n=u.b?S.bld[k]||0:u.civ?crewAll():S.dock[k]||0,full=u.max&&n>=limit(u);return b('item',k,cap(u.name)+(n?' x'+n:''),l?'needs '+l:full?(u.max==1?'built':'at limit'):priceNow(k)+(u.food>1?', '+u.food+' food':'')+(k=='farm'&&S.r4?', 1 worker':'')+(UNLOCKS[k]&&!n?', '+UNLOCKS[k]:'')+(u.civ?', '+(S.dock[k]||0)+' idle':''),l||full,shop&&newOn(k))};
+  const item=k=>{const u=UNITS[k],l=locked(k),n=u.b?S.bld[k]||0:u.civ?crewAll():S.dock[k]||0,full=u.max&&n>=limit(u);return b('item',k,cap(u.name)+(n?' x'+n:''),l?'needs '+l:full?(u.max==1?'built':'at limit'):priceNow(k)+(u.food>1?', '+u.food+' food':'')+(k=='farm'&&S.r4&&!wk()?', 1 worker':'')+(UNLOCKS[k]&&!n?', '+UNLOCKS[k]:'')+(u.civ?', '+(S.dock[k]||0)+' idle':''),l||full,shop&&newOn(k))};
   const upg=k=>{const w=upWhy(k);return b('up',k,(k=='home'?'homeworld level':k=='acad'?'academy level':UPS[k].name)+(up(k)?' '+(up(k)+(k=='home'?1:0)):''),w||priceNow(k),w,shop&&newOn(k))};
+  const sel=chosen(),W=shop===null&&wk()?(S.crew||[]).slice().sort((a,b)=>!!a.at-!!b.at||a.n-b.n):[],wb=w=>`<button type="button" data-a="wk" data-v="${w.n}" aria-pressed="${sel.includes(w.n)}"${canMove(w)?'':' class="no"'}>Worker ${w.n}<small>${cap(doingWhat(w))}</small></button>`;
   const near=(a,b)=>far(a,home())-far(b,home()),sec=(t,l)=>l.length?'<h2>'+t+'</h2><div class="its">'+l.join('')+'</div>':'',known=S.sites.filter(s=>s.known&&!s.gone).sort(near),un=unknown().sort(near);
   const bk=t=>'<h2>'+t+'</h2>';
   const h=shop?bk(shop)+'<div class="its i">'+shelf(shop).map(k=>UNITS[k].r?upg(k):item(k)).join('')+'</div>'
     :shop===''?bk('Build')+'<div class="its g">'+SHOP.filter(x=>shelf(x[0]).length).map(([g])=>b('shop',g,g,cap(shelf(g).map(k=>k=='home'?'bigger homeworld':k=='acad'?'bigger academy':UNITS[k].r?UPS[k].name:pl(k)).join(', ')),0,shelf(g).some(newOn))).join('')+'</div><p class="t">More appears here as you put up buildings.</p>'
     :GROUPS.map(([g,l])=>{const o=l.filter(k=>orders().includes(k));return o.length?'<h2>'+g+'</h2><div class="ord">'+o.map(k=>`<button type="button" data-a="cmd" data-v="${k}"${k=='build'?' class="big"':''}>${hot1(k)}${k=='build'&&SHOP.some(x=>x[1].some(newOn))?NEW:''}</button>`).join('')+'</div>':''}).join('')
-    +sec('Units',MINE.filter(k=>k=='worker'||S.dock[k]>=1).map(item))+sec('Officers',mineOff().map(o=>b('off',o.id,o.n+(o.q?.length?' *':''),rankName(o)+', '+(o.q?.length?'pick a perk':postOf(o)),o.at.k=='held')))
+    +sec('Units',MINE.filter(k=>k=='worker'||S.dock[k]>=1).map(item))+sec('Workers',[...(crewAt('').length>1&&wk()?[b('wk','idle','All idle',num('worker',crewAt('').length))]:[]),...W.map(wb)])+sec('Officers',mineOff().map(o=>b('off',o.id,o.n+(o.q?.length?' *':''),rankName(o)+', '+(o.q?.length?'pick a perk':postOf(o)),o.at.k=='held')))
     +sec('Deposits',known.filter(s=>s.type=='dep').map(s=>b('dep',idx(s),s.name,depNote(s),!(s.left>0))))
     +sec('Wrecks',known.filter(s=>s.type=='wreck'&&!s.done).map(s=>b('wreck',idx(s),s.name,s.trap?TRAPS[s.trap]:'cold and quiet')))
     +sec('Worlds',known.filter(s=>s.type=='world').map(s=>b('world',idx(s),s.name,(isOurs(s)?holder(s).replace('You','yours'):holder(s))+(s.base?' home base':'')+', '+(isOurs(s)&&upset(s)?upset(s):isOurs(s)?(count(s.g)?count(s.g)+' on guard':'militia only'):dur(far(s,home()))))))
@@ -1685,13 +1779,14 @@ function side(){
 function pick(a,v){
   if(SK)return skPick(a,v);
   const c=$('cmd').value.trimEnd(),l=c.toLowerCase(),first=l.split(/\s+/)[0],verb=Object.hasOwn(ALIAS,first)?ALIAS[first]:first;
-  if(a=='shop')return goShop(v);
+  if(a=='shop')return goShop(v);if(a=='wk'){pickWorker(v);return side()}
   if(shop&&(a=='item'||a=='up')&&isNew(v))seenShop([v]);
   if(a=='cmd'&&v=='build'){$('cmd').value='';showSug();return goShop('')}
   if(a=='cmd'){if(CMDS[v].arg)return setCmd(v+' ');$('cmd').value='';showSug();return run(v)}
   if(a=='up')return setCmd((verb=='info'?'info ':'upgrade ')+UPS[v].name);
   if(a=='off'){const o=S.off.find(o=>o.id==v),n=o.n.toLowerCase();if((verb=='attack'||verb=='station')&&/\bwith\b.*\w/.test(l)&&o.at.k!='held')return setCmd(c.replace(/\s+led\b.*$/i,'')+' led by '+n);return setCmd(o.at.k=='held'?'ransom '+n:o.q?.length?'promote '+n+' ':'assign '+n+' to ')}
   if(a=='item'){if(verb=='info')return setCmd('info '+UNITS[v].name);
+    if(wk()&&verb=='build'&&builderIn(l).n!=null){$('cmd').value=builderIn(c.toLowerCase()).a;return pick(a,v)}if(verb=='move')return setCmd('build 1 '+UNITS[v].name);
     const same=l.match(/^(.*?)(\d+) ([a-z ]+)$/);if(same&&(same[3]==pl(v)||same[3]==UNITS[v].name))return setCmd(same[1]+(+same[2]+1)+' '+pl(v)); // tapping again adds one
     const had=['build','send','spread','disband'].includes(verb)||/ with\b/.test(l)?l.match(new RegExp('\\s(\\d+) (?:'+pl(v)+'|'+UNITS[v].name+')\\b')):null;if(had&&!/\sto\s/.test(l))return setCmd(l.replace(had[0],'')+' '+(+had[1]+1)+' '+pl(v)); // already in the order: bring it to the end, where the amount buttons work on it
     const n=l.match(/\b(\d+)$/),name=n&&n[1]!=1?pl(v):UNITS[v].name;
@@ -1700,6 +1795,7 @@ function pick(a,v){
   // a place on the map or in the lists: the order already being typed wins, otherwise the most likely one
   const s=S.sites[v],k=s.known?s.name.toLowerCase():+v+1;
   if(verb=='info')return setCmd('info '+k);
+  if(verb=='move'&&wk()&&s.known&&(s.type=='dep'||s.type=='wreck')){const m=c.match(/^move\s+(.*?)(?:\s+to(?:\s.*)?)?$/i);return setCmd('move '+(m&&squad(m[1],1)?m[1]:'all idle')+' to '+k)}
   if(!s.known&&verb=='scan')return setCmd('scan '+k);
   if(!s.known)return setCmd(verb=='attack'?'attack '+k+' with ':verb=='probe'&&/\d$/.test(l)&&!l.split(/\s+/).includes(String(k))?c+' '+k:'probe '+k);
   if(s.shut&&(s.type=='dep'||isOurs(s)))return setCmd((verb=='scan'?'scan ':'probe ')+k);if(s.dis&&(s.type=='dep'?S.work[v]>0:isMine(s)&&count(troops(s.g))))return setCmd('recall '+k);
@@ -1871,10 +1967,12 @@ const homeAt=()=>({k:1,x:0,y:0});
 function homeView(){gliding++;Object.assign(V,homeAt(),{on:'all'});viewFit()}
 // Jump buttons: the whole map, your homeworld, or a partner's. Close enough for the detailed art
 let gliding=0;
-function spotAt(p){const m=$('map'),w=m.clientWidth,h=m.clientHeight,e=extent(),o=S.homes[p],k=Math.max(1,Math.min(ZMAX,1.75*e.w/CELL[0]));
+// a view is 'all', a player's number, or w12 for the world at place 12
+const siteAt=on=>typeof on=='string'&&on[0]=='w'?S.sites[+on.slice(1)]:null, spotOk=on=>siteAt(on)?!siteAt(on).gone:active().includes(on)&&!!S.homes[on];
+function spotAt(p){const m=$('map'),w=m.clientWidth,h=m.clientHeight,e=extent(),o=siteAt(p)||S.homes[p],k=Math.max(1,Math.min(ZMAX,1.75*e.w/CELL[0]));
   return{k,x:Math.min(0,Math.max(w-w*k,w/2-(.02+.96*o.x/e.w)*w*k)),y:Math.min(0,Math.max(h-h*k,(h-V.pad)/2-6-(.05+V.s*o.y/e.h)*h*k))}}
-const spotOf=on=>on!='all'&&on!=null&&active().includes(on)&&S.homes[on]?spotAt(on):homeAt();
-function refit(){if(V.on==null||V.on=='all')return homeView();gliding++;if(!active().includes(V.on))return homeView();Object.assign(V,spotAt(V.on));viewFit()}
+const spotOf=on=>on!='all'&&on!=null&&spotOk(on)?spotAt(on):homeAt();
+function refit(){if(V.on==null||V.on=='all')return homeView();gliding++;if(!spotOk(V.on))return homeView();Object.assign(V,spotAt(V.on));viewFit()}
 function jumpTo(on){const a={k:V.k,x:V.x,y:V.y},b=spotOf(on),id=++gliding,t0=performance.now(),m=$('map'),w=m.clientWidth/2,h=m.clientHeight/2;V.on=on;
   if(calm){Object.assign(V,b);return viewFit()}
   const c=v=>[(w-v.x)/v.k,(h-v.y)/v.k],A=c(a),B=c(b);
@@ -1884,9 +1982,21 @@ function jumpTo(on){const a={k:V.k,x:V.x,y:V.y},b=spotOf(on),id=++gliding,t0=per
 function byHand(){gliding++;if(V.on!=null){V.on=null;jumps()}}
 let jumpKey='';
 function jumps(){const h=S.homes[V.on],at=h?V.on+':'+h.x+','+h.y:'',was=V.at;V.at=at;if(at&&was&&at!=was&&at.split(':')[0]==was.split(':')[0])jumpTo(V.on); // a homeworld that relocates keeps the view
-  const l=[['all','All'],[me,'Home',pcol(me)],...others().map(p=>[p,nm(p),pcol(p)])],key=JSON.stringify([l,V.on]);if(key==jumpKey)return;jumpKey=key;
-  const box=$('mapv');while(box.children.length>l.length)box.lastChild.remove();
-  l.forEach(([on,t,c],i)=>{let b=box.children[i];if(!b){b=document.createElement('button');b.type='button';box.append(b)}b.textContent=t;b.style.color=c||'';b.setAttribute('aria-pressed',V.on===on);b.onclick=()=>jumpTo(on)})}
+  if(siteAt(V.on)?.gone)V.on=null;
+  const lived=w=>active().some(p=>far(S.homes[p],w)<.01),rank=w=>isMine(w)?0:isOurs(w)?1:2,hot_=(to,w)=>S.raids.some(r=>r.to==to)||!!w&&(!!w.dis||isOurs(w)&&!!inDanger(w));
+  const l=[['all','All'],[me,'Home',pcol(me),hot_(-1-me)||!!homeRing()],...others().map(p=>[p,nm(p),pcol(p),hot_(-1-p)]),...worlds().filter(w=>w.known&&!w.gone&&!lived(w)).sort((a,b)=>rank(a)-rank(b)||far(a,home())-far(b,home())).map(w=>['w'+idx(w),w.name,wcol(w),isOurs(w)&&hot_(idx(w),w)||!!w.dis])],key=JSON.stringify([l,V.on]);if(key==jumpKey)return;jumpKey=key;
+  const box=$('mapv');if(!box.children.length)box.innerHTML='<div class="pin"></div><button type="button" class="more" hidden aria-label="Warning further left">!</button><div class="row"></div><button type="button" class="more" hidden aria-label="Warning further right">!</button>';
+  const[pin,lm,row_,rm]=box.children,fill=(box,l)=>{while(box.children.length>l.length)box.lastChild.remove();
+    l.forEach(([on,t,c,warn],i)=>{let b=box.children[i];if(!b){b=document.createElement('button');b.type='button';box.append(b)}b.textContent=t+(warn?' !':'');b.classList.toggle('hot',!!warn);b.style.color=c||'';b.setAttribute('aria-pressed',V.on===on);b.onclick=()=>hop(on)})};
+  fill(pin,l.slice(0,2));fill(row_,l.slice(2));row_.onscroll=edges;lm.onclick=()=>toWarn(-1);rm.onclick=()=>toWarn(1);edges()}
+// A warning that is out of sight shows as a small ! at that end of the row. Tapping it brings the button into view
+const offRow=()=>{const r=$('mapv').children[2],R_=r.getBoundingClientRect();return[...r.children].filter(b=>b.classList.contains('hot')).map(b=>{const q=b.getBoundingClientRect();return[b,q.left<R_.left-4?-1:q.right>R_.right+4?1:0]})};
+function edges(){const l=offRow(),c=$('mapv').children;c[1].hidden=!l.some(x=>x[1]<0);c[3].hidden=!l.some(x=>x[1]>0)}
+function toWarn(d){const l=offRow().filter(x=>x[1]==d),b=(d<0?l.at(-1):l[0])?.[0];if(b)b.scrollIntoView({inline:'center',block:'nearest',behavior:calm?'auto':'smooth'})}
+// A planet's button zooms to it and says what is known about it. With an order half typed, it goes into the order instead
+function hop(on){const s=siteAt(on),c=$('cmd').value.trim();if(!s){if(c&&on===me&&wk()&&/^move\s/i.test(c))return setCmd(c.replace(/\s+to(\s.*)?$/i,'')+' to home');return jumpTo(on)}
+  if(c&&!/^info\b/i.test(c)){if(document.body.classList.contains('uni'))universe(false);return pick('world',idx(s))}
+  $('cmd').value='';showSug();jumpTo(on);jumps();run('info '+s.name.toLowerCase())}
 function zoomAt(px,py,k){k=Math.max(1,Math.min(ZMAX,k));V.x=px-(px-V.x)*k/V.k;V.y=py-(py-V.y)*k/V.k;V.k=k;viewFit()}
 function mapTouch(){const m=$('map'),pts=new Map();let moved=false,last=null;
   const at=e=>{const r=m.getBoundingClientRect(),z=LOOK.z/100;return{x:(e.clientX-r.left)/z,y:(e.clientY-r.top)/z}};
@@ -1898,7 +2008,7 @@ function mapTouch(){const m=$('map'),pts=new Map();let moved=false,last=null;
   const up=e=>{if(pts.delete(e.pointerId)&&pts.size)last=mid()};addEventListener('pointerup',up);addEventListener('pointercancel',up);
   m.addEventListener('click',e=>{if(moved&&!e.target.closest('#mapb,#mapv')){e.stopPropagation();e.preventDefault();moved=false}},true); // a drag that ends on a world isn't a tap
   m.addEventListener('click',e=>{if(!e.defaultPrevented&&!e.target.closest('#mapb,#mapv')&&comets(e)){e.stopPropagation();e.preventDefault()}},true);
-  m.addEventListener('wheel',e=>{if(SK)return;e.preventDefault();byHand();const p=at(e);zoomAt(p.x,p.y,V.k*Math.exp(-e.deltaY*.0015))},{passive:false});
+  m.addEventListener('wheel',e=>{if(SK||e.target.closest('#mapv'))return;e.preventDefault();byHand();const p=at(e);zoomAt(p.x,p.y,V.k*Math.exp(-e.deltaY*.0015))},{passive:false});
   $('uni').onclick=()=>universe(!document.body.classList.contains('uni'));
   addEventListener('keydown',e=>{if(e.key=='Escape'&&document.body.classList.contains('uni'))universe(false)})}
 function universe(on){document.body.classList.toggle('uni',on);$('uni').textContent=on?'Exit full screen':'Full screen';$('uni').setAttribute('aria-pressed',on);mixer(false);coPanel(false);
@@ -1907,7 +2017,7 @@ function universe(on){document.body.classList.toggle('uni',on);$('uni').textCont
 function size(){const b=$('map'),dpr=(window.devicePixelRatio||1)*(LOOK.z/100);
   PX=Math.max(1,Math.round(1.5*dpr))/dpr; // one map pixel is a whole number of screen pixels, so nothing shimmers as it moves
   W=$('cv').width=Math.max(1,Math.ceil(b.clientWidth/PX));H=$('cv').height=Math.max(1,Math.ceil(b.clientHeight/PX));$('cv').style.width=W*PX+'px';$('cv').style.height=H*PX+'px';
-  nebula();labels();draw()}
+  nebula();labels();draw();if(!SK&&!HOME&&$('mapv').children.length)edges()}
 // Map labels are real buttons. They are rebuilt when something is found or lost, and moved when the view moves
 let labKey='';
 function labels(){const L=$('labels');if(SK){labKey='';return skLabels()}
@@ -1917,8 +2027,16 @@ function labels(){const L=$('labels');if(SK){labKey='';return skLabels()}
   active().forEach(p=>l.push([-1-p,p==me?'Home':nm(p),pcol(p),S.homes[p],'big']));S.stars.forEach((s,i)=>l.push(['s'+i,s.name,s.end?'#ff7a60':'#ffeeb0',s,'dep']));
   L.classList.toggle('near',closeUp());
   const key=JSON.stringify(l.map(x=>[x[0],x[1],x[2],x[4]]));
-  if(key!=labKey){labKey=key;L.replaceChildren(...l.map(([i,t,c,,k])=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.className=k;b.textContent=t;b.style.color=c;return b}))}
-  [...L.children].forEach((b,j)=>{const p=pos(l[j][3]),x=p[0]*PX,y=p[1]*PX,off=x<-40||y<-40||x>W*PX+40||y>H*PX+20;b.style.display=off?'none':'';if(!off){b.style.left=x+'px';b.style.top=y+'px'}})}
+  if(key!=labKey){labKey=key;L.replaceChildren(...l.map(([i,t,c,,k])=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.className=k;const e=document.createElement('span');e.textContent=t;b.append(e);b.style.color=c;return b}));labW=null}
+  const near_=closeUp(),wk_=near_+'|'+getComputedStyle(L).fontSize+LOOK.f+'|'+LOOK.z;if(labW?.k!=wk_||labW.l.length!=l.length||!labW.l.some(x=>x))labW={k:wk_,l:[...L.children].map(b=>{b.style.display='';return b.firstChild.offsetWidth}),h:L.children[0]?.firstChild.offsetHeight||17};
+  // A name normally sits under its place. Where it would land on another place or name it goes above, right or left of it. Homeworlds and bases keep theirs, then worlds, then the small stuff
+  const lab=parseFloat(getComputedStyle(L).getPropertyValue('--lab'))||1,mw=m.clientWidth,mh=m.clientHeight,at=l.map((x,j)=>{const p=pos(x[3]),k=x[4],pad=near_?k=='big'?64:k=='dep'?40:50:k=='dep'?28:34;return{j,k,x:p[0]*PX,y:p[1]*PX,off:p[0]*PX<-40||p[1]*PX<-40||p[0]*PX>W*PX+40||p[1]*PX>H*PX+20,r:(pad-14)*lab,w:labW.l[j]*lab,h:labW.h*lab,pad}}).filter(o=>!(L.children[o.j].style.display=o.off?'none':''));
+  const put=[{x0:0,x1:$('mapv').offsetWidth+14,y0:mh-V.pad-10,y1:mh+99},{x0:mw-$('mapb').offsetWidth-16,x1:mw,y0:0,y1:$('mapb').offsetHeight+8}],hit=(a,b)=>Math.max(0,Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0))*Math.max(0,Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0)),rank=o=>o.k=='big'?0:o.k=='dep'?2:1;
+  for(const o of at.slice().sort((a,b)=>rank(a)-rank(b)||a.j-b.j)){const{x,y,r,w,h}=o,box=[[x-w/2,y+r],[x-w/2,y-r*.75-h],[x+r*.8+3,y-h/2],[x-r*.8-3-w,y-h/2]].map(([a,b])=>({x0:a,x1:a+w,y0:b+2,y1:b+h-2})),b=L.children[o.j];
+    const cost=q=>put.reduce((a,p)=>a+hit(q,p),0)+at.reduce((a,p)=>a+(p==o?0:hit(q,{x0:p.x-p.r*.62,x1:p.x+p.r*.62,y0:p.y-p.r*.62,y1:p.y+p.r*.62})),0)+(q.x0<0||q.x1>mw||q.y0<0?400:0);
+    const was=labAt.get(l[o.j][0])||0,c=box.map(cost);let i=c[0]<1?0:c[was]<1?was:c.findIndex(v=>v<1);if(i<0)i=c.indexOf(Math.min(...c));if(rank(o)==0&&i&&c[0]<w*h*.25)i=0;
+    labAt.set(l[o.j][0],i);put.push(box[i]);b.style.left=x+'px';b.style.top=y+'px';b.firstChild.style.transform=i?`translate(${((box[i].x0-box[0].x0)/lab).toFixed(1)}px,${((box[i].y0-box[0].y0)/lab).toFixed(1)}px)`:''}}
+let labW=null;const labAt=new Map(); // how wide each name is, and which side it was on last time, so names don't hop about while the map moves
 function paint(){
   if(SK)return skPaint();
   if(S.lost)lostPop();
@@ -2348,7 +2466,7 @@ function loadSolo(id,why){const o=soloRead(id);S=o||fresh();const fitted=S.fitte
   if(!o){size();homeView();intro();save();paint();coPaint();return}
   say('BUILD TYPE BURN  solo game '+id+'.');if(fitted)say(FITTED,'ev');if(why)say(why);const m=S.missed,t=S.t;delete S.missed;if(m){say('While you were gone:','ev');S.reports.slice(-m).forEach(show)}
   tick(AWAY_CAP);if(S.t-t>.1)say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run();size();homeView();save();paint();coPaint()}
-const untouched=()=>!S.e&&S.t<2&&!S.jobs.length&&!S.fleets.length&&!Object.keys(S.bld).length&&(S.r4?S.dock.worker==1:(S.dock.trooper||0)==START.units.trooper);
+const untouched=()=>!S.e&&S.t<2&&!S.jobs.length&&!S.fleets.length&&!Object.keys(S.bld).length&&(S.r4?S.dock.worker==(wk()?2:1):(S.dock.trooper||0)==START.units.trooper);
 // A new solo game gets its own number, and the one you were in stays on the list. A game nobody has touched yet is simply replaced
 function newSolo(opt){const again=!net.on&&!net.saved&&untouched();if(net.on)net.detach();else if(!again)putAway();
   const id=again?soloCur():String(Math.max(0,...soloIds().map(Number))+1);try{localStorage.setItem('btb-solo-cur',id)}catch{}
@@ -2398,9 +2516,10 @@ function homeItems(){const fresh_=!net.on&&!net.saved&&untouched()&&soloIds().le
     {g:'long',go:fresh_,t:fresh_?'Long game':'New long game',n:'Explore, build up and take worlds'},{g:'sk',t:'Skirmish',n:'A three-minute battle, alone or in teams'},{g:'co',t:'Co-op',n:'Up to six players on one long game'},
     ...(n>1?[{g:'games',t:'My games',n:n+' to jump between',hot:warn?(warn==1?'One is':warn+' are')+' in danger.':''}]:[]),{g:'set',t:'Settings'},{g:'help',t:'How to play'}]}
 const gmCount=()=>new Set([...soloIds().map(x=>'s'+x),...net.past().map(g=>'c'+g.code),...(net.on?['c'+net.saved.code]:[])]).size;
-const HOWTO=[['Your goal','Break the enemy home bases, or whatever goal you picked for the game. If your homeworld falls you move to another world you hold. If it was your only one, the game is over. You start with one world and one worker. Everything else is unknown.'],
-  ['First steps','HARVEST the deposit you know with your worker, and BUILD more workers. Then farms, then a barracks for troopers. PROBE unknown places to see what they are. Tap a place on the map, or a button, and the order is typed for you.'],
-  ['Food','Every unit eats. Your homeworld feeds 10. Farms and captured worlds feed the rest, and each farm needs an idle worker to run it.'],
+const HOWTO=[['Your goal','Break the enemy home bases, or whatever goal you picked for the game. If your homeworld falls you move to another world you hold. If it was your only one, the game is over. You start with one world and two workers. Everything else is unknown.'],
+  ['First steps','HARVEST the deposit you know, and BUILD more workers. Then farms, then a barracks for troopers. PROBE unknown places to see what they are. Tap a place on the map, or a button, and the order is typed for you.'],
+  ['Food','Every unit eats. Your homeworld feeds 10. Farms and captured worlds feed the rest.'],
+  ['Workers','Each has a number and shows what it is doing. Tap one or more in the Workers list, then tap where they go. They haul from deposits, work in mines and refineries, up to five in each, search wrecks, and put up every building. A new worker, or one that has finished, waits at home.'],
   ['Fighting','Units are light, heavy or air, and some can\'t hit air at all. Probe a world, bring the right mix, then ATTACK it. The box above the typing bar tells you your chances.'],
   ['Guarding','Units only defend where they are. Every world you take makes the enemy stronger. STATION sends some to a world and SPREAD shares them out for you.'],
   ['Officers','They turn up in shipwrecks, on worlds you capture, after hard battles and from an academy. Each holds one post: leading a fleet (end an attack with LED BY and a name), governing a world, or a seat on the council. If a fleet is destroyed its officer is captured, and you have five days to get them back.'],
@@ -2458,7 +2577,7 @@ function tick(cap=1e9){if(net.on)return net.tick();if(net.saved||S.e||(SK&&spd()
 // The game is one JSON string. Every order runs inside a transaction, so two orders at once can't undo each other.
 // Whoever is online works out battles and raids as they fall due, and the first result saved is the one everyone sees.
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/', LETTERS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', CODE=/^[A-HJ-NP-Z2-9]{8}$/;
-const oldWhy=o=>o?.v>8?'That game was saved by a newer version. Press CHECK FOR UPDATES in Settings, under About.':OLD;
+const oldWhy=o=>o?.v>9?'That game was saved by a newer version. Press CHECK FOR UPDATES in Settings, under About.':OLD;
 const OLD='That game is from an older version, before the unexplored universe, so it can no longer be played.';
 const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],busy:false,
   url:()=>(window.BTB_CONFIG?.databaseURL||'').trim().replace(/\/$/,''),
@@ -2634,10 +2753,11 @@ function start(d){
   if(net.saved)say('BUILD TYPE BURN  reconnecting to your co-op game...');
   else if(back){say('BUILD TYPE BURN  welcome back, commander.');verLine();if(fitted)say(FITTED,'ev');const t=S.t;tick(AWAY_CAP);say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run()}else intro();
   document.body.classList.toggle('hint',!LOOK.nohint);document.body.classList.toggle('flip',!!LOOK.flip);shape();grip('hbar',()=>'mh','map');grip('vbar',()=>tall?'st':'sp','left');look();size();homeView();paint();
-  $('side').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.a,b.dataset.v)};
+  $('side').onpointerdown=()=>pressed=Date.now();for(const k of['pointerup','pointercancel'])addEventListener(k,()=>setTimeout(()=>pressed=0,60));
+  $('side').onclick=e=>{pressed=0;const b=e.target.closest('button');if(b)pick(b.dataset.a,b.dataset.v)};
   mapTouch();
   $('map').addEventListener('click',e=>{if(SK?.phase!='play'||e.target.closest('button'))return;const r=$('map').getBoundingClientRect(),y=(e.clientY-r.top)/r.height;let b=0;for(let l=1;l<skLanes();l++)if(Math.abs(skY(l)-y)<Math.abs(skY(b)-y))b=l;skLane(b)});
-  $('labels').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i===undefined)return;if(i[0]=='L')return skLane(+i.slice(1));if(document.body.classList.contains('uni'))universe(false);if(i[0]=='s')return setCmd('info '+S.stars[i.slice(1)].name.toLowerCase());i<0?pick('cmd','status'):pick('site',+i)};
+  $('labels').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i===undefined)return;if(i[0]=='L')return skLane(+i.slice(1));if(document.body.classList.contains('uni'))universe(false);if(i[0]=='s')return setCmd('info '+S.stars[i.slice(1)].name.toLowerCase());i<0&&wk()&&/^\s*move\s/i.test($('cmd').value)?setCmd($('cmd').value.trim().replace(/\s+to(\s.*)?$/i,'')+' to home'):i<0?pick('cmd','status'):pick('site',+i)};
   $('pop').onpointerdown=$('pop').onmousedown=e=>e.preventDefault();
   $('sug').onclick=e=>{const x=e.target.closest('[data-i]');if(!x)return;const t=sg[x.dataset.i][0];if(Object.hasOwn(CMDS,t)&&!CMDS[t].arg){$('cmd').value=t;submit()}else setCmd(t)};
   $('step').onpointerdown=$('step').onmousedown=e=>e.preventDefault(); // the keyboard stays as it was, up or down
@@ -2665,7 +2785,7 @@ function start(d){
   // A tap outside an open pop-up only closes it. Whatever is under the finger gets nothing. Decided when the finger goes down, since the pop-up may be gone by the time the click comes
   let eat=false;
   addEventListener('pointerdown',e=>{const t=e.target,out=q=>!t.closest?.(q);
-    eat=!$('mix').hidden&&out('#mix,#snd')||!$('co').hidden&&out('#co,#cob,#sco')||!$('gm').hidden&&out('#gm,#gmb,#cog')||t==$('ngw')||(!$('sug').hidden||!$('brief').hidden)&&out(shop===null?'#pop,#step,#f,#labels button,#side [data-a=item]':'#pop,#step,#f,#labels button')},true); // places on the map and units in the list still go into the order being typed
+    eat=!$('mix').hidden&&out('#mix,#snd')||!$('co').hidden&&out('#co,#cob,#sco')||!$('gm').hidden&&out('#gm,#gmb,#cog')||t==$('ngw')||(!$('sug').hidden||!$('brief').hidden)&&out(shop===null?'#pop,#step,#f,#labels button,#mapv button,#side [data-a=item],#side [data-a=wk]'+(/^\s*move\s/i.test($('cmd').value)?',#side [data-a=dep],#side [data-a=wreck]':''):'#pop,#step,#f,#labels button,#mapv button')},true); // places on the map and units in the list still go into the order being typed
   addEventListener('mousedown',e=>{if(eat)e.preventDefault()},true);addEventListener('keydown',()=>eat=false,true);
   addEventListener('click',e=>{if(!eat||!e.detail)return;eat=false;e.preventDefault();e.stopImmediatePropagation();if(!DESK.matches)$('cmd').blur();closePop()},true);
   document.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest?.('#mix,#snd'))mixer(false);if(!t.closest?.('#co,#cob,#sco'))coPanel(false);if(!t.closest?.('#gm,#gmb,#cog'))gmPanel(false)});
