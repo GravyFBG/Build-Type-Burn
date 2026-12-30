@@ -158,7 +158,7 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 #sug{flex:0 1 auto;min-height:62px;max-height:min(270px,38vh);overflow-y:auto;background:var(--bg);border-top:2px solid var(--acc);padding:6px;display:grid;gap:6px}
 #brief{flex:0 1 auto;overflow-y:auto;background:var(--bg);border-top:2px solid var(--acc);padding:8px 14px}
 #brief p{margin:0;overflow-wrap:anywhere}#brief .hd{color:var(--hi);margin-bottom:4px}#brief .wh{color:var(--hi);margin-top:6px}
-#brief dl{display:grid;grid-template-columns:fit-content(46%) minmax(0,1fr);gap:1px 1.2ch;margin:0}#brief dt{color:var(--dim)}#brief dd{margin:0;overflow-wrap:anywhere}#brief .key{color:var(--hi)}
+#brief dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(13ch,100%),1fr));grid-auto-flow:dense;gap:5px 1.5ch;margin:0;line-height:1.05}#brief dl .full{grid-column:1/-1}#brief dt{color:var(--dim);font-size:calc(18px*var(--f,1))}#brief dd{margin:0;overflow-wrap:anywhere}#brief .key{color:var(--hi)}
 #brief .top{position:sticky;top:-8px;background:var(--bg);display:flex;justify-content:space-between;align-items:center;gap:10px;margin:-8px 0 2px;padding:6px 0 2px}#brief .top .hd{margin:0}#brief button{flex:none;min-height:34px;padding:0 12px;border:1px solid var(--line)}#brief button:hover{border-color:var(--hi)}
 #brief .warn{padding-left:1.2em;text-indent:-1.2em}#brief .warn::before{content:"! ";color:var(--hi)}
 #sug[hidden],#brief[hidden]{display:none}
@@ -792,6 +792,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/29/26','3.5',['Comets, shooting stars and distant battles stay in place on the map when you zoom or pan','In descriptions each value sits under its label, two side by side where there is room','Descriptions and choices start with a capital letter']],
   ['12/29/26','3.4',['Descriptions are rewritten as short facts, with warnings grouped at the bottom. Tap More for the rest','Attacks show your chance to win in percent','Guarding a world no longer counts units that would arrive after the raid','Settings can put the log on the right and the orders on the left, except in portrait','The update log has its own place in Settings, above About']],
   ['12/29/26','3.3',['Enemies grow as you grow: raids and garrisons follow the number of worlds you hold, and hardly the time','If your homeworld falls you move to another world you hold. If it was your only one, the game is over','New upgrade: early warning, 4 more hours before a disaster for each level','Disasters come more often with more players online, and seldom while nobody is there. Then nobody dies','Games already under way keep their old rules']],
   ['12/29/26','3.2',['Skirmish is set up in the main menu, team battles included, and starts the moment you enter it','How to play opens in the main menu, and every main menu pop-up sits in the middle of the screen','Font size now changes all of the main menu and its pop-ups','The raiders behind the main menu shoot back','New games start with one worker and food for 10. Every farm needs a worker, and the barracks has to be built','No raid reaches you in the first two days','Disasters strike deposits and worlds you use. Recall everyone in time, then probe the place to open it again','Units shows how many workers you have in all, and how many are idle','Games already under way keep their old rules, without disasters']],
@@ -1311,7 +1312,7 @@ function attackBrief(a0){
   const picked=count(f)||/\b(all|everything)\b/.test(a);if(!count(f))f=troops(from);
   if(!w.known)return[...L,alarm('This may not even be a world. Probe it first: PROBE '+(i+1)+' costs '+PROBE+' ore.')];
   if(!count(f))return[...L,alarm('You have no units '+(src?'on '+src.name:'docked')+' to send.')];
-  L.push(row('Sending',picked?list(f):'everything, unless you add WITH and an amount',picked?1:0));
+  L.push(row('Sending',picked?list(f):'everything '+(src?'on '+src.name:'docked'),picked?1:0));
   if(x.st)L.push(row('Style',x.st=='c'?'careful, tries to retreat after losing 40% of its health':'reckless, hits 15% harder, takes 15% more damage, rarely retreats',1));
   const pfs=partnerFleets(i,S.t+tr.h),pf=pfs.length?{ships:{}}:null;for(const x of pfs){L.push(row('Joined by',nm(x.p)+': '+list(x.ships)));for(const k in x.ships)pf.ships[k]=(pf.ships[k]||0)+x.ships[k]}
   let est=null;const age=S.t-(w.seenT||0),e=fuzz(w);
@@ -1385,7 +1386,7 @@ function brief(){
   drawBrief(L)}
 function drawBrief(L){
   const b=$('brief'),mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=x;return e},rare=L.filter(x=>x[3]),all=LOOK.more||rare.length<2,on=L.filter(x=>all||!x[3]),dl=document.createElement('dl'),w=on.filter(x=>x[0]=='w');
-  for(const[c,k,v]of on)if(c=='r'||c=='key'){dl.append(mk('dt','',k+':'),mk('dd',c=='key'?'key':'',v))}
+  for(const[c,k,v]of on)if(c=='r'||c=='key'){const d=mk('div',v.length>30?'full':'','');d.append(mk('dt','',k+':'),mk('dd',c=='key'?'key':'',cap(v)));dl.append(d)}
   const top=mk('div','top',''),out=[top,...(dl.children.length?[dl]:[]),...(w.length?[mk('p','wh','Warnings'),...w.map(x=>mk('p','warn',x[1]))]:[])];on.filter(x=>x[0]=='hd').forEach(x=>top.append(mk('p','hd',x[1])));
   if(rare.length>1){const m=mk('button','',all?'Less':'More ('+rare.length+')');m.type='button';m.setAttribute('aria-expanded',!!all);m.onclick=()=>{LOOK.more=!LOOK.more;saveLook();b.dataset.k='';brief()};top.append(m)}
   const y=b.scrollTop;b.replaceChildren(...out);b.scrollTop=y}
@@ -1407,7 +1408,7 @@ function closePop(){steps();$('sug').hidden=$('brief').hidden=true;$('cmd').setA
 let sg=[], on=-1;
 function showSug(){sg=suggest($('cmd').value);on=-1;const b=$('sug');b.hidden=!sg.length;$('cmd').setAttribute('aria-expanded',!!sg.length);
   b.innerHTML=sg.map((x,i)=>`<div role="option" data-i="${i}"><b style="font-weight:400"></b><span></span></div>`).join('');
-  [...b.children].forEach((d,i)=>{d.firstChild.textContent=sg[i][1];d.lastChild.textContent=sg[i][2]});b.scrollTop=0;brief();steps()}
+  [...b.children].forEach((d,i)=>{d.firstChild.textContent=cap(sg[i][1]);d.lastChild.textContent=sg[i][2]?cap(sg[i][2]+''):''});b.scrollTop=0;brief();steps()}
 // Only a mouse-and-keyboard device gets focus from script; on touch the keyboard waits for a tap on the typing bar
 const DESK=matchMedia('(hover:hover) and (pointer:fine)');
 function setCmd(t){const c=$('cmd');c.value=t;if(DESK.matches)c.focus();if(document.activeElement==c)c.setSelectionRange(t.length,t.length);else c.scrollLeft=1e6;showSug()}
@@ -1480,12 +1481,14 @@ function nebula(){sky=document.createElement('canvas');const w=sky.width=Math.ce
 const view=()=>{const m=$('map'),w=m.clientWidth||1,h=m.clientHeight||1;return SK||HOME||V.k<=1?{k:1,x:0,y:0}:{k:V.k,x:(w/2-V.x)/V.k/w-.5,y:(h/2-V.y)/V.k/h-.5}};
 // Moves a point of a background layer. power = how strongly the layer follows the zoom: 0 not at all, 1 like the map itself
 function depth(c,power){const z=c.k**power,p=.25+power;return(x,y)=>{const f=(v,L,o)=>{const T=L*z;return((v-L/2-o*L*p)*z+T/2+T*4)%T+(L-T)/2};return[f(x,W,c.x),f(y,H,c.y)]}}
+// Flyers keep their place on the map: stored as if the map were not zoomed, and moved with it when drawn
+const lens=()=>SK||HOME?[1,0,0]:[V.k,V.x/PX,V.y/PX], tailBy=k=>Math.max(1,Math.min(2.2,k**.4)); // comets grow a little as you zoom in, like the planets do
 // A comet at 10 frames a second: dust streams away from the head and spreads, while the head throbs and throws sparks in an 8-frame loop
-function comet(f,hx,hy,ux,uy,n,dot){const fr=n%8;
-  for(let i=f.n;i>0;i--){const q=i/f.n,w=Math.round(.6+q*4),sway=Math.sin(i/9-n*.785)*q*1.3;
+function comet(f,hx,hy,ux,uy,n,dot,big=1){const fr=n%8,len=Math.round(f.n*big);
+  for(let i=len;i>0;i--){const q=i/len,w=Math.round((.6+q*4)*big),sway=Math.sin(i/9-n*.785)*q*1.3;
     for(let j=-w;j<=w;j++){const h=(Math.imul(i-n,374761393)^Math.imul(j,668265263))>>>0,d=((h^h>>>13)%97)/97;if(d>(j?.62-q*.5:1.05-q*.8))continue;
       dot(hx-ux*i-uy*j,hy-uy*i+ux*j+sway,f.c[Math.min(3,Math.floor(q*3.2+Math.abs(j)*.45))])}}
-  const r=[2,2,3,3,3,2,2,1][fr];for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(a*a+b*b<=r*r+1&&(a*a+b*b<4||(a+b+fr)&1))dot(hx+a,hy+b,a*a+b*b<3?'#fff':'#9fe8ff');
+  const r=Math.round([2,2,3,3,3,2,2,1][fr]*big);for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(a*a+b*b<=r*r+1&&(a*a+b*b<4*big*big||(a+b+fr)&1))dot(hx+a,hy+b,a*a+b*b<3*big*big?'#fff':'#9fe8ff');
   dot(hx-ux*(4+fr),hy-uy*(4+fr)+(fr<4?-fr-1:0),'#fff');dot(hx-ux*(3+(fr+4)%8),hy+2+(fr+4)%8*.6,'#9fe8ff')}
 function backdrop(t,dt){
   const cam=view();if(sky)cx.drawImage(sky,Math.round(-W*SKYPAD*(1+cam.x*1.8)),Math.round(-H*SKYPAD*(1+cam.y*1.8)));
@@ -1494,13 +1497,15 @@ function backdrop(t,dt){
   for(const s of stars){const[x,y]=at[s.l](W-((s.x*W+t*s.v)%W),s.y*H),k=s.tw?Math.round(1+Math.sin(t*s.tw+s.ph)*1.2):1;dot(x,y,s.c[Math.max(0,Math.min(2,k))]);if(s.v>4){cx.globalAlpha=.35;dot(x+1,y,s.c[1]);cx.globalAlpha=1}}
   for(const r of rocks){const q=near((r.x*(W+16)+t*r.v)%(W+16)-8,r.y*H+Math.sin(t*.15+r.ph)*3),x=Math.round(q[0]),y=Math.round(q[1]);cx.fillStyle='#57504a';cx.fillRect(x,y,r.r+1,r.r);cx.fillStyle='#7d746a';cx.fillRect(x,y,r.r,r.r-1);dot(x,y,'#a89a8a')}
   if(calm)return;
-  if(t>nextComet){nextComet=t+rnd(80,170);const left=Math.random()<.5,v=rnd(20,36);flyers.push({x:left?-3:W+3,y:rnd(0,H*.7),vx:left?v:-v,vy:rnd(2,9),n:rint(34,60),c:['#fff','#9fe8ff','#4a90c8','#234a78']})}
+  if(t>nextComet){nextComet=t+rnd(80,170);const left=Math.random()<.5,v=rnd(20,36),vy=rnd(2,9),x=left?-3:W+3,[k,ox,oy]=lens(),tx=(W*rnd(.2,.8)-ox)/k,ty=(H*rnd(.1,.8)-oy)/k; // zoomed in, it crosses the part you are looking at
+    flyers.push({x,y:k>1?ty-vy*Math.abs(tx-x)/v:rnd(0,H*.7),vx:left?v:-v,vy,n:rint(34,60),c:['#fff','#9fe8ff','#4a90c8','#234a78']})}
   if(t>nextStreak){nextStreak=t+rnd(30,70);flyers.push({x:rnd(W*.1,W),y:rnd(0,H*.4),vx:-rnd(130,190),vy:rnd(40,80),n:16,life:rnd(.5,.9),c:['#fff','#ccc','#888','#444']})}
   if(t>nextFlash){nextFlash=t+rnd(16,34);const x=rnd(W*.3,W),y=rnd(0,H);for(let i=0;i<rint(2,5);i++)flyers.push({x:x+rnd(-12,12),y:y+rnd(-8,8),vx:0,vy:0,n:1,wait:i*.5,life:.7+i*.5,glow:.7,c:['#ffb347']})} // a battle far away
+  const[lk,lx,ly]=lens();
   flyers=flyers.filter(f=>{f.x+=f.vx*dt;f.y+=f.vy*dt;f.wait-=dt;if(f.life!==undefined&&(f.life-=dt)<0)return false;if(f.wait>0)return true;
-    if(f.glow){cx.globalAlpha=Math.sin(Math.max(0,Math.min(1,f.life/f.glow))*Math.PI)*.9;cx.fillStyle=f.c[0];cx.fillRect(Math.round(f.x),Math.round(f.y),2,2);cx.globalAlpha=1;return true}
+    if(f.glow){cx.globalAlpha=Math.sin(Math.max(0,Math.min(1,f.life/f.glow))*Math.PI)*.9;cx.fillStyle=f.c[0];cx.fillRect(Math.round(f.x*lk+lx),Math.round(f.y*lk+ly),2,2);cx.globalAlpha=1;return true}
     // the tail keeps one fixed shape and simply moves, so it doesn't shimmer
-    const m=Math.hypot(f.vx,f.vy)||1,hx=Math.round(f.x),hy=Math.round(f.y),big=f.n>30;if(big)return comet(f,hx,hy,f.vx/m,f.vy/m,Math.floor(t*10),dot),f.x>-80&&f.x<W+80&&f.y<H+60;
+    const m=Math.hypot(f.vx,f.vy)||1,hx=Math.round(f.x*lk+lx),hy=Math.round(f.y*lk+ly),big=f.n>30;if(big)return comet(f,hx,hy,f.vx/m,f.vy/m,Math.floor(t*10),dot,tailBy(lk)),f.x>-80&&f.x<W+80&&f.y<H+60;
     for(let i=f.n-1;i>=0;i--){const q=i/f.n;if(q>.3&&(i*7)%10<q*8)continue;const bx=hx-Math.round(f.vx/m*i),by=hy-Math.round(f.vy/m*i); dot(bx,by,f.c[Math.min(f.c.length-1,Math.floor(q*f.c.length))])}
     return f.x>-80&&f.x<W+80&&f.y<H+60})}
 const wcol=w=>w.owner!='You'?COL[w.owner]:!S.e||S.pool?COL.You:pcol(w.p||0);
@@ -1595,9 +1600,9 @@ function lode(s,i,x,y,t){const r=zoomR(5+(s.left>3000?1:0)+(s.left>7000?2:0))+3,
 
 // ---- Catching a comet: tap one for a small gift. At most one gift every few game hours, so a slow clock can't be farmed ----
 const COMET=3;
-function comets(e){if(SK)return false;const r=$('map').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H,near=22/PX;
-  const f=flyers.find(f=>{if(!(f.n>30))return false;const m=Math.hypot(f.vx,f.vy)||1,q=Math.max(0,Math.min(f.n*.6,((f.x-x)*f.vx+(f.y-y)*f.vy)/m));return Math.hypot(f.x-f.vx/m*q-x,f.y-f.vy/m*q-y)<near});if(!f)return false;
-  flyers=flyers.filter(z=>z!=f);for(let i=0;i<26;i++){const a=rnd(0,6.3),v=rnd(6,34);flyers.push({x:f.x,y:f.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,n:1,life:rnd(.5,1.1),glow:1.1,c:[oneOf(['#fff','#9fe8ff','#4a90c8','#ffe9a8'])]})}
+function comets(e){if(SK)return false;const r=$('map').getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*H,near=22/PX,[k,ox,oy]=lens();
+  const f=flyers.find(f=>{if(!(f.n>30))return false;const m=Math.hypot(f.vx,f.vy)||1,fx=f.x*k+ox,fy=f.y*k+oy,q=Math.max(0,Math.min(f.n*tailBy(k)*.6,((fx-x)*f.vx+(fy-y)*f.vy)/m));return Math.hypot(fx-f.vx/m*q-x,fy-f.vy/m*q-y)<near});if(!f)return false;
+  flyers=flyers.filter(z=>z!=f);for(let i=0;i<26;i++){const a=rnd(0,6.3),v=rnd(6,34);flyers.push({x:f.x,y:f.y,vx:Math.cos(a)*v/k,vy:Math.sin(a)*v/k,n:1,life:rnd(.5,1.1),glow:1.1,c:[oneOf(['#fff','#9fe8ff','#4a90c8','#ffe9a8'])]})}
   if(!LOOK.mute&&ac?.state=='running')[880,1175,1568].forEach((hz,i)=>ping(ac,sfxOut,ac.currentTime+i*.07,.015,hz,.25));
   net.on?net.order(cometGift):(cometGift(),save(),paint());return true}
 function cometGift(){const last=(S.cm??={})[me],r=Math.random();if(last!==undefined&&S.t-last<COMET)return say('The comet broke up into dust. Comets carry something again in '+wait(COMET-(S.t-last))+'.');S.cm[me]=S.t;
