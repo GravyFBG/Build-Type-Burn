@@ -143,7 +143,7 @@ body.uni #hbar,body.uni main{display:none}body.uni #map{flex:1;height:auto;margi
 #out{flex:1;min-height:0;overflow-y:auto;padding:12px 8px 12px 9px;white-space:pre-wrap;overflow-wrap:anywhere;display:flex;flex-direction:column}
 #out p{margin:0;max-width:78ch}
 #out p:first-child{margin-top:auto}
-#out b{font-weight:700;color:var(--hi)}#out .t{color:var(--dim)}#out .me{font-weight:700;margin-top:.55em}#out .pal{font-style:italic;margin-top:.55em}
+#out b{font-weight:700;color:var(--hi)}#out .t{color:var(--dim)}#out .me{font-weight:700;margin-top:.8em;color:var(--head);max-width:none;display:flex;align-items:center;gap:1ch}#out .me::after{content:'';flex:1 0 2ch;height:2px;background:var(--acc);opacity:.75}#out .pal{font-style:italic;margin-top:.55em}
 #out .ans{padding-left:2ch;text-indent:-1ch}#out .sub{padding-left:3ch;text-indent:-1ch}#out .rep{padding-left:1ch;text-indent:-1ch}#out .hl{padding-left:17ch;text-indent:-16ch}
 /* the curved corners eat into the last line, so the log keeps a little more room there */body:not(.flat,.tall) #out{padding-left:12px}
 .me,.good{color:var(--hi)}.pal{color:var(--ev)}.ev{color:var(--ev)}#out .bad{color:var(--bad);background:var(--deep);box-shadow:-6px 0 var(--deep),6px 0 var(--deep)}
@@ -179,7 +179,7 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 #side small{display:block;font-size:calc(16px*var(--f,1));color:var(--dim)}
 #right{container-type:inline-size}
 @container(max-width:320px){form{flex-wrap:wrap;padding-left:10px}form input{flex:1 1 calc(100% - 30px)}form>#clr,form>#ent{flex:1 0 40%;height:44px;margin:0;padding:0 4px}form>#clr{margin-left:-10px;border-width:1px 0 0}}
-#side .no{color:var(--dim);border-style:dashed}#side .unk{grid-template-columns:repeat(auto-fill,minmax(calc(44px*var(--f,1)),1fr))}#side .unk button{text-align:center;padding:4px 2px;min-height:44px}
+#side .no{color:var(--dim);border-style:dashed}#side h2.bk{justify-content:space-between}#side h2.bk button{width:auto;margin:0;min-height:34px;padding:2px 14px}#side .ord button.big{grid-column:1/-1}#side em{font-style:normal;color:var(--bg);background:var(--hi);padding:0 5px;margin-left:8px;white-space:nowrap}#side .its.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(163px*var(--f,1))),1fr))}#side .its.i{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(205px*var(--f,1))),1fr))}#side p.t{margin:4px 10px;color:var(--dim)}#side .unk{grid-template-columns:repeat(auto-fill,minmax(calc(44px*var(--f,1)),1fr))}#side .unk button{text-align:center;padding:4px 2px;min-height:44px}
 </style>
 <div id="hbar" class="grip" role="separator" aria-orientation="horizontal" aria-label="Resize the map" tabindex="0"></div>
 <main id="main">
@@ -221,7 +221,7 @@ const UNITS={
   turret:{name:'turret',plural:'turrets',b:1,ore:60,gas:0,h:1,max:10,cls:1,hp:26,atk:5,vs:[1,1,1],info:'Defends your homeworld. Add a name to put it on a captured world: build 2 turrets at dusk.'},
   mine:{name:'mine',b:1,ore:120,gas:0,h:2,max:8,info:'+8 ore an hour.'},
   refinery:{name:'refinery',plural:'refineries',b:1,ore:100,gas:0,h:2,max:6,info:'+4 gas an hour.'},
-  farm:{name:'farm',b:1,ore:120,gas:0,h:1.5,max:60,info:'Feeds 8. An idle worker moves in to run it. Each farm costs more than the last.'},
+  farm:{name:'farm',b:1,ore:120,gas:0,h:1.5,max:60,info:'Feeds 10. An idle worker moves in to run it. Each farm costs more than the last.'},
   barracks:{name:'barracks',plural:'barracks',b:1,ore:150,gas:0,h:3,max:4,info:'Trains troopers and medics. Each extra one trains more at the same time.'},
   factory:{name:'factory',plural:'factories',b:1,ore:150,gas:20,h:3,max:4,info:'Unlocks tanks. Each extra one builds more tanks at the same time.'},
   starport:{name:'starport',b:1,ore:200,gas:80,h:4,max:4,need:'factory',info:'Unlocks fighters and bombers. Each extra one builds more aircraft at the same time.'},
@@ -244,7 +244,7 @@ const UPS={ // top = the highest level, if it goes past the ones listed in cost
   warn:{name:'early warning',need:['factory','lab'],cost:[[250,60,5],[700,200,8],[1800,500,12]],info:'Disasters are announced 4 hours sooner a level.'},
   home:{name:'homeworld',need:['factory','lab'],cost:[[1500,400,12],[6000,1500,24]],info:'+30 ore and +10 gas an hour, food for 40 more, 5 more turrets, a bigger vault, and one more building at a time.'}};
 for(const k in UPS)UNITS[k]={name:UPS[k].name,plural:UPS[k].name,r:1,ore:0,gas:0,h:0,info:UPS[k].info};
-const FOOD={home:60,farm:8,level:40}, VAULT=[[1000,300],[3000,1000],[8000,2500]], CALM=12; // what is fed, what raiders can never take [ore, gas] at each homeworld level, and hours of peace after your homeworld is sacked
+const FOOD={home:60,farm:10,level:40}, VAULT=[[1000,300],[3000,1000],[8000,2500]], CALM=12; // what is fed, what raiders can never take [ore, gas] at each homeworld level, and hours of peace after your homeworld is sacked
 const SCAN=12, WTURRETS=4, STAY=.2, REFUND=.25; // hours between scans, turrets on a captured world, share of an attacking fleet that stays to hold what it takes, what DISBAND pays back
 const STANCE={c:{word:'careful',flee:.6,hit:1,hurt:1},r:{word:'reckless',flee:.05,hit:1.15,hurt:1.15}}; // flee = how much health is left when they give up
 // What a world can be, nearest to a homeworld first: owner, garrison, ore/h, gas/h, distance range in hours
@@ -376,7 +376,7 @@ function share(f,l){const v=k=>UNITS[k].ore+UNITS[k].gas,out=l.map(w=>[w,{}]),ha
 const worlds=()=>S.sites.filter(s=>s.type=='world'&&!s.gone), deps=()=>S.sites.filter(s=>s.type=='dep'&&!s.gone&&s.left>0), idx=s=>S.sites.indexOf(s);
 const isOurs=s=>s.type=='world'&&s.owner=='You', isMine=s=>isOurs(s)&&(!S.e||S.pool||(s.p||0)==who);
 // Food: every unit eats, wherever it is. Homeworlds, farms and captured worlds feed them
-const foodOf=w=>w.base?40:Math.max(15,Math.min(35,Math.round(w.ore/(w.trait=='rich'?2:1)/5)*5)), eats=f=>Object.keys(f).reduce((a,k)=>a+(UNITS[k]?.food||0)*Math.floor(f[k]||0),0);
+const foodOf=w=>w.base?80:Math.max(25,Math.min(60,Math.round(w.ore*1.6/(w.trait=='rich'?2:1)/5)*5)), eats=f=>Object.keys(f).reduce((a,k)=>a+(UNITS[k]?.food||0)*Math.floor(f[k]||0),0);
 const foodCap=()=>((S.r4?FOOD4:FOOD.home)*(S.pool?active().length:1))+FOOD.farm*(S.bld.farm||0)+FOOD.level*up('home')+worlds().reduce((a,w)=>a+(isMine(w)?foodOf(w):0),0);
 const farmers=()=>S.r4?owned('farm'):0; // each farm has a worker living on it
 const foodUsed=()=>farmers()+eats(S.dock)+Object.values(S.work).reduce((a,b)=>a+b,0)+worlds().reduce((a,w)=>a+(isMine(w)?eats(w.g):0),0)+S.fleets.reduce((a,f)=>a+(f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who)?eats(f.ships):0),0)+S.jobs.reduce((a,j)=>a+(UNITS[j.k].food||0)*j.n,0);
@@ -521,7 +521,7 @@ function blowUp(f){const s=S.sites[f.to];s.done=1;s.gone=1;own(f,()=>report('The
 function raidFrom(by,to,ships){const t=to<0?S.homes[-1-to]:S.sites[to],from=worlds().filter(w=>w.owner==by).sort((a,b)=>far(a,t)-far(b,t))[0]||{x:t.x+6,y:t.y};return{by,to,ships,a:pt(from),b:pt(t),start:S.t,end:S.t+(as(act(to<0?-1-to:S.sites[to].p||0),()=>S.bld.scanner)?12:8)}} // a scanner spots them sooner
 const RAIDW=.45;
 const perHead=()=>worlds().filter(isOurs).length/active().length; // worlds held per player
-const capOf=(f,by)=>S.r4>1?(by=='Swarm'?1.1+.08*perHead():by=='Elder'?1+.05*perHead():f.cap):f.cap; // how far garrisons grow past what they started with
+const capOf=(f,w,by=w.owner)=>S.r4>1?(by=='Swarm'?1.1+(w.base?.03:.08)*perHead():by=='Elder'?1+(w.base?.02:.05)*perHead():f.cap):f.cap; // how far garrisons grow past what they started with
 function launch(by){
   const f=FACTIONS[by],mine=worlds().filter(isOurs),peace=p=>(S.quiet?.[p]||0)>S.t,lived=w=>active().some(p=>far(S.homes[p],w)<.01),spots=[...active().filter(p=>!peace(p)).map(i=>-1-i),...mine.filter(w=>!lived(w)).map(idx)],to=oneOf(spots);
   if(!spots.length){S.next[by]=S.t+6;return}
@@ -653,7 +653,7 @@ function advance(to,soft){ // soft = move the clock and income only, and stop ju
     if(soft&&ev[0]<=to)to=Math.max(S.t,ev[0]-1e-6);
     const t=Math.max(S.t,Math.min(to,ev[0])),dt=t-S.t;
     if(dt>0){const f=deps().map(s=>[s,flow(idx(s))]);for(const i of empires())as(i,()=>{S.ore+=inc('ore')*dt;S.gas+=inc('gas')*dt});for(const[s,c]of f)if(c)s.left=Math.max(1e-9,s.left-c*dt);
-      for(const w of worlds())if(w.owner!='You'){const f=FACTIONS[w.owner],top=capOf(f,w.owner);if(f.grow)for(const k in w.g0)w.g[k]=Math.max(w.g[k]||0,Math.min(w.g0[k]*top,(w.g[k]||0)+w.g0[k]*f.grow*dt))}}
+      for(const w of worlds())if(w.owner!='You'){const f=FACTIONS[w.owner],top=capOf(f,w);if(f.grow)for(const k in w.g0)w.g[k]=Math.max(w.g[k]||0,Math.min(w.g0[k]*top,(w.g[k]||0)+w.g0[k]*f.grow*dt))}}
     S.t=t;if(ev[0]>to)break;
     ran++;ev[1]();if(S.lost)return}}
 
@@ -792,6 +792,8 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/30/26','3.7',['Tapping outside a pop-up only closes it, and no longer presses what is behind it. Places on the map still fill in the order you are typing']],
+  ['12/29/26','3.6',['Captured worlds feed 25 to 60 instead of 15 to 35, captured home bases 80, and farms 10 instead of 8','Enemy home bases grow less with each world you take','Build opens a menu with groups: Homeworld, Economy, Buildings, Barracks, Factory, Starport and Lab','Things you can\'t build yet are hidden, and marked New! when they unlock','A line across the log marks each order you give']],
   ['12/29/26','3.5',['Comets, shooting stars and distant battles stay in place on the map when you zoom or pan','In descriptions each value sits under its label, two side by side where there is room','Descriptions and choices start with a capital letter']],
   ['12/29/26','3.4',['Descriptions are rewritten as short facts, with warnings grouped at the bottom. Tap More for the rest','Attacks show your chance to win in percent','Guarding a world no longer counts units that would arrive after the raid','Settings can put the log on the right and the orders on the left, except in portrait','The update log has its own place in Settings, above About']],
   ['12/29/26','3.3',['Enemies grow as you grow: raids and garrisons follow the number of worlds you hold, and hardly the time','If your homeworld falls you move to another world you hold. If it was your only one, the game is over','New upgrade: early warning, 4 more hours before a disaster for each level','Disasters come more often with more players online, and seldom while nobody is there. Then nobody dies','Games already under way keep their old rules']],
@@ -1118,7 +1120,7 @@ const CMDS={
       else for(const i of others())say(nm(i)+(net.up[i]?', online':', offline')+'. Docked: '+as(i,()=>list(army()))+'.')}
     const w=worlds(),n=w.filter(isOurs).length;
     say('Goal: '+WINS[S.win].toLowerCase()+'. '+(S.e?'Your side holds ':'You hold ')+n+' of '+w.length+' worlds. Unexplored: '+unknown().length+'.');
-    say('Food: '+foodUsed()+' of '+foodCap()+(foodUsed()>foodCap()?', so nothing new can be built until that drops':'')+'.',foodUsed()>foodCap()?'bad':'');say('Docked: '+list(army())+'.');{const g=guards();if(g.length)say('On guard: '+g.map(w=>w.name+' '+list(w.g)).join('; ')+'.');const e=worlds().filter(w=>isMine(w)&&!count(w.g));if(e.length)say('Held by militia alone: '+and(e.map(w=>w.name))+'.','bad')}say('Workers: '+crewAll()+' in all, '+(S.dock.worker||0)+' idle'+(farmers()?', '+farmers()+' running farms':'')+Object.keys(S.work).filter(i=>S.work[i]).map(i=>', '+S.work[i]+' at '+S.sites[i].name).join('')+'.');say('Buildings: '+[...(S.r4&&!S.bld.barracks?[]:[num('barracks',(S.r4?0:1)+(S.bld.barracks||0))]),...Object.keys(S.bld).filter(k=>k!='barracks'&&S.bld[k]).map(k=>num(k,S.bld[k]))].join(', ').replace(/^$/,'none yet')+'.');{const l=Object.keys(UPS).filter(k=>up(k));if(l.length)say('Upgrades: '+l.map(k=>upName({k,lv:up(k)})).join(', ')+'.')}
+    say('Food: '+foodUsed()+' of '+foodCap()+(foodUsed()>foodCap()?', so nothing new can be built until that drops':'')+'.',foodUsed()>foodCap()?'bad':'');say('Docked: '+list(army())+'.');{const g=guards();if(g.length)say('On guard: '+g.map(w=>w.name+' '+list(w.g)).join('; ')+'.');const e=worlds().filter(w=>isMine(w)&&!count(w.g));if(e.length)say('Held by militia alone: '+and(e.map(w=>w.name))+'.','bad')}say('Workers: '+crewAll()+' in all, '+(S.dock.worker||0)+' idle'+(farmers()?', '+farmers()+' running '+(farmers()==1?'a farm':'farms'):'')+Object.keys(S.work).filter(i=>S.work[i]).map(i=>', '+S.work[i]+' at '+S.sites[i].name).join('')+'.');say('Buildings: '+[...(S.r4&&!S.bld.barracks?[]:[num('barracks',(S.r4?0:1)+(S.bld.barracks||0))]),...Object.keys(S.bld).filter(k=>k!='barracks'&&S.bld[k]).map(k=>num(k,S.bld[k]))].join(', ').replace(/^$/,'none yet')+'.');{const l=Object.keys(UPS).filter(k=>up(k));if(l.length)say('Upgrades: '+l.map(k=>upName({k,lv:up(k)})).join(', ')+'.')}
     const t=Object.keys(S.tech);if(t.length)say('Lost technology: '+t.map(k=>k+' ('+TECH[k]+')').join('; ')+'.');
     if(S.jobs.length)say('Being built: '+S.jobs.length+(S.jobs.length==1?' order':' orders')+', next done in '+next(S.jobs)+'. More: BUILD STATUS');
     if(S.fleets.length)say('Fleets out: '+S.fleets.length+', next arrival in '+next(S.fleets)+'. More: ATTACK STATUS');
@@ -1251,9 +1253,9 @@ function suggest(v){
   const places=(l,after,note)=>l.filter(x=>!x.gone&&(key(x).startsWith(rest)||(!x.known&&label(x).toLowerCase().startsWith(rest)))&&key(x)!=rest.trim()).sort(near).slice(0,14).map(x=>[c0+' '+key(x)+after,label(x),note(x)]);
   const more=(c=='build'||c=='attack')&&'status'.startsWith(rest)&&rest!='status'?[[c+' status','status',CMDS[c+' status'].hint]]:[];
   const hrs=x=>wait(travel(home(),x).h),half=x=>wait(travel(home(),x,{probe:1}).h);
-  if(c=='build')return[...more,...items(c0+' ',rest,[...MINE,...BUILD].sort((a,b)=>!!locked(a)-!!locked(b)),k=>locked(k)?'needs '+locked(k):priceNow(k)+', '+wait(buildTime(k))),
+  if(c=='build')return[...more,...items(c0+' ',rest,[...MINE,...BUILD].filter(k=>!locked(k)),k=>priceNow(k)+', '+wait(buildTime(k))),
     ...(/^(\d+ )?turrets?( (at?|on?|at .*|on .*)?)?$/.test(rest)?worlds().filter(w=>isMine(w)&&far(w,home())>.01&&w.name.toLowerCase().startsWith(rest.match(/ (?:at|on) (.*)$/)?.[1]??'')&&!rest.endsWith(' '+w.name.toLowerCase())).map(w=>[c0+' '+rest.match(/^(\d+ )?turrets?/)[0]+' at '+w.name.toLowerCase(),'at '+w.name,(w.g.turret||0)+' of '+WTURRETS+' there']):[])];
-  if(c=='upgrade')return upList().filter(k=>UPS[k].name.startsWith(rest)&&UPS[k].name!=rest.trim()).sort((a,b)=>!!upWhy(a)-!!upWhy(b)).map(k=>[c0+' '+UPS[k].name,UPS[k].name,(up(k)?'level '+(up(k)+(k=='home'?1:0))+', ':'')+(upWhy(k)||priceNow(k)+', '+wait(buildTime(k)))]);
+  if(c=='upgrade')return upList().filter(forSale).filter(k=>UPS[k].name.startsWith(rest)&&UPS[k].name!=rest.trim()).sort((a,b)=>!!upWhy(a)-!!upWhy(b)).map(k=>[c0+' '+UPS[k].name,UPS[k].name,(up(k)?'level '+(up(k)+(k=='home'?1:0))+', ':'')+(upWhy(k)||priceNow(k)+', '+wait(buildTime(k)))]);
   if(c=='scan')return places([...S.sites.filter(x=>x.shut&&!x.gone),...unknown(),...worlds().filter(w=>w.known&&!isOurs(w)&&!w.shut)].sort((a,b)=>!!b.shut-!!a.shut||!!a.known-!!b.known),'',x=>x.shut?'is it safe?':x.known?'seen '+dur(S.t-(x.seenT||0))+' ago':'unexplored');
   if(c=='disband')return items(c0+' ',rest,MINE.filter(k=>S.dock[k]),k=>S.dock[k]+(k=='worker'?' idle':' docked')+', eats '+UNITS[k].food);
   if(c=='spread')return[['','half of what is docked'],['all','everything docked']].filter(x=>x[0]&&x[0].startsWith(rest)&&x[0]!=rest).map(x=>[c0+' '+x[0],x[0],x[1]]).concat(items(c0+' ',rest,ARMY.filter(k=>S.dock[k]),k=>S.dock[k]+' docked'));
@@ -1316,7 +1318,7 @@ function attackBrief(a0){
   if(x.st)L.push(row('Style',x.st=='c'?'careful, tries to retreat after losing 40% of its health':'reckless, hits 15% harder, takes 15% more damage, rarely retreats',1));
   const pfs=partnerFleets(i,S.t+tr.h),pf=pfs.length?{ships:{}}:null;for(const x of pfs){L.push(row('Joined by',nm(x.p)+': '+list(x.ships)));for(const k in x.ships)pf.ships[k]=(pf.ships[k]||0)+x.ships[k]}
   let est=null;const age=S.t-(w.seenT||0),e=fuzz(w);
-  if(w.seen){const h=age+tr.h;est={};const top=capOf(F,w.owner);
+  if(w.seen){const h=age+tr.h;est={};const top=capOf(F,w);
     for(const k in w.seen){const n=w.seen[k]||0;est[k]=Math.floor(n*(1+(F.grow?Math.max(0,Math.min(top-1,F.grow*h)):0)))}
     L.push(row('Defenders',garrison(w),1),row('Last seen',age>=1?dur(age)+' ago':'just now',1));
     if(e)L.push(warn('Your last probe is old, so this is a rough guess. Probe again to be sure.'))}
@@ -1413,21 +1415,37 @@ function showSug(){sg=suggest($('cmd').value);on=-1;const b=$('sug');b.hidden=!s
 const DESK=matchMedia('(hover:hover) and (pointer:fine)');
 function setCmd(t){const c=$('cmd');c.value=t;if(DESK.matches)c.focus();if(document.activeElement==c)c.setSelectionRange(t.length,t.length);else c.scrollLeft=1e6;showSug()}
 function mark(i){on=(i+sg.length)%sg.length;[...$('sug').children].forEach((d,j)=>d.classList.toggle('on',j==on));$('sug').children[on].scrollIntoView({block:'nearest'})}
-function submit(){if($('cmd').value.trim())disk(4);run($('cmd').value);$('cmd').value='';showSug()}
+function submit(){if(!SK&&/^\s*build\s*$/i.test($('cmd').value)){$('cmd').value='';showSug();return goShop('')}if($('cmd').value.trim())disk(4);run($('cmd').value);$('cmd').value='';showSug()}
 
 // ---- Right-hand list ----
 // Buttons start with a capital. With typing hints on, that letter is underlined: it is the one to type first
 const hot1=t=>'<u class="h">'+t[0].toUpperCase()+'</u>'+t.slice(1);
 let sideHtml='';
+// The build menu: groups by the building that makes them. Things you can't build yet stay hidden, and are marked New! once they unlock
+const SHOP=[['Homeworld',['worker','turret','home','warn']],['Economy',['farm','mine','refinery','drill']],['Buildings',['barracks','factory','starport','lab','scanner']],['Barracks',['trooper','medic','gweap','garm']],['Factory',['tank']],['Starport',['fighter','bomber','aweap','aarm','engine']],['Lab',['bc']]];
+const UNLOCKS={barracks:'unlocks troopers',factory:'unlocks tanks',starport:'unlocks aircraft',lab:'unlocks cruisers',scanner:'finds places'};
+const forSale=k=>UNITS[k].r?upList().includes(k)&&(up(k)>0||!upWhy(k).startsWith('needs')):!locked(k), shelf=g=>SHOP.find(x=>x[0]==g)[1].filter(forSale);
+let shop=null; // null = the normal list, '' = the groups, or the name of a group
+let known_=null;const gameId=()=>S.sites.slice(0,4).map(x=>x.name).join()+'/'+who;
+function seenShop(add){ // what you have already seen unlocked, per game, on this device
+  const id=gameId();if(known_?.id!=id){let all={};try{all=JSON.parse(localStorage.getItem('btb-shop'))||{}}catch{}known_={id,all,l:all[id]||null}}
+  if(!known_.l)add=SHOP.flatMap(x=>x[1]).filter(forSale);
+  if(add?.length){known_.l=[...new Set([...(known_.l||[]),...add])];const a=known_.all;delete a[id];a[id]=known_.l;const old=Object.keys(a);while(old.length>20)delete a[old.shift()];try{localStorage.setItem('btb-shop',JSON.stringify(a))}catch{}}
+  return known_.l}
+const isNew=k=>forSale(k)&&!seenShop().includes(k), NEW='<em>New!</em>';
+function goShop(v){if(shop)seenShop(shelf(shop));shop=v;side();$('side').scrollTop=0}
 // Every worker you have: idle, hauling, searching wrecks and running farms
 const crewAll=()=>(S.dock.worker||0)+Object.values(S.work).reduce((a,b)=>a+b,0)+farmers()+S.fleets.reduce((a,f)=>a+(f.mode!='gift'&&(S.pool||!S.e||(f.p||0)==who)?f.ships.worker||0:0),0);
 function side(){
-  const b=(a,v,t,n,no)=>`<button type="button" data-a="${a}" data-v="${v}"${no?' class="no"':''}>${hot1(t)}<small>${n}</small></button>`;
-  const item=k=>{const u=UNITS[k],l=locked(k),n=u.b?S.bld[k]||0:u.civ?crewAll():S.dock[k]||0,full=u.max&&n>=limit(u);return b('item',k,cap(u.name)+(n?' x'+n:''),l?'needs '+l:full?(u.max==1?'built':'at limit'):priceNow(k)+(u.food>1?', '+u.food+' food':'')+(k=='farm'&&S.r4?', 1 worker':'')+(u.civ?', '+(S.dock[k]||0)+' idle':''),l||full)};
-  const upg=k=>{const w=upWhy(k);return b('up',k,UPS[k].name+(up(k)?' '+(up(k)+(k=='home'?1:0)):''),w||priceNow(k),w)};
+  const b=(a,v,t,n,no,nu)=>`<button type="button" data-a="${a}" data-v="${v}"${no?' class="no"':''}>${hot1(t)}${nu?NEW:''}<small>${n}</small></button>`;
+  const item=k=>{const u=UNITS[k],l=locked(k),n=u.b?S.bld[k]||0:u.civ?crewAll():S.dock[k]||0,full=u.max&&n>=limit(u);return b('item',k,cap(u.name)+(n?' x'+n:''),l?'needs '+l:full?(u.max==1?'built':'at limit'):priceNow(k)+(u.food>1?', '+u.food+' food':'')+(k=='farm'&&S.r4?', 1 worker':'')+(UNLOCKS[k]&&!n?', '+UNLOCKS[k]:'')+(u.civ?', '+(S.dock[k]||0)+' idle':''),l||full,shop&&isNew(k))};
+  const upg=k=>{const w=upWhy(k);return b('up',k,(k=='home'?'homeworld level':UPS[k].name)+(up(k)?' '+(up(k)+(k=='home'?1:0)):''),w||priceNow(k),w,shop&&isNew(k))};
   const near=(a,b)=>far(a,home())-far(b,home()),sec=(t,l)=>l.length?'<h2>'+t+'</h2><div class="its">'+l.join('')+'</div>':'',known=S.sites.filter(s=>s.known&&!s.gone).sort(near),un=unknown().sort(near);
-  const h=GROUPS.map(([g,l])=>{const o=l.filter(k=>orders().includes(k));return o.length?'<h2>'+g+'</h2><div class="ord">'+o.map(k=>`<button type="button" data-a="cmd" data-v="${k}">${hot1(k)}</button>`).join('')+'</div>':''}).join('')
-    +sec('Units',MINE.map(item))+sec('Buildings',BUILD.map(item))+sec('Upgrades',upList().map(upg))
+  const bk=t=>'<h2 class="bk">'+t+'<button type="button" data-a="shop" data-v="'+(shop?'top':'out')+'">Back</button></h2>';
+  const h=shop?bk(shop)+'<div class="its i">'+shelf(shop).map(k=>UNITS[k].r?upg(k):item(k)).join('')+'</div>'
+    :shop===''?bk('Build')+'<div class="its g">'+SHOP.filter(x=>shelf(x[0]).length).map(([g])=>b('shop',g,g,cap(shelf(g).map(k=>k=='home'?'bigger homeworld':UNITS[k].r?UPS[k].name:pl(k)).join(', ')),0,shelf(g).some(isNew))).join('')+'</div><p class="t">More appears here as you put up buildings.</p>'
+    :GROUPS.map(([g,l])=>{const o=l.filter(k=>orders().includes(k));return o.length?'<h2>'+g+'</h2><div class="ord">'+o.map(k=>`<button type="button" data-a="cmd" data-v="${k}"${k=='build'?' class="big"':''}>${hot1(k)}${k=='build'&&SHOP.some(x=>x[1].some(isNew))?NEW:''}</button>`).join('')+'</div>':''}).join('')
+    +sec('Units',MINE.filter(k=>k=='worker'||S.dock[k]>=1).map(item))
     +sec('Deposits',known.filter(s=>s.type=='dep').map(s=>b('dep',idx(s),s.name,depNote(s),!(s.left>0))))
     +sec('Wrecks',known.filter(s=>s.type=='wreck'&&!s.done).map(s=>b('wreck',idx(s),s.name,s.trap?TRAPS[s.trap]:'cold and quiet')))
     +sec('Worlds',known.filter(s=>s.type=='world').map(s=>b('world',idx(s),s.name,(isOurs(s)?holder(s).replace('You','yours'):holder(s))+(s.base?' home base':'')+', '+(isOurs(s)&&upset(s)?upset(s):isOurs(s)?(count(s.g)?count(s.g)+' on guard':'militia only'):dur(far(s,home()))))))
@@ -1436,6 +1454,9 @@ function side(){
 function pick(a,v){
   if(SK)return skPick(a,v);
   const c=$('cmd').value.trimEnd(),l=c.toLowerCase(),first=l.split(/\s+/)[0],verb=Object.hasOwn(ALIAS,first)?ALIAS[first]:first;
+  if(a=='shop')return goShop(v=='out'?null:v=='top'?'':v);
+  if(shop&&(a=='item'||a=='up'))seenShop([v]);
+  if(a=='cmd'&&v=='build'){$('cmd').value='';showSug();return goShop('')}
   if(a=='cmd'){if(CMDS[v].arg)return setCmd(v+' ');$('cmd').value='';showSug();return run(v)}
   if(a=='up')return setCmd((verb=='info'?'info ':'upgrade ')+UPS[v].name);
   if(a=='item'){if(verb=='info')return setCmd('info '+UNITS[v].name);
@@ -2090,7 +2111,7 @@ function soloWrite(id,o){try{localStorage.setItem(soloKey(id),JSON.stringify(o))
 function save(){if(net.on||net.saved||S.e)return;soloWrite(soloCur(),S)}
 // Before jumping away from a solo game: fast and normal games stop until you are back, real ones carry on
 function putAway(){if(S.e)return;if(spd()!='real')S.paused=1;soloWrite(soloCur(),S)}
-function openLog(){Q=[];cur=null;$('out').textContent='';$('cmd').value='';closePop();labKey='';sideHtml=''}
+function openLog(){Q=[];cur=null;$('out').textContent='';$('cmd').value='';closePop();labKey='';sideHtml='';shop=null}
 function loadSolo(id,why){const o=soloRead(id);S=o||fresh();const fitted=S.fitted;delete S.fitted;me=who=0;try{localStorage.setItem('btb-solo-cur',id)}catch{}openLog();
   if(!o){size();homeView();intro();save();paint();coPaint();return}
   say('BUILD TYPE BURN  solo game '+id+'.');if(fitted)say(FITTED,'ev');if(why)say(why);const m=S.missed,t=S.t;delete S.missed;if(m){say('While you were gone:','ev');S.reports.slice(-m).forEach(show)}
@@ -2408,6 +2429,12 @@ function start(d){
   $('gmb').onclick=()=>goHome(true);$('hml').onclick=homeClick;$('gm').onclick=gmClick;
   $('cob').onclick=()=>coPanel($('co').hidden);$('co').onclick=coClick;$('co').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='coc'){e.preventDefault();$('coj').click()}};
   $('snd').onclick=()=>mixer($('mix').hidden);
+  // A tap outside an open pop-up only closes it. Whatever is under the finger gets nothing. Decided when the finger goes down, since the pop-up may be gone by the time the click comes
+  let eat=false;
+  addEventListener('pointerdown',e=>{const t=e.target,out=q=>!t.closest?.(q);
+    eat=!$('mix').hidden&&out('#mix,#snd')||!$('co').hidden&&out('#co,#cob,#sco')||!$('gm').hidden&&out('#gm,#gmb,#cog')||t==$('ngw')||(!$('sug').hidden||!$('brief').hidden)&&out('#pop,#step,#f,#labels button')},true); // places on the map still fill in the order being typed
+  addEventListener('mousedown',e=>{if(eat)e.preventDefault()},true);addEventListener('keydown',()=>eat=false,true);
+  addEventListener('click',e=>{if(!eat||!e.detail)return;eat=false;e.preventDefault();e.stopImmediatePropagation();if(!DESK.matches)$('cmd').blur();closePop()},true);
   document.addEventListener('pointerdown',e=>{const t=e.target;if(!t.closest?.('#mix,#snd'))mixer(false);if(!t.closest?.('#co,#cob,#sco'))coPanel(false);if(!t.closest?.('#gm,#gmb,#cog'))gmPanel(false)});
   document.addEventListener('visibilitychange',()=>{levels();sn.away();if(!document.hidden)checkVer()});
   for(const k of['pointerup','touchend','keydown'])document.addEventListener(k,()=>wake(),{capture:true,passive:true}); // a drag or a pinch counts too

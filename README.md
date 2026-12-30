@@ -42,9 +42,11 @@ Every new game makes a new map, and everything on it starts as **Unknown**.
 
 **Disasters.** From day 3 on, quakes, cave-ins, gas leaks, plagues and eruptions strike deposits you work and worlds you hold, more often the more you have and the more players are online. While you are away they are rare and nobody dies. You get 6 game hours of warning, plus 4 for each level of `upgrade early warning`. `recall` everyone, because half the workers and a third of the guards there die. Afterwards the place is closed until you `probe` or `scan` it, which shows whether it is fine, damaged, ruined or better than before.
 
+**Building.** Press **Build** (or type `build` and Enter) for a menu with groups: Homeworld, Economy, Buildings, Barracks, Factory, Starport and Lab. Things you can't build yet are hidden, and marked New! once they unlock.
+
 ## Food, guards and upgrades
 
-- **Food.** Every unit eats: 1 for workers and infantry, 2 for tanks and aircraft, 6 for battle cruisers. Your homeworld feeds 10, each farm 8, and each captured world 15 to 40. Farms get more expensive as you add them, and each one needs an idle worker to run it.
+- **Food.** Every unit eats: 1 for workers and infantry, 2 for tanks and aircraft, 6 for battle cruisers. Your homeworld feeds 10, each farm 10, each captured world 25 to 60, and a captured home base 80. Farms get more expensive as you add them, and each one needs an idle worker to run it.
 - **The start.** A new game begins with one worker, 100 ore and nothing else. Build workers and farms first, then a barracks for troopers and medics. No raid reaches you in the first two days. Games started before version 3.2 keep their old rules.
 - **Guards.** Units only defend the place they are at. `station dusk with 5 tanks` guards a world, `spread` shares half of what is docked over all your worlds, and `build 2 turrets at dusk` adds up to 4 turrets. `recall dusk` brings them home. A fifth of the fleet that takes a world stays to hold it.
 - **Build lines.** Extra barracks, factories and starports each build at the same time as the others.
