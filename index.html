@@ -77,7 +77,7 @@ body.home:has(#mix:not([hidden]),#co:not([hidden]),#gm:not([hidden])) #home{poin
 #map{touch-action:none}#view{position:absolute;inset:0;transform-origin:0 0}
 #mapb{position:absolute;right:14px;top:8px;display:flex;gap:6px;z-index:2}#mapb button{min-height:34px;padding:0 10px;font-size:17px;border:1px solid var(--line);background:#000a;color:var(--mapink,var(--ink));position:relative}#mapb button::after{content:"";position:absolute;inset:-5px 0}#mapb button:hover{border-color:var(--hi)}
 #mapv{position:absolute;left:14px;right:14px;bottom:8px;display:flex;gap:6px;z-index:2;pointer-events:none}#mapv .pin,#mapv .row{display:flex;gap:6px;flex:none}#mapv .row{flex:0 1 auto;min-width:0;overflow-x:auto;scrollbar-width:none;pointer-events:auto;touch-action:pan-x;overscroll-behavior:contain}#mapv .row::-webkit-scrollbar{display:none}#mapv button{flex:none;pointer-events:auto;min-height:34px;padding:0 10px;font-size:17px;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);background:#000a;color:var(--mapink,var(--ink));touch-action:pan-x}#mapv button:hover{border-color:var(--hi)}#mapv button[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}#mapv .hot{border-color:#ffb347}#mapv .more{background:#ffb347;color:#000;border-color:#ffb347}#mapv [hidden]{display:none}body.uni:not(.flat) #mapv{left:26px;right:26px;bottom:20px}
-#labels span{display:inline-block}#labels button{position:absolute;transform:translate(-50%,0) scale(var(--lab,1));transform-origin:50% 12px;padding:34px 4px 2px;margin-top:-12px;font-size:calc(17px*var(--f,1));line-height:1;white-space:nowrap;text-shadow:0 0 6px #000,0 0 7px currentColor}
+#labels span{display:inline-block}@media(prefers-reduced-motion:no-preference){#labels .ping span{animation:ping .25s steps(2) 6}}@keyframes ping{50%{color:#fff;opacity:.35}}#labels button{position:absolute;transform:translate(-50%,0) scale(var(--lab,1));transform-origin:50% 12px;padding:34px 4px 2px;margin-top:-12px;font-size:calc(17px*var(--f,1));line-height:1;white-space:nowrap;text-shadow:0 0 6px #000,0 0 7px currentColor}
 </style>
 <header id="bar"><h1 id="ttl">Build Type Burn</h1><span id="ore"></span><span id="gas"></span><span id="food"></span><span id="clk"></span></header>
 <div id="co" class="pnl" role="group" aria-label="Co-op" hidden></div>
@@ -183,7 +183,7 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 #side small{display:block;font-size:calc(16px*var(--f,1));color:var(--dim)}
 #right{container-type:inline-size}
 @container(max-width:320px){form{flex-wrap:wrap;padding-left:10px}form input{flex:1 1 calc(100% - 30px)}form>#clr,form>#ent{flex:1 0 40%;height:44px;margin:0;padding:0 4px}form>#clr{margin-left:-10px;border-width:1px 0 0}}
-#side .no{color:var(--dim);border-style:dashed}form>#clr{min-width:calc(5ch + 26px)}form>#clr.back{color:var(--hi);border-color:var(--acc)}#side .ord button.big{grid-column:1/-1}#side em{font-style:normal;color:var(--bg);background:var(--hi);padding:0 5px;margin-left:8px;white-space:nowrap}#side .its.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(163px*var(--f,1))),1fr))}#side .its.i{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(205px*var(--f,1))),1fr))}#side p.t{margin:4px 10px;color:var(--dim)}#side .unk{grid-template-columns:repeat(auto-fill,minmax(calc(44px*var(--f,1)),1fr))}#side .unk button{text-align:center;padding:4px 2px;min-height:44px}
+#side .no{color:var(--dim);border-style:dashed}form>#clr{min-width:calc(5ch + 26px)}form>#clr.back{color:var(--hi);border-color:var(--acc)}#side .ord button.big{grid-column:1/-1}#side em{font-style:normal;color:var(--bg);background:var(--hi);padding:0 5px;margin-left:8px;white-space:nowrap}#side .its.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(163px*var(--f,1))),1fr))}#side .its.i{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(205px*var(--f,1))),1fr))}#side p.t{margin:4px 10px;color:var(--dim)}#side .unk button{min-height:44px;padding:4px 6px}
 </style>
 <div id="hbar" class="grip" role="separator" aria-orientation="horizontal" aria-label="Resize the map" tabindex="0"></div>
 <main id="main">
@@ -231,7 +231,7 @@ const UNITS={
   starport:{name:'starport',b:1,ore:200,gas:80,h:4,max:4,need:'factory',info:'Unlocks fighters and bombers. Each extra one builds more aircraft at the same time.'},
   lab:{name:'lab',b:1,ore:300,gas:200,h:6,max:1,need:'starport',info:'Unlocks battle cruisers and the higher upgrades, and runs a second upgrade at the same time.'},
   academy:{name:'academy',plural:'academies',b:1,ore:250,gas:60,h:4,max:1,need:'barracks',info:'Trains a new officer every three days or so, and makes room for one more. UPGRADE ACADEMY makes room for up to six.'},
-  scanner:{name:'scanner',b:1,ore:250,gas:150,h:4,max:1,need:'factory',info:'SCAN shows any place at once, every 12 hours. It also spots raids on you 4 hours sooner.'}};
+  scanner:{name:'scanner',b:1,get ore(){return S?.r4>6?90:250},get gas(){return S?.r4>6?0:150},get h(){return S?.r4>6?1:4},max:1,get need(){return S?.r4>6?undefined:'factory'},get info(){return S?.r4>6?'A line grows from your homeworld and crosses the map in 6 hours. It hints at what is out there: large masses, small masses and metal echoes. Send more with PULSE.':'SCAN shows any place at once, every 12 hours. It also spots raids on you 4 hours sooner.'}}};
 const FACTIONS={
   Independent:{grow:0,cap:1,shield:0,info:'Small local militias. They never attack you.'},
   Swarm:{grow:.005,cap:1.4,shield:0,first:24,every:[14,22],raid:[['runner',.6],['spitter',.4]],late:[['runner',.4],['spitter',.25],['flyer',.35]],scale:1,info:'Cheap and endless. Raids often and regrows fast, so waiting makes it worse.'},
@@ -247,6 +247,7 @@ const UPS={ // top = the highest level, if it goes past the ones listed in cost
   engine:{name:'engines',need:['starport','lab'],cost:TIER,info:'Fleets travel 8% faster a level.'},
   drill:{top:TOP,name:'mining gear',need:['factory','lab'],cost:TIER,info:'Workers bring home about 10% more a level, and half that past level 3.'},
   warn:{name:'early warning',need:['factory','lab'],cost:[[250,60,5],[700,200,8],[1800,500,12]],info:'Disasters are announced 4 hours sooner a level.'},
+  radar:{name:'raid radar',need:['factory'],cost:[[150,60,4]],info:'Raids on you are spotted 4 hours sooner.'},
   acad:{name:'academy',need:['academy'],cost:[[300,100,6],[800,300,8],[1800,600,12]],info:'Room for one more officer a level, and cadets come sooner.'},
   home:{name:'homeworld',need:['factory','lab'],cost:[[1500,400,12],[6000,1500,24]],info:'+30 ore and +10 gas an hour, food for 40 more, 5 more turrets, a bigger vault, and one more building at a time.'}};
 for(const k in UPS)UNITS[k]={name:UPS[k].name,plural:UPS[k].name,r:1,ore:0,gas:0,h:0,info:UPS[k].info};
@@ -270,7 +271,7 @@ const TRAPS={ambush:'faint engine heat nearby',stowaways:'something organic aboa
 const WINS={bases:'Destroy both enemy home bases',most:'Hold 75% of the worlds',all:'Take every world'};
 const SLOTS=8; // most workers one player can have on one deposit
 // Games from 3.2 on carry r4: you start with one worker, a farm needs a worker of its own, barracks have to be built, and disasters strike. Older games keep the rules they began with.
-// r4 is 2 from 3.3 on: enemies grow with you instead of with time, losing your only world ends the game, and early warning can be researched. 3 from 4.0 on: officers. 4 from 4.1 on: two workers to start, each with a number, needed to put up buildings and to work the mines. Farms run themselves. 5 from 4.2 on: workers take time to get anywhere, disasters have a danger ring, and some workers are nervous. 6 from 4.3 on: 420 ore to start, workers cost 60
+// r4 is 2 from 3.3 on: enemies grow with you instead of with time, losing your only world ends the game, and early warning can be researched. 3 from 4.0 on: officers. 4 from 4.1 on: two workers to start, each with a number, needed to put up buildings and to work the mines. Farms run themselves. 5 from 4.2 on: workers take time to get anywhere, disasters have a danger ring, and some workers are nervous. 6 from 4.3 on: 420 ore to start, workers cost 60. 7 from 4.4 on: the cheap scanner that sweeps the map
 const START={ore:700,gas:120,units:{trooper:20}}, INCOME={ore:20,gas:5}, START4={ore:100,gas:0,units:{worker:1}}, INCOME4={ore:10,gas:1}, FOOD4=10, RICH4=1.4, FIRST4=[40,46], TROUBLE={first:[60,84],every:[36,60],warn:6}, GIVES={mine:8,refinery:4};
 const PROBE=15, MOVE={ore:250,gas:100}, SALVAGE=6, CREW=6; // probe cost in ore, cost of moving home, hours for one worker to search a wreck, most workers that speed it up
 const searchTime=f=>SALVAGE/Math.max(1,Math.min(CREW,f.worker||1));
@@ -319,13 +320,13 @@ function addRegion(o,p){
   for(let i=0;i<40;i++){const at=spotNear(o,cell,home,[2.4,7]),r=+rnd(1.7,2.5).toFixed(2);if(i<39&&[...o.sites,...o.draft].some(s=>s.base&&far(s,at)<r+.3))continue;o.stars.push({name:newName(o),...at,r});break}
   shuffle(o.draft);first.known=1;const at=o.sites.length+o.draft.indexOf(first);o.sites.push(...o.draft);delete o.draft;return at} // the deposit your first workers are on
 const blank=(opt={})=>({v:4,t:0,real:Date.now(),speed:'real',pace:SPEEDS[opt.speed]?opt.speed:'normal',win:WINS[opt.win]?opt.win:'bases',traps:opt.traps??10,regions:0,sites:[],stars:[],homes:[],holes:[],storms:[],worms:[],meteors:[],eggs:[],
-  fleets:[],raids:[],next:{Swarm:rnd(...FIRST4),Elder:72},spread:{Swarm:rnd(26,40),Elder:rnd(50,70)},nextEv:rnd(...EVENTS.first),reports:[],won:false,r3:1,r4:6,off:[],riv:[],nextDis:rnd(...TROUBLE.first),quiet:{}});
+  fleets:[],raids:[],next:{Swarm:rnd(...FIRST4),Elder:72},spread:{Swarm:rnd(26,40),Elder:rnd(50,70)},nextEv:rnd(...EVENTS.first),reports:[],won:false,r3:1,r4:7,off:[],riv:[],nextDis:rnd(...TROUBLE.first),quiet:{}});
 const empire=(dep,r4)=>({ore:r4>5?420:(r4?START4:START).ore,gas:(r4?START4:START).gas,dock:r4>3?{worker:2}:{...(r4?START4:START).units},work:r4?{}:{[dep]:4},bld:{},jobs:[],tech:{},ghost:0,up:{},scan:0,pits:{},crew:[],wid:0});
 const fresh=opt=>{const o=blank(opt),d=addRegion(o,0);return Object.assign(o,empire(d,o.r4))};
 const EMPIRE=['ore','gas','dock','bld','jobs','work','tech','ghost','up','scan','pits','crew','wid'], SEATS=6, JOIN_WINDOW=6;
 const raidRate=k=>1+.35*(k-1); // how much more often raids come with k players
 function freshCoop(players,opt){
-  const o=wire({...blank(opt),v:11,e:Array(SEATS).fill(null),pl:Array(SEATS).fill(null),pool:false,roles:Array(SEATS).fill('both'),wait:true,rn:0});
+  const o=wire({...blank(opt),v:12,e:Array(SEATS).fill(null),pl:Array(SEATS).fill(null),pool:false,roles:Array(SEATS).fill('both'),wait:true,rn:0});
   players.forEach((p,i)=>{if(p)enter(i,p,o)});return o}
 // A player takes a seat and brings a new region of the universe with them. The enemy bases get tougher to match
 function enter(i,p,o=S){
@@ -347,6 +348,7 @@ function removePlayer(i,self){
   for(const f of S.fleets.slice()){const at=whereIs(f);
     if(f.mode=='gift'&&f.to==-1-i){const p=f.p==i?heir:f.p;f.p=p;f.to=-1-p;go(f,at,S.homes[p])}
     else if((f.p||0)==i){f.p=heir;if(f.mode=='crew'&&f.goal[0]!='h'){f.goal='';go(f,at,S.homes[heir])}if(f.back)go(f,at,S.homes[heir])}}
+  if(S.pulses)S.pulses=S.pulses.filter(q=>q.p!=i);
   for(const o of S.off||[])if(o.o==i)o.o=heir;for(const r of S.riv||[])if(r.o==i)r.o=heir;
   S.host=i==host()?rest[0]:host();
   S.raids=S.raids.filter(r=>r.to!=-1-i);
@@ -371,7 +373,7 @@ const seats=()=>S.pool?active():[who];                    // whose homeworlds th
 function fit(o){if(o.r3)return false;const S0=S,w0=who;S=o;try{o.r3=1;if(o.e)o.v=5;o.quiet??={};
     for(const i of empires())as(i,()=>{S.up??={};S.scan??=0;const short=foodUsed()-foodCap();if(short>0)S.bld.farm=(S.bld.farm||0)+Math.min(30,Math.ceil(short/FOOD.farm)+1);const l=worlds().filter(isMine),f=halfArmy();if(l.length&&count(f))for(const[w,g]of share(f,l)){for(const k in g)S.dock[k]-=g[k];addTo(w.g,g)}})}
   finally{S=S0;who=w0}return true}
-const okV=o=>o?.v>=4&&o.v<=11, read=raw=>{const o=wire(JSON.parse(raw));if(okV(o))fit(o);return o};
+const okV=o=>o?.v>=4&&o.v<=12, read=raw=>{const o=wire(JSON.parse(raw));if(okV(o))fit(o);return o};
 const FITTED='New rules since you last played: your army only defends where it is. Half of what was docked now guards your worlds. SPREAD and STATION move them. Units also need food now, so farms were added for the ones you had.';
 const halfArmy=()=>Object.fromEntries(ARMY.filter(k=>k!='bc').map(k=>[k,Math.floor((S.dock[k]||0)/2)]).filter(x=>x[1]));
 // Splits units over worlds so that every one ends up about equally strong, counting what is there or on its way
@@ -393,11 +395,11 @@ const mods=()=>({g:[1+boost(up('gweap')),1+boost(up('garm'))],a:[1+boost(up('awe
 const vault=()=>VAULT[Math.min(VAULT.length-1,up('home'))];
 const troops=f=>Object.fromEntries(Object.entries(f||{}).filter(([k,n])=>Math.floor(n)>0&&ARMY.includes(k)).map(([k,n])=>[k,Math.floor(n)])); // the part of a garrison that can move
 const addTo=(o,f)=>{for(const k in f)if(f[k])o[k]=(o[k]||0)+f[k]};
-const label=s=>s.known?s.name:(s.hostile?'Hostile ':'Unknown ')+(idx(s)+1);
+const label=s=>s.known?s.name:(s.hostile?'Hostile ':'Uncharted ')+(idx(s)+1);
 const unknown=()=>S.sites.filter(s=>!s.known&&!s.gone);
 const place=to=>to>=0?label(S.sites[to]):!S.e||-1-to==me?'your homeworld':nm(-1-to)+"'s homeworld";
 const spot=to=>to>=0?label(S.sites[to]):'{h'+(-1-to)+'}';
-const holder=w=>w.owner!='You'?w.owner:!S.e||S.pool||(w.p||0)==me?'You':nm(w.p||0);
+const holder=w=>w.owner!='You'?ownerSeen(w):!S.e||S.pool||(w.p||0)==me?'You':nm(w.p||0);
 const trip=(s,ps=seats())=>Math.max(.5,Math.min(...ps.map(p=>far(S.homes[p],s))));
 const has=k=>!!S.tech[k], teamHas=k=>empires().some(i=>as(i,()=>has(k)));
 const rate=i=>S.sites[i].load/(2*trip(S.sites[i]))*(has('drills')?1.3:1)*(1+boost(up('drill'))*.8); // per worker per hour
@@ -454,12 +456,12 @@ const holds=(p,i)=>i!=null&&S.sites[i]&&!S.sites[i].gone&&isOurs(S.sites[i])&&(S
 const homeward=f=>count(f.ships)?(f.back=true,delete f.stage,go(f,whereIs(f),holds(f.p,f.from)?S.sites[f.from]:(delete f.from,S.homes[f.p||0]))):(drop(f),leader(f)&&(o=>{const w=S.sites[f.to];delete f.off;if(isOurs(w)){toPost(o,{k:'world',i:f.to});ofOwner(o,()=>report(o.n+' stayed to run '+w.name+'.','ev',1))}else caught(o,f.to,w.owner||'Independent')})(leader(f))); // back to the world it came from, or to the homeworld
 const own=(f,fn)=>as(act(f.p||0),fn);
 
-function reveal(s,full=true){s.known=1;delete s.hostile;if(s.type=='world'&&full){s.seen=Object.fromEntries(Object.entries(s.g).map(([k,n])=>[k,Math.floor(n)]));s.seenT=S.t}}
+function reveal(s,full=true){s.known=1;delete s.hostile;if(s.type=='world'&&full){s.seen=Object.fromEntries(Object.entries(s.g).map(([k,n])=>[k,Math.floor(n)]));s.seenT=S.t}if(s.type=='world'){s.own=s.owner;s.ownT=S.t}}
 const describe=s=>(s.shut?s.name+' is '+upset(s)+'.':told_(s)+(s.dis?' Danger: '+upset(s)+'.':''))+S.raids.filter(r=>r.to==idx(s)).map(r=>' Raid coming: '+r.by+', in '+wait(r.end-S.t)+'.').join('');
 function told_(s){
   if(s.type=='dep')return s.name+' holds '+(s.left>0?Math.round(s.left)+' '+s.res+', '+dur(trip(s))+' away':'nothing, it is mined out')+'.';
   if(s.type=='wreck')return s.name+' is a shipwreck: '+(s.done?'already searched':s.trap?TRAPS[s.trap]:'cold, dark and quiet')+'.';
-  return s.name+(s.owner=='You'?' is '+(holder(s)=='You'?'yours':'held by '+holder(s)):s.base?' is the home base of the '+s.owner:' is held by '+(s.owner=='Independent'?'independents':'the '+s.owner))+(s.trait?', and it is '+TRAITS[s.trait]:'')+'.'+(s.owner=='You'?' +'+s.ore+' ore, +'+s.gas+' gas an hour, food for '+foodOf(s)+'. Guarding it: '+(count(s.g)?list(s.g):'nobody but its militia')+'.':' Garrison: '+garrison(s)+'.')}
+  return s.name+(s.owner=='You'?' is '+(holder(s)=='You'?'yours':'held by '+holder(s)):s.base?' is the home base of the '+s.owner:' is held by '+(ownerSeen(s)=='Independent'?'independents':'the '+ownerSeen(s)))+(s.trait?', and it is '+TRAITS[s.trait]:'')+'.'+(s.owner=='You'?' +'+s.ore+' ore, +'+s.gas+' gas an hour, food for '+foodOf(s)+'. Guarding it: '+(count(s.g)?list(s.g):'nobody but its militia')+'.':' Garrison: '+garrison(s)+'.')}
 // The same as rows, for a probe or a scan
 function findings(s){const u=upset(s);
   if(s.type=='dep')return[['Type',s.res+' deposit'],['Holds',s.left>0?Math.round(s.left)+' '+s.res:'nothing, it is mined out'],['Distance',dur(trip(s))],['Status',u]];
@@ -471,14 +473,14 @@ function probeHits(f){const s=S.sites[f.to];drop(f);
   if(s.shut&&(s.type=='dep'||isOurs(s)))return own(f,()=>{const t=settle(s);report('PROBE: '+t,/lost|ruins/.test(t)?'bad':/safe again[.,] (The|and)/.test(t)?'good':'ev')});
   const risk=s.type!='world'||own(f,()=>has('cloaking'))?0:s.base?.4:s.owner=='Swarm'?.15:s.owner=='Elder'?.25:0;
   if(Math.random()<risk){if(!s.known)s.hostile=1;return own(f,()=>report('A probe was shot down at '+label(s)+'. Whatever is there is hostile.','bad'))}
-  const was=s.known;reveal(s);own(f,()=>report(rows(was?'NEW READINGS from '+s.name:'DISCOVERY: '+s.name+', was Unknown '+(f.to+1),...findings(s)),'ev'))}
+  const was=s.known;reveal(s);own(f,()=>report(rows(was?'NEW READINGS from '+s.name:'DISCOVERY: '+s.name+', was Uncharted '+(f.to+1),...findings(s)),'ev'))}
 function chart(p,n){const h=S.homes[p],l=unknown().sort((a,b)=>far(a,h)-far(b,h)).slice(0,n);l.forEach(s=>reveal(s));return l}
 function giveTech(){const free=Object.keys(TECH).filter(k=>!teamHas(k)&&!S.fleets.some(f=>f.tech==k));if(!free.length){S.ore+=400;S.gas+=200;return'400 ore and 200 gas'}const k=oneOf(free);S.tech[k]=1;return'lost technology, '+k.toUpperCase()+': '+TECH[k]}
 
 function arrive(fl){
   const w=S.sites[fl.to];
   if(w.gone){own(fl,()=>report('Fleet found only empty space where '+label(w)+' was. Heading home.','ev',1));return homeward(fl)}
-  if(w.type!='world'){const was=w.known;reveal(w);own(fl,()=>report(rows(was?w.name+' has nothing to fight':'DISCOVERY: '+w.name+', was Unknown '+(fl.to+1),...findings(w),['Fleet','nothing to fight here, heading home']),'ev'));return homeward(fl)}
+  if(w.type!='world'){const was=w.known;reveal(w);own(fl,()=>report(rows(was?w.name+' has nothing to fight':'DISCOVERY: '+w.name+', was Uncharted '+(fl.to+1),...findings(w),['Fleet','nothing to fight here, heading home']),'ev'));return homeward(fl)}
   const grp=S.fleets.filter(f=>f.mode=='attack'&&!f.back&&f.to==fl.to&&f.end<=S.t+1e-6);
   if(w.owner=='You'){for(const f of grp)own(f,()=>report('Fleet reached '+w.name+', already ours. Heading home.','ev',1));return grp.forEach(homeward)}
   reveal(w,false);
@@ -538,7 +540,7 @@ function loot(f,s,part){own(f,()=>{const L=s.loot,got=[];s.done=1;
 function blowUp(f){const s=S.sites[f.to];s.done=1;s.gone=1;own(f,()=>report('The reactor at '+s.name+' exploded and took {your} crew with it: '+list(f.ships)+'.','bad'));drop(f)}
 
 // ---- Enemies: raids on you, and spreading across the map ----
-function raidFrom(by,to,ships){const t=to<0?S.homes[-1-to]:S.sites[to],from=worlds().filter(w=>w.owner==by).sort((a,b)=>far(a,t)-far(b,t))[0]||{x:t.x+6,y:t.y};return{by,to,ships,a:pt(from),b:pt(t),start:S.t,end:S.t+(as(act(to<0?-1-to:S.sites[to].p||0),()=>(S.bld.scanner?12:8)+(S.off?.length&&advice('spymaster')?3:0)))}} // a scanner spots them sooner
+function raidFrom(by,to,ships){const t=to<0?S.homes[-1-to]:S.sites[to],from=worlds().filter(w=>w.owner==by).sort((a,b)=>far(a,t)-far(b,t))[0]||{x:t.x+6,y:t.y};return{by,to,ships,a:pt(from),b:pt(t),start:S.t,end:S.t+(as(act(to<0?-1-to:S.sites[to].p||0),()=>((snr()?up('radar'):S.bld.scanner)?12:8)+(S.off?.length&&advice('spymaster')?snr()?2:3:0)))}} // a scanner spots them sooner
 const RAIDW=.45;
 const perHead=()=>worlds().filter(isOurs).length/active().length; // worlds held per player
 const capOf=(f,w,by=w.owner)=>S.r4>1?(by=='Swarm'?1.1+(w.base?(S.r4>2?.038:.03):.08)*perHead():by=='Elder'?1+(w.base?(S.r4>2?.025:.02):.05)*perHead():f.cap):f.cap; // how far garrisons grow past what they started with
@@ -571,7 +573,7 @@ let after=[];const later=f=>after.push(f); // said once the report itself is out
 function fallen(p,by){
   const h=S.homes[p],old=worlds().find(w=>isOurs(w)&&far(w,h)<.01),lived=w=>active().some(q=>far(S.homes[q],w)<.01),to=worlds().filter(w=>isOurs(w)&&(S.pool||!S.e||(w.p||0)==p)&&!lived(w)).sort((a,b)=>far(a,h)-far(b,h))[0];
   if(!to){(S.fell??={})[p]=1;if(active().every(q=>S.fell[q])){S.lost=1;return report('GAME OVER. The '+by+' took the last homeworld on day '+(Math.floor(S.t/24)+1)+', and there was nowhere left to go.','bad')}}
-  if(old){old.owner=by;delete old.p;delete old.dis;delete old.shut;old.g={...old.g0}}
+  if(old){old.owner=by;old.own=by;old.ownT=S.t;delete old.p;delete old.dis;delete old.shut;old.g={...old.g0}}
   if(!to)return escape(p,{x:h.x,y:h.y,r:.01});
   moveHome(p,to);addTo(S.dock,troops(to.g));if(to.g.turret)S.bld.turret=(S.bld.turret||0)+to.g.turret;to.g={};
   report('{You} lost {your} homeworld and fell back to '+to.name+', the new one.','bad')}
@@ -584,8 +586,8 @@ function spreadOut(by){ // the Swarm and the Elder take worlds from independents
   const all=worlds(),own=all.filter(w=>w.owner==by);if(!own.length||own.length>all.length*.6)return;
   const near=w=>Math.min(...own.map(o=>far(o,w))),t=all.filter(w=>w.owner!=by&&w.owner!='You'&&!w.base).sort((a,b)=>near(a)-near(b))[0];if(!t)return;
   const e=foeForce((90+S.t*.6)*rnd(.7,1.4),by),r=fight(e.ships,t.g,FACTIONS[by].shield,FACTIONS[t.owner].shield+(t.trait=='fortress'?.35:0));
-  if(!r.win){t.g=r.def;return}const was=t.owner;t.owner=by;for(const o of(S.off||[]))if(o.at.k=='held'&&o.at.i==idx(t))o.at.by=by;t.g=r.att;t.g0={...TIERS[by=='Swarm'?2:3][1]};delete t.seen;
-  if(t.known)report('News: the '+by+' took '+t.name+' from '+(was=='Independent'?'its independents':'the '+was)+'.','ev');checkFoes(was)}
+  if(!r.win){t.g=r.def;return}const was=t.owner;t.owner=by;for(const o of(S.off||[]))if(o.at.k=='held'&&o.at.i==idx(t))o.at.by=by;t.g=r.att;t.g0={...TIERS[by=='Swarm'?2:3][1]};if(!snr())delete t.seen;
+  if(t.known&&!snr())report('News: the '+by+' took '+t.name+' from '+(was=='Independent'?'its independents':'the '+was)+'.','ev');checkFoes(was)}
 
 // ---- Universe events ----
 let live=true, advTo=0; // live = someone is here right now, not just catching up on time that passed
@@ -625,12 +627,12 @@ function universeEvent(){
     report('An ion storm has flared up. For '+wait(EVENTS.storm)+' it slows fleets and blinds probes inside it.','ev')}
   if(k=='worm'){const ps=S.sites.filter(s=>!s.gone),a=S.homes[oneOf(active())],b=ps.sort((x,y)=>far(y,a)-far(x,a))[rint(0,Math.min(5,ps.length))];
     S.worms.push({a:{x:a.x+1.1,y:a.y+rnd(-.9,.9)},b:{x:b.x-.7,y:b.y+rnd(-.5,.5)},end:S.t+EVENTS.worm});report('A wormhole has opened near '+'{h'+active().find(p=>S.homes[p]==a)+'}. For '+wait(EVENTS.worm)+' it is a shortcut to somewhere near '+label(b)+'.','good')}
-  if(k=='wreck'){const s=newWreck(S,at);S.sites.push(s);report('Something is drifting in from deep space: Unknown '+S.sites.length+'.','good')}}
-function ringText(s){const l=inRing(s),known=l.filter(x=>x.known).map(x=>x.name),un=l.length-known.length,h=active().filter(p=>far(S.homes[p],s)<s.r).map(p=>'{h'+p+'}'),all=[...h,...known,...(un?[un+' unknown place'+(un==1?'':'s')]:[])];return all.length?': '+and(all):', though nothing we know of is near it'}
+  if(k=='wreck'){const s=newWreck(S,at);S.sites.push(s);report('Something is drifting in from deep space: Uncharted '+S.sites.length+'.','good')}}
+function ringText(s){const l=inRing(s),known=l.filter(x=>x.known).map(x=>x.name),un=l.length-known.length,h=active().filter(p=>far(S.homes[p],s)<s.r).map(p=>'{h'+p+'}'),all=[...h,...known,...(un?[un+' uncharted place'+(un==1?'':'s')]:[])];return all.length?': '+and(all):', though nothing we know of is near it'}
 function starWarns(s){s.told++;const l=s.end-S.t,h=active().filter(p=>far(S.homes[p],s)<s.r);report(s.name+' collapses in '+wait(l)+ringText(s)+'.'+(h.length?' RELOCATE moves a homeworld.':'')+(inRing(s).some(isOurs)?' EVACUATE saves what it can from a world.':''),'bad')}
 function collapse(s){
   S.stars.splice(S.stars.indexOf(s),1);const lost=inRing(s),names=lost.filter(x=>x.known).map(x=>x.name),un=lost.length-names.length;
-  report(s.name+' has collapsed into a black hole'+(lost.length?' and swallowed '+and([...names,...(un?[un+' unknown place'+(un==1?'':'s')]:[])]):'')+'. It will be deadly to fly through for '+wait(EVENTS.hole)+'.','bad');
+  report(s.name+' has collapsed into a black hole'+(lost.length?' and swallowed '+and([...names,...(un?[un+' uncharted place'+(un==1?'':'s')]:[])]):'')+'. It will be deadly to fly through for '+wait(EVENTS.hole)+'.','bad');
   for(const x of lost){x.gone=1;const i=idx(x);for(const o of(S.off||[]).filter(o=>o.at.i==i&&(o.at.k=='world'||o.at.k=='held')))ofOwner(o,()=>{report(o.n+' got off '+label(x)+' at the last moment and is on the way home.','good');shuttle(o,-1,x)});if(isOurs(x)&&count(x.g))as(act(x.p||0),()=>report('{You} lost everything guarding '+label(x)+': '+list(x.g)+'.','bad'));for(const e of empires())as(e,()=>{const n=S.work[i]||0;if(n){S.work[i]=0;report('{You} lost '+num('worker',n)+' at '+label(x)+'.','bad')}})}
   S.holes.push({x:s.x,y:s.y,r:s.r*.6,end:S.t+EVENTS.hole});
   for(const f of[...S.fleets])if(far(whereIs(f),s)<s.r){own(f,()=>report('The black hole took {your} '+(f.mode=='probe'?'probe':f.mode=='crew'?'worker in flight':'fleet: '+list(f.ships))+'.','bad'));drop(f);if(f.mode=='crew')lostCrew(f);if(leader(f))loseOff(leader(f),'the fleet was swallowed by a black hole')}
@@ -655,7 +657,7 @@ let ran=0; // how many events the last advance worked through
 function advance(to,soft){ // soft = move the clock and income only, and stop just short of the next event
   ran=0;advTo=to;if(S.lost)return;seedRivals();rollAll();
   for(;;){
-    const take=(l,x)=>l.splice(l.indexOf(x),1),ev=[...Object.entries(S.next).map(([k,t])=>[t,()=>launch(k)]),...Object.entries(S.spread).map(([k,t])=>[t,()=>spreadOut(k)]),[S.nextEv,universeEvent],...(S.r4?[[S.nextDis,trouble]]:[]),...offEvents(),...boltEvents(),...S.sites.filter(s=>s.dis&&!s.gone).map(s=>[s.dis.end,()=>disHits(s)]),
+    const take=(l,x)=>l.splice(l.indexOf(x),1),ev=[...Object.entries(S.next).map(([k,t])=>[t,()=>launch(k)]),...Object.entries(S.spread).map(([k,t])=>[t,()=>spreadOut(k)]),[S.nextEv,universeEvent],...(S.r4?[[S.nextDis,trouble]]:[]),...offEvents(),...boltEvents(),...pulseEvents(),...S.sites.filter(s=>s.dis&&!s.gone).map(s=>[s.dis.end,()=>disHits(s)]),
       ...S.stars.filter(s=>s.end).flatMap(s=>[[s.end,()=>collapse(s)],...[[s.end-6,0],[s.end-2,1]].filter(x=>s.told==x[1]).map(x=>[x[0],()=>starWarns(s)])]),
       ...S.meteors.map(m=>[m.end,()=>meteorHits(m)]),...S.eggs.map(e=>[e.t,()=>{take(S.eggs,e);hatch(e)}]),
       ...S.holes.map(h=>[h.end,()=>{take(S.holes,h);report('The black hole has faded. There is nothing left there but empty space.','ev')}]),
@@ -664,7 +666,7 @@ function advance(to,soft){ // soft = move the clock and income only, and stop ju
       ...empires().flatMap(i=>as(i,()=>S.jobs.map(j=>[j.end,()=>as(i,()=>{take(S.jobs,j);let done='';if(j.w){const w=crewAt('j'+j.o)[0],more=S.jobs.some(x=>x.o==j.o),air=S.fleets.find(f=>f.goal=='j'+j.o);if(!more&&air)air.goal='';else if(!more)S.dock.worker=(S.dock.worker||0)+1;if(w){if(!more)w.at='';done=' Worker '+w.n+(more?' starts on the next one.':' is done and idle.')}}if(UNITS[j.k].r){setUp(j.k,Math.max(up(j.k),j.lv));return report('Upgrade done: '+upName(j)+'. '+infoOf(j.k),'good',1)}
         if(j.at!==undefined&&!holds(j.y||i,j.at)){S.ore+=j.ore||0;return report('The turrets for '+label(S.sites[j.at])+' were called off, because it is no longer {yours}. The ore is back.'+done,'ev',1)}
         if(j.at!==undefined){addTo(S.sites[j.at].g,{[j.k]:j.n});return report('Construction: '+num(j.k,j.n)+' on '+S.sites[j.at].name+'.'+done,'ev',1)}
-        const b=UNITS[j.k].b?S.bld:S.dock;b[j.k]=(b[j.k]||0)+j.n;if(j.k=='academy')(S.grad??={})[who]=S.t+24;report((UNITS[j.k].b?'Construction: ':'Ready: ')+num(j.k,j.n)+'.'+(UNITS[j.k].b&&(S.bld[j.k]||0)<=1&&UNITS[j.k].need!==undefined||(j.k=='factory'||j.k=='barracks')&&S.bld[j.k]==1?' '+infoOf(j.k):'')+done+(wk()&&PITMAX[j.k]?' Nobody works in '+pitName((j.k=='mine'?'m':'r')+S.bld[j.k])+' yet.':''),'ev',1)})]))),
+        const b=UNITS[j.k].b?S.bld:S.dock;b[j.k]=(b[j.k]||0)+j.n;if(j.k=='academy')(S.grad??={})[who]=S.t+24;if(j.k=='scanner'&&snr())for(const p of seats())startPulse(p,1);report((UNITS[j.k].b?'Construction: ':'Ready: ')+num(j.k,j.n)+'.'+(UNITS[j.k].b&&(S.bld[j.k]||0)<=1&&UNITS[j.k].need!==undefined||(j.k=='factory'||j.k=='barracks')&&S.bld[j.k]==1?' '+infoOf(j.k):'')+done+(wk()&&PITMAX[j.k]?' Nobody works in '+pitName((j.k=='mine'?'m':'r')+S.bld[j.k])+' yet.':''),'ev',1)})]))),
       ...S.fleets.flatMap(f=>{const l=[[f.end,()=>{if(f.mode=='crew')return landed(f);
         if(f.back&&f.from!=null){if(holds(f.p,f.from)){const w=S.sites[f.from];drop(f);offHome(f,f.from);addTo(w.g,f.ships);return own(f,()=>report('Fleet back at '+w.name+' from '+label(S.sites[f.to])+': '+list(f.ships)+'.','ev',1))}const at=S.sites[f.from];delete f.from;return go(f,at,S.homes[f.p||0])}
         if(f.back||f.mode=='gift')own({p:f.mode=='gift'?-1-f.to:f.p},()=>{drop(f);offHome(f,-1);for(const k in f.ships)S.dock[k]=(S.dock[k]||0)+f.ships[k];if(f.bag){S.ore+=f.bag.ore||0;S.gas+=f.bag.gas||0}if(f.tech)S.tech[f.tech]=1;
@@ -709,6 +711,8 @@ function keySound(c,out,t,big){const p=rnd(.92,1.08)*(big?.75:1),v=rnd(.8,1)*.5;
   const up=t+rnd(.065,.095);burst(c,out,up,.2*v,4300*p,.009,.9);burst(c,out,up+.002,.16*v,520*p,.025,1.1)}
 // A short tune for a victory, from the same kind of square wave an old PC speaker made
 function fanfare(){if(LOOK.mute||!ac||document.hidden||!vol('sfx'))return;const t=ac.currentTime+.02;[[523,0,.11],[659,.12,.11],[784,.24,.11],[1047,.36,.2],[784,.58,.1],[1047,.7,.42]].forEach(([hz,at,len])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=hz;g.gain.setValueAtTime(.022,t+at);g.gain.setValueAtTime(.022,t+at+len*.7);g.gain.linearRampToValueAtTime(0,t+at+len);o.connect(g).connect(sfxOut);o.start(t+at);o.stop(t+at+len)})}
+// A soft sonar ping for the scanner, quieter when it finds something
+function sonar(v){if(LOOK.mute||!ac||document.hidden||!vol('sfx')||ac.state!='running')return;const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(v<1?1180:880,t);o.frequency.exponentialRampToValueAtTime(v<1?1120:820,t+.9);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09*v,t+.015);g.gain.exponentialRampToValueAtTime(.0004,t+(v<1?.5:1.3));o.connect(g).connect(sfxOut);o.start(t);o.stop(t+1.4)}
 function snd(k,big){if(LOOK.mute||!ac||document.hidden||!vol(k=='key'?'key':'sfx'))return;if(k=='log'&&ac.state!='running')return;
   if(k=='key')return keySound(ac,keyOut,ac.currentTime,big);
   const[v,hz,len]=SND[k];burst(ac,sfxOut,ac.currentTime,v*rnd(.75,1),hz*rnd(.88,1.12),len)}
@@ -816,6 +820,7 @@ $('thm').onchange=e=>setTheme(e.target.value);
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/30/26','4.4',['Places you have not probed are called Uncharted, on the map and in the list, instead of a bare number','The scanner is cheap and needs no factory. A line grows from your homeworld, crosses the map in 6 hours and hints at what is out there','PULSE sends another one for ore and gas. It also finds planets that changed hands and raids being gathered, but never troops. Enemies whose home base it crosses raid sooner','The map shows who held a world when you last checked, and attacks say how long ago that was','Raid radar is a new upgrade that spots raids 4 hours sooner','A spymaster hides your pulses and spots raids 2 hours sooner instead of 3','SCAN is gone. The scanner changes are for new games']],
   ['12/30/26','4.3',['Every player starts a new game with 420 ore','Workers cost 60 ore instead of 40, in new games']],
   ['12/30/26','4.2',['Workers take time to fly out, back and between places. You can turn them around on the way. Mines and refineries are at home, so those moves are instant','A worker called home to build flies back first','Disasters have a danger ring on the map. Everyone inside dies when it hits, unless they get clear or get home. Cave-ins, quakes and plagues only strike the place itself','Red workers will not get clear in time, green ones will','About one worker in three is nervous and leaves by himself when trouble is near. The rest stay until told','Games already under way keep the old rules']],
   ['12/30/26','4.1',['Every worker has a number, a status and a place in the new Workers list. Tap one or several, then tap where they go','Workers put up every building, then wait at home','Mines and refineries hold up to five workers each, and more workers bring in more. Farms run themselves and feed a full 10','New games start with two workers','A button for every planet you know along the bottom of the map. It zooms there and tells you about it, or goes into the order you are typing','A ! on the button of a planet with a raid or disaster coming','Names on the map move aside instead of covering each other','Games already under way keep the old worker rules']],
@@ -1019,7 +1024,7 @@ const TALENT={fleet:'leading fleets',world:'running a world',council:'advice on 
 const PERKS={ // what they do, and the only post they work in
   'iron hull':{t:'fleet',d:'the fleet has 6% more health'},'sharp guns':{t:'fleet',d:'the fleet does 6% more damage'},'fast engines':{t:'fleet',d:'the fleet travels 15% faster'},'field surgeon':{t:'fleet',d:'15% of the units lost in a battle survive'},'escape artist':{t:'fleet',d:'gets home even if the fleet is destroyed'},
   'taskmaster':{t:'world',d:'the world brings in 25% more ore'},'gas baron':{t:'world',d:'the world brings in 40% more gas'},'fortifier':{t:'world',d:'the defenders have 20% more health'},'quartermaster':{t:'world',d:'the world feeds 15 more'},
-  'planner':{t:'council',d:'everything is built 10% faster'},'spymaster':{t:'council',d:'raids are spotted 3 hours sooner'},'negotiator':{t:'council',d:'ransoms cost 40% less'},'provider':{t:'council',d:'your empire feeds 15 more'}};
+  'planner':{t:'council',d:'everything is built 10% faster'},'spymaster':{t:'council',get d(){return S?.r4>6?'raids are spotted 2 hours sooner, and enemies never notice your pulses':'raids are spotted 3 hours sooner'}},'negotiator':{t:'council',d:'ransoms cost 40% less'},'provider':{t:'council',d:'your empire feeds 15 more'}};
 const offOn=(o=S)=>o.r4>2, mineOff=()=>(S.off||[]).filter(o=>S.pool||!S.e||(o.o||0)==who), rival=id=>(S.riv||[]).find(r=>r.id==id), offCap=()=>(2+(S.bld.academy?1:0)+up('acad'))*(S.pool?active().length:1);
 const power=(o,job)=>POWER[o.r]*(o.t==job?1:.5), perk=(o,k)=>!!o&&(o.p||[]).includes(k);
 const council=()=>mineOff().filter(o=>o.at.k=='council'), advice=k=>council().some(o=>perk(o,k)), governors=i=>(S.off||[]).filter(o=>o.at.k=='world'&&o.at.i==i), governor=i=>governors(i).sort((a,b)=>power(b,'world')-power(a,'world'))[0];
@@ -1201,6 +1206,28 @@ function ringLines(l,goal){const L=[],seen_=new Set;for(const s of blasts()){con
     if(goal[0]=='h'&&inBlast(s,S.sites[goal.slice(1)])){L.push(alarm(cap(s.dis.k)+' at '+s.name+' in '+wait(left)+'. Workers inside its ring will die.'));continue}
     if(!blast(s))continue;const need=Math.max(0,...l.map(w=>{const at=standing(w);return at&&far(at,s)<blast(s)?clearOf(s,testFlight(at,goal[0]=='h'?S.sites[goal.slice(1)]:S.homes[me]),goal[0]!='h'):0}));if(!need)continue;
     L.push(need<left?row('Clear of the ring','in '+wait(need)+', and it hits in '+wait(left)):alarm('Too late for '+(l.length==1?'this one':'some of them')+'. They need '+wait(need)+' to get clear, and it hits in '+wait(left)+'.'))}return L}
+// ---- The scanner (games from 4.4 on) ----
+// A line grows from the homeworld and crosses the map in SWEEP hours. The first one is free and starts when the scanner is built, later ones are sent with PULSE.
+// It gives hints about places nobody has probed and notices what changed, but never troops, defenses or how much is left
+const SWEEP=6, PULSE={ore:40,gas:15,rest:2,sooner:2,gather:8}, snr=(o=S)=>o.r4>6; // hours to cross the map, price, hours of rest afterwards, how much sooner a base that was scanned raids, how far ahead a raid is noticed
+const HINT={world:'large mass',dep:'small mass',wreck:'metal echo'}, hintOf=s=>s.hint&&!s.known?HINT[s.type]:'';
+const ownerSeen=w=>w.owner!='You'&&snr()&&w.known&&w.own?w.own:w.owner; // who holds a world as far as anybody here knows
+const lastLook=w=>Math.max(w.seenT||0,w.ownT||0);
+const myPulse=()=>(S.pulses||[]).find(q=>q.e===who), pulseAt=(q,t=S.t)=>q.r*Math.max(0,Math.min(1,(t-q.start)/SWEEP));
+function startPulse(p,first){const h=pt(S.homes[p]),l=S.sites.map((s,i)=>[far(s,h),i]).filter(x=>!S.sites[x[1]].gone).sort((a,b)=>a[0]-b[0]),r=(l.at(-1)?.[0]||6)+.3;
+  (S.pulses??=[]).push({p,e:who,...h,r,start:S.t,first:first?1:0,l:l.map(([d,i])=>[+(S.t+d/r*SWEEP).toFixed(4),i]),got:{}})}
+function crossed(q,i){const s=S.sites[i],by=s.owner,say_=(t,c)=>as(q.e,()=>report(t,c));if(s.gone)return;
+  if(!s.known&&!s.hint){s.hint=1;q.got[s.type]=(q.got[s.type]||0)+1}
+  if(s.type!='world'||by=='You')return;
+  if(s.known){const was=s.own||by;s.own=by;s.ownT=S.t;if(was!=by){delete s.seen;q.got.moved=(q.got.moved||0)+1;say_(rows('CHANGED HANDS: '+s.name,['Held by',by=='Independent'?'independents':'the '+by],['Before',was=='You'?'yours':was=='Independent'?'independents':'the '+was]),'bad')}}
+  if(!s.base||S.next[by]===undefined||(q.woke??={})[by])return;q.woke[by]=1;
+  if(S.next[by]-S.t<PULSE.gather)say_('The pulse picked up movement: the '+by+' '+(by=='Swarm'?'is':'are')+' gathering a raid.','bad');
+  if(q.first||as(q.e,()=>S.off?.length&&advice('spymaster')))return;
+  S.next[by]=Math.max(S.t+.05,Math.min(S.next[by],FIRST4[0]),S.next[by]-PULSE.sooner);say_('The '+by+' '+(by=='Swarm'?'knows it was':'know they were')+' scanned.'+(by=='Swarm'?' Its':' Their')+' next raid comes sooner.','bad')}
+function pulseEnds(q){S.pulses=S.pulses.filter(x=>x!==q);as(q.e,()=>{S.scan=S.t+PULSE.rest;const g=q.got,n=(k,a,b)=>[a,g[k]&&String(g[k])];
+  report(rows(q.first?'SWEEP DONE. The scanner has crossed the map':'PULSE DONE',n('world','Large masses, probably planets'),n('dep','Small masses, asteroids or gas'),n('wreck','Metal echoes, probably wrecks'),['Found',!g.world&&!g.dep&&!g.wreck&&!g.moved&&'nothing new'],['Next pulse','ready in '+wait(PULSE.rest)+', for '+PULSE.ore+' ore and '+PULSE.gas+' gas']),'ev')})}
+const pulseEvents=()=>(S.pulses||[]).map(q=>q.l.length?[q.l[0][0],()=>crossed(q,q.l.shift()[1])]:[q.start+SWEEP,()=>pulseEnds(q)]);
+const pulseWhy=()=>!S.bld.scanner?'You have no scanner. Try: build 1 scanner':myPulse()?'A pulse is still crossing the map. It is done in '+wait(myPulse().start+SWEEP-S.t)+'.':S.scan>S.t?'The scanner needs another '+wait(S.scan-S.t)+' of rest.':'';
 // ---- Orders ----
 const WORDS={a:1,an:1,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,twelve:12,twenty:20,fifty:50,hundred:100};
 const NAMES=[...MINE,...BUILD].flatMap(k=>[[pl(k),k],[UNITS[k].name,k]]).concat([['bcs','bc'],['battlecruisers','bc'],['battlecruiser','bc']]).sort((a,b)=>b[0].length-a[0].length);
@@ -1216,15 +1243,15 @@ function parse(s){
   return f}
 // Which place an order means: its name once known, or its number while it isn't. Gives its index, or -1
 const nameIn=(l,a)=>l.findIndex(w=>w&&w.name&&new RegExp('\\b'+w.name+'\\b','i').test(a));
-function findSite(a){const i=nameIn(S.sites.map(s=>s.known?s:null),a);if(i>=0)return i;const m=a.trim().match(/^(?:unknown|hostile)?\s*#?(\d+)\b/),n=m?+m[1]-1:-1;return S.sites[n]&&!S.sites[n].known?n:-1}
+function findSite(a){const i=nameIn(S.sites.map(s=>s.known?s:null),a);if(i>=0)return i;const m=a.trim().match(/^(?:unknown|uncharted|hostile)?\s*#?(\d+)\b/),n=m?+m[1]-1:-1;return S.sites[n]&&!S.sites[n].known?n:-1}
 const siteOf=(a,type)=>{const i=findSite(a);return i>=0&&S.sites[i].type==type&&S.sites[i].known&&!S.sites[i].gone?i:-1};
-const afterPlace=a=>a.replace(/^\s*(?:(?:unknown|hostile)?\s*#?\d+|\w+)\b/,''); // the part of the order after the place
+const afterPlace=a=>a.replace(/^\s*(?:(?:unknown|uncharted|hostile)?\s*#?\d+|\w+)\b/,''); // the part of the order after the place
 // "from dusk" and "careful" or "reckless" can stand anywhere in an attack. Gives the order without them, the world it starts from, and the stance
 function extras(a){let off=null,badOff='';const b=a.match(/\sled(?:\s+by)?(?:\s+(.*?))?(?=\s+(?:from|careful(?:ly)?|reckless(?:ly)?)\b|$)/);if(b){off=b[1]?offIn(b[1])||null:null;if(!off)badOff=b[1]||'?';a=a.replace(b[0],' ')}const m=a.match(/\sfrom\s+(\S.*?)(?=\s+(?:careful|reckless)\b|$)/),rest=m?a.replace(m[0],' '):a,st=/\bcareful(ly)?\b/.test(rest)?'c':/\breckless(ly)?\b/.test(rest)?'r':'',i=m&&!/^\s*home/.test(m[1])?siteOf(m[1],'world'):null;
   return{a:rest.replace(/\b(careful|reckless)(ly)?\b/g,' ').replace(/\s+/g,' '),st,from:i,off,badOff,bad:i!==null&&(i<0||!isMine(S.sites[i]))}}
-const upName=j=>UPS[j.k].name+(' level '+(j.lv+(j.k=='home'?1:0))), jobName=j=>UNITS[j.k].r?upName(j):num(j.k,j.n)+(j.at!==undefined?' for '+label(S.sites[j.at]):'');
+const upName=j=>UPS[j.k].name+(UPS[j.k].cost.length==1?'':' level '+(j.lv+(j.k=='home'?1:0))), jobName=j=>UNITS[j.k].r?upName(j):num(j.k,j.n)+(j.at!==undefined?' for '+label(S.sites[j.at]):'');
 const upWhy=k=>{const u=UPS[k],lv=up(k),b=u.need[Math.min(lv,u.need.length-1)];return !upCost(k,lv)?'done':S.jobs.some(j=>j.k==k)?'under way':!S.bld[b]?'needs a '+b:''}; // why it can't be bought now
-const upList=()=>Object.keys(UPS).filter(k=>k=='warn'?S.r4>1:k!='acad'||S.r4>2);
+const upList=()=>Object.keys(UPS).filter(k=>k=='warn'?S.r4>1:k=='radar'?snr()&&(S.bld.scanner||up('radar')):k!='acad'||S.r4>2);
 const upIn=a=>upList().find(k=>a.includes(UPS[k].name))||(/\bhome\b/.test(a)?'home':undefined);
 const guards=()=>worlds().filter(w=>isMine(w)&&count(troops(w.g)));
 const VS=['light','heavy','air'];
@@ -1271,7 +1298,7 @@ const CMDS={
   probe:{hint:'find out what a place is, '+PROBE+' ore',arg:1,run(a){
     if(barred('fight'))return;
     const nums=[...a.matchAll(/\d+/g)].map(m=>+m[0]-1).filter(n=>S.sites[n]&&!S.sites[n].known),old=[...a.matchAll(/\d+/g)].map(m=>S.sites[+m[0]-1]).filter(s=>s?.known),named=findSite(a),l=[...new Set(nums.length?nums:named>=0?[named]:[])].filter(i=>!S.sites[i].gone);
-    for(const s of old)say('That one is '+s.name+' now.');if(!l.length)return old.length||say(a.trim()?'Nothing to probe there. Use the number on an unknown place, or the name of a known one.':'Probe what? Try: probe '+((idx(unknown()[0])+1)||'dusk'),'bad');
+    for(const s of old)say('That one is '+s.name+' now.');if(!l.length)return old.length||say(a.trim()?'Nothing to probe there. Use the number of an uncharted place, or the name of a known one.':'Probe what? Try: probe '+((idx(unknown()[0])+1)||'dusk'),'bad');
     for(const i of l){const s=S.sites[i];if(S.ore<PROBE)return say('A probe costs '+PROBE+' ore.','bad');
       if(s.type=='world'&&s.known&&isOurs(s)&&!s.shut){say(s.name+' is ours already.');continue}
       if(S.fleets.some(f=>f.mode=='probe'&&f.to==i)){say('A probe is already on its way to '+label(s)+'.');continue}
@@ -1390,11 +1417,15 @@ const CMDS={
     if(c.ore>S.ore||c.gas>S.gas)return say('That costs '+c.ore+' ore, '+c.gas+' gas. You can afford it in '+wait(Math.max((c.ore-S.ore)/inc('ore'),(c.gas-S.gas)/inc('gas')))+'.','bad');
     const x=planJobs(k,1)[0],j={k,n:1,lv,l:x.l,end:x.end,ore:c.ore,gas:c.gas,...(S.pool?{y:me}:{})};S.ore-=c.ore;S.gas-=c.gas;S.jobs.push(j);
     if(S.e&&!S.pool)report('{You} started an upgrade: '+upName(j)+'.','ev');say('Upgrading: '+upName(j)+'. Done in '+wait(x.end-S.t)+'.')}},
+  pulse:{hint:'scan the whole map again',arg:1,run(){
+    if(!snr())return say('Your scanner works the old way. Try: scan '+((idx(unknown()[0])+1)||'dusk'),'bad');if(barred('fight'))return;const no=pulseWhy();if(no)return say(no,'bad');
+    if(S.ore<PULSE.ore||S.gas<PULSE.gas)return say('A pulse costs '+PULSE.ore+' ore and '+PULSE.gas+' gas.','bad');S.ore-=PULSE.ore;S.gas-=PULSE.gas;for(const p of S.pool?[me]:seats())startPulse(p);say('Pulse away. It crosses the map in '+wait(SWEEP)+'.')}},
   scan:{hint:'see any place at once, needs a scanner',arg:1,run(a){
+    if(snr())return say(S.bld.scanner?'The scanner sweeps the whole map now. Send another one with PULSE. For details, send a probe.':'The scanner sweeps the whole map once it is built. Try: build 1 scanner');
     if(barred('fight'))return;if(!S.bld.scanner)return say('You have no scanner. Try: build 1 scanner','bad');if(S.scan>S.t)return say('The scanner is recharging for another '+wait(S.scan-S.t)+'.','bad');
     const i=findSite(a),s=S.sites[i];if(i<0||s.gone)return say('Scan what? Use the number on an unknown place, or the name of a known one.','bad');if(isOurs(s)&&!s.shut)return say(s.name+' is ours already.');
     if(S.storms.some(z=>far(z,s)<z.r))return say('An ion storm is in the way.','bad');
-    S.scan=S.t+SCAN;if(s.shut&&(s.type=='dep'||isOurs(s)))return report('SCAN: '+settle(s),'ev');const was=s.known;reveal(s);report(rows(was?'SCAN of '+s.name:'DISCOVERY: '+s.name+', was Unknown '+(i+1),...findings(s)),'ev')}},
+    S.scan=S.t+SCAN;if(s.shut&&(s.type=='dep'||isOurs(s)))return report('SCAN: '+settle(s),'ev');const was=s.known;reveal(s);report(rows(was?'SCAN of '+s.name:'DISCOVERY: '+s.name+', was Uncharted '+(i+1),...findings(s)),'ev')}},
   station:{hint:'send units to guard a world',arg:1,run(a){
     const x=extras(a),i=findSite(x.a),w=S.sites[i];if(i<0||!w.known||!isOurs(w)||w.gone)return say('Guard which of your worlds? Try: station '+(worlds().find(isMine)?.name.toLowerCase()||'dusk')+' with 5 troopers','bad');
     if(barred('fight'))return;const src=source(x,i);if(!src)return;const f=sending(afterPlace(x.a),src.f,'station '+w.name.toLowerCase());if(!f)return;const o=leads(x,src.i);if(o===false)return;
@@ -1517,7 +1548,8 @@ const CMDS={
     say('Everything eats. Your homeworld, FARMS and every world you take feed more units.'+(wk()?'':' Each farm needs a worker to run it.')+' STATION DUSK WITH 5 TANKS guards a world, SPREAD does it for you, and BUILD 2 TURRETS AT DUSK helps. A world with no guards has only its militia.');
     say('ATTACK can end with CAREFUL, which pulls out early, or RECKLESS, which hits harder and bleeds more. Add FROM DUSK to send a garrison instead.');
     say('UPGRADE shows what your ore can improve. More barracks, factories and starports build more at once.');
-    say('Tap a comet to catch it. It may carry some ore or gas, or light up an unknown place.');
+    say('Tap a comet to catch it. It may carry some ore or gas, or light up an uncharted place.');
+    if(snr())say('Build a SCANNER early. Its first sweep is free and hints at everything on the map. Later ones, with PULSE, cost '+PULSE.ore+' ore and '+PULSE.gas+' gas and also find planets that changed hands and raids being gathered. The enemy notices those. What the map says about a world is only as new as your last pulse or probe.');
     say('Disasters strike deposits and worlds you use. RECALL everyone before it hits, then PROBE the place to open it again. UPGRADE EARLY WARNING gives you more time.');
     if(offOn())say('Officers turn up in shipwrecks, on worlds you capture, after hard battles and from an ACADEMY. End an attack with LED BY and a name, or ASSIGN them to a world or the council. If their fleet is destroyed they are captured: retake the world, RANSOM them or TRADE a prisoner within five days.');
     if(S.r4>1)say('Enemies grow as you grow: every world you take makes raids and garrisons bigger. If your homeworld falls, you move to another world you hold. If it was your only one, the game is over.');
@@ -1533,11 +1565,11 @@ const CMDS={
   games:{hint:'all your games, and jump between them',run(){gmPanel(true)}}};
 // The side list's groups, in the order they appear. Help and suggestions follow the same order
 const GROUPS=[['Status',['status','build status','attack status','support status','reports','worlds','deposits','officers','events','info']],
-  ['Orders',['build','upgrade','cancel','probe','scan','move','harvest','recall','salvage','attack','station','spread','disband','evacuate','relocate']],['Officers',['assign','promote','ransom','trade','retire']],['Co-op',['start','send','say','role','name','kick']]];
+  ['Orders',['build','upgrade','cancel','probe','scan','pulse','move','harvest','recall','salvage','attack','station','spread','disband','evacuate','relocate']],['Officers',['assign','promote','ransom','trade','retire']],['Co-op',['start','send','say','role','name','kick']]];
 const ALL_ORDERS=[...GROUPS.flatMap(g=>g[1]),'menu','games','new','skirmish','coop','settings','theme','speed','sound','help'];
-const COOP_ONLY=['start','send','say','role','name','kick'], orders=()=>ALL_ORDERS.filter(k=>k=='move'?wk()&&(S.crew||[]).length:k=='officers'?offOn():k=='assign'||k=='retire'?mineOff().length:k=='promote'?mineOff().some(o=>o.q?.length):k=='ransom'?mineOff().some(o=>o.at.k=='held'):k=='trade'?mineOff().some(o=>o.at.k=='held')&&S.riv.some(r=>r.st=='held'&&(S.pool||!S.e||r.o==who)):k=='scan'?S.bld.scanner:k=='station'||k=='spread'?worlds().some(isMine):k=='disband'?foodUsed()>foodCap()*.7:k=='start'?S.e&&S.wait:k=='support status'?S.e&&!S.pool&&others().length:k=='kick'?S.e&&host()==me&&others().length:S.e||!COOP_ONLY.includes(k));
-const SHARED=['build','attack','probe','cancel','move','speed','new','send','role','say','name','kick','start','harvest','recall','salvage','evacuate','relocate','upgrade','scan','station','spread','disband','assign','promote','ransom','trade','retire']; // in co-op these change the shared game
-const ALIAS={officer:'officers',crew:'officers',post:'assign',appoint:'assign',pay:'ransom',swap:'trade',exchange:'trade',fire:'retire',perk:'promote',home:'menu',main:'menu',quit:'menu',exit:'menu',game:'games',jump:'games',switch:'games',support:'support status',rename:'name',remove:'kick',boot:'kick',make:'build',buy:'build',train:'build',invade:'attack',give:'send',gather:'harvest',mine:'harvest',collect:'harvest',deposit:'deposits',begin:'start',chat:'say',tell:'say',roles:'role','co-op':'coop',guard:'station',garrison:'station',defend:'station',research:'upgrade',improve:'upgrade',dismiss:'disband',scout:'probe',explore:'probe',search:'salvage',worker:'move',workers:'move',look:'info',event:'events',report:'reports',fleets:'attack status',raids:'attack status',queue:'build status',units:'status',map:'worlds','?':'help',restart:'new'};
+const COOP_ONLY=['start','send','say','role','name','kick'], orders=()=>ALL_ORDERS.filter(k=>k=='move'?wk()&&(S.crew||[]).length:k=='officers'?offOn():k=='assign'||k=='retire'?mineOff().length:k=='promote'?mineOff().some(o=>o.q?.length):k=='ransom'?mineOff().some(o=>o.at.k=='held'):k=='trade'?mineOff().some(o=>o.at.k=='held')&&S.riv.some(r=>r.st=='held'&&(S.pool||!S.e||r.o==who)):k=='scan'?S.bld.scanner&&!snr():k=='pulse'?S.bld.scanner&&snr():k=='station'||k=='spread'?worlds().some(isMine):k=='disband'?foodUsed()>foodCap()*.7:k=='start'?S.e&&S.wait:k=='support status'?S.e&&!S.pool&&others().length:k=='kick'?S.e&&host()==me&&others().length:S.e||!COOP_ONLY.includes(k));
+const SHARED=['build','attack','probe','cancel','move','speed','new','send','role','say','name','kick','start','harvest','recall','salvage','evacuate','relocate','upgrade','scan','pulse','station','spread','disband','assign','promote','ransom','trade','retire']; // in co-op these change the shared game
+const ALIAS={sweep:'pulse',ping:'pulse',officer:'officers',crew:'officers',post:'assign',appoint:'assign',pay:'ransom',swap:'trade',exchange:'trade',fire:'retire',perk:'promote',home:'menu',main:'menu',quit:'menu',exit:'menu',game:'games',jump:'games',switch:'games',support:'support status',rename:'name',remove:'kick',boot:'kick',make:'build',buy:'build',train:'build',invade:'attack',give:'send',gather:'harvest',mine:'harvest',collect:'harvest',deposit:'deposits',begin:'start',chat:'say',tell:'say',roles:'role','co-op':'coop',guard:'station',garrison:'station',defend:'station',research:'upgrade',improve:'upgrade',dismiss:'disband',scout:'probe',explore:'probe',search:'salvage',worker:'move',workers:'move',look:'info',event:'events',report:'reports',fleets:'attack status',raids:'attack status',queue:'build status',units:'status',map:'worlds','?':'help',restart:'new'};
 function run(raw){
   if(SK)return skRun(raw);
   const s=raw.trim().toLowerCase();if(!s)return;
@@ -1550,7 +1582,7 @@ function run(raw){
   rollAll();save();paint()}
 function intro(){const d=deps().find(s=>s.known),u=unknown().sort((a,b)=>far(a,S.homes[me])-far(b,S.homes[me]))[0];
   say('BUILD TYPE BURN  fleet command terminal');verLine();say('You hold one world and have two workers. There is '+d.res+' at '+d.name+'. Everything else out there is unknown.');
-  say('Goal: '+WINS[S.win].toLowerCase()+'.');say('Nobody raids you in the first two days. Try: harvest '+d.name.toLowerCase()+' with 1 worker, then build 1 worker. The other one can put up a building. Probe '+(idx(u)+1)+' when you have ore to spare.');say('')}
+  say('Goal: '+WINS[S.win].toLowerCase()+'.');say('Nobody raids you in the first two days. Try: harvest '+d.name.toLowerCase()+' with 1 worker, then build 1 worker. The other one can put up a building, and a SCANNER is a good first one: it sweeps the whole map. Probe '+(idx(u)+1)+' when you have ore to spare.');say('')}
 
 // ---- Suggestions: [full text, label, note] ----
 function suggest(v){
@@ -1572,6 +1604,7 @@ function suggest(v){
   if(c=='upgrade')return upList().filter(forSale).filter(k=>UPS[k].name.startsWith(rest)&&UPS[k].name!=rest.trim()).sort((a,b)=>!!upWhy(a)-!!upWhy(b)).map(k=>[c0+' '+UPS[k].name,UPS[k].name,(up(k)?'level '+(up(k)+(k=='home'?1:0))+', ':'')+(upWhy(k)||priceNow(k)+', '+wait(buildTime(k)))]);
   if(['assign','promote','ransom','trade','retire'].includes(c))return offSuggest(c,c0,rest);
   const by=(c=='attack'||c=='station')&&rest.match(/^(.*\S)\s+led(?:\s+by?)?(?:\s+(.*))?$/);if(by){const from=extras(' '+rest).from;return mineOff().filter(o=>ready(o,from)&&(o.n.toLowerCase().startsWith(by[2]||'')||o.n.toLowerCase().split(' ').at(-1).startsWith(by[2]||''))&&o.n.toLowerCase()!=by[2]).sort((a,b)=>power(b,'fleet')-power(a,'fleet')).map(o=>[c0+' '+by[1]+' led by '+o.n.toLowerCase(),o.n,effect(o,'fleet')])}
+  if(c=='pulse'||c=='scan'&&snr())return[];
   if(c=='scan')return places([...S.sites.filter(x=>x.shut&&!x.gone),...unknown(),...worlds().filter(w=>w.known&&!isOurs(w)&&!w.shut)].sort((a,b)=>!!b.shut-!!a.shut||!!a.known-!!b.known),'',x=>x.shut?'is it safe?':x.known?'seen '+dur(S.t-(x.seenT||0))+' ago':'unexplored');
   if(c=='disband')return items(c0+' ',rest,MINE.filter(k=>S.dock[k]),k=>S.dock[k]+(k=='worker'?' idle':' docked')+', eats '+UNITS[k].food);
   if(c=='spread')return[['','half of what is docked'],['all','everything docked']].filter(x=>x[0]&&x[0].startsWith(rest)&&x[0]!=rest).map(x=>[c0+' '+x[0],x[0],x[1]]).concat(items(c0+' ',rest,ARMY.filter(k=>S.dock[k]),k=>S.dock[k]+' docked'));
@@ -1591,7 +1624,7 @@ function suggest(v){
   if(c=='salvage'){if(at<0||!split||S.sites[at].type!='wreck')return places(S.sites.filter(x=>x.type=='wreck'&&x.known&&!x.done),' with ',x=>x.trap?TRAPS[x.trap]:'cold and quiet');
     const m=tail.match(/^(.*\band\s+|.*?\bworkers?\s+)?(.*)$/),idle=S.dock.worker||0;if(!tail)return[1,2,4,6].filter(n=>n<=idle).map(n=>[head+num('worker',n),num('worker',n),'search takes '+dur(searchTime({worker:n}))]);
     return items(head,tail,[...ARMY].filter(k=>S.dock[k]),k=>'escort, '+S.dock[k]+' docked')}
-  if(c=='attack'){if(at<0||!split||(S.sites[at].known&&S.sites[at].type!='world'))return[...more,...places([...worlds().filter(w=>w.known&&!isOurs(w)),...unknown()].sort((a,b)=>!!b.known-!!a.known),' with ',x=>(x.known?x.owner+', ':'')+hrs(x))];
+  if(c=='attack'){if(at<0||!split||(S.sites[at].known&&S.sites[at].type!='world'))return[...more,...places([...worlds().filter(w=>w.known&&!isOurs(w)),...unknown()].sort((a,b)=>!!b.known-!!a.known),' with ',x=>(x.known?ownerSeen(x)+', ':'')+hrs(x))];
     const have=ARMY.filter(k=>S.dock[k]);
     if(!tail)return[[head+'all','all','every docked unit'],...have.map(k=>[head+num(k,S.dock[k]),num(k,S.dock[k]),'docked'])];
     const l=tail=='all'?[]:items(head,tail,have,k=>S.dock[k]+' docked');if(l.length)return l;const w=c0+' '+rest.trim(),st=/\b(careful|reckless)\b/.test(rest); // the order is complete: offer how to go about it
@@ -1621,7 +1654,7 @@ function tripLines(L,b,o,a=home()){const t=travel(a,b,o);L.push(row('Travel',wai
   const s=inDanger(b);if(s)L.push(alarm(s.name+' collapses in '+wait(s.end-S.t)+' and destroys this place.'));return t}
 function attackBrief(a0){
   const x=extras(a0),a=x.a,src=x.from!=null&&!x.bad?S.sites[x.from]:null,from=src?src.g:S.dock,i=findSite(a),w=S.sites[i];if(i<0||w.gone||(w.known&&(w.type!='world'||isOurs(w))))return[];
-  const F=FACTIONS[w.owner],L=[['hd','Attack '+label(w)],row('Owner',w.known?(w.owner=='Independent'?'Independents':w.owner)+(w.base?' (home base)':''):'unknown')];if(src)L.push(row('From',src.name));
+  const own_=ownerSeen(w),F=FACTIONS[own_],L=[['hd','Attack '+label(w)],row('Owner',w.known?(own_=='Independent'?'Independents':own_)+(w.base?' (home base)':'')+(snr()&&!w.base&&S.t-lastLook(w)>=6?', last checked '+dur(S.t-lastLook(w))+' ago':''):'unknown')];if(src)L.push(row('From',src.name));
   const cut=L.length,tr=tripLines(L,w,perk(x.off,'fast engines')?{fast:1}:undefined,src||home());if(x.bad)return[...L,alarm('From which of your worlds? Add its name.')];
   let f=inYard(from,()=>parse(afterPlace(a)));if(!f)return L;
   for(const k in f)if(UNITS[k].b||!f[k])delete f[k];
@@ -1642,7 +1675,7 @@ function attackBrief(a0){
     L.push(row('Defenders',garrison(w),1),row('Last seen',age>=1?dur(age)+' ago':'just now',1));
     if(e)L.push(warn('Your last probe is old, so this is a rough guess. Probe again to be sure.'))}
   else L.push(alarm('Nobody has seen the defenders. Probe first, or you are guessing.'));
-  if(w.owner=='Swarm')L.push(warn('The Swarm grows its numbers back while you travel.'));
+  if(own_=='Swarm')L.push(warn('The Swarm grows its numbers back while you travel.'));
   if(w.trait=='fortress')L.push(warn('Fortress world: defenders have 35% more health.'));
   if(F.shield)L.push(warn('Shields: defenders have '+F.shield*100+'% more health, and it comes back after each battle.'));
   if(est&&count(est)){
@@ -1678,9 +1711,11 @@ function stationBrief(a0){const x=extras(a0),i=findSite(x.a),w=S.sites[i];if(i<0
   S.raids.filter(r=>r.to==i).sort((a,b)=>a.end-b.end).forEach(r=>{const late=S.t+tr.h>r.end,d={...w.g,militia:15+(w.trait=='fortress'?25:0)};if(f&&!late)addTo(d,f);
     L.push(row('Raid',r.by+', in '+wait(r.end-S.t)),row('Raiders',list(r.ships),1),main_('Chance to hold',pct(holdChance(r,d,govMods(i)))+(f&&count(f)?late?' without them':' with them':'')));if(late)L.push(alarm('You would arrive after the raid.'))});return L}
 function spreadBrief(){const l=worlds().filter(w=>isMine(w)&&!inDanger(w)&&far(w,home())>.01),h=halfArmy(),bare=l.filter(w=>!count(w.g)&&!S.fleets.some(f=>f.mode=='station'&&f.to==idx(w)));return l.length?[['hd','Spread guards over '+l.length+(l.length==1?' world':' worlds')],row('About','weaker worlds get more, so all end up about as strong'),row('Sending','half your docked units: '+list(h)),...(bare.length?[alarm('Only militia on '+and(bare.slice(0,6).map(w=>w.name))+(bare.length>6?' and '+(bare.length-6)+' more':'')+'.')]:[])]:[]}
-function scanBrief(a){const i=findSite(a),s=S.sites[i];if(i<0||s.gone||!S.bld.scanner)return[];return[['hd','Scan '+label(s)],...(S.scan>S.t?[row('Ready','in '+wait(S.scan-S.t)),alarm('The scanner is still recharging.')]:[row('Result','at once'),row('Recharge',wait(SCAN))])]}
+function pulseBrief(){if(!snr()||!S.bld.scanner)return[];const no=pulseWhy(),spy=S.off?.length&&advice('spymaster'),L=[['hd','Send a pulse'],costRow(PULSE.ore,PULSE.gas),row('Crosses the map','in '+wait(SWEEP)),row('Shows','hints for new places, planets that changed hands and raids being gathered',1),row('Never shows','troops or defenses',1)];
+  if(no)L.push(alarm(no));else if(S.ore<PULSE.ore||S.gas<PULSE.gas)L.push(...short_(PULSE.ore,PULSE.gas));L.push(spy?row('Spymaster','nobody will notice'):warn('Enemies whose home base it crosses will know. Their next raid comes '+PULSE.sooner+'h sooner.'));return L}
+function scanBrief(a){if(snr())return[];const i=findSite(a),s=S.sites[i];if(i<0||s.gone||!S.bld.scanner)return[];return[['hd','Scan '+label(s)],...(S.scan>S.t?[row('Ready','in '+wait(S.scan-S.t)),alarm('The scanner is still recharging.')]:[row('Result','at once'),row('Recharge',wait(SCAN))])]}
 function probeBrief(a){const i=findSite(a),s=S.sites[i];if(i<0||s.gone)return[];const L=[['hd','Probe '+label(s)]];if(s.shut)L.push(row('Finds out','if it is safe again after the '+s.shut));L.push(costRow(PROBE,0));if(S.ore<PROBE)L.push(...short_(PROBE,0));tripLines(L,s,{probe:1});
-  if(s.known&&s.type=='world'&&!isOurs(s))L.push(row('Defenders',garrison(s),1),...(s.seen?[row('Last seen',dur(S.t-s.seenT)+' ago',1)]:[]));if((s.hostile||s.known&&s.owner!='Independent'&&s.type=='world'&&!isOurs(s))&&!has('cloaking'))L.push(warn('The probe might be shot down there.'));
+  if(s.known&&s.type=='world'&&!isOurs(s))L.push(row('Defenders',garrison(s),1),...(s.seen?[row('Last seen',dur(S.t-s.seenT)+' ago',1)]:[]));if((s.hostile||s.known&&ownerSeen(s)!='Independent'&&s.type=='world'&&!isOurs(s))&&!has('cloaking'))L.push(warn('The probe might be shot down there.'));
   if(S.storms.some(z=>far(z,s)<z.r))L.push(alarm('It is inside an ion storm. The probe would see nothing.'));return L}
 function harvestBrief(a){const i=siteOf(a,'dep');if(i<0)return[];const d=S.sites[i],at=S.work[i]||0,idle=S.dock.worker||0,L=[['hd','Harvest '+d.name]];
   if(!(d.left>0))return[...L,row('Status','empty')];if(d.shut)return[...L,row('Status','closed after the '+d.shut),alarm('Probe it first, to see if it is safe.')];
@@ -1698,7 +1733,7 @@ function salvageBrief(a,src=home()){const i=siteOf(a,'wreck');if(i<0)return[];co
 function moveBrief(a){const i=siteOf(a.replace(/^\s*to\s+/,''),'world'),w=S.sites[i],s=homeRing(),L=[];if(s)L.push(alarm(s.name+' destroys your homeworld in '+wait(s.end-S.t)+'.'));if(i<0||!isMine(w))return L;
   return[['hd','Move your homeworld to '+w.name],costRow(MOVE.ore,MOVE.gas),...(S.ore<MOVE.ore||S.gas<MOVE.gas?short_(MOVE.ore,MOVE.gas):[]),row('Moves','all units, buildings, ore and gas'),row('Changes','how far deposits and worlds are from home',1),...L,...(inDanger(w)?[alarm('It is inside a dying star\'s ring too.')]:[])]}
 function leaveBrief(a){const i=siteOf(a,'world'),w=S.sites[i];if(i<0||!isMine(w))return[];const s=inDanger(w),g=payout(w);return s?[['hd','Evacuate '+w.name],row('Saves',g.ore+' ore, '+g.gas+' gas, '+g.trooper+' troopers'),row('Gives up','the world'),alarm(s.name+' destroys it in '+wait(s.end-S.t)+' anyway.')]:[['hd','Evacuate '+w.name],row('Status','not in danger, so there is no need')]}
-const BRIEFS={upgrade:upBrief,station:stationBrief,spread:spreadBrief,scan:scanBrief,attack:attackBrief,build:buildBrief,probe:probeBrief,harvest:harvestBrief,salvage:salvageBrief,relocate:moveBrief,evacuate:leaveBrief};
+const BRIEFS={upgrade:upBrief,station:stationBrief,spread:spreadBrief,scan:scanBrief,pulse:pulseBrief,attack:attackBrief,build:buildBrief,probe:probeBrief,harvest:harvestBrief,salvage:salvageBrief,relocate:moveBrief,evacuate:leaveBrief};
 // ---- Orders about officers
 const offIn=(a,l=mineOff())=>l.find(o=>new RegExp('\\b'+o.n.toLowerCase()+'\\b').test(a))||l.find(o=>{const x=o.n.toLowerCase().split(' ').at(-1);return!/^\d+$/.test(x)&&new RegExp('\\b'+x+'\\b').test(a)});
 const without=(a,o)=>{const n=o.n.toLowerCase(),x=n.split(' ').at(-1);return(a.includes(n)?a.replace(n,' '):a.replace(new RegExp('\\b'+x+'\\b'),' ')).replace(/\s+/g,' ').trim()};
@@ -1799,8 +1834,8 @@ function submit(){if(!SK&&/^\s*build\s*$/i.test($('cmd').value)){$('cmd').value=
 const hot1=t=>'<u class="h">'+t[0].toUpperCase()+'</u>'+t.slice(1);
 let sideHtml='';
 // The build menu: groups by the building that makes them. Things you can't build yet stay hidden, and are marked New! once they unlock
-const SHOP=[['Homeworld',['worker','turret','home','warn']],['Economy',['farm','mine','refinery','drill']],['Buildings',['barracks','factory','starport','lab','scanner','academy']],['Barracks',['trooper','medic','gweap','garm']],['Factory',['tank']],['Starport',['fighter','bomber','aweap','aarm','engine']],['Lab',['bc']],['Academy',['acad']]];
-const UNLOCKS={barracks:'unlocks troopers',factory:'unlocks tanks',starport:'unlocks aircraft',lab:'unlocks cruisers',scanner:'finds places',academy:'trains officers'};
+const SHOP=[['Homeworld',['worker','turret','home','warn']],['Economy',['farm','mine','refinery','drill']],['Buildings',['barracks','factory','starport','lab','scanner','academy']],['Barracks',['trooper','medic','gweap','garm']],['Factory',['tank','radar']],['Starport',['fighter','bomber','aweap','aarm','engine']],['Lab',['bc']],['Academy',['acad']]];
+const UNLOCKS={barracks:'unlocks troopers',factory:'unlocks tanks',starport:'unlocks aircraft',lab:'unlocks cruisers',scanner:'scans the map',academy:'trains officers'};
 const forSale=k=>UNITS[k].r?upList().includes(k)&&(up(k)>0||!upWhy(k).startsWith('needs')):!locked(k), shelf=g=>SHOP.find(x=>x[0]==g)[1].filter(forSale);
 let shop=null; // null = the normal list, '' = the groups, or the name of a group
 let known_=null;const gameId=()=>S.sites.slice(0,4).map(x=>x.name).join()+'/'+who;
@@ -1842,7 +1877,7 @@ function side(){
     +sec('Deposits',known.filter(s=>s.type=='dep').map(s=>b('dep',idx(s),s.name,depNote(s),!(s.left>0))))
     +sec('Wrecks',known.filter(s=>s.type=='wreck'&&!s.done).map(s=>b('wreck',idx(s),s.name,s.trap?TRAPS[s.trap]:'cold and quiet')))
     +sec('Worlds',known.filter(s=>s.type=='world').map(s=>b('world',idx(s),s.name,(isOurs(s)?holder(s).replace('You','yours'):holder(s))+(s.base?' home base':'')+', '+(isOurs(s)&&upset(s)?upset(s):isOurs(s)?(count(s.g)?count(s.g)+' on guard':'militia only'):dur(far(s,home()))))))
-    +(un.length?'<h2>Unknown</h2><div class="ord unk">'+un.map(s=>`<button type="button" data-a="unk" data-v="${idx(s)}"${s.hostile?' class="no"':''} aria-label="${label(s)}">${idx(s)+1}</button>`).join('')+'</div>':'');
+    +(un.length?'<h2>Uncharted</h2><div class="its unk">'+un.map(s=>`<button type="button" data-a="unk" data-v="${idx(s)}"${s.hostile?' class="no"':''} >${label(s)}${hintOf(s)?'<small>'+cap(hintOf(s))+'</small>':''}</button>`).join('')+'</div>':'');
   clearBtn();if(h!=sideHtml){const t=$('side').scrollTop;$('side').innerHTML=sideHtml=h;$('side').scrollTop=t}}
 function pick(a,v){
   if(SK)return skPick(a,v);
@@ -1925,7 +1960,7 @@ function backdrop(t,dt){
     const m=Math.hypot(f.vx,f.vy)||1,hx=Math.round(f.x*lk+lx),hy=Math.round(f.y*lk+ly),big=f.n>30;if(big)return comet(f,hx,hy,f.vx/m,f.vy/m,Math.floor(t*10),dot,tailBy(lk)),f.x>-80&&f.x<W+80&&f.y<H+60;
     for(let i=f.n-1;i>=0;i--){const q=i/f.n;if(q>.3&&(i*7)%10<q*8)continue;const bx=hx-Math.round(f.vx/m*i),by=hy-Math.round(f.vy/m*i); dot(bx,by,f.c[Math.min(f.c.length-1,Math.floor(q*f.c.length))])}
     return f.x>-80&&f.x<W+80&&f.y<H+60})}
-const wcol=w=>w.owner!='You'?COL[w.owner]:!S.e||S.pool?COL.You:pcol(w.p||0);
+const wcol=w=>w.owner!='You'?COL[ownerSeen(w)]:!S.e||S.pool?COL.You:pcol(w.p||0);
 // Where a point of the universe lands on the map canvas, given how many regions are open and how far you are zoomed in
 const extent=()=>{const n=S.regions;return{w:CELL[0]*(n<2?1:n<5?2:3),h:CELL[1]*(n<3?1:2)}};
 function pos(o){const m=$('map'),e=extent();return[((.02+.96*o.x/e.w)*m.clientWidth*V.k+V.x)/PX,((.05+V.s*o.y/e.h)*m.clientHeight*V.k+V.y)/PX]}
@@ -1953,6 +1988,10 @@ function deposit(s,i,x,y,t){const full=s.left>0,r=zoomR(3+(s.left>3000?1:0)+(s.l
   if(full&&s.res=='ore'&&Math.sin(t*.9+i*2)>.9){cx.fillStyle='#fff';cx.fillRect(x-1,y-1,2,1)}}
 const WRECK=['..XX......X.','.XXXX..X.XXX','XXXXXXX..XX.','XX.XXXXX..X.','..XXX.XXXX..','X..X...XX.X.'];
 // A dotted ring, a certain number of hours wide
+// The scanner's line: thin and pale, in the color of the theme
+let sweepCol='#9fe8b0',sweepOf='';
+function sweepLine(q,r,al){if(sweepOf!=LOOK.theme){sweepOf=LOOK.theme;const c=getComputedStyle(document.documentElement),v=(c.getPropertyValue('--maphi').trim()||c.getPropertyValue('--hi').trim());sweepCol=v&&v[0]=='#'?v:'#cfe8ff'}
+  const[x,y]=pos(q),[a,b]=span(r),n=Math.min(2600,Math.max(24,Math.round((a+b)*3.2)));cx.fillStyle=sweepCol;cx.globalAlpha=al;for(let i=0;i<n;i++){const w=i/n*Math.PI*2,X=Math.round(x+Math.cos(w)*a),Y=Math.round(y+Math.sin(w)*b);if(X>=0&&Y>=0&&X<W&&Y<H)cx.fillRect(X,Y,1,1)}cx.globalAlpha=1}
 // Around a coming disaster: a dashed line as far as it reaches, and a solid edge that shrinks as time runs out
 const RINGCOL={'cave-in':'#ffb347',quake:'#ffd24a',plague:'#d77aea','gas leak':'#8ce05a',eruption:'#ff5a46'};
 function dangerRing(s,t){const R=blast(s)||.34,[x,y]=pos(s),[a,b]=span(R),lo=blast(s)?1:Math.max(1,(closeUp()?26:11)/a),A=a*lo,B=b*lo,n=Math.max(28,Math.round((A+B)*3.3)),left=Math.max(0,Math.min(1,(s.dis.end-S.t)/(s.dis.h||6)));cx.fillStyle=RINGCOL[s.dis.k]||'#ff9b4a';cx.globalAlpha=.72;
@@ -2094,12 +2133,13 @@ function size(){const b=$('map'),dpr=(window.devicePixelRatio||1)*(LOOK.z/100);
 let labKey='';
 function labels(){const L=$('labels');if(SK){labKey='';return skLabels()}
   jumps();const h0=$('map').clientHeight||1;V.pad=$('mapv').offsetHeight;V.s=Math.max(.56,Math.min(.84,(h0-V.pad-34)/h0-.05));
-  const m=$('map'),small=m.clientWidth*m.clientHeight*V.k*V.k/S.sites.length<10500,l=[]; // short labels when it gets crowded
-  S.sites.forEach((s,i)=>{if(!s.gone&&!(s.done&&s.type=='wreck')&&!(s.type=='world'&&active().some(p=>far(S.homes[p],s)<.01)))l.push([i,s.known?s.name+(s.dis||s.shut?' !':''):small?'?'+(i+1):(s.hostile?'Hostile ':'Unknown ')+(i+1),!s.known?(s.hostile?'#e88':'#8b8b99'):s.dis||s.shut?'#ffb347':s.type=='world'?wcol(s):s.type=='dep'?(s.left>0?COL[s.res]:'#888'):'#9fd8c8',s,s.known&&s.type=='world'?(s.base?'big':''):'dep'])});
+  const m=$('map'),l=[];
+  S.sites.forEach((s,i)=>{if(!s.gone&&!(s.done&&s.type=='wreck')&&!(s.type=='world'&&active().some(p=>far(S.homes[p],s)<.01)))l.push([i,s.known?s.name+(s.dis||s.shut?' !':''):(s.hostile?'Hostile ':'Uncharted ')+(i+1),!s.known?(s.hostile?'#e88':'#8b8b99'):s.dis||s.shut?'#ffb347':s.type=='world'?wcol(s):s.type=='dep'?(s.left>0?COL[s.res]:'#888'):'#9fd8c8',s,s.known&&s.type=='world'?(s.base?'big':''):'dep'])});
   active().forEach(p=>l.push([-1-p,p==me?'Home':nm(p),pcol(p),S.homes[p],'big']));S.stars.forEach((s,i)=>l.push(['s'+i,s.name,s.end?'#ff7a60':'#ffeeb0',s,'dep']));
   L.classList.toggle('near',closeUp());
   const key=JSON.stringify(l.map(x=>[x[0],x[1],x[2],x[4]]));
   if(key!=labKey){labKey=key;L.replaceChildren(...l.map(([i,t,c,,k])=>{const b=document.createElement('button');b.type='button';b.dataset.i=i;b.className=k;const e=document.createElement('span');e.textContent=t;b.append(e);b.style.color=c;return b}));labW=null}
+  pingCheck();[...L.children].forEach((b,j)=>{const at=pinged.get(l[j][0]);b.classList.toggle('ping',!!at&&performance.now()-at<1500)});
   const near_=closeUp(),wk_=near_+'|'+getComputedStyle(L).fontSize+LOOK.f+'|'+LOOK.z;if(labW?.k!=wk_||labW.l.length!=l.length||!labW.l.some(x=>x))labW={k:wk_,l:[...L.children].map(b=>{b.style.display='';return b.firstChild.offsetWidth}),h:L.children[0]?.firstChild.offsetHeight||17};
   // A name normally sits under its place. Where it would land on another place or name it goes above, right or left of it. Homeworlds and bases keep theirs, then worlds, then the small stuff
   const lab=parseFloat(getComputedStyle(L).getPropertyValue('--lab'))||1,mw=m.clientWidth,mh=m.clientHeight,at=l.map((x,j)=>{const p=pos(x[3]),k=x[4],pad=near_?k=='big'?64:k=='dep'?40:50:k=='dep'?28:34;return{j,k,x:p[0]*PX,y:p[1]*PX,off:p[0]*PX<-40||p[1]*PX<-40||p[0]*PX>W*PX+40||p[1]*PX>H*PX+20,r:(pad-14)*lab,w:labW.l[j]*lab,h:labW.h*lab,pad}}).filter(o=>!(L.children[o.j].style.display=o.off?'none':''));
@@ -2108,6 +2148,10 @@ function labels(){const L=$('labels');if(SK){labKey='';return skLabels()}
     const cost=q=>put.reduce((a,p)=>a+hit(q,p),0)+at.reduce((a,p)=>a+(p==o?0:hit(q,{x0:p.x-p.r*.62,x1:p.x+p.r*.62,y0:p.y-p.r*.62,y1:p.y+p.r*.62})),0)+(q.x0<0||q.x1>mw||q.y0<0?400:0);
     const was=labAt.get(l[o.j][0])||0,c=box.map(cost);let i=c[0]<1?0:c[was]<1?was:c.findIndex(v=>v<1);if(i<0)i=c.indexOf(Math.min(...c));if(rank(o)==0&&i&&c[0]<w*h*.25)i=0;
     labAt.set(l[o.j][0],i);put.push(box[i]);b.style.left=x+'px';b.style.top=y+'px';b.firstChild.style.transform=i?`translate(${((box[i].x0-box[0].x0)/lab).toFixed(1)}px,${((box[i].y0-box[0].y0)/lab).toFixed(1)}px)`:''}}
+// What the scanner found since the last look: those names flicker and the sonar answers. Nothing pings for what happened while you were elsewhere
+const pinged=new Map();let pingSeen=null,pingGame='',pingEnd=0;
+function pingCheck(){const n=S.pulses?.length||0,h=S.sites.reduce((a,s,i)=>(s.hint&&a.push(i),a),[]),last=S.pulses?.at(-1)?.start||0,g=gameId();if(!pingSeen||pingGame!=g){pingGame=g;pingSeen=new Set(h);pingEnd=last;pinged.clear();return}
+  if(last>pingEnd){pingEnd=last;sonar(1)}const now=performance.now(),fresh=h.filter(i=>!pingSeen.has(i));for(const i of fresh){pingSeen.add(i);pinged.set(i,now)}if(fresh.length&&fresh.length<6)sonar(.35)}
 let labW=null;const labAt=new Map(); // how wide each name is, and which side it was on last time, so names don't hop about while the map moves
 function paint(){
   if(SK)return skPaint();
@@ -2134,13 +2178,16 @@ function draw(){
     for(let k=0;k<n;k++){const p=from[k%from.length],a=pos(S.homes[p]),q=((turn+k/n+i*.13)%1)*2,home=q>1,u=home?2-q:q,x=Math.round(a[0]+(b[0]-a[0])*u),y=Math.round(a[1]+(b[1]-a[1])*u+(k%3-1)*2+(home?2:-2));
       if(near){const back=(b[0]<a[0])!=home;ship('worker',x,y,bad?'#ff5a46':col(p),back);if(home){cx.fillStyle=COL[s.res];cx.fillRect(x-1,y-4,3,2)}continue}
       cx.fillStyle=bad?'#ff5a46':col(p);cx.fillRect(x,y,2,2);if(home){cx.fillStyle=COL[s.res];cx.fillRect(x-1,y-1,2,2)}}}});
+  for(const q of S.pulses||[]){const r=pulseAt(q,now);if(r>.05){sweepLine(q,r,.8);if(r>.35)sweepLine(q,r-.22,.28);if(r>.6)sweepLine(q,r-.44,.12)}}
   const homesAt=seat.map(p=>S.homes[p]);
   S.sites.forEach((s,i)=>{if(s.gone||(s.done&&s.type=='wreck'))return;const p=pos(s);if(!seen(p))return;
-    if(!s.known){const r=zoomR(4),x=Math.round(p[0]),y=Math.round(p[1]);for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(a*a+b*b<=r*r+1&&((a+b)&1||a*a+b*b<r)){cx.fillStyle=s.hostile?'#9a5a5a':a+b<0?'#7d7d8a':'#50505c';cx.fillRect(x+a,y+b,1,1)}return}
+    if(!s.known){const ht=hintOf(s);if(ht){const r=ht[0]=='l'?zoomR(near?8:6):zoomR(near?6:5),x=Math.round(p[0]),y=Math.round(p[1]),c=s.hostile?['#b06a6a','#7a4444']:ht[0]=='m'?['#a9b4c4','#6b7686']:['#9a9aae','#5f5f72'];if(ht[0]=='m'){cx.fillStyle=c[0];for(const[a,b,w]of[[-6,0,5],[-5,1,3],[0,-3,4],[1,-2,2],[1,1,6],[4,2,2],[-2,3,3]])cx.fillRect(x+a,y+b,w,1);if(Math.sin(t*2.4+i)>.7){cx.fillStyle='#dfe8f5';cx.fillRect(x,y,1,1)}return}
+      const e=ht[0]=='s'?.7:1;for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++){const q=a*a+b*b/(e*e);if(q>r*r+1||((a+b)&1)&&q<r*r*.72)continue;cx.fillStyle=c[a+b<0?0:1];cx.fillRect(x+a,y+b,1,1)}return}
+    const r=zoomR(4),x=Math.round(p[0]),y=Math.round(p[1]);for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(a*a+b*b<=r*r+1&&((a+b)&1||a*a+b*b<r)){cx.fillStyle=s.hostile?'#9a5a5a':a+b<0?'#7d7d8a':'#50505c';cx.fillRect(x+a,y+b,1,1)}return}
     if(s.type=='dep')return near?lode(s,i,p[0],p[1],t):deposit(s,i,p[0],p[1],t);
     if(s.type=='wreck'){if(near)ship('wreck',p[0],p[1],'#6f8f8a',i&1);else sprite(WRECK,p[0],p[1],'#6f8f8a');cx.fillStyle=Math.sin(t*2+i)>.8?'#ff8':'#355';cx.fillRect(Math.round(p[0]),Math.round(p[1])-1,1,1);return}
     if(homesAt.some(h=>far(h,s)<.01))return;
-    const pr=zoomR(s.base?11:5+Math.min(4,Math.round(s.ore/s.gas>2&&s.trait=='rich'?4:s.ore/11)));if(near)globe(p[0],p[1],Math.round(pr*1.65),wcol(s),s.base,s.owner=='You'?'':s.owner,i+1);else planet(p[0],p[1],pr,wcol(s),s.base,s.owner=='You'?'':s.owner);
+    const pr=zoomR(s.base?11:5+Math.min(4,Math.round(s.ore/s.gas>2&&s.trait=='rich'?4:s.ore/11)));if(near)globe(p[0],p[1],Math.round(pr*1.65),wcol(s),s.base,s.owner=='You'?'':ownerSeen(s),i+1);else planet(p[0],p[1],pr,wcol(s),s.base,s.owner=='You'?'':ownerSeen(s));
     if(isOurs(s)&&count(s.g)){const n=Math.min(4,1+Math.floor(Math.log2(Math.max(1,eats(s.g)/8+(s.g.turret||0)/2)))),r=near?Math.round(pr*1.65)+7:pr+5;for(let i=0;i<Math.max(1,n);i++){cx.fillStyle='#fff';cx.fillRect(Math.round(p[0]-n*2.5+i*5),Math.round(p[1]-r),3,2);cx.fillRect(Math.round(p[0]-n*2.5+i*5)+1,Math.round(p[1]-r)-1,1,1)}} // little ships over a guarded world
     if(s.trait=='fortress')ring(s,.32,'#ccc',4);if(s.trait=='rich'){cx.fillStyle='#ffe08a';cx.fillRect(Math.round(p[0])+zoomR(8),Math.round(p[1])-zoomR(7),2,2)}});
   for(const i of seat){const h=pos(S.homes[i]);if(seen(h,90))near?globe(h[0],h[1],hr,!S.e?COL.You:pcol(i),true,'',900+i):planet(h[0],h[1],hr,!S.e?COL.You:pcol(i),true)}
@@ -2591,9 +2638,10 @@ function homeItems(){const fresh_=!net.on&&!net.saved&&untouched()&&soloIds().le
     ...(n>1?[{g:'games',t:'My games',n:n+' to jump between',hot:warn?(warn==1?'One is':warn+' are')+' in danger.':''}]:[]),{g:'set',t:'Settings'},{g:'help',t:'How to play'}]}
 const gmCount=()=>new Set([...soloIds().map(x=>'s'+x),...net.past().map(g=>'c'+g.code),...(net.on?['c'+net.saved.code]:[])]).size;
 const HOWTO=[['Your goal','Break the enemy home bases, or whatever goal you picked for the game. If your homeworld falls you move to another world you hold. If it was your only one, the game is over. You start with one world and two workers. Everything else is unknown.'],
-  ['First steps','HARVEST the deposit you know, and BUILD more workers. Then farms, then a barracks for troopers. PROBE unknown places to see what they are. Tap a place on the map, or a button, and the order is typed for you.'],
+  ['First steps','HARVEST the deposit you know, and BUILD more workers. Then farms, then a barracks for troopers. PROBE uncharted places to see what they are. Tap a place on the map, or a button, and the order is typed for you.'],
   ['Food','Every unit eats. Your homeworld feeds 10. Farms and captured worlds feed the rest.'],
   ['Workers','Each has a number and shows what it is doing. Tap one or more in the Workers list, then tap where they go. They haul from deposits, work in mines and refineries, up to five in each, search wrecks, and put up every building. Flying anywhere takes time, and they earn nothing on the way. Mines and refineries are at home, so moving there is instant. A new worker, or one that has finished, waits at home.'],
+  ['Scanner','Build one early. A line grows from your homeworld and crosses the map in 6 hours, with a hint for every uncharted place it passes. Later pulses cost ore and gas, and enemies notice them. Pulses never show troops, so send a probe before you attack. A world on the map may have changed hands since you last checked.'],
   ['Danger rings','Before a disaster a ring on the map shows how far it reaches, and its solid edge shrinks as time runs out. Every worker inside dies when it hits, at work or in flight. At home they are safe. Red workers will not make it, green ones will. Nervous workers leave by themselves, sometimes too late and sometimes for nothing. Steady ones wait for your order.'],
   ['Fighting','Units are light, heavy or air, and some can\'t hit air at all. Probe a world, bring the right mix, then ATTACK it. The box above the typing bar tells you your chances.'],
   ['Guarding','Units only defend where they are. Every world you take makes the enemy stronger. STATION sends some to a world and SPREAD shares them out for you.'],
@@ -2652,7 +2700,7 @@ function tick(cap=1e9){if(net.on)return net.tick();if(net.saved||S.e||(SK&&spd()
 // The game is one JSON string. Every order runs inside a transaction, so two orders at once can't undo each other.
 // Whoever is online works out battles and raids as they fall due, and the first result saved is the one everyone sees.
 const SDK='https://www.gstatic.com/firebasejs/13.5.1/', LETTERS='ABCDEFGHJKLMNPQRSTUVWXYZ23456789', CODE=/^[A-HJ-NP-Z2-9]{8}$/;
-const oldWhy=o=>o?.v>11?'That game was saved by a newer version. Press CHECK FOR UPDATES in Settings, under About.':OLD;
+const oldWhy=o=>o?.v>12?'That game was saved by a newer version. Press CHECK FOR UPDATES in Settings, under About.':OLD;
 const OLD='That game is from an older version, before the unexplored universe, so it can no longer be played.';
 const net={on:false,since:0,saved:null,up:{},online:false,off:0,fb:null,stop:[],busy:false,
   url:()=>(window.BTB_CONFIG?.databaseURL||'').trim().replace(/\/$/,''),

@@ -54,7 +54,10 @@ Every new game makes a new map, and everything on it starts as **Unknown**.
 - **Build lines.** Extra barracks, factories and starports each build at the same time as the others.
 - **Upgrades.** `upgrade` lists them: weapons and armor for ground and air, engines, mining gear and your homeworld. A lab opens the higher levels.
 - **Attacking.** End an attack with `careful` or `reckless`, or with `from dusk` to send a garrison.
-- **Scanner.** `scan 7` shows a place at once, every 12 game hours, and raids on you are spotted sooner.
+- **Scanner.** 90 ore, no gas, no factory, one hour to build. A line then grows from your homeworld and crosses the map in 6 game hours. Every uncharted place it passes shows a hint: large mass, small mass or metal echo. `pulse` sends another for 40 ore and 15 gas, once the scanner has rested 2 hours. Pulses also find planets that changed hands and raids being gathered, but never troops. An enemy whose home base a later pulse crosses raids 2 hours sooner, unless a spymaster sits on your council.
+- **Old news.** The map shows who held a world when you last pulsed or probed it.
+- **Raid radar.** `upgrade raid radar` spots raids on you 4 hours sooner. Needs a scanner and a factory.
+- In games started before 4.4 the scanner still costs more, and `scan 7` shows one place at once every 12 game hours.
 - **Being sacked.** Raiders take 40% of what is outside your vault, which holds at least 1,000 ore and 300 gas. Then your homeworld is left alone for 12 game hours.
 - `disband 10 troopers` frees their food.
 
