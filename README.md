@@ -56,6 +56,16 @@ Every new game makes a new map, and everything on it starts as **Unknown**.
 - **Being sacked.** Raiders take 40% of what is outside your vault, which holds at least 1,000 ore and 300 gas. Then your homeworld is left alone for 12 game hours.
 - `disband 10 troopers` frees their food.
 
+## Officers
+
+- New in 4.0, for games started from then on. They turn up in shipwrecks, on worlds you capture and after hard-won battles, and an academy trains cadets.
+- You can have two, up to six with an academy and its upgrades.
+- Each holds one post: leading a fleet (`attack dusk with 20 troopers led by voss`), governing a world (`assign voss to dusk`) or a seat on the council (`assign voss to council`). An officer is good at one and half as useful at the others.
+- Three ranks. Each brings a choice of two perks (`promote voss`).
+- If their fleet is destroyed or their world falls, they are captured. You have five days: retake the world, pay (`ransom voss`) or swap an enemy commander you hold (`trade voss`). Reminders come at 3 days, 1 day and 6 hours. After that they are gone. The last deadline never passes while nobody has the game open.
+- Named commanders hold the enemy home bases and lead some of the bigger raids. You can hold two as prisoners.
+- In co-op everyone has their own officers, and a teammate who takes the world frees yours.
+
 ## Ore and gas
 Deposits hold ore and gas. You know one from the start, and probes find the rest. Workers shuttle between them and your homeworld.
 
