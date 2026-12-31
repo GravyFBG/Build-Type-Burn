@@ -101,14 +101,19 @@ The game opens on a main menu, and the **Menu** button brings you back to it. So
 Pinch or scroll to zoom. Up close, planets, ships and deposits are drawn in more detail. The row of buttons along the bottom jumps to any planet you know and tells you about it, or puts its name into the order you are typing. A ! means a raid or a disaster is coming there. Tap a comet to catch it: it may bring ore, gas, or light up an unknown place. Comets carry something at most once every 3 game hours.
 
 ## Skirmish
-A separate three-minute battle. Choose **Skirmish** in the main menu, pick how hard the computer plays and start, or press **Team battle**. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
+A separate three-minute battle. Choose **Skirmish** in the main menu, pick a hero, six units and how hard the computer plays, then start. **Practice** has no clock and explains things as you go. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
 
-- A turret guards every lane and each side has a base. Break the enemy base, or have more turrets standing when time runs out. A tie gets one extra minute.
-- Units cost energy, which refills by itself and twice as fast in the last minute.
-- Tap **Top** or **Bottom** next to a unit, or type `tank top`, `3 troopers bottom`, or short forms like `ta t`. Orders you can't afford yet wait their turn, up to four.
-- Fighters beat air, tanks beat crowds, bombers beat tanks and turrets. Tanks and bombers can't hit air.
+- **Winning:** break the enemy base. It is shielded until one of its turrets falls. If time runs out, whoever has more turrets standing wins. A tie gets one extra minute.
+- **Your hero** goes where you tap the map and fights on their own. They heal near your edge of the field, and come back 15 seconds after they fall. You can also type `hero top`, `hero go` or `hero back`.
+- **Big moves:** press the button, then tap the lane, or type `big top`. The Wall shields a lane, the Sniper lands one huge shot, the Raider bombs a lane, and the Tender repairs everyone in it.
+- **Units** cost energy, which refills by itself and twice as fast in the last minute. Tap **Top** or **Bottom**, or type `tank top`, `3 troopers bottom`, or short forms like `ta t`. Orders you can't afford yet wait their turn, up to four.
+- A set is 6 of 12 units, and at least two of them must be able to hit air.
+- Once a turret falls, troops land further up that lane. Turrets are weaker in the last minute. A crate drops in the middle every 40 seconds, and the first hero there gets energy or a repair.
+- The three opponents each have a habit. **Rematch** keeps the same one.
 
 ### Team battles
+Team battles still use the older rules: lanes and six units, without heroes or big moves.
+
 - **Against real players:** 1 v 1, 2 v 2 or 3 v 3. **Against computers:** 2 v 2 up to 5 v 5, on easy, normal or hard.
 - Start a room, send the invite link, and let everyone pick a side. The host picks the battle and starts it. Computers play any seats nobody took.
 - There is one lane per player (at least two). Each player looks after one, but can send units down any lane. Tap a lane number or the lane on the map, then tap units, or type `tank 3`.
@@ -136,6 +141,8 @@ A separate three-minute battle. Choose **Skirmish** in the main menu, pick how h
 ## Good to know
 - Updated from an older version? Paste `database-rules.json` into the **Rules** tab again, so players five and six show as online. Games from before version 2.0 can't be played any more. You can delete them under `games` on the **Data** tab.
 - Pinch, scroll or drag to move around the map. **Full screen**, at the bottom right of the map, fills the screen with it.
+- **Hold your finger** on a world, fleet, building, unit, worker, or the ore, gas and food at the top for a closer look (right-click with a mouse). The buttons in the box type an order, and nothing is sent until you press Enter.
+- **Settings → Copy game log** copies the whole log. Each game keeps about its last 2,000 lines, for the 5 games played last, in that browser only.
 - **Settings → Theme** has Winter, Spring, Summer, Fall and Cream, each light or dark, plus the Green and Amber CRTs. **Keys** changes the style of the buttons, and `Auto` picks one that suits the theme. You can also type `theme winter dark`.
 - **Settings → Update log** lists every release. Add an entry to `CHANGELOG` in `index.html` with every release.
 - The game is worked out by whichever players are online. If nobody is, `real` speed catches up in full when someone returns, and `fast`, `normal` and `slow` stop after 24 game hours.
