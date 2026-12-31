@@ -92,6 +92,8 @@ body.home:has(#mix:not([hidden]),#co:not([hidden]),#gm:not([hidden])) #home{poin
 <label for="vkey">Keyboard</label><input type="range" id="vkey" min="0" max="100"><output id="nkey"></output>
 <label for="vamb">Ambience</label><input type="range" id="vamb" min="0" max="100"><output id="namb"></output>
 <label for="thm">Theme</label><select id="thm"></select>
+<span>Light or dark</span><div class="wide"><button type="button" data-lit="on">Light</button><button type="button" data-lit="off">Dark</button></div>
+<label for="kst">Keys</label><select id="kst"></select>
 <span>App size</span><div><button type="button" data-k="z" data-d="-10" aria-label="Smaller app">-</button><button type="button" data-k="z" data-d="10" aria-label="Bigger app">+</button></div><output id="nz"></output>
 <span>Font size</span><div><button type="button" data-k="f" data-d="-10" aria-label="Smaller font">-</button><button type="button" data-k="f" data-d="10" aria-label="Bigger font">+</button></div><output id="nf"></output>
 <span>Log font size</span><div><button type="button" data-k="lf" data-d="-10" aria-label="Smaller log font">-</button><button type="button" data-k="lf" data-d="10" aria-label="Bigger log font">+</button></div><output id="nlf"></output>
@@ -184,19 +186,28 @@ form>#ent{height:52px;padding:0 24px;background:var(--acc);color:var(--onacc);te
 #right{container-type:inline-size}
 @container(max-width:320px){form{flex-wrap:wrap;padding-left:10px}form input{flex:1 1 calc(100% - 30px)}form>#clr,form>#ent{flex:1 0 40%;height:44px;margin:0;padding:0 4px}form>#clr{margin-left:-10px;border-width:1px 0 0}}
 #side .no{color:var(--dim);border-style:dashed}form>#clr{min-width:calc(5ch + 26px)}form>#clr.back{color:var(--hi);border-color:var(--acc)}#side .ord button.big{grid-column:1/-1}#side em{font-style:normal;color:var(--bg);background:var(--hi);padding:0 5px;margin-left:8px;white-space:nowrap}#side .its.g{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(163px*var(--f,1))),1fr))}#side .its.i{grid-template-columns:repeat(auto-fit,minmax(min(100%,calc(205px*var(--f,1))),1fr))}#side p.t{margin:4px 10px;color:var(--dim)}#side .unk button{min-height:44px;padding:4px 6px}
-/* The right side is an 80s keyboard: cream keys for orders, gray-brown ones for what you have and know, orange for Build and Enter. The colors are the plastic's own, so they don't follow the theme */
-#side,#step,form{--k1:#e6dcc3;--k2:#d6caad;--kh:#fff8e4;--kd:#a89b7c;--kt:#2b261d;--ks:#5a503d;--lip:7px}
-#side{background:#1a1815;color:#e4d8bf}#side p.t,#side .skr>span,#side .skr small{color:#cfc3a9}.skr b{color:#fff3d6}
-#side .its:not(.g):not(.i){--k1:#6a6053;--k2:#5c5347;--kh:#93877400;--kh:#938774;--kd:#38322a;--kt:#fbf4e3;--ks:#e2d6bd;--lip:5px}
-#side button.big,#side button.go,#side button.go:hover,form>#ent{--k1:#ea7c3c;--k2:#d9682b;--kh:#ffb27e;--kd:#963f19;--kt:#1f0d03;--ks:#3a1a08}
-#side button,#step button,form>#clr,form>#ent{border:0;border-radius:5px 5px 7px 7px;color:var(--kt);text-shadow:none;background:linear-gradient(180deg,var(--k1),var(--k2));box-shadow:inset 0 2px 0 var(--kh),inset 2px 0 0 color-mix(in srgb,var(--kh) 45%,var(--k1)),inset -3px 0 0 var(--kd),inset 0 calc(-1*var(--lip)) 0 var(--kd),0 3px 0 #000}
+/* The right side is an 80s keyboard: cream keys for orders, gray-brown ones for what you have and know, orange for Build and Enter. Five styles to pick from. A theme starts with one that suits it */
+body[data-keys="Beige"]{--c1:#e6dcc3;--c2:#d6caad;--ch:#fff8e4;--cd:#a89b7c;--ct:#2b261d;--cs:#5a503d;--b1:#6a6053;--b2:#5c5347;--bh:#938774;--bd:#38322a;--bt:#fbf4e3;--bs:#f0e7d2;--o1:#ea7c3c;--o2:#d9682b;--oh:#ffb27e;--od:#963f19;--ot:#1f0d03;--os:#3a1a08;--n1:#39332b;--nh:#4a4339;--nt:#b5a98f;--p1:#3b342b;--ph:#1c1814;--px:#ffb27e;--y1:#1a1815;--yt:#cfc3a9;--yb:#fff3d6;--yx:#000}
+body[data-keys="Charcoal"]{--c1:#4a4d55;--c2:#3c3f46;--ch:#6d717b;--cd:#212328;--ct:#f1f3f7;--cs:#c9ced8;--b1:#2f3238;--b2:#282a30;--bh:#4a4e57;--bd:#15161a;--bt:#d8dce5;--bs:#b1b7c3;--o1:#cf3f37;--o2:#b5342c;--oh:#ff8d84;--od:#7a1b16;--ot:#ffffff;--os:#ffe1de;--n1:#1b1d21;--nh:#2c2f35;--nt:#9aa0ac;--p1:#17181c;--ph:#08090a;--px:#ff9c94;--y1:#0c0d10;--yt:#b9bfcb;--yb:#ffffff;--yx:#000}
+body[data-keys="Platinum"]{--c1:#fbfbf8;--c2:#e9e9e4;--ch:#ffffff;--cd:#b4b4ac;--ct:#23252a;--cs:#55585f;--b1:#cfd3da;--b2:#bfc4cc;--bh:#e9ecf0;--bd:#8b919c;--bt:#1d2027;--bs:#3d424c;--o1:#4470cc;--o2:#3560b8;--oh:#8fb0f5;--od:#213f85;--ot:#ffffff;--os:#e3ecff;--n1:#a9adb5;--nh:#b9bdc4;--nt:#33363d;--p1:#2f4f92;--ph:#1d3567;--px:#ffffff;--y1:#a3a7af;--yt:#1d2027;--yb:#000000;--yx:#0006}
+body[data-keys="Candy"]{--c1:#7fd6cf;--c2:#66c3bb;--ch:#c4f5f0;--cd:#33817b;--ct:#0d2b29;--cs:#1f4f4b;--b1:#f2b8d0;--b2:#e6a2bf;--bh:#ffdcea;--bd:#a8627f;--bt:#3a1023;--bs:#6b2c45;--o1:#ffd45c;--o2:#f2c03c;--oh:#fff0b8;--od:#a87c12;--ot:#33240a;--os:#4d370f;--n1:#4a3a5e;--nh:#5c4a72;--nt:#d5c6e6;--p1:#7a2f54;--ph:#4d1a33;--px:#ffe3ef;--y1:#241b33;--yt:#d5c6e6;--yb:#ffffff;--yx:#000}
+body[data-keys="Match theme"]{--c1:color-mix(in srgb,var(--acc) 30%,#16181b);--c2:color-mix(in srgb,var(--acc) 21%,#101214);--ch:color-mix(in srgb,var(--acc) 62%,#222);--cd:color-mix(in srgb,var(--acc) 9%,#050607);--ct:#fff;--cs:color-mix(in srgb,var(--acc) 25%,#e8e8e8);--b1:color-mix(in srgb,var(--acc) 13%,#131517);--b2:color-mix(in srgb,var(--acc) 9%,#0e1012);--bh:color-mix(in srgb,var(--acc) 34%,#1c1e20);--bd:#060708;--bt:color-mix(in srgb,var(--acc) 14%,#f2f2f2);--bs:color-mix(in srgb,var(--acc) 25%,#bdbdbd);--o1:var(--acc);--o2:color-mix(in srgb,var(--acc) 92%,#000);--oh:color-mix(in srgb,var(--acc) 50%,#fff);--od:color-mix(in srgb,var(--acc) 48%,#000);--ot:var(--onacc);--os:var(--onacc);--n1:#0e1011;--nh:color-mix(in srgb,var(--acc) 16%,#1a1c1e);--nt:color-mix(in srgb,var(--acc) 20%,#999);--p1:#050606;--ph:#000;--px:color-mix(in srgb,var(--acc) 70%,#fff);--y1:#070808;--yt:#c4c4c4;--yb:#ffffff;--yx:#000}
+body.lt[data-keys="Beige"]{--n1:#a3977a;--nh:#b3a78a;--nt:#2b261d;--y1:#bbae8e;--yt:#2b261d;--yb:#000000;--yx:#0006}
+body.lt[data-keys="Charcoal"]{--n1:#7e828b;--nh:#8d919a;--nt:#0c0d10;--y1:#959aa4;--yt:#0c0d10;--yb:#000000;--yx:#0006}
+body.lt[data-keys="Candy"]{--n1:#c3b3cc;--nh:#d2c4da;--nt:#33203f;--y1:#d8c9e0;--yt:#33203f;--yb:#000000;--yx:#0005}
+body.lt[data-keys="Match theme"]{--c1:color-mix(in srgb,var(--acc) 8%,#fff);--c2:color-mix(in srgb,var(--acc) 15%,#f4f4f4);--ch:#fff;--cd:color-mix(in srgb,var(--acc) 42%,#aaa);--ct:#17181a;--cs:#44464a;--b1:color-mix(in srgb,var(--acc) 22%,#eee);--b2:color-mix(in srgb,var(--acc) 28%,#e2e2e2);--bh:color-mix(in srgb,var(--acc) 8%,#fff);--bd:color-mix(in srgb,var(--acc) 50%,#888);--bt:#17181a;--bs:#333538;--n1:color-mix(in srgb,var(--acc) 18%,#bdbdbd);--nh:color-mix(in srgb,var(--acc) 14%,#cfcfcf);--nt:#26282b;--p1:color-mix(in srgb,var(--acc) 30%,#1b1c1e);--ph:#000;--px:#fff;--y1:color-mix(in srgb,var(--acc) 20%,#c2c2c2);--yt:#1b1c1e;--yb:#000000;--yx:#0006}
+#side,#step,form{--k1:var(--c1);--k2:var(--c2);--kh:var(--ch);--kd:var(--cd);--kt:var(--ct);--ks:var(--cs);--lip:7px}
+#side{background:var(--y1);color:var(--yt)}#side p.t,#side .skr>span,#side .skr small{color:var(--yt)}.skr b{color:var(--yb)}
+#side .its:not(.g):not(.i){--k1:var(--b1);--k2:var(--b2);--kh:var(--bh);--kd:var(--bd);--kt:var(--bt);--ks:var(--bs);--lip:5px}
+#side button.big,#side button.go,#side button.go:hover,form>#ent{--k1:var(--o1);--k2:var(--o2);--kh:var(--oh);--kd:var(--od);--kt:var(--ot);--ks:var(--os)}
+#side button,#step button,form>#clr,form>#ent{border:0;border-radius:5px 5px 7px 7px;color:var(--kt);text-shadow:none;background:linear-gradient(180deg,var(--k1),var(--k2));box-shadow:inset 0 2px 0 var(--kh),inset 2px 0 0 color-mix(in srgb,var(--kh) 45%,var(--k1)),inset -3px 0 0 var(--kd),inset 0 calc(-1*var(--lip)) 0 var(--kd),0 3px 0 var(--yx)}
 #side button:hover,#step button:hover,form>#clr:hover,form>#ent:hover{background:linear-gradient(180deg,color-mix(in srgb,var(--k1) 88%,#fff),var(--k2));border:0}
 #side button small,#side button[aria-pressed=true] small,#side button.go small{color:var(--ks)}#side button b,#side button i{color:inherit}#side button em{background:var(--kt);color:var(--k1)}
 #side button,#side .its button{padding:5px 9px calc(5px + var(--lip))}#side .its,#side .ord{gap:8px 6px;padding:2px 7px 10px}#side .ord button{padding:4px 8px calc(3px + var(--lip));min-height:46px}#side .unk button{padding:4px 8px calc(4px + var(--lip))}
-#side button:active,#step button:active,form>#clr:active,form>#ent:active,#side button[aria-pressed=true]:not(:disabled){transform:translateY(3px);background:linear-gradient(180deg,var(--k2),var(--k2));color:var(--kt);box-shadow:inset 0 1px 0 var(--kh),inset -2px 0 0 var(--kd),inset 0 -3px 0 var(--kd),0 0 0 1px #000}
-#side button[aria-pressed=true]:not(:disabled){--k2:#3b342b;--kh:#1c1814;--kd:#241f19;--kt:#ffb27e;--ks:#ffd9bd}
-#side button.no,#side button:disabled,#side .skr.lo button,#side .sku .lo,#step button:disabled{--k1:#39332b;--k2:#39332b;--kh:#4a4339;--kd:#2b2620;--kt:#b5a98f;--ks:#a89c84;--lip:3px;background:var(--k1);color:var(--kt);box-shadow:inset 0 0 0 1px var(--kh)}
-#step{background:#1a1815;color:#e4d8bf}#step output{color:#fff3d6}#step button{min-height:46px;padding-bottom:6px}
+#side button:active,#step button:active,form>#clr:active,form>#ent:active,#side button[aria-pressed=true]:not(:disabled){transform:translateY(3px);background:linear-gradient(180deg,var(--k2),var(--k2));color:var(--kt);box-shadow:inset 0 1px 0 var(--kh),inset -2px 0 0 var(--kd),inset 0 -3px 0 var(--kd),0 0 0 1px var(--yx)}
+#side button[aria-pressed=true]:not(:disabled){--k2:var(--p1);--kh:var(--ph);--kd:var(--ph);--kt:var(--px);--ks:var(--px)}
+#side button.no,#side button:disabled,#side .skr.lo button,#side .sku .lo,#step button:disabled{--k1:var(--n1);--k2:var(--n1);--kh:var(--nh);--kd:var(--n1);--kt:var(--nt);--ks:var(--nt);--lip:3px;background:var(--k1);color:var(--kt);box-shadow:inset 0 0 0 1px var(--kh)}
+#step{background:var(--y1);color:var(--yt)}#step output,#step small{color:var(--yt)}#step button{min-height:46px;padding-bottom:6px}
 form>#clr{height:44px;margin:0 8px 3px 6px;padding:0 12px 6px}form>#clr.back{color:var(--kt)}form>#ent{height:48px;margin:0 8px 3px 0;padding:0 20px 6px}
 #side h2{z-index:1;margin-bottom:8px}#side h2.cr{flex-flow:row-reverse wrap;justify-content:flex-end;align-content:flex-start;height:max(44px,1.5em);min-height:0;overflow:hidden}
 #side h2.cr>*{height:max(44px,1.5em);display:flex;align-items:center}#side h2.cr b{font-weight:400;order:1}#side h2.cr button{order:2;border:0;width:auto;margin:0;padding:0 1.1ch 0 0;min-height:0;background:none!important;box-shadow:none!important;border-radius:0;color:inherit;opacity:.68;transform:none!important}#side h2.cr button::after{content:'>';margin-left:1.1ch}#side h2.cr button:hover{opacity:1}
@@ -778,66 +789,43 @@ function grip(id,key,part){const b=$(id); // key() names the setting this bar ch
   b.onpointerup=b.onpointercancel=b.onlostpointercapture=()=>b.classList.remove('on');
   b.ondblclick=home;
   b.onkeydown=e=>{const d={ArrowUp:-3,ArrowLeft:-3,ArrowDown:3,ArrowRight:3}[e.key];if(d){e.preventDefault();look(key(),key()=='sp'&&LOOK.flip?-d:d)}else if(e.key=='Home'){e.preventDefault();home()}}}
-// ---- Themes, copied from the Theme Kit: name, light?, background, panels, text, muted, lines, accent, text on accent, danger ----
-const THEMES=[
-  ['Dreamcaster',1,'#DEDDD8','#EFEFEC','#2B2C30','#5B5D63','#C2C1BB','#F26522','#2B2C30','#B3261E'],
-  ['SMES',1,'#C9C9D1','#DCDCE3','#2A2933','#4E4D5A','#A9A9B6','#4F43AE','#ECECFA','#96190F'],
-  ['Game Kid',1,'#C2C2BC','#D5D5CF','#1B1F4A','#45485E','#A8A8A1','#87194A','#F2F2EC','#87194A'],
-  ['M64',0,'#36373A','#434448','#F2F2F2','#C3C5C9','#5C5E63','#6AAAFF','#16181B','#FF8A94'],
-  ['PlayArea',0,'#2E2F33','#3A3B40','#EDEDEF','#B8B9BF','#55565C','#86A6E0','#16171A','#FF7A70'],
-  ['Virtual Kid',0,'#000000','#140000','#FF4040','#E03030','#4A0000','#FF0000','#000000','#FF3A88'],
-  ['GameSquared',0,'#111015','#211D33','#ECEDF1','#BFC2CA','#3E3866','#9A8CF0','#111015','#FF7A6E'],
-  ['Box',0,'#0E2615','#16361F','#EAF7EC','#A9CDB2','#2B5A37','#9BF00B','#0E2615','#FF7468'],
-  ['Box 720',1,'#EFEFED','#FFFFFF','#1C1D1F','#505357','#D3D4D1','#6CC417','#1C1D1F','#B3261E'],
-  ['FrostyWheat',0,'#1E140C','#2A1C11','#FBF4E8','#CDB592','#4A3521','#7FB3F0','#10233A','#F08A6A'],
-  ['Gravy',0,'#24160B','#352113','#F4E4C9','#C5A47F','#5A3B22','#C9853A','#1A0F06','#E8613F'],
-  ['Jammy',1,'#FFF3E6','#FFFFFF','#3B0A24','#8C5470','#F1D0DC','#C8164A','#FFFFFF','#B3122E'],
-  ['TheCount',0,'#0A0406','#16090D','#F1E4E6','#A98B92','#3A1820','#C1121F','#FFFFFF','#FF4757'],
-  ['Star Walk',0,'#000000','#121216','#E2E2E6','#B3B3BC','#33333D','#FFCC66','#000000','#E07A7A'],
-  ['Star Walk Computer',0,'#06121A','#0B1C26','#D8F3EE','#7FAFAA','#1F4A52','#2FD5C3','#04161A','#FF5A7A'],
-  ['Falling Out',0,'#010A04','#05180B','#3CFF7C','#25B856','#0E4420','#1AFF6E','#010A04','#FF7A6A'],
-  ['WoWed',0,'#110C06','#1F160B','#F2E4C4','#BEA87C','#4A3718','#FFD100','#1F160B','#E8564B'],
-  ['Wizard',0,'#0D0A16','#1A1526','#F1E7D0','#B5A788','#3B3150','#D3A625','#1A1205','#D2232A'],
-  ['Scroll',1,'#CDB27A','#F3E4BC','#3A2814','#6B5230','#BF9E62','#8C3B1E','#FFF6DD','#A1201C'],
-  ['Midnight',0,'#0C1217','#151D25','#E8EDF1','#93A1AE','#2A3641','#7C95FF','#0C1217','#FF7A72'],
-  ['Synthwave',0,'#130A22','#1E1233','#F3E9FF','#B4A2D4','#3A2A5A','#FF4FAE','#130A22','#FF6E6E'],
-  ['Zombie',0,'#0B0807','#17110E','#E6DACA','#8F8070','#33261F','#C8352B','#FFF2E6','#E0453A'],
-  ['Nord',0,'#242933','#2E3440','#ECEFF4','#A3ACBD','#434C5E','#88C0D0','#242933','#E78A91'],
-  ['Solarized Dark',0,'#002129','#073642','#EEE8D5','#93A1A1','#1C4B56','#3E9FE6','#002129','#FF7470'],
-  ['Monokai',0,'#1E1F1B','#272822','#F8F8F2','#A8A698','#3E3D32','#66D9EF','#1E1F1B','#FF5C93'],
-  ['Gruvbox',0,'#1D2021','#282828','#EBDBB2','#A89984','#3C3836','#FE8019','#1D2021','#FF6B57'],
-  ['Deep Ocean',0,'#07141C','#0E1F2A','#E2F1F8','#8FB0C0','#1F3A4A','#2CC5E8','#07141C','#FF7A7A'],
-  ['Forest',0,'#0E1510','#162019','#E5EFE6','#98AD9C','#2A3A2D','#6BD08A','#0E1510','#F08A7A'],
-  ['Forest Rain',0,'#0C1512','#13201B','#E3EDE7','#93A89C','#263830','#7FC8A9','#0C1512','#EE8B7B'],
-  ['Amber CRT',0,'#0C0800','#181104','#FFD58A','#B88A3E','#3A2A0C','#FFB000','#0C0800','#FF7A5C'],
-  ['Terminal',0,'#020A04','#08140B','#9CFFB0','#4FA866','#16351E','#33FF66','#020A04','#FF6B6B'],
-  ['Sakura Night',0,'#1A1116','#251920','#F7E8EF','#BCA0AE','#40293A','#FF8FC0','#1A1116','#FF6B7A'],
-  ['High Contrast',1,'#FFFFFF','#FFFFFF','#000000','#333333','#000000','#000000','#FFFFFF','#A3160E'],
-  ['Winter',1,'#E6EEF6','#F7FAFD','#14283C','#556B80','#C3D3E3','#2C6CB0','#FFFFFF','#B83A3A'],
-  ['Spring',1,'#EEF5E8','#FBFDF8','#1E2A1A','#5C6E55','#CFE0C4','#C8457A','#FFFFFF','#B8323A'],
-  ['Summer',1,'#FFF3DE','#FFFBF3','#2A1E10','#6E5A42','#EBD8B8','#E06A1A','#FFFFFF','#C0392B'],
-  ['Fall',0,'#1E140E','#2A1C13','#F3E6D6','#BFA68C','#4A3424','#E87A2C','#1E140E','#E05A44'],
-  ['Daylight',1,'#E9EEF2','#F7F9FA','#101820','#52606D','#C5CFD8','#2347E0','#FFFFFF','#B3261E'],
-  ['Console Gray',1,'#D9D7DE','#ECEBEF','#1C1A22','#55525F','#B9B6C2','#5B48C2','#FFFFFF','#B3261E'],
-  ['Motherboard',0,'#000000','#020A03','#B8FFC4','#3DBA5A','#0F3D18','#00FF41','#000000','#FF5C5C']];
+// ---- Themes. Each has a light and a dark side: background, panels, text, muted, lines, accent, text on accent, danger. The two CRTs are always dark ----
+const THEMES={
+  'Winter':[['#E6EEF6','#F7FAFD','#14283C','#556B80','#C3D3E3','#2C6CB0','#FFFFFF','#B83A3A'],['#36373A','#434448','#F2F2F2','#C3C5C9','#5C5E63','#6AAAFF','#16181B','#FF8A94']],
+  'Spring':[['#EEF5E8','#FBFDF8','#1E2A1A','#5C6E55','#CFE0C4','#C8457A','#FFFFFF','#B8323A'],['#16211A','#203026','#EAF5E6','#9DB59C','#3A5242','#F088B4','#2A0A1A','#FF8A80']],
+  'Summer':[['#FFF3DE','#FFFBF3','#2A1E10','#6E5A42','#EBD8B8','#E06A1A','#FFFFFF','#C0392B'],['#08202A','#0F2E3A','#FFF3DE','#9DBBC0','#1F4C5A','#FFB23E','#2A1A00','#FF8470']],
+  'Fall':[['#F3E4D2','#FBF2E6','#2C1A0E','#6B4E38','#DDBFA0','#A8431A','#FFFFFF','#9C1F1F'],['#1E140E','#2A1C13','#F3E6D6','#BFA68C','#4A3424','#E87A2C','#1E140E','#E05A44']],
+  'Cream':[['#EFE7D3','#F9F4E6','#2B261D','#625842','#CFC3A5','#2A6669','#FFFFFF','#A3261C'],['#211A14','#2E251C','#F3E8D2','#BBA98A','#4B3D2D','#D9B779','#1E160C','#F08A6A']],
+  'Amber CRT':[0,['#0C0800','#181104','#FFD58A','#B88A3E','#3A2A0C','#FFB000','#0C0800','#FF7A5C']]};
+const THEME_NAMES=['Winter','Spring','Summer','Fall','Cream','Green CRT','Amber CRT'];
+// The 40 themes of 4.5 and before: which one is closest now, and which of them were light
+const THEME_OLD={"Dreamcaster":"Cream","SMES":"Winter","Game Kid":"Cream","M64":"Winter","PlayArea":"Winter","Virtual Kid":"Fall","GameSquared":"Winter","Box":"Green CRT","Box 720":"Spring","FrostyWheat":"Cream","Gravy":"Cream","Jammy":"Spring","TheCount":"Fall","Star Walk":"Amber CRT","Star Walk Computer":"Summer","Falling Out":"Green CRT","WoWed":"Amber CRT","Wizard":"Fall","Scroll":"Fall","Midnight":"Winter","Synthwave":"Spring","Zombie":"Fall","Nord":"Winter","Solarized Dark":"Summer","Monokai":"Winter","Gruvbox":"Fall","Deep Ocean":"Summer","Forest":"Spring","Forest Rain":"Spring","Terminal":"Green CRT","Sakura Night":"Spring","High Contrast":"Winter","Daylight":"Winter","Console Gray":"Winter","Motherboard":"Green CRT"}, OLD_LIGHT=["Dreamcaster","SMES","Game Kid","Box 720","Jammy","Scroll","High Contrast","Winter","Spring","Summer","Daylight","Console Gray"];
 const lum=h=>{h=h.slice(1);if(h.length==3)h=[...h].map(c=>c+c).join('');const[r,g,b]=[0,2,4].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4});return .2126*r+.7152*g+.0722*b};
 const clear=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)>=4.5};
 const THEME_VARS=['bg','mid','ink','dim','line','acc','onacc','deep','hi','ev','bad','head','glow','vig','arrow','ns','ew','mapink','maphi'], CURSORS={};
 for(const c of['arrow','ns','ew'])CURSORS[c]=getComputedStyle(document.documentElement).getPropertyValue('--'+c);
-function setTheme(name){
-  const d=document.documentElement.style,t=THEMES.find(x=>x[0]==name);LOOK.theme=t?name:'Green CRT';
+// Which keys a theme starts with. Your own pick in Settings goes before it
+const KEYSETS=['Beige','Charcoal','Platinum','Candy','Match theme'], keysFor=()=>LOOK.keys||(!THEMES[LOOK.theme]?.[0]||LOOK.theme=='Cream'?'Beige':LOOK.light?'Platinum':'Charcoal');
+function setTheme(name,light=LOOK.light){
+  if(light===undefined){light=OLD_LIGHT.includes(name);name=THEME_OLD[name]||name} // from before 4.6
+  LOOK.theme=THEME_NAMES.includes(name)?name:'Green CRT';LOOK.light=!!light;
+  const d=document.documentElement.style,both=!!THEMES[LOOK.theme]?.[0],lit=both&&LOOK.light,t=THEMES[LOOK.theme]?.[lit?0:1];
   for(const v of THEME_VARS)d.removeProperty('--'+v);d.colorScheme='';
-  if(t){const[,light,bg,sf,ink,mute,line,acc,on,bad]=t,ok=c=>clear(c,bg)&&clear(c,sf),hi=ok(acc)?acc:ink,mix=(a,p,b)=>`color-mix(in srgb,${a} ${p}%,${b})`;
-    const v={bg,mid:sf,ink,dim:mix(mute,ok(mute)?100:55,ink),line:mix(mute,55,line),acc,onacc:clear(on,acc)?on:clear('#000',acc)?'#000':'#fff',head:ink,deep:mix(sf,86,acc),hi,ev:mix(ink,50,hi),bad:mix(bad,62,ink),...(light?{mapink:'#e8e8f0',maphi:'#fff'}:{}),glow:light?'transparent':mix(acc,35,'transparent'),vig:light?'#0003':'#0009'};
+  if(t){const[bg,sf,ink,mute,line,acc,on,bad]=t,ok=c=>clear(c,bg)&&clear(c,sf),hi=ok(acc)?acc:ink,mix=(a,p,b)=>`color-mix(in srgb,${a} ${p}%,${b})`;
+    const v={bg,mid:sf,ink,dim:mix(mute,ok(mute)?100:55,ink),line:mix(mute,55,line),acc,onacc:clear(on,acc)?on:clear('#000',acc)?'#000':'#fff',head:ink,deep:mix(sf,86,acc),hi,ev:mix(ink,50,hi),bad:mix(bad,62,ink),...(lit?{mapink:'#e8e8f0',maphi:'#fff'}:{}),glow:lit?'transparent':mix(acc,35,'transparent'),vig:lit?'#0003':'#0009'};
     for(const c in CURSORS)v[c]=CURSORS[c].replaceAll('%234be36c','%23'+acc.slice(1));
-    for(const x in v)d.setProperty('--'+x,v[x]);d.colorScheme=light?'light':'dark'}
-  $('thm').value=LOOK.theme;
+    for(const x in v)d.setProperty('--'+x,v[x]);d.colorScheme=lit?'light':'dark'}
+  document.body.dataset.keys=keysFor();document.body.classList.toggle('lt',lit);
+  $('thm').value=LOOK.theme;$('kst').value=LOOK.keys||'Auto';$('kst').options[0].textContent='Auto ('+(k=>{const o=LOOK.keys;LOOK.keys='';k=keysFor();LOOK.keys=o;return k})()+')';
+  document.querySelectorAll('#mix [data-lit]').forEach(b=>{b.disabled=!both;b.setAttribute('aria-pressed',(b.dataset.lit=='on')==lit)});
   try{localStorage.setItem('btb-look',JSON.stringify(LOOK))}catch{}}
-$('thm').innerHTML=['Green CRT',...THEMES.map(t=>t[0])].map(n=>`<option>${n}</option>`).join('');
-$('thm').onchange=e=>setTheme(e.target.value);
+$('thm').innerHTML=THEME_NAMES.map(n=>`<option>${n}</option>`).join('');$('kst').innerHTML=['Auto',...KEYSETS].map(n=>`<option value="${n}">${n}</option>`).join('');
+$('thm').onchange=e=>setTheme(e.target.value);$('kst').onchange=e=>{LOOK.keys=e.target.value=='Auto'?'':e.target.value;setTheme(LOOK.theme)};
+document.querySelectorAll('#mix [data-lit]').forEach(b=>b.onclick=()=>setTheme(LOOK.theme,b.dataset.lit=='on'));
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/31/26','4.6',['Seven themes instead of 41: Winter, Spring, Summer, Fall and Cream, each with a light and a dark side, and the Green and Amber CRTs','If yours is gone, you are on the closest one that is left','Five styles for the keys: Beige, Charcoal, Platinum, Candy and Match theme. Each theme starts with one that suits it, and your own pick in Settings stays']],
   ['12/31/26','4.5',['The buttons on the right are keys on an old keyboard. They sink when pressed, and the workers you picked stay down','The build menu shows where you are, like Build > Economy. Tap Build to go back','Full screen moved to the bottom right of the map']],
   ['12/30/26','4.4',['Places you have not probed are called Uncharted, on the map and in the list, instead of a bare number','The scanner is cheap and needs no factory. A line grows from your homeworld, crosses the map in 6 hours and hints at what is out there','PULSE sends another one for ore and gas. It also finds planets that changed hands and raids being gathered, but never troops. Enemies whose home base it crosses raid sooner','The map shows who held a world when you last checked, and attacks say how long ago that was','Raid radar is a new upgrade that spots raids 4 hours sooner','A spymaster hides your pulses and spots raids 2 hours sooner instead of 3','SCAN is gone. The scanner changes are for new games']],
   ['12/30/26','4.3',['Every player starts a new game with 420 ore','Workers cost 60 ore instead of 40, in new games']],
@@ -1555,7 +1543,7 @@ const CMDS={
     if(m){const k=m[1]=='sfx'?'sfx':m[1][0]=='a'?'amb':'key';setVol(k,+m[2]);return say(VNAME[k]+' set to '+vol(k)+'.')}
     if(o){LOOK.mute=o[1]=='off';saveLook();wake();levels();showVol();return say('Sound '+o[1]+'.')}
     mixer(true);say('SFX '+vol('sfx')+', keyboard '+vol('key')+', ambience '+vol('amb')+(LOOK.mute?', muted':'')+'. Try: sound ambience 20, or sound off')}},
-  theme:{hint:'change the colors',arg:1,run(a){const n=['Green CRT',...THEMES.map(t=>t[0])],m=n.find(x=>x.toLowerCase()==a.trim())||n.find(x=>a.trim()&&x.toLowerCase().startsWith(a.trim()));if(!m)return say('No theme by that name. Type THEME and a space to see the list, or open Settings.','bad');setTheme(m);say('Theme set to '+m+'.')}},
+  theme:{hint:'change the colors',arg:1,run(a){const w=a.trim().toLowerCase(),l=/\blight$/.test(w)?true:/\bdark$/.test(w)?false:LOOK.light,t=w.replace(/\s*\b(light|dark)$/,''),m=t?THEME_NAMES.find(x=>x.toLowerCase()==t)||THEME_NAMES.find(x=>x.toLowerCase().startsWith(t)):w?LOOK.theme:'';if(!m)return say('No theme by that name. Type THEME and a space to see the list, or open Settings.','bad');setTheme(m,l);say('Theme set to '+m+(THEMES[m]?.[0]?LOOK.light?', light':', dark':'')+'.')}},
   settings:{hint:'new game, co-op, sound, sizes and more',run(){mixer(true)}},
   help:{hint:'how to play',run(){
     say('Start typing and pick from the list, or tap anything in the lists or on the map.');
@@ -1652,7 +1640,7 @@ function suggest(v){
   if(c=='station'){if(at<0||!split)return places(worlds().filter(isOurs),' with ',x=>(count(x.g)?list(x.g):'militia only')+', '+hrs(x));
     const have=ARMY.filter(k=>S.dock[k]);if(!tail)return[[head+'all','all','every docked unit'],...have.map(k=>[head+num(k,S.dock[k]),num(k,S.dock[k]),'docked'])];
     const l=tail=='all'?[]:items(head,tail,have,k=>S.dock[k]+' docked');return l.length?l:[...(!/\sled\b/.test(rest)&&mineOff().some(o=>ready(o,extras(' '+rest).from))?[[c0+' '+rest.trim()+' led by ','led by an officer','becomes governor there']]:[]),...(guards().some(g=>g!=S.sites[at])?[[c0+' '+rest.trim()+' from ','from a garrison','instead of the homeworld']]:[])]}
-  const words=c=='theme'?['green crt',...THEMES.map(t=>t[0].toLowerCase())]:c=='speed'?PACES:c=='new'?['yes']:c=='sound'?['sfx 25','sfx 50','sfx 100','keyboard 0','keyboard 25','keyboard 50','keyboard 100','ambience 0','ambience 25','ambience 50','ambience 100','off','on']:c=='info'?[...S.sites.filter(x=>x.known&&!x.gone).map(x=>x.name.toLowerCase()),...S.stars.map(x=>x.name.toLowerCase()),...Object.keys(FACTIONS).map(k=>k.toLowerCase()),...Object.values(UNITS).map(u=>u.name),...Object.keys(TECH)]:[];
+  const words=c=='theme'?THEME_NAMES.flatMap(n=>THEMES[n]?.[0]?[n.toLowerCase()+' light',n.toLowerCase()+' dark']:[n.toLowerCase()]):c=='speed'?PACES:c=='new'?['yes']:c=='sound'?['sfx 25','sfx 50','sfx 100','keyboard 0','keyboard 25','keyboard 50','keyboard 100','ambience 0','ambience 25','ambience 50','ambience 100','off','on']:c=='info'?[...S.sites.filter(x=>x.known&&!x.gone).map(x=>x.name.toLowerCase()),...S.stars.map(x=>x.name.toLowerCase()),...Object.keys(FACTIONS).map(k=>k.toLowerCase()),...Object.values(UNITS).map(u=>u.name),...Object.keys(TECH)]:[];
   return words.filter(w=>w.startsWith(rest)&&w!=rest).map(w=>[c0+' '+w,w,''])}
 // ---- Breakdown of the order being typed. Uses only what the player has seen, never the true garrison ----
 const COUNTER=['tank','bomber','fighter']; // best answer to light, heavy, air
@@ -2009,7 +1997,7 @@ const WRECK=['..XX......X.','.XXXX..X.XXX','XXXXXXX..XX.','XX.XXXXX..X.','..XXX.
 // A dotted ring, a certain number of hours wide
 // The scanner's line: thin and pale, in the color of the theme
 let sweepCol='#9fe8b0',sweepOf='';
-function sweepLine(q,r,al){if(sweepOf!=LOOK.theme){sweepOf=LOOK.theme;const c=getComputedStyle(document.documentElement),v=(c.getPropertyValue('--maphi').trim()||c.getPropertyValue('--hi').trim());sweepCol=v&&v[0]=='#'?v:'#cfe8ff'}
+function sweepLine(q,r,al){if(sweepOf!=LOOK.theme+LOOK.light){sweepOf=LOOK.theme+LOOK.light;const c=getComputedStyle(document.documentElement),v=(c.getPropertyValue('--maphi').trim()||c.getPropertyValue('--hi').trim());sweepCol=v&&v[0]=='#'?v:'#cfe8ff'}
   const[x,y]=pos(q),[a,b]=span(r),n=Math.min(2600,Math.max(24,Math.round((a+b)*3.2)));cx.fillStyle=sweepCol;cx.globalAlpha=al;for(let i=0;i<n;i++){const w=i/n*Math.PI*2,X=Math.round(x+Math.cos(w)*a),Y=Math.round(y+Math.sin(w)*b);if(X>=0&&Y>=0&&X<W&&Y<H)cx.fillRect(X,Y,1,1)}cx.globalAlpha=1}
 // Around a coming disaster: a dashed line as far as it reaches, and a solid edge that shrinks as time runs out
 const RINGCOL={'cave-in':'#ffb347',quake:'#ffd24a',plague:'#d77aea','gas leak':'#8ce05a',eruption:'#ff5a46'};
