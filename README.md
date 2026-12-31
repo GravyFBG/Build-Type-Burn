@@ -135,6 +135,6 @@ A separate three-minute battle. Choose **Skirmish** in the main menu, pick how h
 
 ## Good to know
 - Updated from an older version? Paste `database-rules.json` into the **Rules** tab again, so players five and six show as online. Games from before version 2.0 can't be played any more. You can delete them under `games` on the **Data** tab.
-- Pinch, scroll or drag to move around the map. **Full screen** fills the screen with it.
+- Pinch, scroll or drag to move around the map. **Full screen**, at the bottom right of the map, fills the screen with it.
 - **Settings → Update log** lists every release. Add an entry to `CHANGELOG` in `index.html` with every release.
 - The game is worked out by whichever players are online. If nobody is, `real` speed catches up in full when someone returns, and `fast`, `normal` and `slow` stop after 24 game hours.
