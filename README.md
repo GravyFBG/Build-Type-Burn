@@ -101,15 +101,16 @@ The game opens on a main menu, and the **Menu** button brings you back to it. So
 Pinch or scroll to zoom. Up close, planets, ships and deposits are drawn in more detail. The row of buttons along the bottom jumps to any planet you know and tells you about it, or puts its name into the order you are typing. A ! means a raid or a disaster is coming there. Tap a comet to catch it: it may bring ore, gas, or light up an unknown place. Comets carry something at most once every 3 game hours.
 
 ## Skirmish
-A separate three-minute battle. Choose **Skirmish** in the main menu, pick a hero, six units and how hard the computer plays, then start. **Practice** has no clock and explains things as you go. Your long game waits while you play, unless its speed is `real` or it's a co-op game.
+A separate three-minute battle against the computer, in one lane. Choose **Skirmish** in the main menu, then a hero, four units (at least one must hit air) and a level. **Practice** has no clock and explains things as you go.
 
-- **Winning:** break the enemy base. It is shielded until one of its turrets falls. If time runs out, whoever has more turrets standing wins. A tie gets one extra minute.
-- **Your hero** goes where you tap the map and fights on their own. They heal near your edge of the field, and come back 15 seconds after they fall. You can also type `hero top`, `hero go` or `hero back`.
-- **Big moves:** press the button, then tap the lane, or type `big top`. The Wall shields a lane, the Sniper lands one huge shot, the Raider bombs a lane, and the Tender repairs everyone in it.
-- **Units** cost energy, which refills by itself and twice as fast in the last minute. Tap **Top** or **Bottom**, or type `tank top`, `3 troopers bottom`, or short forms like `ta t`. Orders you can't afford yet wait their turn, up to four.
-- A set is 6 of 12 units, and at least two of them must be able to hit air.
-- Once a turret falls, troops land further up that lane. Turrets are weaker in the last minute. A crate drops in the middle every 40 seconds, and the first hero there gets energy or a repair.
-- The three opponents each have a habit. **Rematch** keeps the same one.
+- **Winning:** break the enemy base. It is shielded until both turrets in front of it are down. If time runs out, more turrets standing wins. If that is a tie, sudden death: the next turret to fall decides it.
+- **Upgrades:** before the fight both sides pick three out of nine, one at a time and in secret. A pick is shown, then locked. An upgrade can't be taken twice by the same side.
+- **Units** cost nothing. Each of the four has its own timer. Tap one when it's ready, or type its name. Troopers walk out by themselves.
+- **Your hero** goes where you tap the map. You can also type `retreat` or `advance`. When they fall, tap the map to steer the drop pod they return in.
+- **Big moves:** press the button, or type `big`. Kills on your side make the timer shorter.
+- **Turrets** shoot whatever is closest, and hit heroes hard.
+- **The crate** in the middle has a label: all units ready, or a repair. The first hero there gets it.
+- **Menu** pauses the battle, and **Resume battle** goes back to it. Closing the game loses it.
 
 ### Team battles
 Team battles still use the older rules: lanes and six units, without heroes or big moves.
@@ -134,6 +135,7 @@ Team battles still use the older rules: lanes and six units, without heroes or b
 - **I build / I fight:** merges every empire into one, with builders and fighters. Switch whenever you like. **Own empires** splits everything evenly again.
 - Attack the same world within 6 game hours of each other and the fleets strike together.
 - `say` sends everyone a message. Orders that change the game show in everyone's log, with the player's name.
+- Your own losses show as red **LOST** bars in the log. A partner's show as normal lines.
 - Speed is shared, and any player can change it. You also pick one when the game starts.
 - **Change my name** is in Settings and in the Co-op panel, or type `name Gravy`.
 - The host (whoever started the game) can **remove a player**, or type `kick sam`. Their ships, ore and gas are split between everyone left. They can join again with the code.
@@ -142,6 +144,7 @@ Team battles still use the older rules: lanes and six units, without heroes or b
 - Updated from an older version? Paste `database-rules.json` into the **Rules** tab again, so players five and six show as online. Games from before version 2.0 can't be played any more. You can delete them under `games` on the **Data** tab.
 - Pinch, scroll or drag to move around the map. **Full screen**, at the bottom right of the map, fills the screen with it.
 - **Hold your finger** on a world, fleet, building, unit, worker, or the ore, gas and food at the top for a closer look (right-click with a mouse). The buttons in the box type an order, and nothing is sent until you press Enter.
+- A red **LOST** bar in the log says what is gone and what did it. Tap it to see where.
 - **Settings → Copy game log** copies the whole log. Each game keeps about its last 2,000 lines, for the 5 games played last, in that browser only.
 - **Settings → Theme** has Winter, Spring, Summer, Fall and Cream, each light or dark, plus the Green and Amber CRTs. **Keys** changes the style of the buttons, and `Auto` picks one that suits the theme. You can also type `theme winter dark`.
 - **Settings → Update log** lists every release. Add an entry to `CHANGELOG` in `index.html` with every release.

@@ -46,15 +46,21 @@ button{cursor:var(--point)}input{cursor:var(--beam)}
 .pnl input::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:28px;background:var(--acc);border:2px solid var(--hi)}
 .pnl input::-moz-range-thumb{width:14px;height:26px;background:var(--acc);border:2px solid var(--hi);border-radius:0}
 .pnl p{grid-column:1/-1;margin:0}.pnl p.t{color:var(--dim)}.pnl .two{grid-column:1/-1}.pnl [hidden]{display:none}.pnl input.tx{background:none;border:1px solid var(--line);height:44px;padding:0 10px;grid-column:2/-1;cursor:var(--beam);text-transform:none}.pnl .col{display:grid;gap:2px}.pnl .go{background:var(--acc);color:var(--onacc);text-shadow:none}.pnl b{font-weight:400;color:var(--hi);user-select:all;-webkit-user-select:all}
-#crt .pnl .full{grid-column:1/-1}body.sk #cob,body.sk #gmb,body.sk .play,body.sk #mapv,body:not(.sk) #skb{display:none}
+#crt .pnl .full{grid-column:1/-1}body.sk #cob,body.sk .play,body.sk #mapv{display:none}
 #ske{position:relative;overflow:hidden}#ske span{position:relative;z-index:1}#ske #skf{position:absolute;left:0;bottom:0;height:7px;width:0;background:var(--acc)}
 #skq{margin:-4px 0 2px;padding:0 10px;height:1.25em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:calc(17px*var(--f,1));color:var(--ev)}
 div.skr{display:flex;align-items:center;gap:6px;padding:0 6px 4px}.skr>span{flex:1;padding-left:4px;line-height:1.05}#side .skr small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.skr i{font-style:normal}.skr b{font-weight:400;color:var(--hi)}
 #side .skr button{width:auto;margin:0;flex:0 0 calc(76px*var(--f,1));padding:4px 2px;text-align:center;min-height:44px;touch-action:manipulation}.skr.lo>span{opacity:.6}#side .sku small{white-space:normal}#side .sku b{font-weight:400;color:var(--hi)}#side .sku .lo{border-style:dashed;color:var(--dim)}#side .skl{display:flex;gap:6px;padding:0 6px 6px}#side .skl button{flex:1;width:auto;margin:0;text-align:center;padding:4px 0}#side button[aria-pressed=true]:not(:disabled),#side button.go,#side button.go:hover{background:var(--acc);color:var(--onacc);text-shadow:none}#side .go small{color:var(--onacc)}#side button:disabled{color:var(--dim)}#side button:disabled[aria-pressed=true]{background:var(--deep);color:var(--hi)}
 .skp{margin:0;padding:0 10px 8px;color:var(--dim)}.skw{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;padding:0 6px 8px}.skw span{border:1px solid var(--line);padding:6px 10px;color:var(--hi)}
-#side .skt{margin-bottom:6px;gap:10px}#side .skt #skn{flex:none}#side .skt #skq{margin:0 0 0 auto;padding:0;height:auto}#side .skg .skr{padding:0 6px 3px}#side .skh{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,.95fr)) minmax(0,1.4fr);gap:6px;padding:2px 7px 8px;align-items:center}#side .skh button{width:auto;margin:0;text-align:center;padding:4px 4px calc(4px + var(--lip))}#skhn{line-height:1.05;padding-left:3px}#skhn small{color:inherit}@container(max-width:300px){#side .skh{grid-template-columns:1fr 1fr}#skhn{text-align:center}}
+#side .skt{margin-bottom:6px;gap:10px}#side .skt #skn{flex:none}#side .skt #skq{margin:0 0 0 auto;padding:0;height:auto}#side .skg .skr{padding:0 6px 3px}#side .so{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:2px 7px 8px}#side .so button{width:auto;margin:0;position:relative;min-height:62px;padding:6px 9px calc(10px + var(--lip));text-align:left;overflow:hidden}#side .so em{font-style:normal;position:absolute;right:8px;top:6px}#side .so i{position:absolute;left:0;bottom:var(--lip);height:4px;width:0;background:currentColor;opacity:.75}
+#side .ups{padding:0 10px 10px;line-height:1.1}#side .ups p{margin:0 0 4px}#side .ups b{font-weight:400;color:var(--yb)}
+#ng .dt{display:block;grid-column:1/-1;border:1px solid var(--line);padding:6px 9px}#ng .dt b{font-weight:400;color:#7ff}#ng .dt.foe b{color:#ff9a9a}body.lt #ng .dt b{color:#0b6a78}body.lt #ng .dt.foe b{color:#a82a2a}#ng .dt p{margin:3px 0 0}#ng .dl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}#ng .dl span{min-width:0;overflow-wrap:anywhere;line-height:1}#ng .dl canvas{display:block;height:26px;width:100%;object-fit:contain;object-position:0 50%;image-rendering:pixelated}body.lt #ng canvas{filter:brightness(.6)}#ng .us .nt{color:var(--ev)}
+#labels .crl{position:absolute;left:50%;transform:translate(-50%,-100%);white-space:nowrap;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000;pointer-events:none}
+#side .skh{display:grid;grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,.95fr)) minmax(0,1.4fr);gap:6px;padding:2px 7px 8px;align-items:center}#side .skh button{width:auto;margin:0;text-align:center;padding:4px 4px calc(4px + var(--lip))}#skhn{line-height:1.05;padding-left:3px}#skhn small{color:inherit}@container(max-width:300px){#side .skh{grid-template-columns:1fr 1fr}#skhn{text-align:center}}
 .skend{padding:2px 12px 10px;line-height:1.15}.skend p{margin:0 0 7px}.skend b{font-weight:400;color:var(--yb)}
 #ng .hs{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#ng .us{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(calc(100px*max(1,var(--f,1))),1fr));gap:6px}#ngw #ng .hs button,#ngw #ng .us button{grid-column:auto;padding:6px 8px;line-height:1.05}#ng .hs canvas,#ng .us canvas{display:block;height:28px;width:100%;object-fit:contain;object-position:0 50%;image-rendering:pixelated;margin-bottom:2px}#ng .two2{grid-column:1/-1;display:flex;gap:6px}#ngw #ng .two2 button{flex:1;text-align:center}#ng .bar .t{margin-bottom:4px}
+#ng .howto ul{margin:0 0 10px;padding-left:2.2ch}#ng .howto li{margin:0 0 3px}#ng .howto p{margin:0 0 3px}
+#labels .rub{text-decoration:line-through;opacity:.8}
 #labels .lane{padding:2px 5px;margin-top:0;transform:none;font-size:calc(16px*var(--f,1));opacity:.85}#labels .lane.on{outline:1px solid currentColor;opacity:1}#side .skr.lo button{border-style:dashed;color:var(--dim)}
 @container(max-width:300px){#side .skr{gap:4px;padding:0 4px 4px}#side .skr button{flex:0 0 46px}#side .skr small,.skr i{display:none}}
 #home{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:clamp(10px,3vh,26px);padding:16px;overflow-y:auto}#home[hidden]{display:none}
@@ -157,7 +163,7 @@ body.uni #hbar,body.uni main{display:none}body.uni #map{flex:1;height:auto;margi
 #out .pf{display:flex;gap:1ch;align-items:flex-start;margin:.35em 0;padding-left:0!important;text-indent:0!important}#out .pf canvas{flex:none;width:calc(48px*var(--lf,1));height:calc(48px*var(--lf,1));image-rendering:pixelated;border:1px solid var(--line)}
 #out .ans{padding-left:2ch;text-indent:-1ch}#out .sub{padding-left:3ch;text-indent:-1ch}#out .rep{padding-left:1ch;text-indent:-1ch}#out .hl{padding-left:17ch;text-indent:-16ch}
 /* the curved corners eat into the last line, so the log keeps a little more room there */body:not(.flat,.tall) #out{padding-left:12px}
-.me,.good{color:var(--hi)}.pal{color:var(--ev)}.ev{color:var(--ev)}#out .bad{color:var(--bad);background:var(--deep);box-shadow:-6px 0 var(--deep),6px 0 var(--deep)}
+.me,.good{color:var(--hi)}.pal{color:var(--ev)}.ev{color:var(--ev)}#out .gone{background:#b3201c;color:#fff;max-width:none;margin:.3em 0;padding:.12em 1ch;text-indent:0;text-shadow:none;cursor:pointer}#out .gone b,#out .gone .t{color:inherit}#out .gone .t{opacity:.8}#out .bad{color:var(--bad);background:var(--deep);box-shadow:-6px 0 var(--deep),6px 0 var(--deep)}
 form{position:relative;display:flex;align-items:center;flex:none;border-top:2px solid var(--acc);padding-left:14px}
 form label{color:var(--acc)}
 input[type=search]{appearance:none;-webkit-appearance:none;border-radius:0}input[type=search]::-webkit-search-cancel-button,input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
@@ -227,7 +233,7 @@ body.slim #side h2.cr,body.short #side h2.cr,body.slim #side h2.cr>*,body.short 
 <div id="hbar" class="grip" role="separator" aria-orientation="horizontal" aria-label="Resize the map" tabindex="0"></div>
 <main id="main">
 <section id="left" aria-label="Log">
-<header><h2>Log</h2><button type="button" id="upb" class="hb" hidden>Update</button><button type="button" id="skb" class="hb">Back</button><button type="button" id="cob" class="hb" hidden aria-expanded="false" aria-controls="co">Co-op</button><button type="button" id="gmb" class="hb" aria-label="Main menu">Menu</button><button type="button" id="snd" class="hb" aria-expanded="false" aria-controls="mix">Settings</button></header>
+<header><h2>Log</h2><button type="button" id="upb" class="hb" hidden>Update</button><button type="button" id="cob" class="hb" hidden aria-expanded="false" aria-controls="co">Co-op</button><button type="button" id="gmb" class="hb" aria-label="Main menu">Menu</button><button type="button" id="snd" class="hb" aria-expanded="false" aria-controls="mix">Settings</button></header>
 <div id="out" role="log" aria-live="polite" tabindex="0"></div>
 </section>
 <div id="vbar" class="grip" role="separator" aria-orientation="vertical" aria-label="Resize the log" tabindex="0"></div>
@@ -495,7 +501,7 @@ const holds=(p,i)=>i!=null&&S.sites[i]&&!S.sites[i].gone&&isOurs(S.sites[i])&&(S
 const homeward=f=>count(f.ships)?(f.back=true,delete f.stage,go(f,whereIs(f),holds(f.p,f.from)?S.sites[f.from]:(delete f.from,S.homes[f.p||0]))):(drop(f),leader(f)&&(o=>{const w=S.sites[f.to];delete f.off;if(isOurs(w)){toPost(o,{k:'world',i:f.to});ofOwner(o,()=>report(o.n+' stayed to run '+w.name+'.','ev',1))}else caught(o,f.to,w.owner||'Independent')})(leader(f))); // back to the world it came from, or to the homeworld
 const own=(f,fn)=>as(act(f.p||0),fn);
 
-function reveal(s,full=true){s.known=1;delete s.hostile;if(s.type=='world'&&full){s.seen=Object.fromEntries(Object.entries(s.g).map(([k,n])=>[k,Math.floor(n)]));s.seenT=S.t}if(s.type=='world'){s.own=s.owner;s.ownT=S.t}}
+function reveal(s,full=true){s.known=1;delete s.hostile;if(s.type=='world'&&full){s.seen=Object.fromEntries(Object.entries(s.g).map(([k,n])=>[k,Math.floor(n)]));s.seenT=S.t}if(s.type=='world'){s.own=s.owner;s.ownT=S.t;if(s.hid!==undefined){s.burn=s.hid;delete s.hid}}}
 const describe=s=>(s.shut?s.name+' is '+upset(s)+'.':told_(s)+(s.dis?' Danger: '+upset(s)+'.':''))+S.raids.filter(r=>r.to==idx(s)).map(r=>' Raid coming: '+r.by+', in '+wait(r.end-S.t)+'.').join('');
 function told_(s){
   if(s.type=='dep')return s.name+' holds '+(s.left>0?Math.round(s.left)+' '+s.res+', '+dur(trip(s))+' away':'nothing, it is mined out')+'.';
@@ -537,7 +543,7 @@ function arrive(fl){
   if(r.win){w.owner='You';w.p=lead.p||0;w.g={}}else{w.g=r.def;reveal(w)}
   grp.forEach((f,i)=>{const sent=count(f.ships),lost=lostOf(f.ships,left[i]),pc=sent?Math.round(count(lost)/sent*100):0,both=grp.length>1?' in a joint attack':'';
     own(f,()=>r.win?report(rows('VICTORY at '+w.name+both,['Lost',count(lost)?pc+'% of {your} force: '+list(lost):'nothing'],['Destroyed',list(killed)],...(f==lead?[['Income','+'+w.ore+' ore, +'+w.gas+' gas an hour'],['Food','feeds '+foodOf(w)],['Special',w.trait&&TRAITS[w.trait]]]:[])),'good')
-      :report(rows((st=='c'&&count(left[i])?'RETREAT from ':'DEFEAT at ')+w.name+both,['Lost',pc+'% of {your} force: '+list(lost)],['Destroyed',list(killed)],['Still there',list(w.g)],['Problem',r.safe.length&&'nothing sent can hit '+r.safe.join(' or ')]),'bad'));
+      :(report(rows((st=='c'&&count(left[i])?'RETREAT from ':'DEFEAT at ')+w.name+both,['Lost',pc+'% of {your} force'],['Destroyed',list(killed)],['Still there',list(w.g)],['Problem',r.safe.length&&'nothing sent can hit '+r.safe.join(' or ')]),'bad'),count(lost)&&loss(list(lost),'Beaten by the '+(was=='Independent'?'independents':was)+' at '+w.name,'w'+fl.to)));
     f.ships=left[i]});
   if(r.win){const stay=troops(lead.ships),n=count(stay);for(const k in stay)stay[k]=Math.min(stay[k],Math.round(stay[k]*STAY));if(n&&!count(stay)){const k=Object.keys(troops(lead.ships)).sort((a,b)=>lead.ships[b]-lead.ships[a])[0];stay[k]=1}
     for(const k in stay)lead.ships[k]-=stay[k];w.g=troops(stay);if(count(w.g))own(lead,()=>report(list(w.g)+' stayed to hold '+w.name+'. STATION sends more.','ev',1))}
@@ -560,7 +566,7 @@ function atWreck(f){const s=S.sites[f.to];
   if(s.gone||s.done){own(f,()=>report((s.gone?'The wreck of '+s.name+' is gone.':s.name+' was already searched.')+' The crew is heading home.','ev',1));return homeward(f)}
   if(f.stage!='work'){
     if(s.trap=='ambush'){const e=foeForce(70+S.t*.5),guard=army(f.ships),r=count(guard)?fight(guard,e.ships,own(f,()=>has('shields'))?.25:0,FACTIONS[e.by].shield,null,own(f,mods)):{win:false,att:{}};
-      if(!r.win){own(f,()=>report(rows('AMBUSH at '+s.name,['Attackers',e.by+': '+list(e.ships)],['Lost','the whole crew: '+list(f.ships)]),'bad'));return drop(f)}
+      if(!r.win){own(f,()=>report(rows('AMBUSH at '+s.name,['Attackers',e.by+': '+list(e.ships)]),'bad'));own(f,()=>loss('The whole crew: '+list(f.ships),'Ambushed by the '+e.by+' at '+s.name,'w'+f.to));return drop(f)}
       own(f,()=>report(rows('AMBUSH at '+s.name+', beaten off',['Attackers',e.by+': '+list(e.ships)],['Lost',list(lostOf(guard,r.att))]),'good'));f.ships={worker:f.ships.worker,...r.att};s.trap=null}
     f.stage='work';f.a=pt(s);f.b=pt(s);f.start=S.t;const need=searchTime(f.ships);f.end=S.t+need;delete f.via;
     if(s.trap=='reactor'&&Math.random()<.5){const h=rnd(1.5,2.85);if(h<need)f.blow=S.t+h} // a big enough crew is out before it can blow
@@ -576,7 +582,7 @@ function loot(f,s,part){own(f,()=>{const L=s.loot,got=[];s.done=1;
   if(s.trap=='stowaways')S.eggs.push({p:f.p||0,t:S.t+rnd(20,30)});
   if(s.trap=='beacon'){const e=foeForce(130+S.t*.7);S.raids.push(raidFrom(e.by,-1-(f.p||0),e.ships));report('The distress beacon was heard. A large '+e.by+' raid is on its way to '+spot(-1-(f.p||0))+', '+wait(8)+' out: '+list(e.ships)+'.','bad')}});
   homeward(f)}
-function blowUp(f){const s=S.sites[f.to];s.done=1;s.gone=1;own(f,()=>report('The reactor at '+s.name+' exploded and took {your} crew with it: '+list(f.ships)+'.','bad'));drop(f)}
+function blowUp(f){const s=S.sites[f.to];s.done=1;s.gone=1;own(f,()=>loss(cap(list(f.ships)),'Caught when the reactor at '+s.name+' exploded','w'+f.to));drop(f)}
 
 // ---- Enemies: raids on you, and spreading across the map ----
 function raidFrom(by,to,ships){const t=to<0?S.homes[-1-to]:S.sites[to],from=worlds().filter(w=>w.owner==by).sort((a,b)=>far(a,t)-far(b,t))[0]||{x:t.x+6,y:t.y};return{by,to,ships,a:pt(from),b:pt(t),start:S.t,end:S.t+(as(act(to<0?-1-to:S.sites[to].p||0),()=>((snr()?up('radar'):S.bld.scanner)?12:8)+(S.off?.length&&advice('spymaster')?snr()?2:3:0)))}} // a scanner spots them sooner
@@ -604,18 +610,19 @@ function raidHits(r){
       (S.quiet??={})[p]=S.t+CALM;for(const q of S.raids)if(q.to==r.to)q.end=Math.max(q.end,S.t+CALM); // nobody hits you again right away
       let gone=Math.ceil(((S.dock.worker||0)+Object.values(S.work).reduce((a,b)=>a+b,0)+pitAll())/3);const dead=gone; // a third of the workers die too
       for(const[o,k]of[[S.dock,'worker'],...Object.keys(S.work).map(k=>[S.work,k]),...Object.keys(S.pits||{}).map(k=>[S.pits,k])]){const x=Math.min(gone,o[k]||0);if(x){o[k]-=x;gone-=x}}
-      report(rows('SACKED: the '+r.by+' raided '+where,['Taken',o+' ore, '+g+' gas. The vault kept the rest'],['Lost',list({...lost,worker:dead})],['Peace','no raid will reach {your} homeworld for '+wait(CALM)]),'bad');
+      report(rows('SACKED: the '+r.by+' raided '+where,['Taken',o+' ore, '+g+' gas. The vault kept the rest'],['Peace','no raid will reach {your} homeworld for '+wait(CALM)]),'bad');delete lost.militia;if(count({...lost,worker:dead}))loss(cap(list({...lost,worker:dead})),'Killed when the '+r.by+' raided '+where,String(p));
       if(S.r4>1&&!r.eggs&&live&&online().includes(p))fallen(p,r.by)}
-    else{w.owner=r.by;delete w.p;delete w.dis;delete w.shut;w.g={...x.att};w.g0={...r.ships};reveal(w);S.next[r.by]??=S.t+30;S.spread[r.by]??=S.t+40;report(rows('LOST: '+w.name+' has fallen to the '+r.by,['Lost',list(lost)],['It has now',list(w.g)]),'bad');if(offOn()){if(boss){boss.st='base';w.riv=boss.id}for(const o of governors(r.to))caught(o,r.to,r.by)}}});const l=after;after=[];l.forEach(f=>f())}
+    else{w.owner=r.by;delete w.p;delete w.dis;delete w.shut;w.g={...x.att};w.g0={...r.ships};reveal(w);S.next[r.by]??=S.t+30;S.spread[r.by]??=S.t+40;w.burn=S.t;delete lost.militia;loss(w.name+(count(lost)?', with '+list(lost)+' on guard':''),'Taken by the '+r.by,'w'+r.to);if(offOn()){if(boss){boss.st='base';w.riv=boss.id}for(const o of governors(r.to))caught(o,r.to,r.by)}}});const l=after;after=[];l.forEach(f=>f())}
 let after=[];const later=f=>after.push(f); // said once the report itself is out
 // Losing a homeworld while you are around to see it. You fall back to the nearest world you hold. With none left it is over, unless a partner still stands
 function fallen(p,by){
   const h=S.homes[p],old=worlds().find(w=>isOurs(w)&&far(w,h)<.01),lived=w=>active().some(q=>far(S.homes[q],w)<.01),to=worlds().filter(w=>isOurs(w)&&(S.pool||!S.e||(w.p||0)==p)&&!lived(w)).sort((a,b)=>far(a,h)-far(b,h))[0];
-  if(!to){(S.fell??={})[p]=1;if(active().every(q=>S.fell[q])){S.lost=1;return report('GAME OVER. The '+by+' took the last homeworld on day '+(Math.floor(S.t/24)+1)+', and there was nowhere left to go.','bad')}}
+  if(!to){(S.fell??={})[p]=1;if(active().every(q=>S.fell[q])){S.lost=1;S.lostBy=by;return report('GAME OVER. The '+by+' took the last homeworld on day '+(Math.floor(S.t/24)+1)+', and there was nowhere left to go.','bad')}}
+  if(old)old.burn=S.t;loss('{your} homeworld','Taken by the '+by,to?'w'+idx(to):undefined);
   if(old){old.owner=by;old.own=by;old.ownT=S.t;delete old.p;delete old.dis;delete old.shut;old.g={...old.g0}}
-  if(!to)return escape(p,{x:h.x,y:h.y,r:.01});
+  if(!to){(S.husks??=[]).push({x:h.x,y:h.y,n:p});return escape(p,{x:h.x,y:h.y,r:.01},1)}
   moveHome(p,to);addTo(S.dock,troops(to.g));if(to.g.turret)S.bld.turret=(S.bld.turret||0)+to.g.turret;to.g={};
-  report('{You} lost {your} homeworld and fell back to '+to.name+', the new one.','bad')}
+  report('{You} fell back to '+to.name+'. It is {your} homeworld now.','bad')}
 // A fleet that was sent to guard a world
 function stationed(f){const w=S.sites[f.to];if(w.gone||!isOurs(w)){own(f,()=>report(label(w)+(w.gone?' is gone.':' is no longer ours.')+' The fleet is heading home.','ev',1));return homeward(f)}
   drop(f);offHome(f,f.to);addTo(w.g,f.ships);own(f,()=>report(list(f.ships)+' now guard '+w.name+'.','ev',1))}
@@ -625,7 +632,7 @@ function spreadOut(by){ // the Swarm and the Elder take worlds from independents
   const all=worlds(),own=all.filter(w=>w.owner==by);if(!own.length||own.length>all.length*.6)return;
   const near=w=>Math.min(...own.map(o=>far(o,w))),t=all.filter(w=>w.owner!=by&&w.owner!='You'&&!w.base).sort((a,b)=>near(a)-near(b))[0];if(!t)return;
   const e=foeForce((90+S.t*.6)*rnd(.7,1.4),by),r=fight(e.ships,t.g,FACTIONS[by].shield,FACTIONS[t.owner].shield+(t.trait=='fortress'?.35:0));
-  if(!r.win){t.g=r.def;return}const was=t.owner;t.owner=by;for(const o of(S.off||[]))if(o.at.k=='held'&&o.at.i==idx(t))o.at.by=by;t.g=r.att;t.g0={...TIERS[by=='Swarm'?2:3][1]};if(!snr())delete t.seen;
+  if(!r.win){t.g=r.def;return}const was=t.owner;t.owner=by;t.hid=S.t;for(const o of(S.off||[]))if(o.at.k=='held'&&o.at.i==idx(t))o.at.by=by;t.g=r.att;t.g0={...TIERS[by=='Swarm'?2:3][1]};if(!snr())delete t.seen;
   if(t.known&&!snr())report('News: the '+by+' took '+t.name+' from '+(was=='Independent'?'its independents':'the '+was)+'.','ev');checkFoes(was)}
 
 // ---- Universe events ----
@@ -645,8 +652,8 @@ function trouble(){
   const s=oneOf(ok),p=users(s)[0],k=oneOf(TROUBLES[s.type]),h=TROUBLE.warn+as(act(p),()=>4*up('warn'));s.dis={k,p,h,end:S.t+h};if(fly())return ringWarning(s,h);
   as(act(p),()=>report(rows('WARNING: '+k+' coming at '+s.name,['Hits in',wait(h)],['Do now','RECALL '+(s.type=='dep'?'the workers':'whoever is stationed there')]),'bad'))}
 function disHits(s){const{k,p}=s.dis,i=idx(s),out=away(s),R_=blast(s);delete s.dis;if(s.type=='world'&&!isOurs(s))return;s.shut=k;let hurt=fly()?ringHits(s,k,R_):0;
-  if(s.type=='dep'){if(!fly())for(const e of empires())as(e,()=>{const n=S.work[i]||0;if(!n)return;const dead=out?0:Math.ceil(n/2);S.work[i]=0;S.dock.worker=(S.dock.worker||0)+n-dead;if(!dead)return;hurt=1;report('The '+k+' at '+s.name+' killed '+num('worker',dead)+' of {yours}.'+(n>dead?' The rest are home and idle.':''),'bad')})}
-  else if(!out){const lost={};for(const u in s.g){const n=Math.floor((s.g[u]||0)*.35+.5);if(n){s.g[u]-=n;lost[u]=n}}if(count(lost)){hurt=1;as(act(s.p||0),()=>report('The '+k+' on '+s.name+' killed '+list(lost)+' of {yours}.','bad'))}}
+  if(s.type=='dep'){if(!fly())for(const e of empires())as(e,()=>{const n=S.work[i]||0;if(!n)return;const dead=out?0:Math.ceil(n/2);S.work[i]=0;S.dock.worker=(S.dock.worker||0)+n-dead;if(!dead)return;hurt=1;loss(cap(num('worker',dead)),'Caught in the '+k+' at '+s.name,'w'+i)})}
+  else if(!out){const lost={};for(const u in s.g){const n=Math.floor((s.g[u]||0)*.35+.5);if(n){s.g[u]-=n;lost[u]=n}}if(count(lost)){hurt=1;as(act(s.p||0),()=>loss(cap(list(lost)),'Killed by the '+k+' on '+s.name,'w'+i))}}
   as(act(active().includes(p)?p:active()[0]),()=>report((hurt?'':'The '+k+' hit '+s.name+', and nobody was hurt. ')+s.name+' is closed'+(s.type=='world'?' and brings in nothing':'')+' until you PROBE it to see what is left.',hurt?'bad':'ev'))}
 // What the probe finds
 function settle(s){const r=Math.random(),k=s.shut,w=s.type=='world';delete s.shut;
@@ -672,22 +679,22 @@ function starWarns(s){s.told++;const l=s.end-S.t,h=active().filter(p=>far(S.home
 function collapse(s){
   S.stars.splice(S.stars.indexOf(s),1);const lost=inRing(s),names=lost.filter(x=>x.known).map(x=>x.name),un=lost.length-names.length;
   report(s.name+' has collapsed into a black hole'+(lost.length?' and swallowed '+and([...names,...(un?[un+' uncharted place'+(un==1?'':'s')]:[])]):'')+'. It will be deadly to fly through for '+wait(EVENTS.hole)+'.','bad');
-  for(const x of lost){x.gone=1;const i=idx(x);for(const o of(S.off||[]).filter(o=>o.at.i==i&&(o.at.k=='world'||o.at.k=='held')))ofOwner(o,()=>{report(o.n+' got off '+label(x)+' at the last moment and is on the way home.','good');shuttle(o,-1,x)});if(isOurs(x)&&count(x.g))as(act(x.p||0),()=>report('{You} lost everything guarding '+label(x)+': '+list(x.g)+'.','bad'));for(const e of empires())as(e,()=>{const n=S.work[i]||0;if(n){S.work[i]=0;report('{You} lost '+num('worker',n)+' at '+label(x)+'.','bad')}})}
+  for(const x of lost){x.gone=1;if(x.known&&x.type=='world')x.rub={s:s.name,t:S.t};const i=idx(x);for(const o of(S.off||[]).filter(o=>o.at.i==i&&(o.at.k=='world'||o.at.k=='held')))ofOwner(o,()=>{report(o.n+' got off '+label(x)+' at the last moment and is on the way home.','good');shuttle(o,-1,x)});if(isOurs(x)&&!active().some(p=>far(S.homes[p],x)<.01))as(act(x.p||0),()=>loss(label(x)+(count(x.g)?', with '+list(x.g)+' on guard':''),'Destroyed when '+s.name+' collapsed','w'+i));for(const e of empires())as(e,()=>{const n=S.work[i]||0;if(n){S.work[i]=0;loss(cap(num('worker',n))+' at '+label(x),'Destroyed when '+s.name+' collapsed','w'+i)}})}
   S.holes.push({x:s.x,y:s.y,r:s.r*.6,end:S.t+EVENTS.hole});
-  for(const f of[...S.fleets])if(far(whereIs(f),s)<s.r){own(f,()=>report('The black hole took {your} '+(f.mode=='probe'?'probe':f.mode=='crew'?'worker in flight':'fleet: '+list(f.ships))+'.','bad'));drop(f);if(f.mode=='crew')lostCrew(f);if(leader(f))loseOff(leader(f),'the fleet was swallowed by a black hole')}
+  for(const f of[...S.fleets])if(far(whereIs(f),s)<s.r){own(f,()=>loss(f.mode=='probe'?'A probe':f.mode=='crew'?'A worker in flight':cap(list(f.ships)),'Swallowed when '+s.name+' collapsed'));drop(f);if(f.mode=='crew')lostCrew(f);if(leader(f))loseOff(leader(f),'the fleet was swallowed by a black hole')}
   for(const r of[...S.raids])if(far(whereIs(r),s)<s.r){S.raids.splice(S.raids.indexOf(r),1);if(r.riv)S.riv=S.riv.filter(x=>x.id!=r.riv);report('The black hole took a whole '+r.by+' raid.','good')}
   for(const p of active())if(far(S.homes[p],s)<s.r)escape(p,s);
   checkFoes()}
 function moveHome(p,to){S.homes[p]=pt(to);for(const o of S.off||[])if((o.o||0)==p&&o.at.k=='world'&&far(S.sites[o.at.i],to)<.01)toPost(o,{k:'home'});for(const f of S.fleets)if((f.back&&(f.p||0)==p&&!holds(p,f.from))||(f.mode=='gift'&&f.to==-1-p))go(f,whereIs(f),to);for(const f of S.fleets)if(f.mode=='crew'&&(f.p||0)==p&&f.goal[0]!='h'){const was=f.end;go(f,whereIs(f),to);lateBy(f,f.end-was)}for(const r of S.raids)if(r.to==-1-p)r.b=pt(to)}
-function escape(p,s){as(act(p),()=>{
+function escape(p,s,told){as(act(p),()=>{
   const at=worlds().filter(w=>isOurs(w)&&(S.pool||!S.e||(w.p||0)==p)&&far(w,s)>=s.r).sort((a,b)=>far(a,S.homes[p])-far(b,S.homes[p]))[0];
   let to=at;if(!to){const h=S.homes[p];let best=1e9;for(let i=0;i<300;i++){const c=CELLS[rint(0,S.regions)],q={x:c[0]*CELL[0]+rnd(1,CELL[0]-1),y:c[1]*CELL[1]+rnd(1,CELL[1]-1)}; // the nearest open space, clear of every ring and every neighbor
     const bad=(far(q,s)<s.r+.3)*50+S.stars.some(x=>far(x,q)<x.r+.2)*20+S.sites.some(x=>!x.gone&&far(x,q)<.7)*10+active().some(o=>o!=p&&far(S.homes[o],q)<1.8)*30,d=far(q,h)+bad;if(d<best){best=d;to=q}}}
   const share=S.pool?1-.5/active().length:.5;S.ore*=share;S.gas*=share;for(const g of[S.dock,S.bld])for(const k in g)g[k]=UNITS[k].max==1&&Math.random()<.5?g[k]:Math.floor(g[k]*share);
-  moveHome(p,to);report('EMERGENCY ESCAPE: {h'+p+'} is gone. The survivors '+(at?'settled on '+at.name:'found a new world')+', with about half of everything lost.','bad')})}
+  moveHome(p,to);if(!told)loss('{your} homeworld','Destroyed when '+(s.name?s.name+' collapsed':'it was hit'),String(p));report('EMERGENCY ESCAPE: {h'+p+'} is gone. The survivors '+(at?'settled on '+at.name:'found a new world')+', with about half of everything lost.','bad')})}
 function meteorHits(m){S.meteors.splice(S.meteors.indexOf(m),1);let hit=0;
-  for(const x of inRing(m)){if(x.type=='world'&&x.owner!='You'){for(const k in x.g)x.g[k]*=.65;hit++}const i=idx(x);for(const e of empires())as(e,()=>{const n=Math.ceil((S.work[i]||0)/2);if(n){S.work[i]-=n;report('Meteors killed '+num('worker',n)+' of {yours} at '+label(x)+'.','bad')}})}
-  for(const p of active())if(far(S.homes[p],m)<m.r)as(act(p),()=>{const lost={};for(const k of[...ARMY,'worker']){const n=Math.floor((S.dock[k]||0)*.15);if(n){S.dock[k]-=n;lost[k]=n}}report('Meteors hit {h'+p+'}. {You} lost '+list(lost)+'.','bad')});
+  for(const x of inRing(m)){if(x.type=='world'&&x.owner!='You'){for(const k in x.g)x.g[k]*=.65;hit++}const i=idx(x);for(const e of empires())as(e,()=>{const n=Math.ceil((S.work[i]||0)/2);if(n){S.work[i]-=n;loss(cap(num('worker',n)),'Killed by meteors at '+label(x),'w'+i)}})}
+  for(const p of active())if(far(S.homes[p],m)<m.r)as(act(p),()=>{const lost={};for(const k of[...ARMY,'worker']){const n=Math.floor((S.dock[k]||0)*.15);if(n){S.dock[k]-=n;lost[k]=n}}count(lost)?loss(cap(list(lost)),'Killed when meteors hit {h'+p+'}',String(p)):report('Meteors hit {h'+p+'}. Nobody was hurt.','bad')});
   let at;for(let i=0;i<40;i++){at={x:m.x+rnd(-1,1),y:m.y+rnd(-1,1)};if([...S.sites.filter(s=>!s.gone),...S.stars,...active().map(p=>S.homes[p])].every(s=>far(s,at)>.8))break}const near=Math.min(...active().map(p=>far(S.homes[p],at)));
   const s={type:'dep',name:newName(S),...at,res:Math.random()<.7?'ore':'gas',left:Math.round(rnd(1500,3500)),known:1};s.load=+(2*Math.max(.5,near)*(s.res=='ore'?5:2)).toFixed(2);S.sites.push(s);
   report('The meteor shower is over.'+(hit?' It battered '+(hit==1?'a garrison':hit+' garrisons')+' too.':'')+' It left something behind: '+s.name+', '+s.left+' '+s.res+'.','good')}
@@ -712,7 +719,7 @@ function advance(to,soft){ // soft = move the clock and income only, and stop ju
           report(f.mode=='gift'?cap(cargo(f))+' arrived from {n'+f.p+'}.':(f.mode=='salvage'?'Salvage crew':'Fleet')+' home from '+label(S.sites[f.to])+': '+list(f.ships)+(f.bag?.ore||f.bag?.gas?', with '+f.bag.ore+' ore and '+f.bag.gas+' gas':'')+'.','ev',1)});
         else if(f.mode=='probe')probeHits(f);else if(f.mode=='salvage')atWreck(f);else if(f.mode=='station')stationed(f);else arrive(f)}]];
         if(f.blow)l.push([f.blow,()=>blowUp(f)]);
-        const x=S.holes.length?fallsIn(f):null;if(x!==null)l.push([x,()=>{drop(f);if(leader(f))loseOff(leader(f),'the fleet flew into a black hole');if(f.mode=='crew'){lostCrew(f);return own(f,()=>report('A worker of {yours} flew into the black hole and was lost.','bad'))}own(f,()=>report('A '+(f.mode=='probe'?'probe':'fleet')+' flew into the black hole and was lost'+(f.mode=='probe'?'.':': '+(f.mode=='gift'?cargo(f):list(f.ships))+'.'),'bad'))}]);return l}),
+        const x=S.holes.length?fallsIn(f):null;if(x!==null)l.push([x,()=>{drop(f);if(leader(f))loseOff(leader(f),'the fleet flew into a black hole');if(f.mode=='crew'){lostCrew(f);return own(f,()=>loss('A worker','Flew into a black hole'))}own(f,()=>loss(f.mode=='probe'?'A probe':cap(f.mode=='gift'?cargo(f):list(f.ships)),'Flew into a black hole'))}]);return l}),
       ...deps().flatMap(s=>{const i=idx(s),c=flow(i);return c>0?[[S.t+s.left/c,()=>{s.left=0;for(const e of empires())as(e,()=>{const n=S.work[i]||0;if(n){if(fly()){rollCall();sendCrew(crewAt('h'+i),'',nearHome(s))}else{S.dock.worker=(S.dock.worker||0)+n;S.work[i]=0}}});report(s.name+' is mined out. Its workers are '+(fly()?'flying home.':'home and idle.'),'ev')}]]:[]})].sort((a,b)=>a[0]-b[0])[0];
     if(soft&&ev[0]<=to)to=Math.max(S.t,ev[0]-1e-6);
     const t=Math.max(S.t,Math.min(to,ev[0])),dt=t-S.t;
@@ -723,7 +730,7 @@ function advance(to,soft){ // soft = move the clock and income only, and stop ju
 
 // ---- Sound: all made in code. Volumes run 0 to 100, and 50 is the normal level. LOUD doubles everything ----
 const LOUD=2;
-const SND={drop:[.4,240,.07],boom:[1.1,120,.45],click:[.28,1300,.03],log:[.044,3400,.01]}; // [volume, pitch in Hz, length in seconds]
+const SND={drop:[.4,240,.07],boom:[1.1,120,.45],click:[.28,1300,.03],gone:[1.2,62,.7],log:[.044,3400,.01]}; // [volume, pitch in Hz, length in seconds]
 const VOL={sfx:50,key:50,amb:50}, VNAME={sfx:'SFX',key:'Keyboard',amb:'Ambience'};
 let ac=null, noise=null, sfxOut=null, keyOut=null, ambOut=null;
 const vol=k=>LOOK.vol?.[k]??(k=='key'?LOOK.vol?.sfx:null)??VOL[k]; // typing used to share the SFX volume, so it starts out where that was
@@ -835,6 +842,7 @@ document.querySelectorAll('#mix [data-lit]').forEach(b=>b.onclick=()=>setTheme(L
 setTheme(LOOK.theme);
 // ---- About and update log. Newest first: [date, version, what changed]. Add one entry per release ----
 const CHANGELOG=[
+  ['12/31/26','5.1',['Skirmish against the computer now has one lane, with two turrets in a row in front of each base. Turrets shoot whatever is closest, and hit heroes twice as hard','No more energy. Your four units each have their own timer, and troopers walk out by themselves','Before a match both sides pick three upgrades, one at a time. A pick is locked once it is shown','A fallen hero comes back in a drop pod. Tap where it should land','Menu says Menu everywhere. It pauses a Skirmish against the computer, and Resume battle takes you back','Game over now shows the end of your homeworld. Destroyed worlds stay on the map as a husk or rubble, and captured ones smoke for a day','LOST: a red bar in the log says what you lost and what did it. Tap it to go there','How to play is now How it works: what things do, without advice']],
   ['12/31/26','5.0',['Skirmish against the computer is rebuilt. Pick one of four heroes and tap the map to move them. Each has one big move, and falls out for 15 seconds when beaten','Pick 6 of 12 units. Six are new: scouts, rocketeers, drones, breachers, bulwarks and mortars','Bases are shielded until a turret falls. After that your troops land further up that lane. Crates drop in the middle, and turrets are weaker in the last minute','Three opponents, each with a habit of their own','Practice, without a clock, teaches the basics','Matches end with the turning point, your best unit and a Rematch button','Team battles keep the old rules for now']],
   ['12/31/26','4.7',['Hold your finger on a world, a fleet, a building, a unit, a worker or a planet button for a closer look, with buttons that type an order for you. With a mouse, right-click','Hold the ore, gas or food at the top to see where it comes from and where it goes','COPY GAME LOG in Settings copies the whole log with game times. Each game now keeps its last 2,000 lines on your device','Holding down on text no longer brings up a Google search']],
   ['12/31/26','4.6',['Seven themes instead of 41: Winter, Spring, Summer, Fall and Cream, each with a light and a dark side, and the Green and Amber CRTs','If yours is gone, you are on the closest one that is left','Five styles for the keys: Beige, Charcoal, Platinum, Candy and Match theme. Each theme starts with one that suits it, and your own pick in Settings stays']],
@@ -910,7 +918,7 @@ const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let Q=[], cur=null, y=0, follow=true, beat=0;
 const TYPE=2.2, SCROLL=1.6; // characters and pixels per frame; raise for a faster log
 let held=null; // while an order is being sent, its replies wait here until it is accepted
-function say(t,c='',face){(held||Q).push([t||' ',c,face,again_&&!isRep(t)?'':logId(),S?stamp():''])}
+function say(t,c='',face,at){(held||Q).push([t||' ',c,face,again_&&!isRep(t)?'':logId(),S?stamp():'',at])}
 let again_=false; // the greeting after a reload repeats what the log already has, so only its reports are kept
 // ---- The whole log, kept on this device: pieces of 200 lines, so only the newest piece is written again. 2,000 lines a game, for the 5 games played last ----
 const PIECE=200, PIECES=11, BOOKS=5;
@@ -949,7 +957,7 @@ function parts(t,c){let m,k=c;const out=[],cut=(x,y)=>{out.push([y,x]);t=t.slice
   if(m=t.match(/^[A-Z]{4,}[A-Z ]*(?=[ .:!,]|$)/)||t.match(/^[^:.!?]{2,34}:(?= )/))cut(m[0],'b'); // a headline, or the label in front of a colon
   if(t)cut(t,'');return[k,out]}
 function typeLine(n){const o=$('out');
-  if(!cur){if(!Q.length)return;const q=Q.shift(),[t0,c,fc]=q,p=document.createElement('p'),[k,l]=parts(t0,c),t=l.map(x=>x[1]).join('');p.className=k;keep(q);if(t0===HOLDTIP&&!HOME&&!LOOK.held){LOOK.held=1;saveLook()}let at=0,box=p,cv=null;if(fc){p.className+=' pf';cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');portrait(cv,fc);box=document.createElement('span');p.append(cv,box)}const seg=l.map(([y,x])=>{const e=document.createElement(y=='b'?'b':'span');if(y=='t')e.className='t';box.append(e);const a=at;at+=x.length;return[e,x,a]});o.append(p);cur={p,t,seg,i:0,...(cv?{f:newest={cv,o:fc,talk:0,shut:0}}:{})};while(o.children.length>250)o.firstChild.remove()}
+  if(!cur){if(!Q.length)return;const q=Q.shift(),[t0,c,fc]=q,p=document.createElement('p'),[k,l]=parts(t0,c);if(c=='gone'&&l[0][0]=='t'){const x=l.shift();x[1]='  '+x[1].trim();l.push(x)}const t=l.map(x=>x[1]).join('');p.className=k;keep(q);if(q[5]!==undefined){p.dataset.at=q[5];p.title='Show on the map'}if(c=='gone')snd('gone');if(t0===HOLDTIP&&!HOME&&!LOOK.held){LOOK.held=1;saveLook()}let at=0,box=p,cv=null;if(fc){p.className+=' pf';cv=document.createElement('canvas');cv.setAttribute('aria-hidden','true');portrait(cv,fc);box=document.createElement('span');p.append(cv,box)}const seg=l.map(([y,x])=>{const e=document.createElement(y=='b'?'b':'span');if(y=='t')e.className='t';box.append(e);const a=at;at+=x.length;return[e,x,a]});o.append(p);cur={p,t,seg,i:0,...(cv?{f:newest={cv,o:fc,talk:0,shut:0}}:{})};while(o.children.length>250)o.firstChild.remove()}
   cur.i+=n;for(const[e,x,a]of cur.seg){const w=Math.max(0,Math.ceil(cur.i)-a);if(e.textContent.length<x.length&&w)e.textContent=x.slice(0,w)}if(cur.f)look_(cur.f,cur.i<cur.t.length&&n<1e5&&/[a-z]/i.test(cur.t[Math.floor(cur.i)]||'')&&Math.floor(performance.now()/110)%2,0);if(cur.i>=cur.t.length)cur=null}
 // Only the newest face moves: its mouth while the line is typed, and now and then a blink
 let newest=null;
@@ -963,13 +971,15 @@ function frame(){
   if(performance.now()/1000-drawn>(calm?.5:.028))draw(); // about 30 pictures a second
   requestAnimationFrame(frame)}
 // {You}, {your} and {h0}/{h1} (a homeworld) are filled in when shown. quiet = only the player it belongs to sees it
-function report(t,c,quiet,face){S.reports.push([stamp(),t,c,S.pool?9:who,quiet?1:0,...(face?[face]:[])]);S.reports=S.reports.slice(S.e?-60:-20);if(S.e)S.rn++;else show(S.reports.at(-1))}
+// Something of yours is gone for good: what, and what did it. Never what to do about it. at = the place to show when it is tapped: w12, or a player's number
+const loss=(what,why,at)=>report('LOST '+what+'. '+why+'.','gone',0,0,at);
+function report(t,c,quiet,face,at){S.reports.push([stamp(),t,c,S.pool?9:who,quiet?1:0,...(face||at!==undefined?[face||0]:[]),...(at!==undefined?[at]:[])]);S.reports=S.reports.slice(S.e?-60:-20);if(S.e)S.rn++;else show(S.reports.at(-1))}
 const mineRep=r=>!S.e||r[3]==me||r[3]==9;
 // what a partner typed: kept with the reports, but shown like a typed line
 const typed=r=>r[4]==2, visible=r=>typed(r)?r[3]!=me:!r[4]||mineRep(r);
 function show(r){if(typed(r)){if(r[3]!=me)say(nm(r[3])+' > '+r[1],'pal');return}
   if(r[4]&&!mineRep(r))return;const m=mineRep(r),n=nm(r[3]);
-  const[top,...rows]=r[1].replace(/\{(\w+)\}/g,(_,k)=>k=='You'?(m?'You':n):k=='your'?(m?'your':n+"'s"):k=='yours'?(m?'yours':n+"'s"):/^h\d$/.test(k)?place(-1-k[1]):/^n\d$/.test(k)?nm(+k[1]):'').split('\n');say('['+r[0]+'] '+top,r[2],r[5]);for(const x of rows)say('  '+x,r[2]=='ev'?'':r[2])}
+  const[top,...rows]=r[1].replace(/\{(\w+)\}/g,(_,k)=>k=='You'?(m?'You':n):k=='your'?(m?'your':n+"'s"):k=='yours'?(m?'yours':n+"'s"):/^h\d$/.test(k)?place(-1-k[1]):/^n\d$/.test(k)?nm(+k[1]):'').split('\n');say('['+r[0]+'] '+(r[2]=='gone'&&!m?top.replace(/^LOST /,n+' lost '):top),r[2]=='gone'&&!m?'bad':r[2],r[5]||undefined,r[6]);for(const x of rows)say('  '+x,r[2]=='ev'?'':r[2])}
 // A report as a headline with rows under it. Rows without a value are left out
 const rows=(head,...l)=>[head,...l.filter(x=>x&&x[1]).map(([k,v])=>k+': '+cap(String(v)))].join('\n');
 
@@ -1118,9 +1128,9 @@ const whereOff=o=>o.at.k=='world'?S.sites[o.at.i]:S.homes[o.o||0];
 const left_=h=>h<47.9?wait(h):Math.floor(h/24+.01)+' days'+(h%24>=1&&h%24<23.9?' '+Math.floor(h%24)+'h':'')+(spd()=='real'?'':' ('+dur(h*SPEEDS[spd()]/3600)+')');
 // The fleet is gone. Whoever led it is taken prisoner, unless they are good at getting away
 function caught(o,i,by){const w=S.sites[i];if(perk(o,'escape artist')){ofOwner(o,()=>report(o.n+' got away from '+w.name+' in a stolen shuttle and is on the way home.','good'));return shuttle(o,-1,w)}
-  toPost(o,{k:'held',by,i,until:S.t+HELD,told:0});ofOwner(o,()=>{report(rows('CAPTURED: '+o.n,['Held at',w.name+', by the '+(by=='Independent'?'locals':by)],['Time left',left_(HELD)],['To get them back','take '+w.name+', pay a ransom'+(by=='Independent'?'':', or trade a prisoner')]),'bad');speak(o,'held',{w:w.name})})}
+  toPost(o,{k:'held',by,i,until:S.t+HELD,told:0});ofOwner(o,()=>{loss(cName(o),'Captured by the '+(by=='Independent'?'locals':by)+' at '+w.name,'w'+i);report(rows(o.n+' is a prisoner',['Time left',left_(HELD)],['To get them back','take '+w.name+', pay a ransom'+(by=='Independent'?'':', or trade a prisoner')]),'bad');speak(o,'held',{w:w.name})})}
 function freed(o,how){const w=S.sites[o.at.i];ofOwner(o,()=>{report(o.n+' is free'+(how?', '+how:'')+'.','good');speak(o,'free')});shuttle(o,-1,w)}
-const loseOff=(o,why)=>{(S.gone_??=[]).push(o.n);S.off.splice(S.off.indexOf(o),1);ofOwner(o,()=>report(rows('LOST: '+cName(o),['What happened',why]),'bad'))};
+const loseOff=(o,why)=>{(S.gone_??=[]).push(o.n);S.off.splice(S.off.indexOf(o),1);ofOwner(o,()=>loss(cName(o),cap(why)))};
 // Someone's fleet is home or has reached its world
 function offHome(f,i){const o=leader(f);if(!o)return;delete f.off;if(o.at.k=='fleet')toPost(o,i>=0?{k:'world',i}:{k:'home'})}
 // An enemy commander was beaten: captured if there is room, otherwise dead
@@ -1243,7 +1253,7 @@ function ringHits(s,k,R){let hurt=0;const i=idx(s),hit=at=>at===s||R>0&&far(at,s
   for(const e of empires())as(e,()=>{rollCall();const here=live&&(S.pool?active():[e]).some(p=>online().includes(p)),dead=[],l=(S.crew||[]).filter(w=>{const f=crewShip(w);return w.at[0]=='h'?hit(S.sites[w.at.slice(1)]):f&&R>0&&hit(whereIs(f))});
     if(!here){const go_=l.filter(w=>w.at=='h'+i);if(go_.length){sendCrew(go_,'',nearHome(s));report('The workers at '+s.name+' got away before the '+k+' and are flying home.','ev',1)}return}
     for(const w of l){const f=crewShip(w);if(!f)S.work[w.at.slice(1)]--;else if(f.mode=='crew'){drop(f);lostCrew(f)}else{f.ships.worker--;if(!f.ships.worker)delete f.ships.worker;if(!count(f.ships))drop(f)}dead.push(w)}
-    if(!dead.length)return;hurt=1;S.crew=S.crew.filter(w=>!dead.includes(w));report('The '+k+' at '+s.name+' killed '+(dead.length>6?dead.length+' workers':wName(dead).toLowerCase())+' of {yours}.','bad')});
+    if(!dead.length)return;hurt=1;S.crew=S.crew.filter(w=>!dead.includes(w));loss(dead.length>6?dead.length+' workers':wName(dead),'Caught in the '+k+' at '+s.name,'w'+i)});
   return hurt}
 function bolted(w){delete w.bolt;if(w.at[0]!='h')return;const s=S.sites[w.at.slice(1)];sendCrew([w],'',nearHome(s));report('Worker '+w.n+' lost his nerve and left '+s.name+'.','ev')}
 const boltEvents=()=>fly()?empires().flatMap(i=>as(i,()=>(S.crew||[]).filter(w=>w.bolt).map(w=>[w.bolt,()=>as(i,()=>bolted(w))]))):[];
@@ -1626,9 +1636,9 @@ function run(raw){
   if(net.on&&SHARED.includes(k)&&arg!='status'&&!(k=='new'&&!arg))return net.order(()=>{CMDS[k].run(arg,raw.trim().replace(/^\S+\s*/,''));rollAll()},k=='say'?'':raw.trim());
   Object.hasOwn(CMDS,k)?CMDS[k].run(arg):say('Unknown order "'+c+'". Type HELP.','bad');
   rollAll();save();paint()}
-function intro(){const d=deps().find(s=>s.known),u=unknown().sort((a,b)=>far(a,S.homes[me])-far(b,S.homes[me]))[0];
+function intro(){const d=deps().find(s=>s.known);
   say('BUILD TYPE BURN  fleet command terminal');verLine();say('You hold one world and have two workers. There is '+d.res+' at '+d.name+'. Everything else out there is unknown.');
-  say('Goal: '+WINS[S.win].toLowerCase()+'.');say('Nobody raids you in the first two days. Try: harvest '+d.name.toLowerCase()+' with 1 worker, then build 1 worker. The other one can put up a building, and a SCANNER is a good first one: it sweeps the whole map. Probe '+(idx(u)+1)+' when you have ore to spare.');holdTip();say('')}
+  say('Goal: '+WINS[S.win].toLowerCase()+'.');holdTip();say('')}
 
 // ---- Suggestions: [full text, label, note] ----
 function suggest(v){
@@ -1956,7 +1966,7 @@ function pick(a,v){
 // ---- Hold a finger on something (or right-click it) for a closer look. It never sends an order: the buttons in the box only fill the typing bar ----
 const HOLD=420; // milliseconds
 const act_=(t,c)=>[t,c], low=s=>s.name.toLowerCase();
-function siteCard(i){const s=S.sites[i];if(!s||s.gone)return null;const k=s.known?low(s):String(i+1),D=row('Distance',dur(s.type=='world'||!s.known?far(s,home()):trip(s))),L=[['hd',label(s)+(s.base?', home base':'')]],A=[],ring_=inDanger(s),end=()=>{if(s.shut)L.push(alarm('Closed by '+(s.shut=='eruption'?'an ':'a ')+s.shut+'. Probe it to see if it is safe.'));if(s.dis)L.push(alarm(cap(s.dis.k)+' in '+wait(s.dis.end-S.t)+'.'+(blast(s)?' It reaches '+blast(s)+'h of flight around it.':'')));if(ring_)L.push(alarm(ring_.name+' collapses in '+wait(ring_.end-S.t)+' and destroys this place.'));return{L,A}};
+function siteCard(i){const s=S.sites[i];if(s?.rub)return{L:[['hd',s.name],row('Now','rubble'),row('Was',s.owner=='You'?'a world of '+(isMine(s)?'yours':nm(s.p||0)+"'s"):'a world held by '+(ownerSeen(s)=='Independent'?'independents':'the '+ownerSeen(s))),row('Destroyed','when '+s.rub.s+' collapsed, day '+(Math.floor(s.rub.t/24)+1))],A:[]};if(!s||s.gone)return null;const k=s.known?low(s):String(i+1),D=row('Distance',dur(s.type=='world'||!s.known?far(s,home()):trip(s))),L=[['hd',label(s)+(s.base?', home base':'')]],A=[],ring_=inDanger(s),end=()=>{if(s.shut)L.push(alarm('Closed by '+(s.shut=='eruption'?'an ':'a ')+s.shut+'. Probe it to see if it is safe.'));if(s.dis)L.push(alarm(cap(s.dis.k)+' in '+wait(s.dis.end-S.t)+'.'+(blast(s)?' It reaches '+blast(s)+'h of flight around it.':'')));if(ring_)L.push(alarm(ring_.name+' collapses in '+wait(ring_.end-S.t)+' and destroys this place.'));return{L,A}};
   if(!s.known){const f=S.fleets.find(f=>f.mode=='probe'&&f.to==i);L.push(row('Known',s.hostile?'something there shot at a probe':'nothing yet'));if(hintOf(s))L.push(row('Scanner',hintOf(s)));L.push(row('Probe',f?'on its way, there in '+wait(f.end-S.t):'takes '+wait(travel(home(),s,{probe:1}).h)+', '+PROBE+' ore'));if(!f)A.push(act_('Probe','probe '+k));return end()}
   if(s.type=='dep'){const n=S.work[i]||0,f=flow(i);L.push(row('Type',s.res+' deposit'),row('Left',s.left>0?Math.round(s.left)+' '+s.res:'empty'),row('Workers',n+' of '+slots()),D);if(n)L.push(row('Brings in',perHour(yields(i,n))+' '+s.res+' an hour'));else if(s.left>0&&!s.shut)L.push(row('Each brings',perHour(yields(i,1))+' an hour'));if(f>0&&s.left>0)L.push(row('Runs out','in '+wait(s.left/f)));
     if(s.shut)A.push(act_('Probe','probe '+k));else if(s.left>0&&n<slots())A.push(act_('Send workers','harvest '+k+' with '));if(n)A.push(act_('Bring them home','recall '+k));return end()}
@@ -2008,7 +2018,7 @@ function peekFor(t,e){if(SK||HOME||!t?.closest||t.closest('.pnl,#peek,#ngw,#home
   const b=t.closest('#side button[data-a]');if(b){const{a,v}=b.dataset;return a=='item'||a=='up'?[()=>unitCard(v)]:a=='wk'?v=='idle'?null:[()=>workerCard(v)]:a=='off'?[()=>offPeek(v)]:['dep','wreck','world','unk'].includes(a)?[()=>siteCard(+v)]:null}
   if(!t.closest('#map')||t.closest('#mapb,#mapv'))return null;
   const r=$('map').getBoundingClientRect(),z=LOOK.z/100,x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z,near=o=>{const p=pos(o);return Math.hypot(p[0]*PX-x,p[1]*PX-y)};
-  const places=[...S.sites.map((s,i)=>s.gone||s.type=='world'&&active().some(p=>far(S.homes[p],s)<.01)?null:[near(s),()=>siteCard(i)]),...active().map(p=>[near(S.homes[p])-8,()=>homeCard(p)]),...S.stars.map((s,i)=>[near(s),()=>starCard(i)])].filter(Boolean).sort((a,b)=>a[0]-b[0])[0];
+  const places=[...S.sites.map((s,i)=>s.gone&&!s.rub||s.type=='world'&&active().some(p=>far(S.homes[p],s)<.01)?null:[near(s),()=>siteCard(i)]),...active().map(p=>[near(S.homes[p])-8,()=>homeCard(p)]),...S.stars.map((s,i)=>[near(s),()=>starCard(i)])].filter(Boolean).sort((a,b)=>a[0]-b[0])[0];
   const ships=[...S.fleets,...S.raids].filter(f=>f.stage!='work').map(f=>[near(whereIs(f)),f]).filter(q=>q[0]<30).sort((a,b)=>a[0]-b[0]);
   if(ships.length&&!(places&&places[0]<ships[0][0]-2))return ships.slice(0,4).map(q=>()=>fleetCard(q[1]));
   const n=t.closest('#labels button')?.dataset.i;if(n!==undefined&&!(places&&places[0]<20))return[n[0]=='s'?()=>starCard(+n.slice(1)):+n<0?()=>homeCard(-1-n):()=>siteCard(+n)];
@@ -2164,6 +2174,7 @@ const HI={
   tender:under(['......XXXXXXX........','....XXLLLLLLXXX......','..KXXLLXXXXXXXXXX....','KKDXXLXXXEEXXXXXXX...','KDDXXXXXXEEXXXWWXXX..','KEDXXXXEEEEEEXWWWXXX.','KEDXLLLEEEEEELWWWLLLL']),
   turret2:['..................','.....XXXXX........','....XLDDXXKK......','...XLLXXXKKKK.KK..','...XLXWKXDDDD.....','...XXXKKXXXX......','....DXXXXXKD......','.....DDDDDD.......','......XXXX........','......XKXD........','......XLXD........','.....XXLKXD.......','....XXLLXXXD......','...XXLKKXXXXD.....','..XLLLXXKXXXXD....','..XXXXXXXXKXXD....','.XLLLKLLLLLXXD...','.KKKKKKKKKKKKKK...'],
   turret3:['..................','..................','......DD..........','....XLKKK.........','...XXKKKXDK.......','....DKKKXX........','.....DDKDD........','......XXKX........','......XKXD........','......KLXD........','.....XXLKK........','....XKLLXXKD......','...XKLKKXXXXD.....','..XLLKXXKXXXKD....','..XXXXKXXXKXXD....','.XLLLKLLLKLXXD...','.KKKKKKKKKKKKKK...'],
+  pod:['...KKK...','..KXXXK..','.KXLWWXK.','.KXLWWXK.','.KXXXXDK.','.KXXXXDK.','..KDDDK..','.KKEEEKK.','.K..E..K.'],
   rubble:['......KK..........','....KXDK..XK......','..XKDXXDKKXDX.....','.KDXXDKXXDXKDXK...','KKKKKKKKKKKKKKKK..'],
   crate:['.KKKKKKKKK.','KLLLLKLLLLK','KLXXXKXXXLK','KXXWWWWWXXK','KXXWWWWWXXK','KLXXXKXXXLK','KDDDDKDDDDK','.KKKKKKKKK.']};
 const rgb=c=>{c=c.slice(1);if(c.length==3)c=[...c].map(x=>x+x).join('');return[0,2,4].map(i=>parseInt(c.slice(i,i+2),16))}, blend=(a,b,q)=>a.map((v,i)=>v+(b[i]-v)*q), css=a=>`rgb(${a.map(v=>Math.max(0,Math.min(255,Math.round(v)))).join()})`;
@@ -2192,6 +2203,30 @@ function globe(x,y,r,c,ring,who,seed){const m=Math.ceil(r*(ring?2:1))+3,n=m*2+1;
       dot(i,j,l<.3&&!who&&h>.53&&(i*7+j*13+seed)%9==0?[255,214,120]:a.map(q=>q*l))}
     if(ring)for(let j=-Math.ceil(r*.75);j<=r*.75;j++)for(let i=-m;i<=m;i++){const t=j-i*.22,q=Math.hypot(i,t*3.6)/r;if(q<1.36||q>1.9||(q>1.6&&q<1.67))continue;if(t<0&&i*i+j*j<=r*r*1.03)continue;dot(i,j,q>1.67?((i+j)&1?[150,150,175]:[205,205,225]):q<1.45?[130,130,150]:(i*5+j)%11==0?[255,240,170]:[240,240,250])}});
   cx.drawImage(p,Math.round(x)-m,Math.round(y)-m)}
+// What is left of a destroyed world: a dark, cracked husk with fire in the cracks, a piece broken off, and rubble going round it
+function husk(x,y,r,c,t,seed=1){const m=Math.ceil(r*1.7)+2,n=m*2+1,a=Math.round;
+  const p=hiCanvas(['husk',r,c,seed].join(),n,n,g=>{const base=rgb(c),f=hills(seed*17+3),h2=hills(seed*31+9),dot=(i,j,q)=>{g.fillStyle=css(q);g.fillRect(m+i,m+j,1,1)},cx0=.78,cy0=-.62; // the bite is taken out up and to the right
+    for(let j=-r-1;j<=r+1;j++)for(let i=-r-1;i<=r+1;i++){const u=i/r,v=j/r,d=u*u+v*v;if(d>1.02)continue;const w=f(u*5+20,v*5+20),bite=Math.hypot(u-cx0,v-cy0)-.52-(w-.5)*.55;if(bite<0)continue;
+      const z=Math.sqrt(Math.max(0,1-d)),k=Math.max(.2,Math.min(1,(-u*.55-v*.6+z*.62)*1.1+.12)),crack=Math.abs(h2(u*2.3+9,v*2.3+9)-.5);let q=blend(blend(base,[40,36,40],.78),[14,12,18],w*.6).map(e=>e*(.45+k*.75));
+      if(bite<.13)q=bite<.05?[255,214,110]:bite<.09?[255,128,44]:[150,48,24];else if(crack<.022)q=[255,196,84];else if(crack<.045)q=[226,86,34];else if(crack<.07)q=blend(q,[120,30,20],.5);dot(i,j,q)}
+    for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const u=i/r,v=j/r,w=f(u*5+20,v*5+20);if(Math.hypot(u-cx0,v-cy0)-.3-(w-.5)*.3>0||u*u+v*v>1.02)continue;const q=blend(blend(base,[40,36,40],.75),[14,12,18],w*.5),e=Math.hypot(u-cx0,v-cy0)>.24;dot(i+a(r*.42),j-a(r*.34),e?[200,80,36]:q)}});
+  cx.drawImage(p,a(x)-m,a(y)-m);
+  for(let i=0;i<22;i++){const k=i*2.39996+t*(.05+(i%5)*.012),d=r*(1.3+((i*37)%17)/17*.75),X=x+Math.cos(k)*d,Y=y+Math.sin(k)*d*.42;if(Math.sin(k)<0&&Math.hypot(X-x,Y-y)<r)continue;const w=i%6==0?3:i%3?1:2;cx.fillStyle=i%4?'#6a6470':'#a89c9c';cx.fillRect(a(X),a(Y),w,w>2?2:w)}
+  for(let i=0;i<4;i++){const q=(t*.3+i*.25)%1;cx.globalAlpha=(1-q)*.45;cx.fillStyle=q<.25?'#ff9a3a':'#5a5560';cx.fillRect(a(x+r*(.45+i*.08)+Math.sin(i*3+q*4)*2),a(y-r*.4-q*r*1.1),2,2)}cx.globalAlpha=1}
+// A world that a dying star took: only dim rubble. And smoke over one that was taken by force, for a day
+function rubble(p,i,near){const r=zoomR(near?7:5);for(let k=0;k<13;k++){const a=k*2.4+i,d=r*(.25+((k*29+i*7)%13)/13),w=k%4==0?3:k%2?1:2;cx.fillStyle=k%3?'#4a4652':'#6b6472';cx.fillRect(Math.round(p[0]+Math.cos(a)*d*1.4),Math.round(p[1]+Math.sin(a)*d*.8),w,w>2?2:w)}}
+function smoke(x,y,r,t,left){const a=Math.min(1,left/6);for(let i=0;i<9;i++){const u=Math.sin(i*4.1)*.6,v=Math.cos(i*2.7)*.5,w=Math.max(1,Math.round(r*.16));cx.globalAlpha=.6*a;cx.fillStyle='#17131a';cx.fillRect(Math.round(x+u*r),Math.round(y+v*r),w+1,w)}
+  for(let i=0;i<14;i++){const q=(t*.2+i/14)%1,X=x+Math.sin(i*4.1)*r*.5+q*r*.7,Y=y+Math.cos(i*2.7)*r*.3-q*r*2.1;cx.globalAlpha=(1-q)*.9*a;cx.fillStyle=q<.12?'#ff9a3a':i%2?'#8d8792':'#5f5966';const w=(q<.4?2:3)+(r>14?1:0);cx.fillRect(Math.round(X),Math.round(Y),w,w)}cx.globalAlpha=1}
+// The end of a long game, once: the map closes in on your homeworld, whoever beat you opens fire, and it breaks apart. A tap skips it
+const DOOMT=4.6;let doom=null;
+const lostKey=()=>gameId()+Math.round(S.t);
+function doomStart(){closePop();hidePeek();doom={t:performance.now(),by:S.lostBy||''};jumpTo(me);for(const x of[1.1,1.7,2.2,2.6])setTimeout(()=>doom&&snd('drop'),x*1000);setTimeout(()=>doom&&snd('boom'),3000);setTimeout(()=>doom&&snd('gone'),3150)}
+function doomEnd(){if(!doom)return;doom=null;LOOK.saw=[...(LOOK.saw||[]).filter(k=>k!=lostKey()),lostKey()].slice(-20);saveLook();lostPop()}
+function doomDraw(x,y,r,t){const e=(performance.now()-doom.t)/1000,by=doom.by,k=ART[by]?by:'';
+  if(e<3)for(let i=0;i<6;i++){const a=i*1.047+.5,q=Math.min(1,e/1.1),d=r*(6-3.6*q)+(i%2)*6,X=x+Math.cos(a)*d*1.3,Y=y+Math.sin(a)*d*.8+Math.sin(t*3+i)*1.5;if(k)closeUp()?ship(k,X,Y,'#ff6666',X>x,'#fff27a'):sprite(ART[k],X,Y,'#f66',X>x);
+    if(e>1){const s=(e*2.6+i*.37)%1,fx=X+(x-X)*s,fy=Y+(y-Y)*s;if(k){cx.fillStyle=i%2?'#ffe08a':'#ff7a5a';cx.fillRect(Math.round(fx),Math.round(fy),3,2)}if(s>.8){const n=(s-.8)*40,hx=x+Math.cos(a)*r*.75,hy=y+Math.sin(a)*r*.75;for(let j=0;j<8;j++){cx.fillStyle=j%2?'#ffb347':'#fff';cx.fillRect(Math.round(hx+Math.cos(j*.8)*n),Math.round(hy+Math.sin(j*.8)*n),2,2)}}}}
+  else{const q=Math.min(1,(e-3)/1.4);cx.globalAlpha=1-q;for(let i=0;i<70;i++){const a=i*2.39996,d=r*(.4+q*(2.2+((i*7)%9)/3));cx.fillStyle=i%5==0?'#fff':i%2?'#ffb347':'#ff6a3a';cx.fillRect(Math.round(x+Math.cos(a)*d),Math.round(y+Math.sin(a)*d*.8),i%3?2:3,i%3?2:3)}
+    if(q<.18){cx.globalAlpha=(1-q/.18)*.8;cx.fillStyle='#fff';cx.fillRect(0,0,W,H)}cx.globalAlpha=1}}
 // Deposits up close: a drifting rock with veins of ore and a few chips around it, or a billowing gas cloud
 function lode(s,i,x,y,t){const r=zoomR(5+(s.left>3000?1:0)+(s.left>7000?2:0))+3,m=r*2,full=s.left>0;
   const p=hiCanvas(['lode',s.res,r,i,full].join(),m*2+1,m*2+1,g=>{const f=hills(i*13+5),dot=(a,b,c)=>{g.fillStyle=css(c);g.fillRect(m+a,m+b,1,1)};
@@ -2277,7 +2312,7 @@ let labKey='';
 function labels(){const L=$('labels');if(SK){labKey='';return skLabels()}
   jumps();{const w=$('mapb').offsetWidth,r=w?$('map').clientWidth-$('mapb').offsetLeft+6+'px':'';if($('mapv').style.right!=r){$('mapv').style.right=r;edges()}}const h0=$('map').clientHeight||1;V.pad=Math.max($('mapv').offsetHeight,$('mapb').offsetHeight);V.s=Math.max(.56,Math.min(.84,(h0-V.pad-34)/h0-.05));
   const m=$('map'),l=[];
-  S.sites.forEach((s,i)=>{if(!s.gone&&!(s.done&&s.type=='wreck')&&!(s.type=='world'&&active().some(p=>far(S.homes[p],s)<.01)))l.push([i,s.known?s.name+(s.dis||s.shut?' !':''):(s.hostile?'Hostile ':'Uncharted ')+(i+1),!s.known?(s.hostile?'#e88':'#8b8b99'):s.dis||s.shut?'#ffb347':s.type=='world'?wcol(s):s.type=='dep'?(s.left>0?COL[s.res]:'#888'):'#9fd8c8',s,s.known&&s.type=='world'?(s.base?'big':''):'dep'])});
+  S.sites.forEach((s,i)=>{if(s.rub)l.push([i,s.name,'#77717f',s,'dep rub']);if(!s.gone&&!(s.done&&s.type=='wreck')&&!(s.type=='world'&&active().some(p=>far(S.homes[p],s)<.01)))l.push([i,s.known?s.name+(s.dis||s.shut?' !':''):(s.hostile?'Hostile ':'Uncharted ')+(i+1),!s.known?(s.hostile?'#e88':'#8b8b99'):s.dis||s.shut?'#ffb347':s.type=='world'?wcol(s):s.type=='dep'?(s.left>0?COL[s.res]:'#888'):'#9fd8c8',s,s.known&&s.type=='world'?(s.base?'big':''):'dep'])});
   active().forEach(p=>l.push([-1-p,p==me?'Home':nm(p),pcol(p),S.homes[p],'big']));S.stars.forEach((s,i)=>l.push(['s'+i,s.name,s.end?'#ff7a60':'#ffeeb0',s,'dep']));
   L.classList.toggle('near',closeUp());
   const key=JSON.stringify(l.map(x=>[x[0],x[1],x[2],x[4]]));
@@ -2307,7 +2342,7 @@ function draw(){
   const t=calm?0:performance.now()/1000,dt=Math.min(.2,t-drawn);drawn=t;
   // the game clock steps 4 times a second; this fills in between so ships glide
   const now=S.wait?S.t:S.t+Math.max(0,Math.min(1,((net.on?net.now():Date.now())-S.real)/1000))/SPEEDS[spd()];
-  cx.clearRect(0,0,W,H);backdrop(t,dt);
+  if(doom&&!S.lost)doom=null;const de=doom?(performance.now()-doom.t)/1000:0;if(de>DOOMT)return doomEnd();cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);if(doom&&(de>1.1&&de<3||de>=3&&de<4)){const a=de<3?1.5:5*(4-de);cx.setTransform(1,0,0,1,Math.round(Math.sin(t*67)*a),Math.round(Math.cos(t*53)*a))}backdrop(t,dt);
   const seat=active(),col=i=>!S.e||i==me?'#fff':pcol(i),seen=(p,m=40)=>p[0]>-m&&p[1]>-m&&p[0]<W+m&&p[1]<H+m,near=closeUp(),hr=near?Math.round(zoomR(9)*1.65):zoomR(seat.length>2?9:11);
   for(const s of S.storms)cloud(s,s.r,Math.sin(t*7+s.x)>.86?['#bcd0ff','#5a7be0','#fff']:['#2a3f8a','#44308c','#5a7be0'],t,.42);
   for(const m of S.meteors){ring(m,m.r,'#ff9b4a',5,t*.4);const[x,y]=pos(m),[a,b]=span(m.r);for(let i=0;i<9;i++){const q=(t*.5+i*.37)%1,ox=((i*47)%20/10-1)*a*.8,oy=((i*31)%20/10-1)*b*.6;cx.fillStyle=q>.6?'#a05a30':'#ffcf90';for(let k=0;k<4;k++)cx.fillRect(Math.round(x+ox+(1-q)*14+k),Math.round(y+oy-(1-q)*14-k),1,1)}}
@@ -2323,7 +2358,8 @@ function draw(){
       cx.fillStyle=bad?'#ff5a46':col(p);cx.fillRect(x,y,2,2);if(home){cx.fillStyle=COL[s.res];cx.fillRect(x-1,y-1,2,2)}}}});
   for(const q of S.pulses||[]){const r=pulseAt(q,now);if(r>.05){sweepLine(q,r,.8);if(r>.35)sweepLine(q,r-.22,.28);if(r>.6)sweepLine(q,r-.44,.12)}}
   const homesAt=seat.map(p=>S.homes[p]);
-  S.sites.forEach((s,i)=>{if(s.gone||(s.done&&s.type=='wreck'))return;const p=pos(s);if(!seen(p))return;
+  for(const h of S.husks||[]){const p=pos(h);if(seen(p,60))husk(p[0],p[1],hr,!S.e?COL.You:pcol(h.n),t,h.n+1)}
+  S.sites.forEach((s,i)=>{if(s.rub){const p=pos(s);if(seen(p))rubble(p,i,near);return}if(s.gone||(s.done&&s.type=='wreck'))return;const p=pos(s);if(!seen(p))return;
     if(!s.known){const ht=hintOf(s);if(ht){const r=ht[0]=='l'?zoomR(near?8:6):zoomR(near?6:5),x=Math.round(p[0]),y=Math.round(p[1]),c=s.hostile?['#b06a6a','#7a4444']:ht[0]=='m'?['#a9b4c4','#6b7686']:['#9a9aae','#5f5f72'];if(ht[0]=='m'){cx.fillStyle=c[0];for(const[a,b,w]of[[-6,0,5],[-5,1,3],[0,-3,4],[1,-2,2],[1,1,6],[4,2,2],[-2,3,3]])cx.fillRect(x+a,y+b,w,1);if(Math.sin(t*2.4+i)>.7){cx.fillStyle='#dfe8f5';cx.fillRect(x,y,1,1)}return}
       const e=ht[0]=='s'?.7:1;for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++){const q=a*a+b*b/(e*e);if(q>r*r+1||((a+b)&1)&&q<r*r*.72)continue;cx.fillStyle=c[a+b<0?0:1];cx.fillRect(x+a,y+b,1,1)}return}
     const r=zoomR(4),x=Math.round(p[0]),y=Math.round(p[1]);for(let b=-r;b<=r;b++)for(let a=-r;a<=r;a++)if(a*a+b*b<=r*r+1&&((a+b)&1||a*a+b*b<r)){cx.fillStyle=s.hostile?'#9a5a5a':a+b<0?'#7d7d8a':'#50505c';cx.fillRect(x+a,y+b,1,1)}return}
@@ -2331,11 +2367,12 @@ function draw(){
     if(s.type=='wreck'){if(near)ship('wreck',p[0],p[1],'#6f8f8a',i&1);else sprite(WRECK,p[0],p[1],'#6f8f8a');cx.fillStyle=Math.sin(t*2+i)>.8?'#ff8':'#355';cx.fillRect(Math.round(p[0]),Math.round(p[1])-1,1,1);return}
     if(homesAt.some(h=>far(h,s)<.01))return;
     const pr=zoomR(s.base?11:5+Math.min(4,Math.round(s.ore/s.gas>2&&s.trait=='rich'?4:s.ore/11)));if(near)globe(p[0],p[1],Math.round(pr*1.65),wcol(s),s.base,s.owner=='You'?'':ownerSeen(s),i+1);else planet(p[0],p[1],pr,wcol(s),s.base,s.owner=='You'?'':ownerSeen(s));
+    if(s.burn!==undefined&&S.t-s.burn<24&&s.owner!='You')smoke(p[0],p[1],near?Math.round(pr*1.65):pr,t,24-S.t+s.burn);
     if(isOurs(s)&&count(s.g)){const n=Math.min(4,1+Math.floor(Math.log2(Math.max(1,eats(s.g)/8+(s.g.turret||0)/2)))),r=near?Math.round(pr*1.65)+7:pr+5;for(let i=0;i<Math.max(1,n);i++){cx.fillStyle='#fff';cx.fillRect(Math.round(p[0]-n*2.5+i*5),Math.round(p[1]-r),3,2);cx.fillRect(Math.round(p[0]-n*2.5+i*5)+1,Math.round(p[1]-r)-1,1,1)}} // little ships over a guarded world
     if(s.trait=='fortress')ring(s,.32,'#ccc',4);if(s.trait=='rich'){cx.fillStyle='#ffe08a';cx.fillRect(Math.round(p[0])+zoomR(8),Math.round(p[1])-zoomR(7),2,2)}});
-  for(const i of seat){const h=pos(S.homes[i]);if(seen(h,90))near?globe(h[0],h[1],hr,!S.e?COL.You:pcol(i),true,'',900+i):planet(h[0],h[1],hr,!S.e?COL.You:pcol(i),true)}
-  const h=pos(S.homes[me]),a=t*.3,mx=h[0]+Math.cos(a)*hr*2,my=h[1]+Math.sin(a)*hr*.65;if(Math.sin(a)>-.2||Math.abs(mx-h[0])>hr+1)if(near)globe(mx,my,5,'#c8c8c8',false,'Independent',7);else{cx.fillStyle='#999';cx.fillRect(Math.round(mx),Math.round(my),4,3);cx.fillStyle='#ddd';cx.fillRect(Math.round(mx),Math.round(my),3,2)}
-  for(const i of empires())as(i,()=>{if(count(army()))for(const p of S.pool?seat:[i]){const q=pos(S.homes[p]);near?ship(S.dock.bc?'bc':'fighter',q[0]+3,q[1]-hr-14,col(p)):sprite(S.dock.bc?ART.bc:ART.fighter,q[0]+3,q[1]-hr-8,col(p))}});
+  for(const i of seat){const h=pos(S.homes[i]);const dead=S.lost&&(!doom||de>3.05);if(dead){if(seen(h,90))husk(h[0],h[1],hr,!S.e?COL.You:pcol(i),t,i+1);continue}if(seen(h,90))near?globe(h[0],h[1],hr,!S.e?COL.You:pcol(i),true,'',900+i):planet(h[0],h[1],hr,!S.e?COL.You:pcol(i),true)}
+  const h=pos(S.homes[me]),a=t*.3,mx=h[0]+Math.cos(a)*hr*2,my=h[1]+Math.sin(a)*hr*.65;if(S.lost);else if(Math.sin(a)>-.2||Math.abs(mx-h[0])>hr+1)if(near)globe(mx,my,5,'#c8c8c8',false,'Independent',7);else{cx.fillStyle='#999';cx.fillRect(Math.round(mx),Math.round(my),4,3);cx.fillStyle='#ddd';cx.fillRect(Math.round(mx),Math.round(my),3,2)}
+  for(const i of S.lost?[]:empires())as(i,()=>{if(count(army()))for(const p of S.pool?seat:[i]){const q=pos(S.homes[p]);near?ship(S.dock.bc?'bc':'fighter',q[0]+3,q[1]-hr-14,col(p)):sprite(S.dock.bc?ART.bc:ART.fighter,q[0]+3,q[1]-hr-8,col(p))}});
   for(const f of S.fleets){const p=pos(whereIs(f,now));if(!seen(p))continue;const dir=f.b.x<f.a.x?1:-1,x=Math.round(p[0]),y=Math.round(p[1]);
     if(f.mode=='crew'){const d=risky.length?fate({at:'f'+f.w},risky):'',c=d=='dead'?'#ff5a46':d?'#5af078':col(f.p||0),j=(f.w%3-1)*3;if(near)ship('worker',x,y+j,c,dir>0);else{cx.fillStyle=c;cx.fillRect(x,y+j,3,3);cx.fillStyle='#ffb347';cx.fillRect(dir>0?x+3:x-1,y+j+1,1,1)}continue}
     if(f.mode=='probe'&&near){ship('probe',x,y,col(f.p||0));if(Math.sin(t*6)>.3){cx.fillStyle='#ff8';cx.fillRect(x,y+4,1,1)}continue}
@@ -2343,6 +2380,7 @@ function draw(){
     const big=f.ships.bc;if(near){const Y=f.stage=='work'?y-20:y,l=4+Math.round(2+Math.sin(t*9+f.start*9)*2),back=big?20:11;ship(big?'bc':'fighter',x,Y,col(f.p||0),dir>0);if(f.stage!='work')for(const[o,c]of[[1,'#ffb347'],[0,'#fff0c0']]){const w=o?l:l>>1;for(const b of big?[-5,5]:[0]){cx.fillStyle=c;cx.fillRect(dir>0?x+back-1:x-back-w,Y+b-1,w,o?3:1)}}continue}
     const yy=f.stage=='work'?y-10:y;sprite(big?ART.bc:ART.fighter,x,yy,col(f.p||0),dir>0);if(f.stage=='work')continue;const l=2+Math.round(1+Math.sin(t*5+f.start*9));cx.fillStyle='#ffb347';cx.fillRect(dir>0?x+(big?10:6):x-(big?10:6)-l,yy-1,l,2)}
   for(const r of S.raids){const p=pos(whereIs(r,now));if(seen(p))near?ship(r.by,p[0],p[1],'#ff6666',false,Math.sin(t*4)>0?'#fff27a':'#ff9a3a'):sprite(ART[r.by],p[0],p[1],Math.sin(t*3)>-.3?'#f66':'#c44')}
+  if(doom){const h=pos(S.homes[me]);doomDraw(h[0],h[1],hr,t)}cx.setTransform(1,0,0,1,0,0);
 }
 
 // ==== SKIRMISH: a three-minute battle, alone or in teams. Nothing here touches the long game ====
@@ -2354,33 +2392,46 @@ const SKU={ // energy, how many arrive, health, damage a second, range, speed; v
   medic:{cost:2,n:1,hp:110,dps:0,range:9,speed:4.6,cls:0,vs:[0,0,0],heal:20,tip:'heals the ones near it'},
   fighter:{cost:3,n:1,hp:190,dps:34,range:9,speed:7.5,cls:2,vs:[.6,.4,2.4],tip:'fast, beats air'},
   bomber:{cost:4,n:1,hp:240,dps:44,range:5,speed:5,cls:2,vs:[.6,2,0],tip:"beats tanks and turrets, can't hit air"},
-  tank:{cost:5,n:1,hp:520,hm:410,dps:40,range:13,speed:2.8,cls:1,vs:[1.5,1,0],splash:.6,tip:"beats crowds, can't hit air"},
+  tank:{cost:5,n:1,hp:520,hm:385,dps:40,range:13,speed:2.8,cls:1,vs:[1.5,1,0],splash:.6,tip:"beats crowds, can't hit air"},
   bc:{cost:8,n:1,hp:640,hm:820,dps:50,range:11,speed:2.1,cls:2,vs:[1,1,1],tip:'big, slow, hits all'},
   // only against the computer, for now
-  scout:{name:'scout',plural:'scouts',cost:1,n:1,hp:95,dps:11,range:6,speed:8.5,cls:0,vs:[1,.5,0],tip:"cheap and quick, can't hit air"},
-  rocket:{name:'rocketeer',plural:'rocketeers',cost:3,n:2,hp:85,dps:15,range:12,speed:4.2,cls:0,vs:[.5,1.1,1.8],tip:'two at once, beat air'},
-  drone:{name:'drone',plural:'drones',cost:3,n:4,hp:52,dps:10,range:7,speed:6.5,cls:2,vs:[1,.6,1.2],tip:'four at once, hit all'},
-  breacher:{name:'breacher',plural:'breachers',cost:3,n:2,hp:165,dps:31,range:4,speed:6.2,cls:0,vs:[0,1,0],siege:1,tip:'run for the turret, ignore the rest'},
+  scout:{name:'scout',plural:'scouts',cost:2,n:2,hp:145,dps:17,range:6,speed:8.5,cls:0,vs:[1,.5,0],tip:"two at once, quick, can't hit air"},
+  rocket:{name:'rocketeer',plural:'rocketeers',cost:3,n:2,hp:105,dps:17,range:12,speed:4.2,cls:0,vs:[.5,1.1,1.8],tip:'two at once, beat air'},
+  drone:{name:'drone',plural:'drones',cost:3,n:4,hp:72,dps:13,range:7,speed:6.5,cls:2,vs:[1,.6,1.2],tip:'four at once, hit all'},
+  breacher:{name:'breacher',plural:'breachers',cost:3,n:2,hp:230,dps:38,range:4,speed:6.2,cls:0,vs:[0,1,0],siege:1,tip:'run for the turret, ignore the rest'},
   bulwark:{name:'bulwark',plural:'bulwarks',cost:4,n:1,hp:880,dps:15,range:7,speed:3,cls:1,vs:[1,1,0],tip:"soaks up fire, can't hit air"},
-  mortar:{name:'mortar',plural:'mortars',cost:5,n:1,hp:190,dps:34,range:21,speed:2.6,cls:1,vs:[1.4,.9,0],splash:.7,tip:"outranges turrets, can't hit air"}};
-// Heroes: one a side. They walk where you point, fight on their own, and come back 15 seconds after they fall. wall = how much of their damage a building takes
+  mortar:{name:'mortar',plural:'mortars',cost:5,n:1,hp:170,dps:27,range:17,speed:2.6,cls:1,vs:[1.3,.8,0],splash:.6,tip:"outranges turrets, can't hit air"}};
+// Heroes: one a side. They walk where you point, fight on their own, and ride a pod back down after they fall. wall = how much of their damage a building takes
 const HEROES={
-  wall:{name:'the Wall',who:'person',cost:6,n:1,hp:1300,dps:48,range:7,speed:4.8,cls:1,vs:[1,1,.6],wall:.6,tip:'slow and tough, holds a lane',big:'Lane shield',does:'your side of that lane takes 70% less damage for 7 seconds'},
-  sniper:{name:'the Sniper',who:'person',cost:6,n:1,hp:560,dps:57,range:19,speed:5,cls:0,vs:[1,.9,1],wall:.35,tip:'long range, falls fast',big:'One shot',does:'a huge hit on whatever stands where you tap'},
-  raider:{name:'the Raider',who:'ship',cost:6,n:1,hp:430,dps:34,range:8,speed:9,cls:2,vs:[1.1,.9,1],wall:.6,tip:'fast, bad at long fights',big:'Bombing run',does:'bombs fall along the whole lane. They miss aircraft'},
-  tender:{name:'the Tender',who:'ship',cost:6,n:1,hp:680,dps:22,range:13,speed:5.5,cls:2,vs:[1,1,1],wall:.5,heal:32,tip:'weak guns, repairs troops nearby',big:'Repair wave',does:'everyone of yours in that lane gets half their health back'}};
+  wall:{name:'the Wall',who:'person',cost:6,n:1,hp:1400,dps:66,range:8,speed:5.4,cls:1,vs:[1,1,.6],wall:.6,tip:'slow and tough, holds the line',big:'Big shield',does:'your troops and turrets take 60% less damage for 7 seconds'},
+  sniper:{name:'the Sniper',who:'person',cost:6,n:1,hp:560,dps:57,range:17,speed:5.2,cls:0,vs:[1,.9,1],wall:.25,tip:'long range, falls fast',big:'One shot',does:'a huge hit on whatever stands where you tap'},
+  raider:{name:'the Raider',who:'ship',cost:6,n:1,hp:405,dps:36,range:8,speed:9,cls:2,vs:[1,.8,1],wall:.6,tip:'fast, bad at long fights',big:'Bombing run',does:'bombs fall along the whole lane. They miss aircraft'},
+  tender:{name:'the Tender',who:'ship',cost:6,n:1,hp:928,dps:36,range:12,speed:5.8,cls:2,vs:[1,1,1],wall:.5,heal:42,tip:'weak guns, repairs troops nearby',big:'Repair wave',does:'everyone on your side gets back 40% of their health'}};
 Object.assign(SKU,HEROES);
-const HERO={away:15,first:20,wait:38,home:14,regen:.05,shield:7,cut:.3,shot:520,bombs:150,mend:.5}; // seconds away, before the first big move and between them; how strong the big moves are
-const CRATE={first:30,every:40,energy:4,mend:.6}, PICKS=6, FLAK=2; // the crate, units in a set, and how many of them must hit air
-const SKA=['scout','trooper','medic','rocket','drone','fighter','breacher','bomber','bulwark','tank','mortar','bc'], hitsAir=k=>SKU[k].vs[2]>0;
+const HERO={away:12,first:20,wait:38,regen:.05,shield:7,cut:.4,shot:520,bombs:112,mend:.4,pod:90}; // seconds away, before the first big move and between them; how strong the big moves are, and what a pod does where it lands
+const CRATE={first:30,every:40,mend:.6}, PICKS=4, FLAK=1; // the crate, units in a set, and how many of them must hit air
+const SOLO={turret:{hp:820,dps:40,range:12},base:{hp:1350,dps:50,range:13},front:37,inner:20,wave:10,first:2,squad:3,hero:2,rush:1.5}; // one lane: where the turrets stand, how often free troopers walk out and how many, how much harder turrets hit heroes, and how much faster timers run in the last minute
+const RELOAD={scout:6,medic:10,rocket:14,drone:12,fighter:14,breacher:13,bomber:16,bulwark:21,tank:42,mortar:35,bc:52}; // seconds until a unit can be sent again
+const SKA=['scout','medic','rocket','drone','fighter','breacher','bomber','bulwark','tank','mortar','bc'], hitsAir=k=>SKU[k].vs[2]>0;
+// Upgrades: three a side, picked before the fight, one at a time. Both sides choose from the same nine
+const UPG={
+  flak:{n:'Flak crews',d:'40% more damage to aircraft'},
+  plating:{n:'Plating',d:'troopers and other light units hurt your troops 22% less'},
+  barrels:{n:'Long barrels',d:'your troops shoot further, and 15% harder at buildings'},
+  boots:{n:'Quick boots',d:'your hero is 25% faster, your troops 18%'},
+  drill:{n:'Drill sergeant',d:'your units are ready 15% sooner'},
+  recruits:{n:'Extra recruits',d:'one more free trooper every time, and they are 25% tougher'},
+  walls:{n:'Thick walls',d:'your turrets and base take 35% less damage'},
+  training:{n:'Hero training',d:'your hero has 20% more health and hits 20% harder'},
+  fuse:{n:'Short fuse',d:'your big move is ready 25% sooner'}};
 const uName=k=>SKU[k]?.name||UNITS[k].name, uPl=k=>SKU[k]?.plural||pl(k);
-const DECK=['trooper','medic','fighter','rocket','breacher','tank'];
+const DECK=['tank','rocket','fighter','breacher'];
 // The computer's players. Each has a habit, and it doesn't say which
 const HABITS={
-  vex:{n:'Vex',hero:['raider','wall'],pick:['scout','trooper','fighter','breacher','rocket','tank'],save:4.5,end:4.5,dive:1},
-  brannock:{n:'Old Brannock',hero:['wall','tender'],pick:['trooper','bulwark','tank','mortar','medic','rocket'],save:9.6,end:5,hold:1},
-  hollis:{n:'Hollis',hero:['sniper','tender'],pick:['trooper','rocket','drone','tank','bomber','bc'],save:9.9,end:3,wait:1}};
-const PRACTICE={gain:.5,think:5.5,smart:.5};
+  vex:{n:'Vex',hero:['raider','wall'],pick:['scout','tank','breacher','fighter'],dive:1},
+  brannock:{n:'Old Brannock',hero:['wall','tender'],pick:['bulwark','tank','rocket','medic'],hold:1},
+  hollis:{n:'Hollis',hero:['sniper','tender'],pick:['drone','tank','bomber','bc'],wait:1}};
+const PRACTICE={gain:.45,think:5.5,smart:.5};
 const SKB={turret:{hp:520,dps:30,range:15},base:{hp:1200,dps:48,range:15}};
 const SKT={turret:1.35,dps:1.25,base:.7}; // team battles have twice the units in every lane: turret health and damage times this, and base health times this per player
 const SKR={time:180,extra:60,start:5,max:10,every:1.9,rushAt:60,queue:4,step:.05}; // seconds; one energy each 'every', twice as fast in the last minute
@@ -2393,91 +2444,118 @@ function skNew(roster=[{s:0,home:0},{s:1,home:0,ai:'normal'}],seed=1){
   const n=roster.filter(p=>!p.s).length,lanes=Math.max(2,n),big=n>1,b=(s,k,lane,x)=>{const hp=Math.round(SKB[k].hp*(!big?1:k=='base'?SKT.base*n:SKT.turret));return{s,k,b:1,lane,x,hp,max:hp,cls:1}};
   return{k:0,t:0,left:SKR.time,extra:false,id:0,rng:seed|0,n,lanes,units:[],fx:[],log:[],over:null,pw:roster.map((p,i)=>({s:p.s,home:p.home||0,ai:p.ai||null,gain:p.gain||1,e:SKR.start,q:[],think:2+i*.23})),
     blds:[0,1].flatMap(s=>[b(s,'base',-1,s?97:3),...Array.from({length:lanes},(_,l)=>b(s,'turret',l,s?76:24))])}}
-// The same battle with heroes in it. sides: [{hero,pick,ai,gain,habit}], calm = a practice match without a clock
-function skHeroes(sides,seed,practice){const g=skNew(sides.map((o,s)=>({s,home:0,ai:o.ai,gain:o.gain})),seed);Object.assign(g,{hm:1,pr:practice?1:0,sh:[],cast:[],crate:null,nextCrate:CRATE.first,evs:[],adv:[],heroes:[]});
-  g.pw.forEach((p,i)=>{Object.assign(p,{hero:sides[i].hero,pick:sides[i].pick,habit:sides[i].habit,big:HERO.first,back:0,hl:0,hx:26,st:{},kills:0,falls:0});heroIn(g,i)});return g}
+// Alone: one lane, two turrets in a row on each side, and heroes. sides: [{hero,pick,up,ai,gain,habit}], practice = no clock
 const depthX=(s,d)=>s?100-d:d; // d = how far from their own edge
-function heroIn(g,i){const p=g.pw[i],c=SKU[p.hero],x=depthX(p.s,8);g.units.push({s:p.s,p:i,k:p.hero,hero:1,lane:p.hl,ly:p.hl,id:++g.id,x,px:x,hp:c.hp,max:c.hp,cls:c.cls,off:0})}
-const heroOf=(g,i)=>g.units.find(u=>u.hero&&u.p==i), standing_=(g,s,l)=>g.blds.some(b=>b.s==s&&b.lane==l&&b.k=='turret'), shut_=(g,s)=>!!g.hm&&skTurrets(g,s)>=g.lanes; // a base can't be hurt while all its turrets stand
+function skHeroes(sides,seed,practice){const g=skNew(sides.map((o,s)=>({s,home:0,ai:o.ai,gain:o.gain})),seed),b=(s,k,spot,d)=>({s,k,b:1,lane:spot?0:-1,spot,x:depthX(s,d),hp:SOLO[k].hp,max:SOLO[k].hp,cls:1});
+  Object.assign(g,{hm:1,lanes:1,pr:practice?1:0,sh:[],cast:[],crate:null,nextCrate:CRATE.first,nextWave:SOLO.first,evs:[],adv:[],blds:[0,1].flatMap(s=>[b(s,'base','',3),b(s,'turret','inner',SOLO.inner),b(s,'turret','front',SOLO.front)])});
+  g.pw.forEach((p,i)=>{const o=sides[i];Object.assign(p,{hero:o.hero,pick:o.pick,up:o.up||[],habit:o.habit,back:0,land:10,hx:24,hy:0,st:{},kills:0,falls:0,cd:{},burst:0});p.big=HERO.first*(hasUp(p,'fuse')?.75:1);o.pick.forEach(k=>p.cd[k]=RELOAD[k]*.4);heroIn(g,i,8)});return g}
+const hasUp=(p,k)=>p.up.includes(k);
+function heroIn(g,i,d){const p=g.pw[i],c=SKU[p.hero],x=depthX(p.s,d),hp=Math.round(c.hp*(hasUp(p,'training')?1.2:1));g.units.push({s:p.s,p:i,k:p.hero,hero:1,lane:0,id:++g.id,x,px:x,hp,max:hp,cls:c.cls,off:p.hy})}
+const heroOf=(g,i)=>g.units.find(u=>u.hero&&u.p==i), stands=(g,s,spot)=>g.blds.some(b=>b.s==s&&b.spot==spot);
+const openTo=(g,b)=>b.k=='base'?!skTurrets(g,b.s):b.spot!='inner'||!stands(g,b.s,'front'), shut_=(g,s)=>!!g.hm&&skTurrets(g,s)>0; // from the outside in: front turret, inner turret, then the base
 const inRush=g=>!g.pr&&(g.extra||g.left<=SKR.rushAt);
+const landMax=(g,s)=>Math.max(12,Math.min(48,Math.max(0,...g.units.filter(u=>u.s==s&&!u.hero).map(u=>s?100-u.x:u.x))-3)); // a pod can't come down past your own troops
+const wayIn=(g,s)=>stands(g,1-s,'front')?100-SOLO.front-4:stands(g,1-s,'inner')?100-SOLO.inner-4:91; // how far a hero can walk
 function credit(g,o,n){if(o&&o.p!==undefined)g.pw[o.p].st[o.k]=(g.pw[o.p].st[o.k]||0)+n}
-function heroStep(g,u,dt,hit,row,walls){const p=g.pw[u.p],c=SKU[u.k],d=u.s?-1:1;u.px=u.x;u.shoot=null;
-  if(u.ly!=p.hl){u.ly=p.hl>u.ly?Math.min(p.hl,u.ly+dt/1.3):Math.max(p.hl,u.ly-dt/1.3);u.lane=Math.round(u.ly)}
-  const cap_=standing_(g,1-u.s,u.lane)?70:91,goal=depthX(u.s,Math.max(5,Math.min(cap_,p.hx))),go=Math.abs(goal-u.x)>.4;if(go)u.x+=Math.sign(goal-u.x)*Math.min(Math.abs(goal-u.x),c.speed*dt);
+function skSquad(g,p,k,n,d){const u=SKU[k],s=g.pw[p].s,x=depthX(s,d),hp=Math.round((u.hm||u.hp)*(k=='trooper'&&hasUp(g.pw[p],'recruits')?1.25:1));for(let i=0;i<n;i++)g.units.push({s,p,k,lane:0,id:++g.id,x:x+(s?1:-1)*i*2.2,px:x,hp,max:hp,cls:u.cls,off:((g.id*5)%7-3)/3})}
+const doorway=(g,s)=>stands(g,1-s,'front')?8:stands(g,1-s,'inner')?18:28; // once a turret is down, troops land further up
+function skSendUnit(g,p,k){const o=g.pw[p];if(g.over||!(o.cd[k]<=0))return false;o.cd[k]=RELOAD[k]*(hasUp(o,'drill')?.85:1);skSquad(g,p,k,SKU[k].n,doorway(g,o.s));g.log.push({at:g.k,s:o.s,p,k,lane:0});return true}
+function heroStep(g,u,dt,hit,row,walls){const p=g.pw[u.p],c=SKU[u.k];u.px=u.x;u.shoot=null;u.off+=Math.max(-dt*1.1,Math.min(dt*1.1,p.hy-u.off));
+  const goal=depthX(u.s,Math.max(5,Math.min(wayIn(g,u.s),p.hx))),go=Math.abs(goal-u.x)>.4;if(go)u.x+=Math.sign(goal-u.x)*Math.min(Math.abs(goal-u.x),c.speed*(hasUp(p,'boots')?1.25:1)*dt);
   const D=u.s?100-u.x:u.x;if(D<16&&u.hp<u.max)hit(u,-u.max*HERO.regen*dt);
-  if(c.heal){const f=row[u.lane][u.s].filter(o=>o!=u&&o.hp<o.max&&Math.abs(o.x-u.x)<=c.range).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];if(f){hit(f,-c.heal*dt,u);u.shoot=f;return}}
-  let t=null,best=1e9;for(const o of row[u.lane][1-u.s])if(c.vs[o.cls]>0&&Math.abs(o.x-u.x)<=c.range){const w=Math.abs(o.x-u.x)/c.vs[o.cls];if(w<best){best=w;t=o}}
-  if(!t)t=walls(u.s,u.lane).filter(b=>Math.abs(b.x-u.x)<=c.range).sort((a,b)=>Math.abs(a.x-u.x)-Math.abs(b.x-u.x))[0];
+  if(c.heal){const f=row[0][u.s].filter(o=>o!=u&&o.hp<o.max&&Math.abs(o.x-u.x)<=c.range).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];if(f){hit(f,-c.heal*dt,u);u.shoot=f;return}}
+  let t=null,best=1e9;for(const o of row[0][1-u.s])if(c.vs[o.cls]>0&&Math.abs(o.x-u.x)<=c.range){const w=Math.abs(o.x-u.x)/c.vs[o.cls];if(w<best){best=w;t=o}}
+  if(!t)t=walls(u.s,0).filter(b=>Math.abs(b.x-u.x)<=c.range).sort((a,b)=>Math.abs(a.x-u.x)-Math.abs(b.x-u.x))[0];
   if(t){u.shoot=t;hit(t,c.dps*(t.b?c.wall:c.vs[t.cls])*(go?.6:1)*dt,u)}}
-// A big move: [side's player, lane, place along the lane]
-function heroBig(g,i,lane,x){const p=g.pw[i],u=heroOf(g,i);if(!u||g.t<p.big||g.over)return false;p.big=g.t+HERO.wait;const c={k:p.hero,p:i,s:p.s,lane,x,t:g.t,sum:0,n:0};
-  if(p.hero=='wall')g.sh.push({s:p.s,lane,t:g.t,end:g.t+HERO.shield});
-  if(p.hero=='tender')for(const o of[...g.units,...g.blds])if(o.s==p.s&&(o.lane==lane)&&o.hp<o.max){const n=Math.min(o.max-o.hp,o.max*HERO.mend*(o.b?.5:1));o.hp+=n;c.sum+=n;c.n++}
-  if(p.hero=='tender')credit(g,u,c.sum);g.cast.push(c);g.log.push({at:g.k,big:p.hero,p:i,s:p.s,lane});return true}
-function castStep(g,hit){for(const c of g.cast){const q=g.t-c.t,src=heroOf(g,c.p)||{p:c.p,k:c.k};
-    if(c.k=='sniper'&&!c.done&&q>=.45){c.done=1;const l=[...g.units,...g.blds].filter(o=>o.s!=c.s&&(o.lane==c.lane||o.lane<0)&&!(o.k=='base'&&shut_(g,o.s))&&Math.abs(o.x-c.x)<=(o.b?6:11)).sort((a,b)=>(b.hero?1e4:0)+b.hp-((a.hero?1e4:0)+a.hp)||a.x-b.x)[0];c.at=l?l.x:c.x;c.hit=!!l;if(l){const n=HERO.shot*(l.b?.4:1);c.sum=Math.min(n,l.hp);c.n=1;hit(l,n,src)}else g.log.push({at:g.k,miss:1,p:c.p,s:c.s})}
-    if(c.k=='raider'&&q<=2.3){const f=y=>depthX(c.s,8+y/2.2*88),a=f(q-SKR.step),b=f(q),lo=Math.min(a,b),hi=Math.max(a,b);for(const o of[...g.units,...g.blds])if(o.s!=c.s&&(o.lane==c.lane||o.lane<0)&&!(o.cls==2&&!o.b)&&!(o.k=='base'&&shut_(g,o.s))&&o.x>lo&&o.x<=hi){const n=HERO.bombs*(o.b?.5:o.hero?.8:1);c.sum+=Math.min(n,o.hp);c.n++;hit(o,n,src)}}
-    if(q>2.6&&!c.told){c.told=1;if(c.sum>=420)g.evs.push({t:g.t,left:g.left,extra:g.extra,s:c.s,k:'big',by:c.k,lane:c.lane,n:c.n,w:c.sum/420})}}
+// A big move. x only matters for the Sniper
+function heroBig(g,i,x){const p=g.pw[i],u=heroOf(g,i);if(!u||g.t<p.big||g.over)return false;p.big=g.t+HERO.wait*(hasUp(p,'fuse')?.75:1);const c={k:p.hero,p:i,s:p.s,x,t:g.t,sum:0,n:0};
+  if(p.hero=='wall')g.sh.push({s:p.s,t:g.t,end:g.t+HERO.shield});
+  if(p.hero=='tender'){for(const o of[...g.units,...g.blds])if(o.s==p.s&&o.hp<o.max){const n=Math.min(o.max-o.hp,o.max*HERO.mend*(o.b?.4:1));o.hp+=n;c.sum+=n;c.n++}credit(g,u,c.sum)}
+  g.cast.push(c);g.log.push({at:g.k,big:p.hero,p:i,s:p.s});return true}
+function castStep(g,hit){for(const c of g.cast){const q=g.t-c.t,src=heroOf(g,c.p)||{p:c.p,k:c.k,s:c.s};
+    if(c.k=='sniper'&&!c.done&&q>=.45){c.done=1;const l=[...g.units,...g.blds.filter(b=>openTo(g,b))].filter(o=>o.s!=c.s&&Math.abs(o.x-c.x)<=(o.b?6:9)).sort((a,b)=>(b.hero?1e4:0)+b.hp-((a.hero?1e4:0)+a.hp)||a.x-b.x)[0];c.at=l?l.x:c.x;c.y=l?l.off||0:0;if(l){const n=HERO.shot*(l.b?.3:1);c.sum=Math.min(n,l.hp);c.n=1;hit(l,n,src)}else g.log.push({at:g.k,miss:1,p:c.p,s:c.s})}
+    if(c.k=='raider'&&q<=2.3){const f=y=>depthX(c.s,8+y/2.2*88),a=f(q-SKR.step),b=f(q),lo=Math.min(a,b),hi=Math.max(a,b);for(const o of[...g.units,...g.blds.filter(b=>openTo(g,b))])if(o.s!=c.s&&(o.b||o.cls!=2)&&o.x>lo&&o.x<=hi){const n=HERO.bombs*(o.b?.5:1);c.sum+=Math.min(n,o.hp);c.n++;hit(o,n,src)}}
+    if(q>2.6&&!c.told){c.told=1;if(c.sum>=420)g.evs.push({t:g.t,left:g.left,extra:g.extra,s:c.s,k:'big',by:c.k,n:c.n,w:c.sum/480})}}
   g.cast=g.cast.filter(c=>g.t-c.t<3);g.sh=g.sh.filter(x=>x.end>g.t)}
-function crateStep(g){if(g.t>=g.nextCrate){g.crate={lane:Math.floor(skRnd(g)*g.lanes),x:50,k:skRnd(g)<.5?'energy':'repair',t:g.t};g.nextCrate=g.t+CRATE.every;g.log.push({at:g.k,crate:g.crate.k,lane:g.crate.lane})}
-  const c=g.crate;if(!c)return;const l=g.units.filter(u=>u.hero&&u.lane==c.lane&&Math.abs(u.x-c.x)<4.5).sort((a,b)=>Math.abs(a.x-c.x)-Math.abs(b.x-c.x));if(!l.length)return;const u=l[0],p=g.pw[u.p];g.crate=null;
-  if(c.k=='energy')p.e=Math.min(SKR.max,p.e+CRATE.energy);else for(const o of g.units)if(o.s==u.s&&o.lane==u.lane&&Math.abs(o.x-u.x)<16)o.hp=Math.min(o.max,o.hp+o.max*CRATE.mend);
-  g.log.push({at:g.k,took:c.k,p:u.p,s:u.s,lane:c.lane});g.fx.push({x:c.x,lane:c.lane,off:0,t:g.t,big:false,s:u.s})}
-// What the computer's hero does. It sees what you see
-function heroMind(g,i,smart){const p=g.pw[i],s=p.s,H=HABITS[p.habit]||{},R=()=>skRnd(g),u=heroOf(g,i),D=o=>s?100-o.x:o.x,wo=o=>SKU[o.k].cost/SKU[o.k].n*o.hp/o.max;if(!u)return;
-  const L=[0,1].map(l=>{const foe=g.units.filter(o=>o.s!=s&&o.lane==l),own=g.units.filter(o=>o.s==s&&o.lane==l&&!o.hero);return{l,foe,own,f:foe.reduce((a,o)=>a+wo(o),0),o:own.reduce((a,o)=>a+wo(o),0),near:foe.filter(o=>D(o)<50).reduce((a,o)=>a+wo(o),0)}}),hp=u.hp/u.max,late=inRush(g);
-  if(p.fled){if(hp>.8)p.fled=0}else if(hp<(H.dive?.22:.34)&&R()<.4+smart*.6)p.fled=1;
-  const to=(l,d)=>{p.hl=l;p.hx=d};if(g.pr)return to(p.hl,22);
-  if(p.fled)to(p.hl,8);else if(g.crate&&hp>.45&&R()<(H.dive?.9:H.hold?.55:.7)*smart)to(g.crate.lane,50);
-  else{const push=H.dive||late&&(H.wait||H.hold)||g.adv.length>150,best=L.slice().sort((a,b)=>push?(b.o-b.f*.5)-(a.o-a.f*.5):b.near-a.near)[0],far_=c=>Math.max(...c.own.map(D),0),c=SKU[p.hero];
-    if(R()>smart)to(Math.floor(R()*2),15+R()*35);
-    else if(push&&best.o>2)to(best.l,Math.max(18,Math.min(H.dive?84:78,far_(best)-(c.range>10?7:p.hero=='wall'?-1:3))));
-    else{const b=L.slice().sort((a,b)=>b.near-a.near)[0];if(b.near>1)to(b.l,Math.max(12,Math.min(46,Math.min(...b.foe.map(D))-c.range*.8)));else if(best.o>3&&!H.hold)to(best.l,Math.max(20,Math.min(60,far_(best)-6)));else to(p.hl,H.hold?24:32)}}
-  if(g.t<p.big||R()>.35+smart*.55)return;const cast=(l,x)=>heroBig(g,i,l,x);
-  if(p.hero=='wall'){const l=L.filter(x=>x.own.length>2&&x.f>4&&x.own.some(o=>x.foe.some(q=>Math.abs(q.x-o.x)<14))).sort((a,b)=>b.o-a.o)[0];if(l)cast(l.l,50)}
-  if(p.hero=='tender'){const l=L.map(x=>[x.own.concat(u.lane==x.l?[u]:[]).reduce((a,o)=>a+Math.min(o.max-o.hp,o.max*HERO.mend),0),x.l]).sort((a,b)=>b[0]-a[0])[0];if(l[0]>430)cast(l[1],50)}
-  if(p.hero=='raider'){const l=L.map(x=>[x.foe.filter(o=>o.cls!=2).reduce((a,o)=>a+Math.min(HERO.bombs,o.hp),0),x.l]).sort((a,b)=>b[0]-a[0])[0];if(l[0]>480)cast(l[1],50)}
-  if(p.hero=='sniper'){const o=g.units.filter(o=>o.s!=s&&(o.hero||o.hp>420)).sort((a,b)=>(b.hero&&b.hp<=HERO.shot?1:0)-(a.hero&&a.hp<=HERO.shot?1:0)||b.hp-a.hp)[0];if(o)cast(o.lane,o.x)}}
+function crateStep(g){if(g.t>=g.nextCrate){g.crate={x:50,k:skRnd(g)<.5?'ready':'repair',t:g.t};g.nextCrate=g.t+CRATE.every;g.log.push({at:g.k,crate:g.crate.k})}
+  const c=g.crate;if(!c)return;const l=g.units.filter(u=>u.hero&&Math.abs(u.x-c.x)<4.5).sort((a,b)=>Math.abs(a.x-c.x)-Math.abs(b.x-c.x));if(!l.length)return;const u=l[0],p=g.pw[u.p];g.crate=null;
+  if(c.k=='ready')for(const k of p.pick)p.cd[k]=0;else for(const o of g.units)if(o.s==u.s&&Math.abs(o.x-u.x)<18)o.hp=Math.min(o.max,o.hp+o.max*CRATE.mend);
+  g.log.push({at:g.k,took:c.k,p:u.p,s:u.s})}
+// Everything that runs by itself: timers, free troopers, pods and the crate
+function soloStep(g,dt){const fast=inRush(g)?SOLO.rush:1;
+  for(const p of g.pw)for(const k of p.pick)p.cd[k]=Math.max(0,p.cd[k]-dt*fast*p.gain);
+  if(g.t>=g.nextWave){g.nextWave+=SOLO.wave;g.pw.forEach((p,i)=>skSquad(g,i,'trooper',SOLO.squad+(hasUp(p,'recruits')?1:0)-(g.pr&&p.ai?1:0),doorway(g,p.s)))}
+  g.pw.forEach((p,i)=>{if(p.back&&g.t>=p.back){p.back=0;const d=Math.max(6,Math.min(landMax(g,p.s),p.land));p.hx=d;heroIn(g,i,d);const x=depthX(p.s,d);for(const o of g.units)if(o.s!=p.s&&Math.abs(o.x-x)<5)o.hp-=HERO.pod;g.log.push({at:g.k,up:1,p:i,s:p.s});g.fx.push({x,lane:0,off:p.hy,t:g.t,big:true,s:p.s})}});crateStep(g)}
+// How hard a hit really is, with everybody's upgrades counted
+function soloHurt(g,o,a,src){if(a<=0)return a;let n=a;const T=g.pw[o.s],S_=src&&g.pw[src.s];
+  if(o.b){if(g.pr&&!o.s)n*=.2;if(o.k=='turret'&&inRush(g))n*=1.4;if(hasUp(T,'walls'))n*=.65;if(S_&&!src.b&&hasUp(S_,'barrels'))n*=1.15}
+  else{if(src?.b&&o.hero)n*=SOLO.hero;if(S_&&o.cls==2&&hasUp(S_,'flak'))n*=1.4;if(src&&!src.b&&SKU[src.k].cls==0&&!src.hero&&hasUp(T,'plating'))n*=.78}
+  if(src?.hero&&hasUp(S_,'training'))n*=1.2;if(g.sh.some(x=>x.s==o.s))n*=HERO.cut;return n}
+// ---- The computer, alone. It sees what you see ----
+const worth_=o=>SKU[o.k].cost/SKU[o.k].n*o.hp/o.max;
+function heroMind(g,i,smart){const p=g.pw[i],s=p.s,H=HABITS[p.habit]||{},R=()=>skRnd(g),u=heroOf(g,i),D=o=>s?100-o.x:o.x,late=inRush(g);
+  if(!u){p.land=H.dive||late?landMax(g,s):Math.min(22,landMax(g,s));return}if(g.pr){p.hx=26;return}
+  const foe=g.units.filter(o=>o.s!=s),own=g.units.filter(o=>o.s==s&&!o.hero),c=SKU[p.hero],hp=u.hp/u.max,wall=wayIn(g,s)+4,danger=wall-SOLO.turret.range-1,front=own.map(D).sort((a,b)=>b-a),lead=front[Math.min(1,front.length-1)]||0,near=Math.min(99,...foe.map(D));
+  if(p.fled){if(hp>.8)p.fled=0}else if(hp<(H.dive?.24:.34)&&R()<.4+smart*.6)p.fled=1;
+  if(R()<.5)p.hy=R()*1.6-.8;const safe=d=>d>danger&&own.filter(o=>D(o)>d+.5).length<2?danger:d; // never first under a turret
+  if(p.fled)p.hx=6;else if(R()>smart)p.hx=15+R()*35;else if(g.crate&&hp>.45&&R()<(H.dive?.9:H.hold?.6:.75))p.hx=50;
+  else{const push=H.dive||late||lead>45&&!H.hold||g.adv.length>140,back=c.range>10?8:c.heal?5:2;p.hx=push&&lead>14?safe(Math.max(18,lead-back)):near<60?safe(Math.max(12,Math.min(50,near-c.range*.8))):H.hold?34:Math.max(26,Math.min(44,lead-back))}
+  if(g.t<p.big||R()>.35+smart*.55)return;const fight=own.filter(o=>foe.some(q=>Math.abs(q.x-o.x)<14)).length;
+  if(p.hero=='wall'&&fight>3)heroBig(g,i,50);
+  if(p.hero=='tender'&&[...own,u].reduce((a,o)=>a+Math.min(o.max-o.hp,o.max*HERO.mend),0)>520)heroBig(g,i,50);
+  if(p.hero=='raider'&&foe.filter(o=>o.cls!=2).reduce((a,o)=>a+Math.min(HERO.bombs,o.hp),0)>650)heroBig(g,i,50);
+  if(p.hero=='sniper'){const o=foe.filter(o=>o.hero||o.hp>420).sort((a,b)=>(b.hero&&b.hp<=HERO.shot?1:0)-(a.hero&&a.hp<=HERO.shot?1:0)||b.hp-a.hp)[0];if(o)heroBig(g,i,o.x)}}
+function soloMind(g,i,smart){const p=g.pw[i],s=p.s,H=HABITS[p.habit]||{},R=()=>skRnd(g),D=o=>s?100-o.x:o.x,ready=p.pick.filter(k=>p.cd[k]<=0);if(!ready.length)return;
+  const any=l=>l[Math.floor(R()*l.length)];if(g.pr)return R()<.5&&skSendUnit(g,i,any(ready));if(R()>smart)return R()<.6&&skSendUnit(g,i,any(ready));
+  const foe=g.units.filter(o=>o.s!=s&&D(o)<54),own=g.units.filter(o=>o.s==s&&D(o)<60),sum=l=>l.reduce((a,o)=>a+worth_(o),0),W=sum(foe);
+  if(W>1.5&&W-sum(own)>1){const score=k=>{const c=SKU[k];if(c.siege)return 0;if(c.heal)return own.length>3?.5:0;const out=foe.reduce((a,o)=>a+worth_(o)*c.vs[o.cls]*(c.splash&&!o.cls?1.6:1),0)/W,back=foe.reduce((a,o)=>a+worth_(o)*SKU[o.k].vs[c.cls],0)/W;return out/(.6+back)*(.85+R()*.3)};
+    const all=p.pick.map(k=>[score(k),k]).sort((a,b)=>b[0]-a[0]),best=all.find(x=>ready.includes(x[1]));if(best&&best[0]>all[0][0]*.45)return skSendUnit(g,i,best[1])}
+  if(p.burst<=0){if(inRush(g)||(H.wait?ready.length>2:H.hold?ready.length>2:H.dive||ready.length>1||R()<.35))p.burst=H.wait||H.hold?ready.length:1}
+  if(p.burst>0){p.burst--;if(p.burst)p.think=Math.min(p.think,.5);const big=ready.filter(k=>['bulwark','tank','bc'].includes(k));skSendUnit(g,i,big.length&&R()<.75?any(big):any(ready))}}
+// Upgrades: what each is good against here, for the computer's choice and for the note on the card
+const lineup=o=>[o.hero,...o.pick,'trooper'], ofKind=(l,f)=>l.filter(k=>f(SKU[k],k));
+function upScore(k,me_,foe){const F=lineup(foe),M=lineup(me_),n=(l,f)=>ofKind(l,f).length;return{flak:n(F,c=>c.cls==2)*.75,plating:.55+.45*n(F,c=>c.cls==0),barrels:1.1+.35*n(M,(c,k)=>['breacher','bomber','mortar'].includes(k)),boots:.9+.8*(foe.hero=='sniper')+.4*n(F,(c,k)=>k=='mortar')+.2*n(M,c=>c.speed<3.2),drill:1.7,recruits:1.5,walls:1+.4*n(F,(c,k)=>['breacher','bomber','mortar'].includes(k)),training:1.4,fuse:1.2}[k]}
+function upPick(me_,foe,taken,smart,R=Math.random){const l=Object.keys(UPG).filter(k=>!taken.includes(k));return l.map(k=>[upScore(k,me_,foe)*(1+(R()-.5)*(smart>.9?.25:smart>.6?.6:2)),k]).sort((a,b)=>b[0]-a[0])[0][1]}
 function skRnd(g){let t=g.rng=g.rng+0x6D2B79F5|0;t=Math.imul(t^t>>>15,1|t);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}
 const skTurrets=(g,s)=>g.blds.filter(b=>b.s==s&&b.k=='turret').length;
-function skDrop(g,p,k,lane){const u=SKU[k],o=g.pw[p],s=o.s;if(g.over||o.e<u.cost)return false;o.e-=u.cost;const x0=g.hm&&!standing_(g,1-s,lane)?42:8; // once a turret is down, troops land further up that lane
-  for(let i=0;i<u.n;i++)g.units.push({s,p,k,lane,id:++g.id,x:(s?100-x0:x0)+(s?1:-1)*i*2.2,px:s?100-x0:x0,hp:g.hm&&u.hm||u.hp,max:g.hm&&u.hm||u.hp,cls:u.cls,off:((g.id*5)%7-3)/3});
+function skDrop(g,p,k,lane){const u=SKU[k],o=g.pw[p],s=o.s;if(g.over||o.e<u.cost)return false;o.e-=u.cost;
+  for(let i=0;i<u.n;i++)g.units.push({s,p,k,lane,id:++g.id,x:(s?92:8)+(s?1:-1)*i*2.2,px:s?92:8,hp:u.hp,max:u.hp,cls:u.cls,off:((g.id*5)%7-3)/3});
   g.log.push({at:g.k,s,p,k,lane});return true}
 // One order from a player: a unit and a lane, 'c' = clear the queue, 'a' = a computer takes over a seat, 'b' = its player is back
 function skOrder(g,p,[c,x]){const o=g.pw[p];if(!o)return;
   if(c=='c')o.q=[];else if(c=='a'){const y=g.pw[x];if(y&&!y.ai){y.ai='normal';y.q=[];y.sub=1;g.log.push({at:g.k,p:x,away:1})}}
   else if(c=='b'){if(o.sub){o.ai=null;delete o.sub;g.log.push({at:g.k,p,back:1})}}
-  else if(g.hm&&c=='h'){if(!o.ai){o.hl=Math.max(0,Math.min(1,x[0]|0));o.hx=+x[1]}}else if(g.hm&&c=='x'){if(!o.ai)heroBig(g,p,x[0]?1:0,+x[1])}
-  else if((g.hm?o.pick:SKN).includes(c)&&x>=0&&x<g.lanes&&!o.ai&&o.q.length<SKR.queue)o.q.push([c,x])}
+  else if(g.hm){if(o.ai)return;if(c=='h'){if(heroOf(g,p))o.hx=+x[0];else o.land=+x[0];if(x[1]!==undefined)o.hy=Math.max(-1,Math.min(1,+x[1]))}else if(c=='x')heroBig(g,p,+x);else if(o.pick.includes(c))skSendUnit(g,p,c)}
+  else if(SKN.includes(c)&&x>=0&&x<g.lanes&&!o.ai&&o.q.length<SKR.queue)o.q.push([c,x])}
 function skStep(g){
   if(g.over)return;const dt=SKR.step;
-  g.pw.forEach((p,i)=>{if(p.ai){p.think-=dt;if(p.think<=0){p.think=brain(p.ai).think*(.7+skRnd(g)*.6);if(g.hm)heroMind(g,i,brain(p.ai).smart);skThink(g,i,brain(p.ai).smart)}}
+  g.pw.forEach((p,i)=>{if(p.ai){p.think-=dt;if(p.think<=0){p.think=brain(p.ai).think*(.7+skRnd(g)*.6);if(g.hm){heroMind(g,i,brain(p.ai).smart);soloMind(g,i,brain(p.ai).smart)}else skThink(g,i,brain(p.ai).smart)}}
     while(p.q.length&&skDrop(g,i,...p.q[0]))p.q.shift()});
   g.k++;g.t=g.k*dt;if(!g.pr)g.left-=dt;const rush=!g.pr&&(g.extra||g.left<=SKR.rushAt)?2:1;
   for(const p of g.pw)p.e=Math.min(SKR.max,p.e+dt/SKR.every*rush*p.gain);
-  if(g.hm){g.pw.forEach((p,i)=>{if(p.back&&g.t>=p.back){p.back=0;p.hx=Math.min(p.hx,26);heroIn(g,i);g.log.push({at:g.k,up:1,p:i,s:p.s})}});crateStep(g)}
+  if(g.hm)soloStep(g,dt);
   const hurt=[],hit=(o,amt,src)=>hurt.push([o,amt,src]);if(g.hm)castStep(g,hit);
   const near=(x,list)=>list.reduce((a,o)=>!a||Math.abs(o.x-x)<Math.abs(a.x-x)?o:a,null);
   const row=Array.from({length:g.lanes},()=>[[],[]]);for(const u of g.units)row[u.lane][u.s].push(u); // units by lane and side
-  const walls=(s,l)=>g.blds.filter(b=>b.s!=s&&(b.lane==l||b.lane<0)&&!(b.lane<0&&shut_(g,b.s)));
+  const walls=(s,l)=>g.blds.filter(b=>b.s!=s&&(b.lane==l||b.lane<0)&&(!g.hm||openTo(g,b))), far_=u=>g.hm&&!u.b&&hasUp(g.pw[u.p],'barrels')&&!SKU[u.k].heal?1.1:0, pace=u=>g.hm&&hasUp(g.pw[u.p],'boots')?1.18:1;
   for(const u of g.units){if(u.hero){heroStep(g,u,dt,hit,row,walls);continue}const c=SKU[u.k],d=u.s?-1:1;u.px=u.x;u.shoot=null;
     if(c.heal){const pals=row[u.lane][u.s].filter(o=>o!=u&&!SKU[o.k].heal),hurtOne=pals.filter(o=>o.hp<o.max&&Math.abs(o.x-u.x)<=c.range).sort((a,b)=>a.hp/a.max-b.hp/b.max)[0];
-      if(hurtOne){hit(hurtOne,-c.heal*dt,u);u.shoot=hurtOne}
+      if(hurtOne){hit(hurtOne,-c.heal*(g.hm?1.6:1)*dt,u);u.shoot=hurtOne}
       const lead=pals.sort((a,b)=>(b.x-a.x)*d)[0],goal=lead?lead.x-d*4:u.x+d*9,stop=near(u.x,walls(u.s,u.lane).filter(b=>(b.x-u.x)*d>0));
-      if((goal-u.x)*d>.3&&!(stop&&Math.abs(stop.x-u.x)<17&&!lead))u.x+=d*c.speed*dt;continue}
+      if((goal-u.x)*d>.3&&!(stop&&Math.abs(stop.x-u.x)<17&&!lead))u.x+=d*c.speed*pace(u)*dt;continue}
     // a unit fights what it is good at first, then whatever is closest
-    let t=null,best=1e9;if(!c.siege)for(const o of row[u.lane][1-u.s])if(c.vs[o.cls]>0&&(o.x-u.x)*d>-6&&Math.abs(o.x-u.x)<=c.range+4){const w=Math.abs(o.x-u.x)/c.vs[o.cls];if(w<best){best=w;t=o}}
+    const reach=c.range+far_(u);let t=null,best=1e9;if(!c.siege)for(const o of row[u.lane][1-u.s])if(c.vs[o.cls]>0&&(o.x-u.x)*d>-6&&Math.abs(o.x-u.x)<=reach+4){const w=Math.abs(o.x-u.x)/c.vs[o.cls];if(w<best){best=w;t=o}}
     t??=near(u.x,walls(u.s,u.lane));if(!t)continue;
-    if(Math.abs(t.x-u.x)<=c.range){u.shoot=t;hit(t,c.dps*c.vs[t.cls]*dt,u);
-      if(c.splash&&!t.b)for(const o of row[u.lane][1-u.s])if(o!=t&&o.cls==t.cls&&Math.abs(o.x-t.x)<5)hit(o,c.dps*c.vs[o.cls]*c.splash*dt,u)}
-    else u.x+=Math.sign(t.x-u.x)*c.speed*dt}
-  for(const b of g.blds){const c=SKB[b.k],t=near(b.x,g.units.filter(o=>o.s!=b.s&&(b.lane<0||o.lane==b.lane)&&Math.abs(o.x-b.x)<=c.range));b.shoot=t;if(t)hit(t,c.dps*(g.n<2?1:b.lane<0?1+.25*g.n:SKT.dps)*(g.hm&&b.lane>=0&&inRush(g)?.75:1)*dt)}
-  if(g.hm){const weak=inRush(g);for(const[o,a,src]of hurt){let n=a;if(a>0){if(o.b&&g.pr&&!o.s)n*=.2;if(o.b&&o.lane>=0&&weak)n*=1.5;if(g.sh.some(x=>x.s==o.s&&x.lane==o.lane))n*=HERO.cut}
+    if(Math.abs(t.x-u.x)<=reach){u.shoot=t;hit(t,c.dps*c.vs[t.cls]*dt,u);
+      if(c.splash&&!t.b)for(const o of row[u.lane][1-u.s])if(o!=t&&o.cls==t.cls&&Math.abs(o.x-t.x)<5)hit(o,c.dps*c.vs[o.cls]*c.splash*(g.hm?.5:1)*dt,u)}
+    else u.x+=Math.sign(t.x-u.x)*c.speed*pace(u)*dt}
+  for(const b of g.blds){const c=(g.hm?SOLO:SKB)[b.k],t=near(b.x,g.units.filter(o=>o.s!=b.s&&(b.lane<0||o.lane==b.lane)&&Math.abs(o.x-b.x)<=c.range));b.shoot=t;if(t)hit(t,c.dps*(g.n<2?1:b.lane<0?1+.25*g.n:SKT.dps)*(g.hm&&b.lane>=0&&inRush(g)?.8:1)*dt,g.hm?b:undefined)}
+  if(g.hm){for(const[o,a,src]of hurt){const n=soloHurt(g,o,a,src);
       if(src)credit(g,src,Math.abs(a>0?Math.min(n,Math.max(0,o.hp)):Math.min(-n,o.max-o.hp)));if(a>0&&o.hp>0&&o.hp-n<=0)o.by=src;o.hp=Math.min(o.max,o.hp-n)}}
   else for(const[o,a]of hurt)o.hp=Math.min(o.max,o.hp-a);
-  for(const o of[...g.units,...g.blds])if(o.hp<=0){g.fx.push({x:o.x,lane:o.lane,off:o.off||0,t:g.t,big:!!o.b,s:o.s});if(o.b)g.log.push({at:g.k,s:o.s,fell:o.k,lane:o.lane});
-    if(g.hm&&(o.b||o.hero)){const by=o.by,e={t:g.t,left:g.left,extra:g.extra,s:1-o.s,k:o.b?o.k:'hero',lane:o.lane,by:by?.k,w:o.b?3:1.6,who:o.k};g.evs.push(e);if(o.hero){const p=g.pw[o.p];p.back=g.t+HERO.away;p.falls++;if(by&&by.p!==undefined)g.pw[by.p].kills++;g.log.push({at:g.k,down:o.k,p:o.p,s:o.s,by:by?.k})}}}
-  if(g.hm&&g.k%20==0)g.adv.push([0,1].map(s=>g.blds.filter(b=>b.s==s).reduce((a,b)=>a+(b.k=='base'?b.hp*.7:300+b.hp),0)+g.units.filter(u=>u.s==s).reduce((a,u)=>a+SKU[u.k].cost/SKU[u.k].n*u.hp/u.max*38,0)).reduce((a,b)=>a-b));
+  for(const o of[...g.units,...g.blds])if(o.hp<=0){g.fx.push({x:o.x,lane:o.lane,off:o.off||0,t:g.t,big:!!o.b,s:o.s});if(o.b)g.log.push({at:g.k,s:o.s,fell:o.k,lane:o.lane,...(g.hm?{spot:o.spot}:{})});if(g.hm&&!o.b){const q=g.pw[1-o.s];q.big-=o.hero?6:o.by?.hero?2:1} // kills bring the next big move closer
+    if(g.hm&&(o.b||o.hero)){const by=o.by,e={t:g.t,left:g.left,extra:g.extra,s:1-o.s,k:o.b?o.k:'hero',spot:o.spot,by:by?.k,w:o.b?3:1.6,who:o.k};g.evs.push(e);if(o.hero){const p=g.pw[o.p];p.back=g.t+HERO.away;p.land=Math.min(p.hx,24);p.falls++;if(by&&by.p!==undefined)g.pw[by.p].kills++;g.log.push({at:g.k,down:o.k,p:o.p,s:o.s,by:by?.k})}}}
+  if(g.hm&&g.k%20==0)g.adv.push([0,1].map(s=>g.blds.filter(b=>b.s==s).reduce((a,b)=>a+(b.k=='base'?b.hp*.7:260+b.hp*.6),0)+g.units.filter(u=>u.s==s).reduce((a,u)=>a+SKU[u.k].cost/SKU[u.k].n*u.hp/u.max*38,0)).reduce((a,b)=>a-b));
   g.units=g.units.filter(u=>u.hp>0);g.blds=g.blds.filter(b=>b.hp>0);g.fx=g.fx.filter(f=>g.t-f.t<(f.big?1.2:.5));
   const base=s=>g.blds.some(b=>b.s==s&&b.k=='base'),n=[skTurrets(g,0),skTurrets(g,1)];
   const end=(w,why)=>{g.over={w,why}};
@@ -2488,7 +2566,7 @@ function skStep(g){
     const h=[0,1].map(s=>g.blds.filter(b=>b.s==s).reduce((a,b)=>a+b.hp,0));end(Math.abs(h[0]-h[1])<20?-1:h[0]>h[1]?0:1,'health')}}
 // The computer player. It only knows what is on the field, the same as you. In a team it looks after its own lane first
 function skThink(g,i,smart){
-  const p=g.pw[i],s=p.s,set=g.hm?p.pick:SKN,H=g.hm&&HABITS[p.habit]||{},can=set.filter(k=>SKU[k].cost<=p.e);if(!can.length)return;
+  const p=g.pw[i],s=p.s,can=SKN.filter(k=>SKU[k].cost<=p.e);if(!can.length)return;
   const R=()=>skRnd(g),deep=o=>s?o.x:100-o.x,worth=o=>SKU[o.k].cost/SKU[o.k].n*o.hp/o.max,mine=l=>g.n>1&&l==p.home;
   const lanes=Array.from({length:g.lanes},(_,l)=>{const foe=g.units.filter(u=>u.s!=s&&u.lane==l),own=g.units.filter(u=>u.s==s&&u.lane==l);
     return{l,foe,own,threat:foe.reduce((a,u)=>a+worth(u)*(deep(u)>45?1.5:.7),0)-own.reduce((a,u)=>a+worth(u),0)}});
@@ -2496,15 +2574,15 @@ function skThink(g,i,smart){
   if(R()>smart)return skDrop(g,i,pick(can),pick(lanes).l);
   const urge=x=>g.n<2?x.threat:x.threat*(mine(x.l)?1.3:.6),w=lanes.slice().sort((a,b)=>urge(b)-urge(a))[0];
   if(urge(w)>.8&&w.foe.length){
-    const score=k=>{const c=SKU[k];if(c.siege)return 0;if(c.heal)return w.own.length>2?.5:0;
+    const score=k=>{const c=SKU[k];if(c.heal)return w.own.length>2?.5:0;
       const out=w.foe.reduce((a,u)=>a+worth(u)*c.vs[u.cls]*(c.splash&&!u.cls?1.6:1),0)/w.foe.reduce((a,u)=>a+worth(u),0);
       const back=w.foe.reduce((a,u)=>a+worth(u)*SKU[u.k].vs[c.cls],0)/w.foe.reduce((a,u)=>a+worth(u),0);return out/(.6+back)*(.85+R()*.3)};
-    const all=set.map(k=>[score(k),k]).sort((a,b)=>b[0]-a[0]),best=all.find(x=>can.includes(x[1]));
+    const all=SKN.map(k=>[score(k),k]).sort((a,b)=>b[0]-a[0]),best=all.find(x=>can.includes(x[1]));
     if(best&&best[0]>all[0][0]*.55)skDrop(g,i,best[1],w.l);return}
-  if(g.hm?p.e<(inRush(g)?H.end||6:H.save||8.5):p.e<(g.extra||g.left<60?6:8.5))return; // nothing urgent: save up, then push the lane that is going best
+  if(p.e<(g.extra||g.left<60?6:8.5))return; // nothing urgent: save up, then push the lane that is going best
   const wall=l=>g.blds.find(b=>b.s!=s&&b.lane==l)?.hp||0,to=lanes.map(x=>[x.threat+wall(x.l)/600-(mine(x.l)?2.5:0),x]).sort((a,b)=>a[0]-b[0])[0][1];
-  const front=to.own.some(u=>['tank','bc','bulwark'].includes(u.k));
-  const k=g.hm?pick(front?set.filter(k=>!['tank','bc','bulwark'].includes(k)):[...set,...set.filter(k=>['tank','bc','bulwark'].includes(k)),...(H.dive?['trooper','breacher'].filter(k=>set.includes(k)):[])]):front?pick(['bomber','trooper','medic','fighter']):pick(['tank','tank','bc','bomber','trooper']);
+  const front=to.own.some(u=>['tank','bc'].includes(u.k));
+  const k=front?pick(['bomber','trooper','medic','fighter']):pick(['tank','tank','bc','bomber','trooper']);
   if(SKU[k].cost<=p.e)skDrop(g,i,k,to.l)}
 
 // ---- Skirmish: orders, screen and sound ----
@@ -2513,36 +2591,48 @@ const skName=k=>SKU[k].n>1?SKU[k].n+' '+uPl(k):uName(k);
 const skLanes=()=>SK?.g?.lanes||2, laneName=l=>skLanes()<3?LANES[l]:'lane '+(l+1);
 const mySide=()=>SK.g?.pw[SK.me].s||0;
 let lostTold=null; // the pop-up at the end of a lost game shows once
-function lostPop(){if(!S?.lost||S.t==lostTold||HOME||SK)return;lostTold=S.t;newGame(false);mixer(false);coPanel(false);gmPanel(false);popKind='lost';$('ngw').hidden=false;
+function lostPop(){if(!S?.lost||S.t==lostTold||HOME||SK||doom)return;if(!calm&&!(LOOK.saw||[]).includes(lostKey()))return doomStart();lostTold=S.t;newGame(false);mixer(false);coPanel(false);gmPanel(false);popKind='lost';$('ngw').hidden=false;
   $('ng').innerHTML=`<p class="hd">Game over</p><p class="t">${S.e?'Every homeworld has fallen':'Your only world has fallen'}, on day ${Math.floor(S.t/24)+1}.</p><button type="button" class="go" data-g="menu">Main menu</button><button type="button" data-g="no">Look at the map and the log</button>`}
 let skBack=false; // did we come here from the main menu?
 let popKind=''; // which pop-up #ng shows: '', 'who' (a name form) or 'room'
 const skLevel=()=>LEVELS[LOOK.skl]?LOOK.skl:'normal', skHero=()=>HEROES[LOOK.skh]?LOOK.skh:'wall';
-const SHORT={scout:'quick, ground only',mortar:'far, ground only',bulwark:'tough, ground only',tank:'crowds, ground only',bomber:'armor, ground only',breacher:'runs for the turret',medic:'heals the ones near'};
+const SHORT={scout:'two, ground only',rocket:'two, beat air',drone:'four, hit all',fighter:'fast, beats air',bc:'slow, hits all',mortar:'far, ground only',bulwark:'tough, ground only',tank:'crowds, ground only',bomber:'armor, ground only',breacher:'runs for the turret',medic:'heals the ones near'};
 const okSet=l=>Array.isArray(l)&&l.length==PICKS&&new Set(l).size==PICKS&&l.every(k=>SKA.includes(k))&&l.filter(hitsAir).length>=FLAK, skSet=()=>okSet(LOOK.sku)?LOOK.sku:DECK;
 let full_=false,setNow=null; // the units ticked in the menu, which may not be a full set yet
 const setWhy=l=>l.length<PICKS?'Pick '+(PICKS-l.length)+' more.':l.filter(hitsAir).length<FLAK?'Pick at least '+FLAK+' that can hit air: '+and(SKA.filter(hitsAir).map(uPl))+'.':'';
-function skArt(box){for(const c of box.querySelectorAll('canvas[data-k]')){const a=HI[c.dataset.k],m=rgb('#55ffff'.replace('55','4a')),pal={X:css(m),L:css(blend(m,[255,255,255],.55)),M:css(blend(m,[12,12,24],.28)),D:css(blend(m,[12,12,24],.52)),K:'#454558',W:'#dff6ff',E:c.dataset.k=='medic'||c.dataset.k=='tender'?'#25b553':'#ffb347'};c.width=a[0].length;c.height=a.length;c.style.maxWidth=a[0].length*2+'px';const g=c.getContext('2d');a.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!='.'){g.fillStyle=pal[ch];g.fillRect(i,j,1,1)}}))}}
+function skArt(box){for(const c of box.querySelectorAll('canvas[data-k]')){const a=HI[c.dataset.k],m=rgb(c.dataset.foe?'#ff7a7a':'#4affff'),pal={X:css(m),L:css(blend(m,[255,255,255],.55)),M:css(blend(m,[12,12,24],.28)),D:css(blend(m,[12,12,24],.52)),K:'#454558',W:'#dff6ff',E:c.dataset.k=='medic'||c.dataset.k=='tender'?'#25b553':'#ffb347'};c.width=a[0].length;c.height=a.length;c.style.maxWidth=a[0].length*2+'px';const g=c.getContext('2d');a.forEach((r,j)=>[...r].forEach((ch,i)=>{if(ch!='.'){g.fillStyle=pal[ch];g.fillRect(i,j,1,1)}}))}}
 function skTicks(){const l=setNow,w=setWhy(l),box=$('ng');box.querySelectorAll('[data-un]').forEach(b=>b.setAttribute('aria-pressed',l.includes(b.dataset.un)));box.querySelectorAll('[data-he]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.he==skHero()));const h=SKU[skHero()];$('skhd').textContent=cap(h.name)+', big move: '+h.big+'. '+cap(h.does)+'.';$('skud').textContent='Your units, '+l.length+' of '+PICKS+(w?'. '+w:full_?'. Tap one of yours off first, then add another.':'');box.querySelectorAll('[data-g=skplay],[data-g=skprac]').forEach(b=>b.disabled=!!w)}
 function skChoose(b){const u=b.dataset.un,h=b.dataset.he;if(h){LOOK.skh=h;saveLook()}else{setNow=setNow.includes(u)?setNow.filter(k=>k!=u):setNow.length<PICKS?[...setNow,u]:setNow;full_=!setNow.includes(u)&&setNow.length>=PICKS;if(okSet(setNow)){LOOK.sku=setNow;saveLook()}}skTicks()}
 // Everything about a skirmish is settled here first, so the battle is ready to go when the game screen opens
 function skMenu(why=''){mixer(false);coPanel(false);gmPanel(false);popKind='';$('ngw').hidden=false;const l=sn.last(),web=!!net.url();
-  $('ng').innerHTML='<p class="hd">Skirmish</p><p class="t">Three minutes. Break their base, or have more turrets standing at the end.</p><p>Your hero</p><div class="hs">'+Object.keys(HEROES).map(k=>`<button type="button" data-he="${k}"><canvas data-k="${k}" aria-hidden="true"></canvas>${cap(HEROES[k].name)}<small>${HEROES[k].tip}</small></button>`).join('')+'</div><p class="t" id="skhd"></p><p id="skud"></p><div class="us">'+SKA.map(k=>`<button type="button" data-un="${k}"><canvas data-k="${k}" aria-hidden="true"></canvas>${cap(uName(k))} ${SKU[k].cost}<small>${SKU[k].tip}</small></button>`).join('')+'</div><p>Computer is on</p><div class="seg">'+Object.keys(LEVELS).map(k=>`<button type="button" data-lv="${k}" aria-pressed="${k==skLevel()}">${cap(k)}</button>`).join('')+'</div>'
+  $('ng').innerHTML='<p class="hd">Skirmish</p><p class="t">Three minutes, one lane. Two turrets stand in front of each base.</p><p>Your hero</p><div class="hs">'+Object.keys(HEROES).map(k=>`<button type="button" data-he="${k}"><canvas data-k="${k}" aria-hidden="true"></canvas>${cap(HEROES[k].name)}<small>${HEROES[k].tip}</small></button>`).join('')+'</div><p class="t" id="skhd"></p><p id="skud"></p><div class="us">'+SKA.map(k=>`<button type="button" data-un="${k}"><canvas data-k="${k}" aria-hidden="true"></canvas>${cap(uName(k))}<small>${SKU[k].tip}. Every ${RELOAD[k]}s</small></button>`).join('')+'</div><p>Computer is on</p><div class="seg">'+Object.keys(LEVELS).map(k=>`<button type="button" data-lv="${k}" aria-pressed="${k==skLevel()}">${cap(k)}</button>`).join('')+'</div>'
     +(l?`<button type="button" data-g="skre">Go back to your battle<small>${l.code}</small></button>`:'')
-    +`<button type="button" data-g="skteam"${web?'':' disabled'}>Team battle<small>${web?'With friends: up to 3 v 3, or 5 against computers':'Only on the website version of the game'}</small></button><p class="t" id="skm"></p><button type="button" data-g="${HOME?'no':'back'}">Back</button><div class="bar"><button type="button" class="go" data-g="skplay">Start the battle</button><div class="two2"><button type="button" data-g="skprac">Practice, no clock</button></div></div>`;setNow=skSet().slice();skArt($('ng'));skTicks();$('ng').scrollTop=0;skNote2(why)}
+    +`<button type="button" data-g="skteam"${web?'':' disabled'}>Team battle<small>${web?'With friends: up to 3 v 3, or 5 against computers':'Only on the website version of the game'}</small></button><p class="t" id="skm"></p><button type="button" data-g="${HOME?'no':'back'}">Back</button><div class="bar"><button type="button" class="go" data-g="skplay">Next: upgrades</button><div class="two2"><button type="button" data-g="skprac">Practice, no clock</button></div></div>`;setNow=skSet().slice();skArt($('ng'));skTicks();$('ng').scrollTop=0;skNote2(why)}
 const skNote2=t=>{const m=$('skm');if(m)m.textContent=t||''};
 // Say something in the log, and in the pop-up if the log can't be seen
 const tell=(t,c='bad')=>{say(t,c);if(HOME)skNote2(t)};
-function skPlay(practice){newGame(false);if(!SK||HOME)skOpen(true);skStart(practice?'practice':skLevel());if(!practice)say('Tap the map to move '+SKU[skHero()].name+'. Tap a unit and a lane to send troops. Their base is shielded until a turret falls.')}
+function skPlay(practice){practice?skFight('practice',{foe:'brannock',me:{hero:skHero(),pick:skSet(),up:[]},them:{hero:oneOf(HABITS.brannock.hero),pick:HABITS.brannock.pick,up:[]}}):skDraft(oneOf(Object.keys(HABITS)))}
+// Before a match both sides pick three upgrades, one at a time. The computer decides before you do, and a pick is locked once it is shown
+let DR=null;
+function skDraft(foe,hero){const H=HABITS[foe];mixer(false);coPanel(false);gmPanel(false);DR={foe,me:{hero:skHero(),pick:skSet(),up:[]},them:{hero:hero||oneOf(H.hero),pick:H.pick,up:[]}};draftNext()}
+function draftNext(){const d=DR;if(d.me.up.length<3)d.next=upPick(d.them,d.me,d.them.up,brain(skLevel()).smart);draftPop()}
+function upNote(k){const F=ofKind(lineup(DR.them),c=>c.cls==2).length,L=ofKind(DR.them.pick,c=>c.cls==0).length,siege=l=>l.filter(k=>['breacher','bomber','mortar'].includes(k)),a=siege(DR.me.pick),b=siege(DR.them.pick);
+  return k=='flak'?F?'They bring '+F+(F==1?' kind':' kinds')+' of aircraft':'They have no aircraft':k=='plating'?L?'They bring '+and(DR.them.pick.filter(k=>!SKU[k].cls).map(uPl))+', and troopers':'Only their troopers are light':k=='barrels'?a.length?'You bring '+and(a.map(uPl)):'':k=='walls'?b.length?'They bring '+and(b.map(uPl)):'':k=='boots'?DR.them.hero=='sniper'?'They have the Sniper':'':''}
+function draftPop(){const d=DR,n=d.me.up.length,H=HABITS[d.foe],team=(t,o,c)=>`<div class="dt ${c}"><b>${t}</b><div class="dl">${[o.hero,...o.pick].map(k=>`<span><canvas data-k="${k}"${c?' data-foe="1"':''} aria-hidden="true"></canvas><small>${uName(k).replace('the ','')}</small></span>`).join('')}</div><p class="t">${o.up.length?o.up.map(k=>UPG[k].n).join(', '):'No upgrades yet'}</p></div>`;popKind='draft';$('ngw').hidden=false;
+  $('ng').innerHTML=`<p class="hd">${n<3?'Upgrade '+(n+1)+' of 3':'Ready'}</p>`+team('You',d.me,'')+team(H.n,d.them,'foe')+(n<3?(n?`<p class="t" role="status">${H.n} took ${UPG[d.them.up[n-1]].n}.</p>`:'<p class="t">You both pick in secret. A pick is locked once it is shown.</p>')+'<div class="us">'+Object.keys(UPG).filter(k=>!d.me.up.includes(k)).map(k=>`<button type="button" data-g="up:${k}">${UPG[k].n}<small>${cap(UPG[k].d)}</small>${upNote(k)?`<small class="nt">${upNote(k)}</small>`:''}</button>`).join('')+'</div>':`<p class="t" role="status">${H.n} took ${UPG[d.them.up[2]].n}.</p>`)
+    +`<div class="bar">${n<3?'':'<button type="button" class="go" data-g="fight">Start the battle</button>'}<button type="button" data-g="undraft">Back</button></div>`;skArt($('ng'));if(!n)$('ng').scrollTop=0;if(n==3&&DESK.matches)$('ng').querySelector('.go').focus()}
+function draftClick(g){if(g=='fight')return skFight(skLevel(),DR);if(g=='undraft'){DR=null;if(SK&&!HOME)return newGame(false);return skMenu()}const k=g.slice(3);if(!DR||DR.me.up.length>2||DR.me.up.includes(k))return;DR.me.up.push(k);DR.them.up.push(DR.next);draftNext()}
+function skFight(level,d){newGame(false);if(!SK||HOME)skOpen(true);skStart(level,d)}
 // What a practice match teaches, one step at a time: [when it is said, what is said]
-const LESSONS=[[()=>1,"Practice. There is no clock and the other side is half asleep. Units cost energy, which refills by itself. Send one: tap Top or Bottom next to a unit."],
-  [g=>g.pw[0].sent>0,'Good. They walk and fight on their own. Your hero listens to you: tap the map, on either lane, to send them there.'],
-  [g=>SK.moved>0,'Heroes shoot while they move and heal near your own edge. If one falls, they are back after '+HERO.away+' seconds.'],
-  [g=>g.t>=g.pw[0].big&&SK.moved>0&&g.t>12,'Your big move is ready. Press it, then tap the lane. It takes '+HERO.wait+' seconds to be ready again, so wait for a good moment in a real match.'],
-  [g=>g.pw[0].cast_>0,'Take a turret next. Their base is shielded until one falls. After that, your troops land further up that lane.'],
-  [g=>!!g.crate,'A crate landed in the middle. A hero who walks over it gets energy or a repair. In a real match both of you want it.'],
-  [g=>skTurrets(g,1)<2,'The shield is down. Now break the base.']];
-function lessons(g){const n=SK.lesson||0;if(n<LESSONS.length&&LESSONS[n][0](g)&&performance.now()-(SK.taught||0)>2500){SK.lesson=n+1;SK.taught=performance.now();say(LESSONS[n][1],'ev')}}
+const LESSONS=[[()=>1,'Practice. There is no clock, and the other side is half asleep. Troopers walk out by themselves. Your own four units each have a timer. Tap one when it is ready.'],
+  [g=>g.pw[0].sent>0,'They walk and fight on their own. Your hero listens to you: tap the map to send them there.'],
+  [g=>SK.moved>0,'Turrets shoot whatever is closest, and hit heroes twice as hard. Heroes shoot while they move, and heal near your own edge.'],
+  [g=>bigWait()<=0&&SK.moved>0&&g.t>12,'Your big move is ready. It takes '+HERO.wait+' seconds to come back, and every kill makes that shorter.'],
+  [g=>g.pw[0].back>0,'Your hero is down. Tap the map to pick where the pod lands. It hurts whoever is under it.'],
+  [g=>!!g.crate,'A crate landed in the middle. The first hero to touch it gets what the label says.'],
+  [g=>skTurrets(g,1)<2,'The front turret is gone. The inner one is next, then the base. Your troops now land further up.'],
+  [g=>skTurrets(g,1)<1,'Their shield is down. Break the base.']];
+function lessons(g){const n=SK.lesson||(SK.lesson=new Set());if(performance.now()-(SK.taught||0)<2500)return;const i=LESSONS.findIndex((l,i)=>!n.has(i)&&l[0](g));if(i<0)return;n.add(i);SK.taught=performance.now();say(LESSONS[i][1],'ev')}
 // The waiting room of a team battle, inside the main menu
 function roomPop(){if(popKind=='who'&&!$('ngw').hidden)return;const y=$('ng').scrollTop,m=popKind=='room'?$('skm')?.textContent:'';popKind='room';mixer(false);$('ngw').hidden=false;$('ng').innerHTML='<div class="rm"></div><div class="bar"><p class="t" id="skm"></p><button type="button" data-g="skquit">Leave the room</button></div>';skRoom($('ng').firstChild);skNote2(m);$('ng').scrollTop=y}
 // From the main menu straight into a battle
@@ -2568,6 +2658,7 @@ function newGame(open){popKind='';$('ngw').hidden=!open;if(!open)return;mixer(fa
 function ngClick(e){const b=e.target.closest('button'),g=b?.dataset.g;if(b?.dataset.lv){LOOK.skl=b.dataset.lv;saveLook();for(const x of b.parentNode.children)x.setAttribute('aria-pressed',x==b);return}if(b?.dataset.un||b?.dataset.he)return skChoose(b);if(b?.dataset.a)return skPick(b.dataset.a,b.dataset.v);if(!g)return;
   if(g=='nsave'||g=='out')return whoClick(g,b);
   if(g=='menu'){newGame(false);return goHome(true)}
+  if(g=='fight'||g=='undraft'||g.startsWith('up:'))return draftClick(g);
   if(g=='sk')return skMenu();if(g=='skplay'||g=='skprac')return skPlay(g=='skprac');if(g=='skteam')return skForm();if(g=='skback')return skMenu();if(g=='skquit'){skLeave();return skMenu()}
   if(g=='skre'){skNote2('Connecting...');b.disabled=true;return sn.rejoin()}
   if(g=='skhost'||g=='skin')return skEnter(g,b);
@@ -2575,26 +2666,26 @@ function ngClick(e){const b=e.target.closest('button'),g=b?.dataset.g;if(b?.data
   if(g=='back')return newGame(!HOME);
   if(g=='go'||g=='wipe'){const o=picked('ng');newGame(false);goHome(false);return g=='go'?newSolo(o):run('new yes '+o.win+' traps '+o.traps+' '+o.speed)}
   newGame(false);if(HOME&&sn.on)return skSide();if(g=='co')coPanel(true,true)}
-function skBegin(o){SK={phase:'play',lane:0,me:0,acc:0,last:performance.now(),seen:new Set(),snaps:[],evs:new Map(),...o};SK.lane=SK.g.n>1?SK.g.pw[SK.me].home:0;SK.shake=0;
-  $('cmd').placeholder=SK.g.lanes>2?'tank '+(SK.lane+1):'tank top';Q=[];cur=null;$('out').textContent=''}
+function skBegin(o){paused=null;SK={phase:'play',lane:0,me:0,acc:0,last:performance.now(),seen:new Set(),snaps:[],evs:new Map(),...o};SK.lane=SK.g.n>1?SK.g.pw[SK.me].home:0;SK.shake=0;
+  $('cmd').placeholder=SK.g.hm?uName(SK.g.pw[0].pick[0]):SK.g.lanes>2?'tank '+(SK.lane+1):'tank top';Q=[];cur=null;$('out').textContent=''}
 const FACES={vex:{skin:1,hair:4,style:'mohawk',brow:1,mouth:'grim',scar:1},brannock:{skin:0,hair:3,style:'short',beard:'full',brow:1},hollis:{skin:2,hair:0,style:'crop',visor:'#ff9a3a'}};
 const TAUNT={vex:['Blink and you lose.','No plan. Just speed.','I give you one minute.'],brannock:["Come on, then. I'm not going anywhere.",'I have held worse ground than this.','Take your time. I will.'],hollis:["Take all the ground you like. For now.",'I can wait. Can you?','It only counts at the end.']};
 const WON={vex:['Too slow!','Told you. One minute.'],brannock:['Told you I would still be here.','Patience, kid.'],hollis:['And that is why you save up.','Right on time.']},BEAT={vex:['...Rematch. Now.','Lucky. Again!'],brannock:['Well fought. I will feel that tomorrow.','Hm. Good hit.'],hollis:['I should have spent sooner.','Well. That was not the plan.']};
-function skStart(level,again){const pr=level=='practice',h=again&&HABITS[again]?again:pr?'brannock':oneOf(Object.keys(HABITS)),H=HABITS[h],lv=brain(level);
-  skBegin({level,foe:h,g:skHeroes([{hero:skHero(),pick:skSet()},{hero:oneOf(H.hero),pick:H.pick,habit:h,ai:level,gain:lv.gain}],Date.now(),pr)});if(!pr){say('Fight! '+H.n+' has '+SKU[SK.g.pw[1].hero].name+'. The computer is on '+level+'.','good');say(H.n+': "'+oneOf(TAUNT[h])+'"','',FACES[h])}skSide();paint()}
+function skStart(level,d){const pr=level=='practice',H=HABITS[d.foe],lv=brain(level);
+  skBegin({level,foe:d.foe,foeHero:d.them.hero,g:skHeroes([{...d.me},{...d.them,habit:d.foe,ai:level,gain:lv.gain}],Date.now(),pr)});if(!pr){say('Fight! The computer is on '+level+'.','good');say(H.n+': "'+oneOf(TAUNT[d.foe])+'"','',FACES[d.foe])}skSide();paint()}
 const skBtn=(a,v,t,n='',o='')=>`<button type="button" data-a="${a}" data-v="${v}"${o}>${t}<small>${n}</small></button>`;
 function skSide(){sideHtml='';clearBtn();if(HOME){if(SK?.phase=='room'&&sn.on)return roomPop();const why=$('skm')?.textContent;if(SK)skLeave();return skMenu(why)}
   const s=$('side'),energy='<h2 id="ske"><span id="skn"></span><i id="skf"></i></h2><p id="skq"></p>';
-  if(SK.g?.hm&&SK.phase=='play')s.innerHTML='<h2 id="ske" class="skt"><span id="skn"></span><span id="skq"></span><i id="skf"></i></h2>'+`<div class="skh"><span id="skhn"></span><button type="button" data-a="skhm" data-v="back">Retreat</button><button type="button" data-a="skhm" data-v="on">Advance</button><button type="button" class="go" id="skbg" data-a="skbg" data-v=""></button></div><div class="skg">`+SK.g.pw[SK.me].pick.map(k=>`<div class="skr" data-k="${k}"><span>${hot1(uName(k))} <b>${SKU[k].cost}</b><small>${SHORT[k]||SKU[k].tip}</small></span>${LANES.map((l,i)=>`<button type="button" data-a="sk" data-v="${k} ${i}" aria-label="${uName(k)} ${l}">${i?hot1('Bot')+'<i>tom</i>':hot1('Top')}</button>`).join('')}</div>`).join('')+'</div>';
-  else if(SK.g?.hm&&SK.phase=='done')s.innerHTML='<h2>'+SK.res.title+'</h2><div class="skend">'+SK.res.rows.map(()=>'<p></p>').join('')+'</div><div class="its">'+skBtn('skrm','','Rematch',SK.g.pr?'practice again':'same opponent',' class="go"')+skBtn('sknew','','Hero and units','change them, or the level')+skBtn('skx','','Leave',skBack?'to the main menu':'to the long game')+'</div>';
+  if(SK.g?.hm&&SK.phase=='play'){const p=SK.g.pw[SK.me],q=SK.g.pw[1-SK.me],L=(t,o)=>o.up.length?`<p><b>${t}</b> ${o.up.map(k=>UPG[k].n).join(', ')}</p>`:'';s.innerHTML='<h2 id="ske" class="skt"><span id="skn"></span><span id="skq"></span><i id="skf"></i></h2>'+`<div class="skh"><span id="skhn"></span><button type="button" data-a="skhm" data-v="back">Retreat</button><button type="button" data-a="skhm" data-v="on">Advance</button><button type="button" class="go" id="skbg" data-a="skbg" data-v=""></button></div><div class="its so">`+p.pick.map(k=>`<button type="button" data-k="${k}" data-a="sk" data-v="${k}"><span>${hot1(uName(k))}</span><small>${SHORT[k]||SKU[k].tip}</small><em></em><i></i></button>`).join('')+'</div><div class="ups">'+L('You:',p)+L(HABITS[SK.foe].n+':',q)+'</div>'}
+  else if(SK.g?.hm&&SK.phase=='done')s.innerHTML='<h2>'+SK.res.title+'</h2><div class="skend">'+SK.res.rows.map(()=>'<p></p>').join('')+'</div><div class="its">'+skBtn('skrm','','Rematch',SK.g.pr?'practice again':'same opponent, new upgrades',' class="go"')+skBtn('sknew','','Hero and units','change them, or the level')+skBtn('skx','','Leave','to the main menu')+'</div>';
   else if(SK.phase=='play')s.innerHTML=energy+(skLanes()<3
     ?'<div class="skg">'+SKN.map(k=>`<div class="skr" data-k="${k}"><span>${hot1(UNITS[k].name)} <b>${SKU[k].cost}</b><small>${SKU[k].tip}</small></span>${LANES.map((l,i)=>`<button type="button" data-a="sk" data-v="${k} ${i}" aria-label="${UNITS[k].name} ${l}">${i?hot1('Bot')+'<i>tom</i>':hot1('Top')}</button>`).join('')}</div>`).join('')+'</div>'
     :'<div class="skl" role="group" aria-label="Lane">'+Array.from({length:skLanes()},(_,l)=>`<button type="button" data-a="skln" data-v="${l}" aria-label="Lane ${l+1}" aria-pressed="${l==SK.lane}">${l+1}</button>`).join('')+'</div><div class="its sku">'
       +SKN.map(k=>`<button type="button" class="skr" data-k="${k}" data-a="sk" data-v="${k}">${hot1(UNITS[k].name)} <b>${SKU[k].cost}</b><small>${SKU[k].tip}</small></button>`).join('')+'</div>');
   else if(SK.phase=='room')skRoom(s);
-  else if(sn.on)s.innerHTML='<h2>Again?</h2><div class="its">'+skBtn('skagain','','Back to the room','same people, new battle')+skBtn('skx','','Leave',skBack?'to the main menu':'to the long game')+'</div>';
+  else if(sn.on)s.innerHTML='<h2>Again?</h2><div class="its">'+skBtn('skagain','','Back to the room','same people, new battle')+skBtn('skx','','Leave','to the main menu')+'</div>';
   else s.innerHTML='<h2>'+(SK.phase=='done'?'Again?':'Alone')+'</h2><div class="its">'+Object.keys(LEVELS).map(l=>skBtn('skl',l,cap(l),{easy:'slow and careless',normal:'a fair fight',hard:'quick, with extra energy'}[l])).join('')+'</div><h2>With other people</h2><div class="its">'
-    +(sn.last()?skBtn('skre','','Go back to your battle',sn.last().code):'')+skBtn('skt','','Team battle','up to 3 v 3, or 5 against computers')+skBtn('skx','','Back',skBack?'to the main menu':'to the long game')+'</div>';
+    +(sn.last()?skBtn('skre','','Go back to your battle',sn.last().code):'')+skBtn('skt','','Team battle','up to 3 v 3, or 5 against computers')+skBtn('skx','','Back','to the main menu')+'</div>';
   if(SK.g?.hm&&SK.phase=='done')s.querySelectorAll('.skend p').forEach((e,i)=>{const[a,b]=SK.res.rows[i],x=document.createElement('b');x.textContent=a+': ';e.append(x,b)});
   s.scrollTop=0;labels()}
 function skRoom(s){const r=sn.room,host=sn.host()==sn.seat,list=r.vs=='pvp'?[0,1]:[0],o=(a,v,t,on)=>`<button type="button" data-a="${a}" data-v="${v}" aria-pressed="${on}"${host?'':' disabled'}>${t}</button>`;
@@ -2605,22 +2696,23 @@ function skRoom(s){const r=sn.room,host=sn.host()==sn.seat,list=r.vs=='pvp'?[0,1
   s.querySelectorAll('[data-seat]').forEach(e=>{const i=+e.dataset.seat,p=r.pl[i];e.textContent=p?p.name+(i==sn.seat?' (you)':sn.up[i]?'':', offline')+(i==sn.host()?', host':''):'Open seat, or a computer';if(!p)e.className='no'})}
 const skCount=r=>{const n=r.pl.filter(Boolean).length,c=r.n*2-n;return n+(n==1?' person':' people')+(c?' and '+c+(c==1?' computer':' computers'):'')};
 function skPick(a,v){
-  if(a=='skrm')return skStart(SK.level,SK.foe);if(a=='sknew'){newGame(false);const h=HOME;skMenu();if(!h)$('ng').querySelector('[data-g=back]').dataset.g='no';return}
+  if(a=='skrm')return SK.g.pr?skPlay(true):skDraft(SK.foe,SK.foeHero);if(a=='sknew'){newGame(false);const h=HOME;skMenu();if(!h)$('ng').querySelector('[data-g=back]').dataset.g='no';return}
   if(a=='skhm')return heroGo(v);if(a=='skbg')return skAim(!SK.aim);
-  if(a=='skl')return skStart(v);if(a=='skx')return skLeave();if(a=='skt')return skForm();if(a=='skre')return sn.rejoin();if(a=='skln')return skLane(+v);
+  if(a=='skl'){LOOK.skl=v;saveLook();return skPlay()}if(a=='skx')return goHome(true);if(a=='skt')return skForm();if(a=='skre')return sn.rejoin();if(a=='skln')return skLane(+v);
   if(a=='skwho')return whoForm(v);if(a=='skgo')return sn.start();if(a=='skagain')return sn.again();if(a=='sklink')return sn.link();
   if(a=='skvs')return sn.set(r=>{r.vs=v});if(a=='sksize')return sn.set(r=>{r.n=+v});if(a=='sklev')return sn.set(r=>{r.level=v});
   if(a=='skjoin')return sn.tx(r=>{if(r.phase!='lobby'||!r.pl[sn.seat])return false;const s=+v;if(r.pl.filter(p=>p&&p.s==s).length>=3)return false;r.pl[sn.seat].s=s;skFit(r)});
   if(a=='sk'){const[k,l]=v.split(' ');skAsk(k,l===undefined?SK.lane:+l,1)}}
 function skLane(l){if(SK.phase!='play')return;SK.lane=l;document.querySelectorAll('#side .skl button').forEach((b,i)=>b.setAttribute('aria-pressed',i==l));document.querySelectorAll('#labels .lane').forEach(b=>b.classList.toggle('on',b.dataset.i=='L'+l))}
-// Your hero: tap the map to send them, or use the buttons. A big move is pressed first and then aimed
-function heroSend(lane,x){if(SK.phase!='play'||!SK.g.hm)return;SK.moved=(SK.moved||0)+1;skSend(['h',[lane,Math.round(x)]])}
-function heroGo(v){const g=SK.g,p=g.pw[SK.me];if(v=='top'||v=='bottom')return heroSend(v=='top'?0:1,p.hx);heroSend(p.hl,v=='back'?8:v=='on'?Math.min(88,Math.max(p.hx,26)+16):p.hx)}
+// Your hero: tap the map to send them, or use the buttons. While they are down, a tap picks where the pod lands
+function heroSend(x,y){if(SK.phase!='play'||!SK.g.hm)return;if(heroOf(SK.g,SK.me))SK.moved=(SK.moved||0)+1;skSend(['h',y===undefined?[Math.round(x)]:[Math.round(x),+y.toFixed(2)]])}
+function heroGo(v){const p=SK.g.pw[SK.me];heroSend(v=='back'?6:Math.min(88,Math.max(p.hx,24)+14))}
 const bigWait=()=>Math.max(0,SK.g.pw[SK.me].big-SK.g.t);
-function skAim(on){if(!on){SK.aim=0;return skPaint()}if(!heroOf(SK.g,SK.me))return say(cap(SKU[SK.g.pw[SK.me].hero].name)+' is down.','bad');if(bigWait()>0)return say(SKU[SK.g.pw[SK.me].hero].big+' is ready in '+Math.ceil(bigWait())+' seconds.','bad');SK.aim=1;skPaint()}
-function bigAt(lane,x){SK.aim=0;const g=SK.g,p=g.pw[SK.me];if(!heroOf(g,SK.me)||bigWait()>0)return skAim(1);if(x===undefined){x=50;if(p.hero=='sniper'){const l=g.units.filter(o=>o.s!=p.s&&o.lane==lane).sort((a,b)=>(b.hero?1:0)-(a.hero?1:0)||b.hp-a.hp)[0];x=l?l.x:76}}skSend(['x',[lane,x]]);p.cast_=(p.cast_||0)+1;skPaint()}
-function skTap(lane,x){if(SK.aim)return bigAt(lane,x);SK.lane=lane;heroSend(lane,x)}
-function skAsk(k,lane,n){if(SK.phase!='play')return;skLane(lane);
+function bigReady(){const p=SK.g.pw[SK.me];if(!heroOf(SK.g,SK.me))return say(cap(SKU[p.hero].name)+' is down.','bad');if(bigWait()>0)return say(SKU[p.hero].big+' is ready in '+Math.ceil(bigWait())+' seconds.','bad');return true}
+function skAim(on){if(!on||!bigReady()){SK.aim=0;return skPaint()}if(SK.g.pw[SK.me].hero!='sniper')return bigAt(50);SK.aim=1;skPaint()}
+function bigAt(x){SK.aim=0;const g=SK.g,p=g.pw[SK.me];if(!bigReady())return;if(x===undefined){const l=g.units.filter(o=>o.s!=p.s).sort((a,b)=>(b.hero?1:0)-(a.hero?1:0)||b.hp-a.hp)[0];x=p.hero=='sniper'&&l?l.x:50}skSend(['x',x]);skPaint()}
+function skTap(x,y){SK.aim?bigAt(x):heroSend(x,y)}
+function skAsk(k,lane,n){if(SK.phase!='play')return;if(SK.g.hm){const c=Math.ceil(SK.g.pw[SK.me].cd[k]);if(c>0)return say(cap(uName(k))+' is ready'+' in '+c+(c==1?' second.':' seconds.'),'bad');skSend([k]);return skPaint()}skLane(lane);
   for(let i=0;i<Math.min(n,SKR.queue);i++)skSend([k,lane]);skPaint()}
 // An order from this device. Alone it counts at once; in a team battle it goes to everyone, for a moment from now
 function skSend(o){if(sn.on)return sn.send(o);const p=SK.g.pw[SK.me],e0=p.q.length;skOrder(SK.g,SK.me,o);if(SKU[o[0]])p.sent=(p.sent||0)+1;if(p.q.length>e0)while(p.q.length&&skDrop(SK.g,SK.me,...p.q[0]))p.q.shift()}
@@ -2632,39 +2724,38 @@ function skParse(s){
     k=set.find(u=>u==x)||set.find(u=>uPl(u).startsWith(x))}
   return k?{k,lane,n:Math.max(1,Math.ceil(n/SKU[k].n))}:null}
 function skRun(raw){const s=raw.trim().toLowerCase();if(!s)return;follow=true;say('> '+raw.trim(),'me');hist.push(raw.trim());hi=hist.length;
-  if(/^(quit|leave|back|exit|skirmish)$/.test(s))return skLeave();
-  if(LEVELS[s]&&!sn.on)return skStart(s);
+  if(SK.g?.hm&&SK.phase=='play'&&/^(advance|retreat)$/.test(s))return heroGo(s=='advance'?'on':'back');
+  if(/^(quit|leave|back|exit|menu|skirmish)$/.test(s))return goHome(true);
+  if(LEVELS[s]&&!sn.on){LOOK.skl=s;saveLook();return SK.phase=='play'?say('Finish this match first, or press Menu.','bad'):skPlay()}
   if(s=='team'&&!sn.on)return skForm();
   if(s=='start'&&SK.phase=='room')return sn.start();
-  if(s=='help'||s=='?')return say(SK.g?.hm?'Type a unit and a lane: TANK TOP, 3 SCOUTS BOTTOM. Your hero: HERO TOP, HERO BOTTOM, HERO GO, HERO BACK, or tap the map. BIG TOP uses the big move. With no lane, units use your last one. BACK leaves.':skLanes()>2?'Pick a lane, then tap units. Or type both: TANK 3, or 3 TROOPERS 1. With no lane, it uses the one you picked. Tapping a lane on the map picks it too. BACK leaves, and a computer takes your seat.':'Type a unit and a lane: TANK TOP, 3 TROOPERS BOTTOM. Short forms work, like TA T or TRO B. With no lane, it uses your last one. BACK returns to the long game.');
+  if(s=='help'||s=='?')return say(SK.g?.hm?'Type a unit to send it: '+and(SK.g.pw[SK.me].pick.map(k=>uName(k).toUpperCase()))+'. ADVANCE and RETREAT move your hero, or tap the map. BIG uses the big move. MENU pauses.':skLanes()>2?'Pick a lane, then tap units. Or type both: TANK 3, or 3 TROOPERS 1. With no lane, it uses the one you picked. Tapping a lane on the map picks it too. BACK leaves, and a computer takes your seat.':'Type a unit and a lane: TANK TOP, 3 TROOPERS BOTTOM. Short forms work, like TA T or TRO B. With no lane, it uses your last one. BACK returns to the long game.');
   if(s=='settings')return mixer(true);
-  if(SK.g?.hm&&SK.phase=='play'){const m=s.match(/^(hero|move|big)(?:\s+(\w+))?$/),d=m?.[2]||'',l=LANES.findIndex(x=>d&&x.startsWith(d)||x=='bottom'&&d=='bot');
-    if(m?.[1]=='big')return d&&l<0?say('Try: big top','bad'):skAimCheck()&&bigAt(l<0?SK.g.pw[SK.me].hl:l);
-    if(m){const go=/^(go|on|up|f|forward|charge)$/.test(d)?'on':/^(back|b|home|retreat)$/.test(d)?'back':l>=0?LANES[l]:'';return go?heroGo(go):say('Try: hero top, hero bottom, hero go or hero back','bad')}}
-  if(SK.g?.hm&&SK.phase=='done'&&/^(rematch|again|r)$/.test(s))return skStart(SK.level,SK.foe);
-  if(s=='practice'&&!sn.on)return skStart(s);
+  if(SK.g?.hm&&SK.phase=='play'){const m=s.match(/^(hero|move|big)(?:\s+(\w+))?$/),d=m?.[2]||'';if(m?.[1]=='big')return bigAt();
+    if(m){const go=/^(go|on|up|f|forward|advance|charge)$/.test(d)?'on':/^(back|b|home|retreat)$/.test(d)?'back':'';return go?heroGo(go):say('Try: advance or retreat','bad')}}
+  if(SK.g?.hm&&SK.phase=='done'&&/^(rematch|again|r)$/.test(s))return skPick('skrm');
+  if(s=='practice'&&!sn.on)return skPlay(true);
   if(s=='clear')return SK.phase=='play'&&skSend(['c']);
   const c=/^(speed|sound|theme)\b/.exec(s);if(c&&c[1]!='speed')return CMDS[c[1]].run(s.slice(c[1].length).trim());
   if(SK.phase!='play')return say(SK.phase=='room'?'Waiting for the host to start the battle. BACK leaves.':sn.on?'Press Back to the room to play again, or type BACK to leave.':'Type EASY, NORMAL or HARD to play alone, TEAM for a team battle, or BACK.');
   const l=s.match(/^(?:lane\s+)?(\d)$/);if(l&&+l[1]>0&&+l[1]<=skLanes())return skLane(l[1]-1);
-  const o=skParse(s);if(!o)return say('Try: tank '+(skLanes()>2?'1':'top'),'bad');skAsk(o.k,o.lane??SK.lane,o.n)}
-const skAimCheck=()=>{skAim(1);const ok=SK.aim;SK.aim=0;return ok};
+  const o=skParse(s);if(!o)return say('Try: '+(SK.g.hm?uName(SK.g.pw[SK.me].pick[0]):'tank '+(skLanes()>2?'1':'top')),'bad');skAsk(o.k,o.lane??SK.lane,o.n)}
 function skSuggest(v){const s=v.toLowerCase().replace(/^\s+/,'');if(!s)return[];
   if(SK.phase!='play')return(sn.on?['back']:[...(SK.phase=='done'&&SK.g?.hm?['rematch']:[]),...Object.keys(LEVELS),'practice','team','back']).filter(x=>x.startsWith(s)&&x!=s).map(x=>[x,x,'']);
   const m=s.match(/^(\d+\s+)?(battle c\w*|battle|\w*)(\s+(\w*))?$/);if(!m)return[];const set=SK.g?.hm?SK.g.pw[SK.me].pick:SKN,k=set.find(k=>[k,uName(k),uPl(k)].includes(m[2]));
-  if(SK.g?.hm&&/^(h|b)/.test(s)){const h=[['hero top','move to the top lane'],['hero bottom','move to the bottom lane'],['hero go','forward'],['hero back','fall back'],['big top',SKU[SK.g.pw[SK.me].hero].big],['big bottom',SKU[SK.g.pw[SK.me].hero].big]].filter(x=>x[0].startsWith(s)&&x[0]!=s).map(x=>[x[0],x[0],x[1]]);if(h.length&&!(k&&m[3]!==undefined))return[...h,...set.filter(k=>uName(k).startsWith(s)&&uName(k)!=s).map(k=>[uName(k)+' ',uName(k),SKU[k].cost+' energy'])]}
+  if(SK.g?.hm){const p=SK.g.pw[SK.me];return[...set.map(k=>[uName(k),uName(k),p.cd[k]>0?Math.ceil(p.cd[k])+'s':'ready']),['advance','advance','hero forward'],['retreat','retreat','hero back'],['big','big',SKU[p.hero].big]].filter(x=>x[0].startsWith(s)&&x[0]!=s)}
   if(k&&m[3]!==undefined)return(skLanes()<3?LANES:Array.from({length:skLanes()},(_,i)=>String(i+1))).filter(l=>l.startsWith(m[4])&&l!=m[4]).map(l=>[(m[1]||'')+m[2]+' '+l,/\d/.test(l)?'lane '+l:l,SKU[k].cost+' energy']);
   return set.filter(k=>uName(k).startsWith(m[2])&&!(m[2]==uName(k))).map(k=>[(m[1]||'')+uName(k)+' ',uName(k),SKU[k].cost+' energy'])}
 function skTold(g,e,my){const mine=e.s==my,nm=k=>SKU[k].name,T=g.pr?'':skClock(g.left)+'  ',their=k=>(mine?'Your ':'Their ')+nm(k).replace('the ','');
-  if(e.big){snd(mine?'drop':'boom');say(T+(mine?'':'Watch out! ')+their(e.big)+': '+SKU[e.big].big+', '+laneName(e.lane)+'.',mine?'good':'bad');return 1}
-  if(e.miss){if(mine)say(T+'The shot hit nothing.');return 1}if(e.crate){say(T+'A crate landed in the middle of the '+laneName(e.lane)+' lane: '+(e.crate=='energy'?'energy':'a repair')+'.','ev');return 1}
-  if(e.took){if(mine)snd('drop');say(T+(mine?'You':'They')+' took the crate.',mine?'good':'bad');return 1}if(e.down){snd('boom');SK.shake=Math.max(SK.shake,.25);say(T+their(e.down)+' fell'+(e.by?' to '+(mine?'their ':'your ')+uName(e.by).replace('the ',''):'')+(mine?'. Back in '+HERO.away+' seconds.':'. You have '+HERO.away+' seconds.'),mine?'bad':'good');return 1}
-  if(e.up){if(mine)say(T+cap(nm(g.pw[e.p].hero))+' is back.');return 1}if(e.fell)SK.shake=Math.max(SK.shake,e.fell=='base'?1.1:.55);return 0}
+  if(e.big){snd(mine?'drop':'boom');say(T+(mine?'':'Watch out! ')+their(e.big)+': '+SKU[e.big].big+'.',mine?'good':'bad');return 1}
+  if(e.miss){if(mine)say(T+'The shot hit nothing.');return 1}if(e.crate){say(T+'A crate landed in the middle: '+(e.crate=='ready'?'all units ready':'a repair')+'.','ev');return 1}
+  if(e.took){SK.pop={t:performance.now(),s:(mine?'You: ':'Them: ')+(e.took=='ready'?'all units ready':'repaired')};if(mine)snd('drop');say(T+(mine?'You':'They')+' took the crate.',mine?'good':'bad');return 1}if(e.down){snd('boom');SK.shake=Math.max(SK.shake,.25);say(T+their(e.down)+' fell'+(e.by?' to '+(mine?'their ':'your ')+uName(e.by).replace('the ',''):'')+(mine?'. Tap the map to pick where the pod lands.':'. You have '+HERO.away+' seconds.'),mine?'bad':'good');return 1}
+  if(e.up){SK.shake=Math.max(SK.shake,.2);snd('boom');say(T+(mine?cap(nm(g.pw[e.p].hero))+' is back.':'Their '+nm(g.pw[e.p].hero).replace('the ','')+' is back.'));return 1}if(e.fell)SK.shake=Math.max(SK.shake,e.fell=='base'?1.1:.55);return 0}
 // Where the match was decided: the last time the winner was behind or level, and the biggest thing they did from there on
-const inTime=(g,e)=>g.pr?'after '+skClock(e.t):e.extra?'in extra time':'with '+(e.left>=59.5?skClock(e.left)+' left':Math.max(1,Math.round(e.left))+' seconds left');
+const inTime=(g,e)=>g.pr?'after '+skClock(e.t):e.extra?'in sudden death':'with '+(e.left>=59.5?skClock(e.left)+' left':Math.max(1,Math.round(e.left))+' seconds left');
 function turning(g,w){const sg=w?-1:1;let k=g.adv.length-1;while(k>=0&&g.adv[k]*sg>150)k--;const l=g.evs.filter(e=>e.s==w&&e.k!='base'),late=l.filter(e=>e.t>=k-6),e=(late.length?late:l).reduce((a,e)=>!a||e.w>a.w?e:a,null);if(!e)return'';
-  const by=w==mySide()?'Your ':'Their ',who=k=>k?uName(k).replace('the ',''):'troops',at=laneName(e.lane);
-  return e.k=='turret'?by+who(e.by)+' took the '+at+' turret '+inTime(g,e)+'.':e.k=='hero'?by+who(e.by)+' brought down '+(w==mySide()?'their ':'your ')+who(e.who)+' '+inTime(g,e)+'.':by+SKU[e.by].big+' in the '+at+' lane '+(e.by=='tender'?'patched up '+e.n:'hit '+e.n)+(e.n==1?' target ':' targets ')+inTime(g,e)+'.'}
+  const by=w==mySide()?'Your ':'Their ',who=k=>k?uName(k).replace('the ',''):'troops',at=e.spot;
+  return e.k=='turret'?by+who(e.by)+' took the '+at+' turret '+inTime(g,e)+'.':e.k=='hero'?by+who(e.by)+' brought down '+(w==mySide()?'their ':'your ')+who(e.who)+' '+inTime(g,e)+'.':by+SKU[e.by].big+' '+(e.by=='tender'?'patched up '+e.n:'hit '+e.n)+(e.n==1?' target ':' targets ')+inTime(g,e)+'.'}
 function skResult(g,w,why){const my=mySide(),p=g.pw[SK.me],q=g.pw[1-SK.me],st=Object.entries(p.st).sort((a,b)=>b[1]-a[1])[0],r=[],t=w<0?'':turning(g,w);
   r.push(['How',why=='base'?(w==my?'you broke their base':'they broke your base'):why=='health'?'both held out, and '+(w<0?'nobody':w==my?'your':'their')+' buildings were in better shape':'turrets, you '+skTurrets(g,my)+' and them '+skTurrets(g,1-my)]);if(t)r.push(['Turning point',t]);
   if(st)r.push(['Your best unit',uName(st[0]).replace('the ','')+(SKU[st[0]].heal&&st[0]!='tender'?', '+Math.round(st[1])+' health repaired':', '+Math.round(st[1])+(st[0]=='tender'?' damage and repairs':' damage'))]);r.push(['Heroes','yours '+times(p.falls)+', theirs '+times(q.falls)]);if(!g.pr)r.push(['Opponent',HABITS[SK.foe].n+', on '+SK.level]);
@@ -2678,27 +2769,31 @@ function skFrame(){ // runs with the drawing loop. Alone, the battle pauses if y
     if(e.p==me&&e.k)snd('drop');
     if(g.hm&&skTold(g,e,my))continue;
     if(g.k-e.at>60&&!e.fell)continue;
-    if(e.extra)say('Time! It is tied. One more minute, and the next turret to fall decides it.','ev');
+    if(e.extra)say(g.hm?'SUDDEN DEATH. It is tied. The next turret to fall decides it.':'Time! It is tied. One more minute, and the next turret to fall decides it.','ev');
     else if(e.away)say(e.p==me?'A computer is holding your seat.':who(e.p)+' is away, so a computer took the seat.','ev');
     else if(e.back)say(e.p==me?'You have your seat back.':who(e.p)+' is back.','ev');
-    else if(e.fell){snd('boom');const what=e.fell=='base'?'base':laneName(e.lane)+' turret',ours=e.s==my;say((g.pr?'':skClock(g.left)+'  ')+(ours?(g.n>1?'Your side lost the ':'They destroyed your ')+what+'.':(g.n>1?'Your side':'You')+' destroyed their '+what+'!'),ours?'bad':'good')}
-    else if(e.s!=my&&(g.lanes<3||e.lane==SK.lane))say((g.pr?'':skClock(g.left)+'  ')+'Enemy '+skName(e.k)+', '+laneName(e.lane)+'.')}
-  if(!SK.rush&&!g.pr&&!g.extra&&g.left<=SKR.rushAt){SK.rush=1;say('Last minute. Energy comes twice as fast'+(g.hm?', and turrets are weaker':'')+'.','ev')}if(g.pr&&!g.over)lessons(g)
+    else if(e.fell){snd('boom');const what=e.fell=='base'?'base':(g.hm?e.spot:laneName(e.lane))+' turret',ours=e.s==my;say((g.pr?'':skClock(g.left)+'  ')+(ours?(g.n>1?'Your side lost the ':'They destroyed your ')+what+'.':(g.n>1?'Your side':'You')+' destroyed their '+what+'!'),ours?'bad':'good')}
+    else if(e.s!=my&&(g.lanes<3||e.lane==SK.lane))say((g.pr?'':skClock(g.left)+'  ')+'Enemy '+skName(e.k)+(g.hm?'':', '+laneName(e.lane))+'.')}
+  if(!SK.rush&&!g.pr&&!g.extra&&g.left<=SKR.rushAt){SK.rush=1;say(g.hm?'Last minute. Units are ready sooner, and turrets are weaker.':'Last minute. Energy comes twice as fast.','ev')}if(g.pr&&!g.over)lessons(g)
   if(g.over&&(!sn.on||sn.target()-g.k>24)){SK.phase='done';const{w,why}=g.over,r=w<0?'DRAW':w!=my?'DEFEAT':'VICTORY',they=w!=my;
     const t=r+(w<0?'. Neither side could finish it.':why=='base'?(they?'. Your base is gone.':'. Their base is gone.'):why=='health'?(they?'. Their buildings were in better shape.':'. Your buildings were in better shape.'):'. Turrets left: '+(g.n>1?'your side ':'you ')+skTurrets(g,my)+', them '+skTurrets(g,1-my)+'.');
     if(g.hm)SK.res=skResult(g,w,why);if(w>=0)skFinale(w);if(SK.ended!=t){SK.ended=t;say(t,w<0?'':they?'bad':'good');if(g.hm){const x=SK.res.rows.find(r=>r[0]=='Turning point');if(x)say('Turning point: '+x[1]);if(!g.pr&&w>=0)say(HABITS[SK.foe].n+': "'+oneOf((they?WON:BEAT)[SK.foe])+'"','',FACES[SK.foe])}}skSide()}
   skPaint()}
 function skPaint(){const g=SK.g,p=g?.pw[SK.me],my=mySide();
-  $('ore').textContent=g?'Energy '+Math.floor(p.e):sn.on?'Team battle':'Skirmish';$('gas').textContent=g?'Turrets '+skTurrets(g,my)+' v '+skTurrets(g,1-my):'';$('food').textContent='';$('food').classList.remove('inv');$('clk').textContent=g?g.pr?'Practice':(g.extra?'Extra ':'')+skClock(g.left):'';
+  $('ore').textContent=g?.hm?cap(uName(p.hero).replace('the ',''))+(heroOf(g,SK.me)?' '+Math.ceil(heroOf(g,SK.me).hp/heroOf(g,SK.me).max*100)+'%':' down'):g?'Energy '+Math.floor(p.e):sn.on?'Team battle':'Skirmish';$('gas').textContent=g?'Turrets '+skTurrets(g,my)+' v '+skTurrets(g,1-my):'';$('food').textContent='';$('food').classList.remove('inv');$('clk').textContent=g?g.pr?'Practice':(g.extra?g.hm?'Sudden death ':'Extra ':'')+skClock(g.left):'';
+  if(g?.hm)return heroPaint(g,p);
   if(SK.phase!='play'||!$('skn'))return;const wait=sn.on?-sn.target()*SKR.step:0;
   $('skn').textContent=wait>0?'Starts in '+Math.ceil(wait):'Energy '+Math.floor(p.e)+'/'+SKR.max;$('skf').style.width=p.e/SKR.max*100+'%';
-  $('skq').textContent=sn.on&&!net.online?'No connection. Trying to get back in...':p.q.length?'Next: '+p.q.map(([k,l])=>uName(k)+' '+laneName(l)).join(', '):'';if(g.hm)heroPaint(g,p);
+  $('skq').textContent=sn.on&&!net.online?'No connection. Trying to get back in...':p.q.length?'Next: '+p.q.map(([k,l])=>uName(k)+' '+laneName(l)).join(', '):'';
   document.querySelectorAll('.skr').forEach(r=>r.classList.toggle('lo',SKU[r.dataset.k].cost>p.e))}
-function heroPaint(g,p){const u=heroOf(g,SK.me),c=SKU[p.hero],w=Math.ceil(bigWait()),b=$('skbg');if(!b)return;if(!u)SK.aim=0;
+function heroPaint(g,p){const e=$('crl');if(e){const c=g.crate,o=SK.pop,on=o&&performance.now()-o.t<1800;e.textContent=SK.phase!='play'?'':on?o.s:c?c.k=='ready'?'All units ready':'Repair':''}
+  if(SK.phase!='play'||!$('skbg'))return;const u=heroOf(g,SK.me),c=SKU[p.hero],w=Math.ceil(bigWait()),b=$('skbg'),n=Math.max(0,Math.ceil(g.nextWave-g.t));if(!u)SK.aim=0;
+  $('skn').textContent='Troopers in '+n;$('skf').style.width=(1-(g.nextWave-g.t)/SOLO.wave)*100+'%';$('skq').textContent=SK.aim?'Tap what you want to hit':!u?'Tap where the pod lands':'';
   const t=u?Math.ceil(u.hp/u.max*100)+'% health':'back in '+Math.max(1,Math.ceil(p.back-g.t))+'s',h=cap(c.name.replace('the ',''))+'<small>'+t+'</small>',x=c.big+'<small>'+(!u?'waiting':w>0?'ready in '+w+'s':SK.aim?'tap the map':'ready')+'</small>';
-  if($('skhn').innerHTML!=h)$('skhn').innerHTML=h;if(b.innerHTML!=x)b.innerHTML=x;b.disabled=!u||w>0;b.setAttribute('aria-pressed',!!SK.aim);if(SK.aim)$('skq').textContent=p.hero=='sniper'?'Tap what you want to hit':'Tap a lane on the map'}
-const skY=l=>{const n=skLanes();return l<0?.5:n<3?(l?.74:.27):.2+.64*l/(n-1)};
-function skLabels(){const L=$('labels');L.replaceChildren();const g=SK.g;if(!g||g.n<2||SK.phase=='menu'||SK.phase=='room')return;const my=mySide();
+  if($('skhn').innerHTML!=h)$('skhn').innerHTML=h;if(b.innerHTML!=x)b.innerHTML=x;b.disabled=!u||w>0;b.setAttribute('aria-pressed',!!SK.aim);
+  document.querySelectorAll('#side .so button').forEach(b=>{const k=b.dataset.k,c=p.cd[k],t=c>0?Math.ceil(c)+'s':'';if(b.children[2].textContent!=t)b.children[2].textContent=t;b.children[3].style.width=c>0?(1-c/(RELOAD[k]*(hasUp(p,'drill')?.85:1)))*100+'%':'100%';if(b.disabled!=c>0)b.disabled=c>0})}
+const skY=l=>{const n=skLanes();return l<0||n<2?.5:n<3?(l?.74:.27):.2+.64*l/(n-1)};
+function skLabels(){const L=$('labels');L.replaceChildren();const g=SK.g;if(g?.hm){const e=document.createElement('span');e.id='crl';e.className='crl';e.style.top='calc(50% - 16px)';L.append(e);return}if(!g||g.n<2||SK.phase=='menu'||SK.phase=='room')return;const my=mySide();
   for(let l=0;l<g.lanes;l++)for(const s of[0,1]){const i=g.pw.findIndex(p=>p.s==(s?1-my:my)&&p.home==l),b=document.createElement('button');b.type='button';b.dataset.i='L'+l;b.className='lane'+(s?' foe':'')+(l==SK.lane&&!s?' on':'');
     b.textContent=(s?'':(g.lanes<3?cap(LANES[l]):l+1)+' ')+(i<0?'':i==SK.me?'you':SK.names?.[i]||'computer');b.style.color=s?'#ff9a9a':i==SK.me?COL.You:skCol(i);b.style.top=skY(l)*100+'%';b.style[s?'right':'left']=Math.abs(skY(l)-.5)<.12?'14%':'9%';L.append(b)}}
 // You are cyan, your team gets its own colors, and the other side is always red
@@ -2707,7 +2802,7 @@ const FOE=8; // which face the enemy base wears
 // When a battle ends the losing side blows up, piece by piece and the base last, and the winners celebrate. Only for show: the battle itself is over
 function skFinale(w){const g=SK.g,lose=[...g.units.filter(u=>u.s!=w),...g.blds.filter(b=>b.s!=w&&b.k!='base')],n=lose.length,gap=Math.min(.14,2.2/Math.max(1,n)),die=new Map(lose.map((o,i)=>[o,.2+((i*7)%n||0)*gap])),end=.5+n*gap;
   for(const b of g.blds)if(b.s!=w&&b.k=='base')die.set(b,end);
-  const own=g.units.filter(u=>u.s==w),N=g.lanes,more=Array.from({length:Math.max(0,14-own.length)},(_,i)=>{const x=(w?92:8)+(w?-1:1)*(4+i*3),p=g.pw.findIndex(p=>p.s==w);return{k:['trooper','trooper','medic','tank'][i%4],s:w,p,lane:i%N,x,px:x,off:0,id:i,hp:1,max:1,came:1}}); // a thin victory still gets a crowd: they run out of the base
+  const own=g.units.filter(u=>u.s==w),N=g.lanes,more=Array.from({length:Math.max(0,14-own.length)},(_,i)=>{const x=(w?92:8)+(w?-1:1)*(4+i*3),p=g.pw.findIndex(p=>p.s==w);return{k:['trooper','trooper','medic','tank'][i%4],s:w,p,lane:i%N,x,px:x,off:g.hm?((i*5)%7-3)/3:0,id:i,hp:1,max:1,came:1}}); // a thin victory still gets a crowd: they run out of the base
   SK.fin={at:performance.now(),w,die,end,more};
   for(const t of[.25,.7,1.2])if(n&&t<end)setTimeout(()=>SK?.fin&&snd('boom'),t*1000);if(die.size>n)setTimeout(()=>{if(SK?.fin){snd('boom');if(g.hm)SK.shake=1.2}},end*1000);
   if(w==mySide())setTimeout(()=>SK?.fin&&fanfare(),end*1000+350)}
@@ -2723,29 +2818,33 @@ function dance(u,el){const p=(u.id||0)*1.7;if(calm)return{x:0,y:0,flip:false};if
 function wreckage(x,y,h,t,k){for(let i=0;i<(h<.3?7:4);i++){const q=(t*.55+i*.31+k*.13)%1;cx.globalAlpha=(1-q)*.75;cx.fillStyle=h<.3&&i<3?q<.4?'#ffd24a':'#ff7a3a':'#8a8a96';const r=q<.5?2:3;cx.fillRect(Math.round(x+Math.sin(i*2.3+q*4)*4),Math.round(y-3-q*15),r,r)}cx.globalAlpha=1}
 // Everything on the field that isn't a unit: shields, rubble, the crate, where your hero is headed, and big moves
 function field(g,t,X,Y,rb,near,my,el,q){const px=(x,y,w=1,h=1)=>cx.fillRect(Math.round(x),Math.round(y),w,h),play=SK.phase=='play';
-  for(const s of[0,1])for(let l=0;l<2;l++)if(!standing_(g,s,l)&&!(SK.fin&&s!=SK.fin.w)&&near)ship('rubble',X(s?76:24),Y(l)-1,s==my?'#4a9aa0':'#a05a5a',s!=my);
-  for(const s of[0,1])if(play&&shut_(g,s)){const x=X(s?97:3),y=H*.5,r=rb+7;cx.fillStyle=s==my?'#9ff':'#ffb0b0';for(let i=0;i<46;i++){const a=i/46*6.283+t*.25;cx.globalAlpha=.35+.35*Math.sin(t*2+i*.8);px(x+Math.cos(a)*r,y+Math.sin(a)*r);if(i%3==0)px(x+Math.cos(a)*(r-1),y+Math.sin(a)*(r-1))}cx.globalAlpha=1}
+  const YO=o=>H*(.5+o*.2),mid=H*.5;
+  if(SK.fin)for(const s of[0,1])if(!g.blds.some(b=>b.s==s&&b.k=='base'))husk(X(s?97:3),mid,rb,s==my?COL.You:'#ff7a7a',t,s+3);
+  for(const s of[0,1])for(const k of['front','inner'])if(!stands(g,s,k)&&!(SK.fin&&s!=SK.fin.w)&&near)ship('rubble',X(depthX(s,SOLO[k])),mid-1,s==my?'#4a9aa0':'#a05a5a',s!=my);
+  for(const s of[0,1])if(play&&shut_(g,s)){const x=X(s?97:3),y=mid,r=rb+7;cx.fillStyle=s==my?'#9ff':'#ffb0b0';for(let i=0;i<46;i++){const a=i/46*6.283+t*.25;cx.globalAlpha=.35+.35*Math.sin(t*2+i*.8);px(x+Math.cos(a)*r,y+Math.sin(a)*r);if(i%3==0)px(x+Math.cos(a)*(r-1),y+Math.sin(a)*(r-1))}cx.globalAlpha=1}
   if(!play)return;
-  if(SK.aim){cx.fillStyle='#ffe08a';for(let l=0;l<2;l++){cx.globalAlpha=.1+.04*Math.sin(t*6);px(X(6),Y(l)-H*.14,X(94)-X(6),H*.25);for(let x=6;x<94;x+=3){cx.globalAlpha=.65+.3*Math.sin(t*6+x*.2);px(X(x),Y(l)-H*.14,W*.014,1);px(X(x),Y(l)+H*.11,W*.014,1)}}cx.globalAlpha=1}
-  for(const z of g.sh){const y=Y(z.lane),k=(z.end-g.t)/HERO.shield;cx.fillStyle=z.s==my?'#7fe8ff':'#ff9a9a';for(let i=0;i<90;i++){const x=6+i/90*88,w=Math.sin(t*5+i*.6);cx.globalAlpha=(.25+.3*w)*Math.min(1,k*4);px(X(x),y-H*.12-Math.sin(i/90*3.14)*H*.03,2,1);px(X(x),y+H*.09,2,1);if(i%9==Math.floor(t*8)%9)px(X(x),y-H*.1+((i*7)%19)/19*H*.18,1,2)}cx.globalAlpha=1}
-  const c=g.crate;if(c){const x=X(c.x),y=Y(c.lane)-3+(calm?0:Math.sin(t*3)*1.5),k=Math.min(1,(g.t-c.t)/.7),col=c.k=='energy'?'#ffd23f':'#5af078';near?ship('crate',x,y-(1-k)*H*.4,col):(cx.fillStyle=col,px(x-3,y-3,6,6));cx.fillStyle=col;cx.globalAlpha=.5+.4*Math.sin(t*4);for(let i=0;i<8;i++){const a=i*.785+t;px(x+Math.cos(a)*11,y+Math.sin(a)*8)}cx.globalAlpha=1}
-  const p=g.pw[SK.me],u=heroOf(g,SK.me);if(u&&(u.ly!=p.hl||Math.abs(u.x-depthX(p.s,p.hx))>1.5)){const x=X(depthX(p.s,Math.max(5,Math.min(standing_(g,1-p.s,p.hl)?70:91,p.hx)))),y=Y(p.hl)+4,a=Math.floor(t*5)%2;cx.fillStyle='#fff';px(x-4-a,y,3,1);px(x+2+a,y,3,1);px(x,y-3-a,1,2);px(x,y+2+a,1,2)}
-  for(const b of g.cast){const e=g.t-b.t,y=Y(b.lane),mine=b.s==my;
-    if(b.k=='raider'&&e<2.4){const x=depthX(b.s,8+Math.min(1,e/2.2)*88);ship(near?'raider':'fighter',X(x),y-H*.13,mine?'#e8ffff':'#ff5a5a',!mine);for(let i=0;i<16;i++){const x2=depthX(b.s,8+(i+.5)/16*88),z=e-(i+.5)/16*2.2;if(z<0||z>.55)continue;const r=z*22;cx.globalAlpha=1-z/.55;for(let j=0;j<11;j++){cx.fillStyle=j%3?'#ffb347':'#fff';px(X(x2)+Math.cos(j*2.4)*r*(.4+j%4/5),y+Math.sin(j*2.4)*r*.6,2,2)}cx.globalAlpha=1}}
-    if(b.k=='sniper'&&e<1){const x=X(b.done?b.at??b.x:b.x),r=Math.max(3,14-e*22);if(!b.done){cx.fillStyle=mine?'#fff':'#ff5a5a';for(let i=0;i<20;i++)px(x+Math.cos(i*.314)*r,y+Math.sin(i*.314)*r*.8);px(x-r,y,3,1);px(x+r-3,y,3,1)}else{const h=heroOf(g,b.p);if(h){const a=X(h.x),n=Math.abs(x-a);cx.globalAlpha=1-(e-.45)/.55;cx.fillStyle='#fff';const y0=H*(skY(0)+(skY(1)-skY(0))*h.ly);for(let i=0;i<=n;i++)px(a+(x-a)*i/n,y0+(y-y0)*i/n,1,e<.6?2:1)}for(let j=0;j<18;j++){cx.fillStyle=j%2?'#fff':'#ffe08a';px(x+Math.cos(j*2.4)*(e-.45)*40,y+Math.sin(j*2.4)*(e-.45)*26,2,2)}cx.globalAlpha=1}}
-    if(b.k=='tender'&&e<1.4){cx.fillStyle='#5af078';cx.globalAlpha=1-e/1.4;for(let i=0;i<26;i++){const x=X(6+i*3.4),y2=y+H*.08-e*H*.16-((i*13)%7);px(x-1,y2,3,1);px(x,y2-1,1,3)}cx.globalAlpha=1}}}
+  if(SK.aim){cx.fillStyle='#ffe08a';const l=Math.min(X(6),X(94)),w=Math.abs(X(94)-X(6));cx.globalAlpha=.1+.04*Math.sin(t*6);px(l,mid-H*.32,w,H*.6);for(let x=6;x<94;x+=3){cx.globalAlpha=.65+.3*Math.sin(t*6+x*.2);px(X(x),mid-H*.32,W*.014,1);px(X(x),mid+H*.28,W*.014,1)}cx.globalAlpha=1}
+  for(const s of[0,1]){const b=g.blds.filter(b=>b.s==s&&b.k=='turret'&&openTo(g,b))[0];if(b&&(SK.moved||0)<4){cx.fillStyle=s==my?'#3a7a80':'#7a3a3a';for(let i=0;i<14;i++)for(const d of[-1,1])if(i%2)px(X(b.x+d*SOLO.turret.range),mid-H*.26+i*H*.037,1,2)}} // how far a turret reaches, until you have found your feet
+  for(const z of g.sh){const y=mid,k=(z.end-g.t)/HERO.shield;cx.fillStyle=z.s==my?'#7fe8ff':'#ff9a9a';for(let i=0;i<90;i++){const x=6+i/90*88,w=Math.sin(t*5+i*.6);cx.globalAlpha=(.25+.3*w)*Math.min(1,k*4);px(X(x),y-H*.27-Math.sin(i/90*3.14)*H*.05,2,1);px(X(x),y+H*.27,2,1);if(i%9==Math.floor(t*8)%9)px(X(x),y-H*.25+((i*7)%19)/19*H*.5,1,2)}cx.globalAlpha=1}
+  const c=g.crate;if(c){const x=X(c.x),y=mid-3+(calm?0:Math.sin(t*3)*1.5),k=Math.min(1,(g.t-c.t)/.7),col=c.k=='ready'?'#ffd23f':'#5af078';near?ship('crate',x,y-(1-k)*H*.4,col):(cx.fillStyle=col,px(x-3,y-3,6,6));cx.fillStyle=col;cx.globalAlpha=.5+.4*Math.sin(t*4);for(let i=0;i<8;i++){const a=i*.785+t;px(x+Math.cos(a)*11,y+Math.sin(a)*8)}cx.globalAlpha=1}
+  const mark=(x,y)=>{const a=Math.floor(t*5)%2;cx.fillStyle='#fff';px(x-4-a,y,3,1);px(x+2+a,y,3,1);px(x,y-3-a,1,2);px(x,y+2+a,1,2)},p=g.pw[SK.me],u=heroOf(g,SK.me);if(u){const x=Math.max(5,Math.min(wayIn(g,p.s),p.hx));if(Math.abs(u.x-depthX(p.s,x))>1.5||Math.abs(u.off-p.hy)>.15)mark(X(depthX(p.s,x)),YO(p.hy)+4)}
+  g.pw.forEach((q,i)=>{if(!q.back)return;const d=Math.max(6,Math.min(landMax(g,q.s),q.land)),x=X(depthX(q.s,d)),y=YO(q.hy),l=q.back-g.t;if(i==SK.me)mark(x,y+4);if(l<2.4){const k=l/2.4,yy=y-k*H*.75;ship('pod',x,yy,q.s==my?COL.You:'#ff7a7a',false);for(let j=0;j<5;j++){cx.fillStyle=j%2?'#ffb347':'#fff0c0';cx.globalAlpha=.8;px(x-1+Math.sin(t*30+j)*1.5,yy-8-j*3,2,3)}cx.globalAlpha=1;cx.fillStyle='#ffe08a';const w=3+(1-k)*8;for(let j=0;j<10;j++)px(x+Math.cos(j*.628)*w,y+7+Math.sin(j*.628)*w*.35)}});
+  for(const b of g.cast){const e=g.t-b.t,y=mid,mine=b.s==my;
+    if(b.k=='raider'&&e<2.4){const x=depthX(b.s,8+Math.min(1,e/2.2)*88);ship(near?'raider':'fighter',X(x),y-H*.3,mine?'#e8ffff':'#ff5a5a',!mine);for(let i=0;i<16;i++){const x2=depthX(b.s,8+(i+.5)/16*88),z=e-(i+.5)/16*2.2;if(z<0||z>.55)continue;const r=z*22;cx.globalAlpha=1-z/.55;for(let j=0;j<11;j++){cx.fillStyle=j%3?'#ffb347':'#fff';px(X(x2)+Math.cos(j*2.4)*r*(.4+j%4/5),YO(((i*5)%7-3)/3)+Math.sin(j*2.4)*r*.6,2,2)}cx.globalAlpha=1}}
+    if(b.k=='sniper'&&e<1){const x=X(b.done?b.at??b.x:b.x),y=b.done?YO(b.y||0):mid,r=Math.max(3,14-e*22);if(!b.done){cx.fillStyle=mine?'#fff':'#ff5a5a';for(let i=0;i<20;i++)px(x+Math.cos(i*.314)*r,y+Math.sin(i*.314)*r*.8);px(x-r,y,3,1);px(x+r-3,y,3,1)}else{const h=heroOf(g,b.p);if(h){const a=X(h.x),n=Math.abs(x-a);cx.globalAlpha=1-(e-.45)/.55;cx.fillStyle='#fff';const y0=YO(h.off);for(let i=0;i<=n;i++)px(a+(x-a)*i/n,y0+(y-y0)*i/n,1,e<.6?2:1)}for(let j=0;j<18;j++){cx.fillStyle=j%2?'#fff':'#ffe08a';px(x+Math.cos(j*2.4)*(e-.45)*40,y+Math.sin(j*2.4)*(e-.45)*26,2,2)}cx.globalAlpha=1}}
+    if(b.k=='tender'&&e<1.4){cx.fillStyle='#5af078';cx.globalAlpha=1-e/1.4;for(let i=0;i<26;i++){const x=X(6+i*3.4),y2=y+H*.25-((i*37)%23)/23*H*.5-e*H*.1;px(x-1,y2,3,1);px(x,y2-1,1,3)}cx.globalAlpha=1}}}
 function skDraw(){
   const t=calm?0:performance.now()/1000,dt=Math.min(.2,t-drawn);drawn=t;cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,W,H);if(SK.shake>0){SK.shake-=dt;if(!calm&&SK.shake>0){const a=Math.min(4,SK.shake*5);cx.setTransform(1,0,0,1,Math.round(Math.sin(t*71)*a),Math.round(Math.cos(t*57)*a))}}backdrop(t,dt);
   const g=SK.g||(SK.show??=skNew()),my=mySide(),N=g.lanes,sc=2/N,X=x=>W*(.05+.9*(my?100-x:x)/100),Y=l=>H*skY(l),B=s=>s!=my?'#ff7a7a':COL.You,C=o=>o.p===undefined?B(o.s):SK.g?skCol(o.p):B(o.s),q=SK.phase!='play'?1:sn.on?Math.max(0,Math.min(1,sn.frac())):SK.acc/SKR.step;
   for(let l=0;l<N;l++){const on=N>2&&l==SK.lane&&SK.phase=='play';cx.fillStyle=on?'#4fb8c4':'#3a3a48';for(let x=10;x<90;x+=100*7/(W*.9))cx.fillRect(Math.round(X(x)),Math.round(Y(l)),on?4:3,1);for(const e of[0,1])for(let i=0;i<8;i++)cx.fillRect(Math.round(X(e?97-i*.9:3+i*.9)),Math.round(H*.5+(Y(l)-H*.5)*i/8),1,1)}
   const bar=(x,y,w,o)=>{if(o.hp>=o.max&&!o.hero)return;cx.fillStyle='#333';cx.fillRect(x-(w>>1),y,w,2);cx.fillStyle=C(o);cx.fillRect(x-(w>>1),y,Math.max(1,Math.round(w*o.hp/o.max)),2)};
   // the detailed art needs room between the lanes; five lanes on a small map keep the small art
-  const near=H*(skY(1)-skY(0))>=34,rb=near?Math.round(Math.min(24,W*.058,H*.15)):14,air=o=>SKU[o.k].cls==2;
-  const row_=u=>u.hero&&u.ly!==undefined?skY(0)+(skY(1)-skY(0))*u.ly:skY(u.lane),spot=o=>o.b?[X(o.x),Y(o.lane)-(o.lane<0?0:near?8:4)]:[X(o.px+(o.x-o.px)*q)+(near&&(o.k=='trooper'||SKU[o.k].n>1)?(o.id%3-1)*7:0),H*row_(o)+o.off*H*.045*sc-(air(o)?Math.max(H*.06*sc,near?13:0):near?5:0)];
+  const near=g.hm?H>=70:H*(skY(1)-skY(0))>=34,OFF=g.hm?H*.2:H*.045*sc,rb=near?Math.round(Math.min(24,W*.058,H*.15)):14,air=o=>SKU[o.k].cls==2;
+  const spot=o=>o.b?[X(o.x),Y(o.lane)-(o.lane<0?0:near?8:4)]:[X(o.px+(o.x-o.px)*q)+(near&&(o.k=='trooper'||SKU[o.k].n>1)?(o.id%3-1)*7:0),Y(o.lane)+o.off*OFF-(air(o)?Math.max(g.hm?H*.06:H*.06*sc,near?13:0):near?5:0)];
   const fin=SK.phase=='done'?SK.fin:null,el=fin?calm?99:(performance.now()-fin.at)/1000:0,dead=o=>fin&&el>=(fin.die.get(o)??1e9),glad=o=>fin&&o.s==fin.w&&el>fin.end;
-  for(const b of g.blds){if(dead(b))continue;const[x,y]=spot(b);const foe=b.s!=my;if(b.k=='base')near?globe(x,y,rb,B(b.s),true,foe?'Swarm':'',foe?FOE:902):planet(x,y,14,B(b.s),true,foe?'Swarm':'');else{const h=g.hm?b.hp/b.max:1;near?ship(h<.3?'turret3':h<.62?'turret2':'turret',x,y,B(b.s),foe):sprite(ART.turret,x,y,B(b.s),foe);if(h<.62&&!calm)wreckage(x,y,h,t,b.x)}bar(Math.round(x),Math.round(y)-(b.k=='base'?rb+8:near?13:11),b.k=='base'?30:18,b)}
+  for(const b of g.blds){const[x,y]=spot(b),foe=b.s!=my;if(dead(b)){if(b.k=='base'&&el>fin.die.get(b)+.2)husk(x,y,rb,B(b.s),t,b.s+3);continue}if(b.k=='base')near?globe(x,y,rb,B(b.s),true,foe?'Swarm':'',foe?FOE:902):planet(x,y,14,B(b.s),true,foe?'Swarm':'');else{const h=g.hm?b.hp/b.max:1;near?ship(h<.3?'turret3':h<.62?'turret2':'turret',x,y,B(b.s),foe):sprite(ART.turret,x,y,B(b.s),foe);if(h<.62&&!calm)wreckage(x,y,h,t,b.x)}bar(Math.round(x),Math.round(y)-(b.k=='base'?rb+8:near?13:11),b.k=='base'?30:18,b)}
   if(g.hm&&SK.g)field(g,t,X,Y,rb,near,my,el,q);
-  for(const u of fin&&el>fin.end?[...g.units,...fin.more]:g.units){if(dead(u))continue;let[x,y]=spot(u),foe=u.s!=my;if(glad(u)){const m=dance(u,el),run=u.came?Math.max(0,1-(el-fin.end)/1.2):0;x+=m.x+((u.s!=my?W*.95:W*.05)-x)*run;y+=m.y;if(m.flip)foe=!foe}const c=u.k=='medic'?(u.s!=my?'#ffc0c0':'#c8ffff'):C(u);
+  for(const u of(l=>g.hm?l.slice().sort((a,b)=>a.off-b.off):l)(fin&&el>fin.end?[...g.units,...fin.more]:g.units)){if(dead(u))continue;let[x,y]=spot(u),foe=u.s!=my;if(glad(u)){const m=dance(u,el),run=u.came?Math.max(0,1-(el-fin.end)/1.2):0;x+=m.x+((u.s!=my?W*.95:W*.05)-x)*run;y+=m.y;if(m.flip)foe=!foe}const c=u.k=='medic'?(u.s!=my?'#ffc0c0':'#c8ffff'):C(u);
     if(u.hero&&!fin){cx.fillStyle=C(u);const a=near?13:8,by=y+(near?air(u)?14:9:7);for(let i=0;i<20;i++){const w=i/20*6.283+t*.8;if(i%5<3)cx.fillRect(Math.round(x+Math.cos(w)*a),Math.round(by+Math.sin(w)*a*.32),1,1)}}
     if(near){const back=HI[u.k][0].length/2;ship(u.k,x,y,c,foe,u.k=='medic'||u.k=='tender'?'#25b553':'#ffb347');
       if(air(u)&&(u.x!=u.px||glad(u)))for(const[o,k]of[[1,'#ffb347'],[0,'#fff0c0']]){const l=(3+Math.round(2+Math.sin(g.t*22+u.id)*2))>>(o?0:1);for(const b of u.k=='bc'?[-5,5]:[0]){cx.fillStyle=k;cx.fillRect(Math.round(foe?x+back-1:x-back+1-l),Math.round(y)+b-1,l,o?3:1)}}
@@ -2754,7 +2853,7 @@ function skDraw(){
   for(const o of[...g.units,...g.blds])if(o.shoot&&o.shoot.hp>0&&SK.phase=='play'){const a=spot(o),b=spot(o.shoot),heal=o.k=='medic',p=(g.t*(o.b?2.2:3)+(o.id||o.x)*.37)%1;
     cx.fillStyle=heal?'#7dff9a':o.k=='tank'||o.b?'#ffe08a':C(o);const x=Math.round(a[0]+(b[0]-a[0])*p),y=Math.round(a[1]+(b[1]-a[1])*p),big=o.b||o.k=='tank'||o.k=='bc'||o.k=='bomber'?2:1;cx.fillRect(x,y,big+1,big);if(heal)cx.fillRect(x,y-1,1,3)}
   const blast=fin&&!calm?[...fin.die].filter(([,t])=>el>=t&&el<t+1.2).map(([o,t])=>{const[x,y]=spot(o);return{big:o.b||o.k=='bc',t:g.t-(el-t),at:[x,y]}}):[];
-  for(const f of[...g.fx,...blast]){const a=(g.t+(f.at?0:el)-f.t)/(f.big?1.2:.5);if(a>1)continue;const r=(f.big?22:7)*a,x=f.at?f.at[0]:X(f.x),y=f.at?f.at[1]:Y(f.lane)+f.off*H*.045*sc,n=f.big?26:9;for(let i=0;i<n;i++){const an=i*2.4,rr=r*(.5+((i*7)%5)/8);cx.globalAlpha=1-a;cx.fillStyle=i%3?'#ffb347':'#fff';cx.fillRect(Math.round(x+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr),f.big?3:2,f.big?3:2)}cx.globalAlpha=1}
+  for(const f of[...g.fx,...blast]){const a=(g.t+(f.at?0:el)-f.t)/(f.big?1.2:.5);if(a>1)continue;const r=(f.big?22:7)*a,x=f.at?f.at[0]:X(f.x),y=f.at?f.at[1]:Y(f.lane)+f.off*OFF,n=f.big?26:9;for(let i=0;i<n;i++){const an=i*2.4,rr=r*(.5+((i*7)%5)/8);cx.globalAlpha=1-a;cx.fillStyle=i%3?'#ffb347':'#fff';cx.fillRect(Math.round(x+Math.cos(an)*rr),Math.round(y+Math.sin(an)*rr),f.big?3:2,f.big?3:2)}cx.globalAlpha=1}
   if(fin)skParty(el);cx.setTransform(1,0,0,1,0,0)}
 
 // ---- Team battles: a waiting room, then a shared battle, in the same database as co-op ----
@@ -2877,10 +2976,11 @@ function save(){if(net.on||net.saved||S.e)return;soloWrite(soloCur(),S)}
 // Before jumping away from a solo game: fast and normal games stop until you are back, real ones carry on
 function putAway(){if(S.e)return;if(spd()!='real')S.paused=1;soloWrite(soloCur(),S)}
 function openLog(){drain();Q=[];cur=null;$('out').textContent='';$('cmd').value='';closePop();labKey='';sideHtml='';shop=null}
+function lossFirst(n){const l=Q.splice(n),g=l.filter(q=>q[1]=='gone');Q.push(...g,...l.filter(q=>q[1]!='gone'))}
 function loadSolo(id,why){const o=soloRead(id);S=o||fresh();const fitted=S.fitted;delete S.fitted;me=who=0;try{localStorage.setItem('btb-solo-cur',id)}catch{}openLog();
   if(!o){size();homeView();intro();save();paint();coPaint();return}
-  again_=true;say('BUILD TYPE BURN  solo game '+id+'.');if(fitted)say(FITTED,'ev');if(why)say(why);const m=S.missed,t=S.t;delete S.missed;if(m){say('While you were gone:','ev');S.reports.slice(-m).forEach(show)}
-  tick(AWAY_CAP);if(S.t-t>.1)say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run();again_=false;size();homeView();save();paint();coPaint()}
+  again_=true;say('BUILD TYPE BURN  solo game '+id+'.');if(fitted)say(FITTED,'ev');if(why)say(why);const m=S.missed,t=S.t,q0=Q.length;delete S.missed;if(m){say('While you were gone:','ev');S.reports.slice(-m).forEach(show)}
+  tick(AWAY_CAP);lossFirst(q0);if(S.t-t>.1)say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run();again_=false;size();homeView();save();paint();coPaint()}
 const untouched=()=>!S.e&&S.t<2&&!S.jobs.length&&!S.fleets.length&&!Object.keys(S.bld).length&&(S.r4?S.dock.worker==(wk()?2:1):(S.dock.trooper||0)==START.units.trooper);
 // A new solo game gets its own number, and the one you were in stays on the list. A game nobody has touched yet is simply replaced
 function newSolo(opt){const again=!net.on&&!net.saved&&untouched();if(net.on)net.detach();else if(!again)putAway();
@@ -2922,34 +3022,30 @@ const bg={subs:{},st:{},on:{},warn:{},seen:new Set(),wait:false,
 
 // ---- Main menu. The game you are in stays loaded behind it. A solo game pauses unless it runs at real speed; co-op carries on ----
 let HOME=false, homeKey='';
-function goHome(open){if(HOME==open)return;if(open&&SK)return skLeave();HOME=open;document.body.classList.toggle('home',open);$('home').hidden=!open;mixer(false);coPanel(false);gmPanel(false);closePop();
+// A solo Skirmish waits behind the main menu until you resume it or start another. Closing the game ends it
+let paused=null;
+function skPause(){if(!SK?.g?.hm||SK.phase!='play'||sn.on)return;SK.aim=0;while(cur||Q.length)typeLine(1e6);paused={sk:SK,log:[...$('out').childNodes]}}
+function skResume(){const p=paused;if(!p)return;paused=null;newGame(false);goHome(false);skBack=true;SK=p.sk;SK.last=performance.now();Q=[];cur=null;$('out').replaceChildren(...p.log);document.body.classList.add('sk');$('cmd').placeholder=uName(SK.g.pw[0].pick[0]);$('cmd').value='';closePop();skSide();size();paint();$('out').scrollTop=1e9}
+function goHome(open){if(HOME==open)return;if(open&&SK){skPause();skLeave();if(HOME)return}HOME=open;document.body.classList.toggle('home',open);$('home').hidden=!open;mixer(false);coPanel(false);gmPanel(false);closePop();
   if(open){save();universeOff();homeKey='';homePaint();if(DESK.matches)$('hml').firstChild?.focus()}else{if(!net.on&&!S.e)tick();if(DESK.matches)$('cmd').focus()}size();refit();paint()}
 const universeOff=()=>{if(document.body.classList.contains('uni'))universe(false)};
 function homeItems(){const fresh_=!net.on&&!net.saved&&untouched()&&soloIds().length<2,o=S,left=o.sites.filter(s=>s.type=='world'&&!s.gone),day='day '+(Math.floor(o.t/24)+1)+', '+left.filter(isOurs).length+' of '+left.length+' worlds';
   const risk=S.lost?null:net.on?dangers(S,me,net.now())[0]:S.raids.length?{x:'A raid is on its way'}:null,n=gmCount(),warn=Object.keys(bg.warn).length;
   return[...(nextVer?[{g:'up',go:1,t:'Update',n:'Version '+nextVer+' is out, you have '+VER}]:[]),...(fresh_?[]:[{g:'on',go:1,t:'Continue',n:net.on?coTitle({code:net.saved.code,with:others().map(nm)})+', '+day:net.saved?'Reconnecting to your co-op game...':'Solo '+soloCur()+', '+day+(o.lost?', lost':o.won?', won':''),hot:risk&&!o.won?cap(risk.x)+'.':''}]),
-    {g:'long',go:fresh_,t:fresh_?'Long game':'New long game',n:'Explore, build up and take worlds'},{g:'sk',t:'Skirmish',n:'A three-minute battle, alone or in teams'},{g:'co',t:'Co-op',n:'Up to six players on one long game'},
-    ...(n>1?[{g:'games',t:'My games',n:n+' to jump between',hot:warn?(warn==1?'One is':warn+' are')+' in danger.':''}]:[]),{g:'set',t:'Settings'},{g:'help',t:'How to play'}]}
+    {g:'long',go:fresh_,t:fresh_?'Long game':'New long game',n:'Explore, build up and take worlds'},...(paused?[{g:'resume',go:1,t:'Resume battle',n:'Skirmish against '+HABITS[paused.sk.foe].n+(paused.sk.g.pr?', practice':', '+(paused.sk.g.extra?'sudden death':skClock(paused.sk.g.left)+' left'))}]:[]),{g:'sk',t:'Skirmish',n:'A three-minute battle, alone or in teams'},{g:'co',t:'Co-op',n:'Up to six players on one long game'},
+    ...(n>1?[{g:'games',t:'My games',n:n+' to jump between',hot:warn?(warn==1?'One is':warn+' are')+' in danger.':''}]:[]),{g:'set',t:'Settings'},{g:'help',t:'How it works'}]}
 const gmCount=()=>new Set([...soloIds().map(x=>'s'+x),...net.past().map(g=>'c'+g.code),...(net.on?['c'+net.saved.code]:[])]).size;
-const HOWTO=[['Your goal','Break the enemy home bases, or whatever goal you picked for the game. If your homeworld falls you move to another world you hold. If it was your only one, the game is over. You start with one world and two workers. Everything else is unknown.'],
-  ['First steps','HARVEST the deposit you know, and BUILD more workers. Then farms, then a barracks for troopers. PROBE uncharted places to see what they are. Tap a place on the map, or a button, and the order is typed for you.'],
-  ['A closer look','Hold your finger on a world, a fleet, a building, a unit, a worker, or the ore, gas and food at the top. With a mouse, right-click. The box shows what you know and has buttons that type an order for you. Nothing is sent until you press Enter.'],
-  ['Food','Every unit eats. Your homeworld feeds 10. Farms and captured worlds feed the rest.'],
-  ['Workers','Each has a number and shows what it is doing. Tap one or more in the Workers list, then tap where they go. They haul from deposits, work in mines and refineries, up to five in each, search wrecks, and put up every building. Flying anywhere takes time, and they earn nothing on the way. Mines and refineries are at home, so moving there is instant. A new worker, or one that has finished, waits at home.'],
-  ['Scanner','Build one early. A line grows from your homeworld and crosses the map in 6 hours, with a hint for every uncharted place it passes. Later pulses cost ore and gas, and enemies notice them. Pulses never show troops, so send a probe before you attack. A world on the map may have changed hands since you last checked.'],
-  ['Danger rings','Before a disaster a ring on the map shows how far it reaches, and its solid edge shrinks as time runs out. Every worker inside dies when it hits, at work or in flight. At home they are safe. Red workers will not make it, green ones will. Nervous workers leave by themselves, sometimes too late and sometimes for nothing. Steady ones wait for your order.'],
-  ['Fighting','Units are light, heavy or air, and some can\'t hit air at all. Probe a world, bring the right mix, then ATTACK it. The box above the typing bar tells you your chances.'],
-  ['Guarding','Units only defend where they are. Every world you take makes the enemy stronger. STATION sends some to a world and SPREAD shares them out for you.'],
-  ['Officers','They turn up in shipwrecks, on worlds you capture, after hard battles and from an academy. Each holds one post: leading a fleet (end an attack with LED BY and a name), governing a world, or a seat on the council. If a fleet is destroyed its officer is captured, and you have five days to get them back.'],
-  ['Spending','UPGRADE weapons, armor, engines and your homeworld. Extra barracks, factories and starports build more at once.'],
-  ['Danger','Nobody raids you in the first two days. After that raids are announced hours ahead, and the top bar counts down. When a disaster is coming, RECALL everyone there, then PROBE the place afterwards to open it again. When a star swells, RECALL workers and EVACUATE worlds inside its ring.'],
-  ['Skirmish','A separate three-minute battle. Pick a hero and six units. Tap a unit and a lane to send troops, and tap the map to move your hero. Their base is shielded until a turret falls. Each hero has one big move: press it, then tap the lane. Practice has no clock. Team battles use lanes and units, without heroes for now.'],
-  ['Co-op','Up to six people in one long game. SEND each other units and ore, or attack the same world together.']];
-function howTo(){mixer(false);popKind='';$('ngw').hidden=false;$('ng').innerHTML='<p class="hd">How to play</p><div class="howto">'+HOWTO.map(([h,t])=>`<p><b>${h}.</b> ${t}</p>`).join('')+'<p class="t">In a game, type HELP for every order.</p></div><div class="bar"><button type="button" class="go" data-g="no">Close</button></div>';$('ng').scrollTop=0}
+const HOWTO=[
+  ['Typing',['Type an order and press Enter. Tapping things types it for you.','Hold your finger on something to see its details. With a mouse, right-click.','HELP lists every order.']],
+  ['Your empire',['Workers haul ore and gas, run mines and refineries, search wrecks and put up buildings.','Food limits how many units you can have. Farms and worlds add more.','Buildings unlock units and upgrades. Extra barracks, factories and starports build more at once.','Officers lead a fleet, govern a world or sit on the council.']],
+  ['The map',["Probes show what a place is and who is guarding it.",'The scanner gives a hint about each uncharted place it passes.','Rings show how far a disaster will reach.','Flying takes time, for everyone.']],
+  ['Fighting',["Units are light, heavy or air. Some can't hit air.",'ATTACK sends a fleet to take a world.','STATION leaves units on a world to guard it.','RECALL brings them home.']],
+  ['Modes',['Skirmish: one lane, one hero, three minutes.','Co-op: up to six people in one long game.']]];
+function howTo(){mixer(false);popKind='';$('ngw').hidden=false;$('ng').innerHTML='<p class="hd">How it works</p><div class="howto">'+HOWTO.map(([h,l])=>`<p><b>${h}</b></p><ul>${l.map(t=>`<li>${t}</li>`).join('')}</ul>`).join('')+'</div><div class="bar"><button type="button" class="go" data-g="no">Close</button></div>';$('ng').scrollTop=0}
 function homePaint(){if(popKind=='lost'){newGame(false);lostTold=null}if(!HOME)return;const l=homeItems(),k=JSON.stringify(l);if(k==homeKey)return;homeKey=k;const at=[...$('hml').children].indexOf(document.activeElement);
   $('hml').replaceChildren(...l.map((x,i)=>{const b=document.createElement('button'),n=document.createElement('i'),s=document.createElement('span');b.type='button';b.dataset.g=x.g;if(x.go)b.className='go';n.textContent=i+1;s.textContent=x.t;for(const t of[x.n,x.hot])if(t){const m=document.createElement('small');m.textContent=t;if(t==x.hot)m.className='hot';s.append(m)}b.append(n,s);return b}));
   if(at>=0)$('hml').children[Math.min(at,l.length-1)].focus();$('hmv').textContent='Version '+VER}
-function homeClick(e){const g=e.target.closest('button')?.dataset.g;if(!g)return;if(g=='on')return goHome(false);if(g=='up')return update();if(g=='games')return gmPanel(true);if(g=='set')return mixer(true);if(g=='co')return coPanel(true,true);if(g=='help')return howTo();ngClick(e)}
+function homeClick(e){const g=e.target.closest('button')?.dataset.g;if(!g)return;if(g=='on')return goHome(false);if(g=='resume')return skResume();if(g=='up')return update();if(g=='games')return gmPanel(true);if(g=='set')return mixer(true);if(g=='co')return coPanel(true,true);if(g=='help')return howTo();ngClick(e)}
 function homeKeys(e){if(HOME&&e.key=='Escape'){if(!$('ngw').hidden){if(!sn.on)newGame(false);return}for(const x of['mix','co','gm'])if(!$(x).hidden){mixer(false);coPanel(false);return gmPanel(false)}}
   if(!HOME||!$('ngw').hidden||['mix','co','gm'].some(x=>!$(x).hidden)||e.ctrlKey||e.metaKey||e.altKey)return;const l=[...$('hml').children],i=l.indexOf(document.activeElement);
   if(e.key=='ArrowDown'||e.key=='ArrowUp'){e.preventDefault();l[(i+(e.key=='ArrowDown'?1:i<0?0:-1)+l.length)%l.length].focus()}else if(l[+e.key-1]){e.preventDefault();l[+e.key-1].click()}else if(e.key=='Escape'&&l.some(b=>b.dataset.g=='on'))goHome(false)}
@@ -3169,13 +3265,13 @@ function start(d){
   for(const k of['mute','vol'])if(S[k]!==undefined){LOOK[k]??=S[k];delete S[k];saveLook()} // sound used to be saved with the game
   net.load();
   if(net.saved)say('BUILD TYPE BURN  reconnecting to your co-op game...');
-  else if(back){again_=true;say('BUILD TYPE BURN  welcome back, commander.');verLine();if(fitted)say(FITTED,'ev');const t=S.t;tick(AWAY_CAP);say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run();again_=false;holdTip()}else intro();
+  else if(back){again_=true;say('BUILD TYPE BURN  welcome back, commander.');verLine();if(fitted)say(FITTED,'ev');const t=S.t,q0=Q.length;tick(AWAY_CAP);lossFirst(q0);say(dur(S.t-t)+' passed while you were gone.','ev');CMDS.status.run();again_=false;holdTip()}else intro();
   document.body.classList.toggle('hint',!LOOK.nohint);document.body.classList.toggle('flip',!!LOOK.flip);shape();grip('hbar',()=>'mh','map');grip('vbar',()=>tall?'st':'sp','left');look();size();homeView();paint();
   $('side').onpointerdown=()=>pressed=Date.now();for(const k of['pointerup','pointercancel'])addEventListener(k,()=>setTimeout(()=>pressed=0,60));
   $('side').onclick=e=>{pressed=0;const b=e.target.closest('button');if(b)pick(b.dataset.a,b.dataset.v)};
   mapTouch();holdWire();
-  $('map').addEventListener('click',e=>{if(SK?.phase!='play'||e.target.closest('button'))return;const r=$('map').getBoundingClientRect(),y=(e.clientY-r.top)/r.height;let b=0;for(let l=1;l<skLanes();l++)if(Math.abs(skY(l)-y)<Math.abs(skY(b)-y))b=l;if(SK.g.hm)return skTap(b,((e.clientX-r.left)/r.width-.05)/.9*100);skLane(b)});
-  $('labels').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i===undefined)return;if(i[0]=='L')return skLane(+i.slice(1));if(document.body.classList.contains('uni'))universe(false);if(i[0]=='s')return setCmd('info '+S.stars[i.slice(1)].name.toLowerCase());i<0&&wk()&&/^\s*move\s/i.test($('cmd').value)?setCmd($('cmd').value.trim().replace(/\s+to(\s.*)?$/i,'')+' to home'):i<0?pick('cmd','status'):pick('site',+i)};
+  $('map').addEventListener('click',e=>{if(SK?.phase!='play'||e.target.closest('button'))return;const r=$('map').getBoundingClientRect(),y=(e.clientY-r.top)/r.height;let b=0;for(let l=1;l<skLanes();l++)if(Math.abs(skY(l)-y)<Math.abs(skY(b)-y))b=l;if(SK.g.hm)return skTap(((e.clientX-r.left)/r.width-.05)/.9*100,Math.max(-1,Math.min(1,(y-.5)/.24)));skLane(b)});
+  $('labels').onclick=e=>{const i=e.target.closest('button')?.dataset.i;if(i===undefined)return;if(i[0]=='L')return skLane(+i.slice(1));if(S.sites[i]?.rub)return peekOpen({f:[()=>siteCard(+i)],x:e.clientX,y:e.clientY});if(document.body.classList.contains('uni'))universe(false);if(i[0]=='s')return setCmd('info '+S.stars[i.slice(1)].name.toLowerCase());i<0&&wk()&&/^\s*move\s/i.test($('cmd').value)?setCmd($('cmd').value.trim().replace(/\s+to(\s.*)?$/i,'')+' to home'):i<0?pick('cmd','status'):pick('site',+i)};
   $('pop').onpointerdown=$('pop').onmousedown=e=>e.preventDefault();
   $('sug').onclick=e=>{const x=e.target.closest('[data-i]');if(!x)return;const t=sg[x.dataset.i][0];if(Object.hasOwn(CMDS,t)&&!CMDS[t].arg){$('cmd').value=t;submit()}else setCmd(t)};
   $('step').onpointerdown=$('step').onmousedown=e=>e.preventDefault(); // the keyboard stays as it was, up or down
@@ -3193,17 +3289,18 @@ function start(d){
   $('clr').onmousedown=$('clr').onpointerdown=e=>e.preventDefault(); // leaves the keyboard as it was, up or down
   let cleared=0;$('clr').onclick=()=>{if(!backing()){$('cmd').value='';cleared=Date.now();return showSug()}if(Date.now()-cleared>350)goShop(shop?'':null)}; // a quick double tap on Clear doesn't also go back
   $('mix').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.x)return mixer(false);if(b.id=='snm'||b.id=='skk')return whoForm(b.id=='snm'?'name':'kick');if(b.dataset.hint){LOOK.nohint=b.dataset.hint=='off';saveLook();showVol()}else if(b.dataset.new){LOOK.nonew=b.dataset.new=='off';saveLook();showVol();side()}else if(b.dataset.flip){LOOK.flip=b.dataset.flip=='on';saveLook();document.body.classList.toggle('flip',LOOK.flip);size();paint();showVol()}else if(b.dataset.curve){LOOK.flat=b.dataset.curve=='off';saveLook();curve();size();paint();showVol()}else if(b.dataset.k)look(b.dataset.k,+b.dataset.d);else if(b.dataset.speed){run('speed '+b.dataset.speed);showVol()}else if(b.id=='cpl')copyLog();else if(b.id=='hlp'){if(HOME)return howTo();mixer(false);run('help')}};
-  $('skb').onclick=()=>SK&&skLeave();document.addEventListener('keydown',homeKeys);$('sng').onclick=()=>newGame(true);$('sco').onclick=()=>coPanel(true);
+  document.addEventListener('keydown',homeKeys);$('sng').onclick=()=>newGame(true);$('sco').onclick=()=>coPanel(true);
   $('upb').onclick=update;$('chk').onclick=()=>{mixer(false);checkVer(true)};if(/^\?v=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);
   if(HOSTED){setTimeout(checkVer,4000);setInterval(()=>{if(!document.hidden)checkVer()},18e5)}
   $('ng').onclick=ngClick;$('ng').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='nn1'){e.preventDefault();$('ng').querySelector('.go').click()}};$('ngw').onpointerdown=e=>{if(e.target==$('ngw')&&!(HOME&&sn.on))newGame(false)};
+  $('out').addEventListener('click',e=>{const at=e.target.closest('.gone')?.dataset.at;if(at===undefined||SK||String(getSelection()))return;const on=at[0]=='w'?at:+at,s=siteAt(on);if(s?.gone){const t=S.sites.filter(x=>!x.gone&&x.known).sort((a,b)=>far(a,s)-far(b,s))[0];return jumpTo(t&&far(t,s)<2?'w'+idx(t):'all')}if(spotOk(on))jumpTo(on)});
   $('gmb').onclick=()=>goHome(true);$('hml').onclick=homeClick;$('gm').onclick=gmClick;
   $('cob').onclick=()=>coPanel($('co').hidden);$('co').onclick=coClick;$('co').onkeydown=e=>{if(e.key=='Enter'&&e.target.id=='coc'){e.preventDefault();$('coj').click()}};
   $('snd').onclick=()=>mixer($('mix').hidden);
   // A tap outside an open pop-up only closes it. Whatever is under the finger gets nothing. Decided when the finger goes down, since the pop-up may be gone by the time the click comes
   let eat=false;
   addEventListener('pointerdown',e=>{const t=e.target,out=q=>!t.closest?.(q);
-    const pk=!!peeked&&out('#peek');if(pk)hidePeek();if(e.isPrimary)holdStart(e);
+    const dm=!!doom;if(dm)doomEnd();const pk=dm||!!peeked&&out('#peek');if(pk)hidePeek();if(e.isPrimary)holdStart(e);
     eat=pk||!$('mix').hidden&&out('#mix,#snd')||!$('co').hidden&&out('#co,#cob,#sco')||!$('gm').hidden&&out('#gm,#gmb,#cog')||t==$('ngw')||(!$('sug').hidden||!$('brief').hidden)&&out(shop===null?'#pop,#step,#f,#labels button,#mapv button,#side [data-a=item],#side [data-a=wk]'+(/^\s*move\s/i.test($('cmd').value)?',#side [data-a=dep],#side [data-a=wreck]':''):'#pop,#step,#f,#labels button,#mapv button')},true); // places on the map and units in the list still go into the order being typed
   addEventListener('mousedown',e=>{if(eat)e.preventDefault()},true);addEventListener('keydown',()=>eat=false,true);
   addEventListener('click',e=>{if(heldTap&&e.detail){heldTap=eat=false;e.preventDefault();e.stopImmediatePropagation();return}if(!eat||!e.detail)return;eat=false;e.preventDefault();e.stopImmediatePropagation();if(!DESK.matches)$('cmd').blur();closePop()},true);
